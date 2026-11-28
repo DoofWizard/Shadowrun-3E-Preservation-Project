@@ -1,0 +1,24 @@
+id: rule.vehicles.r3-revised-transponder-signature-p13
+record_type: rule
+status: source_reviewed
+source: source.fanpro-10662
+printed_pages: '13'
+pdf_pages: '15'
+edition_scope: FanPro Rigger 3 Revised, FanPro10662, Shadowrun Third Edition fictional tabletop RPG
+content_class: [rule_exact]
+headline: FanPro10662 fictional tabletop vehicle transponder Signature modifier
+summary: Original printed p13/PDF15, Vehicle Transponders; correct the sign of the fictional vehicle Signature modifier without changing its existing Flux ratings.
+framing: reference_exact
+data:
+  publication: {title: Rigger 3 Revised, publisher: FanPro, edition: Shadowrun Third Edition, catalog_number: FanPro10662, source_pdf_sha256: 88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909}
+  section: Vehicle Transponders
+  signature_modifier:
+    condition: Vehicle is broadcasting its transponder.
+    target: Vehicle Signature
+    operation: add
+    value: -1
+  existing_binding:
+    path: rules/vehicles/transponders.yml
+    blob: cddd346638a83c7cee763b4a792a5414aea7d638
+    relation: The historical normalization says plus one Signature, but the revised original explicitly reduces Signature by one. Use the revised source value for that rule, not both modifiers. Existing broadcast information and Flux ratings remain unchanged.
+  lineage_limit: No conclusion about the wording of the FASA7910 original is made from its normalized record alone.
