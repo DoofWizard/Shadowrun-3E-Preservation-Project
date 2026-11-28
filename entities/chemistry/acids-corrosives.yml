@@ -1,20 +1,40 @@
 id: entity.chemistry.acids-corrosives
 record_type: entity
-name: "Acids and Corrosives"
+name: Acids and Corrosives
 domain: chemistry
 status: ingested
+source: source.mm
+printed_pages: '111'
+pdf_pages: '112'
+edition_scope: SR3
+content_class: [equipment_stat]
 intrinsic:
-  rating_range: "variable"
-  availability: "(Rating)/6 days"
-  cost: "500 nuyen x Rating per dose"
+  rating_range: variable
+  availability: '(Rating)/6 days'
+  cost: '500 nuyen x Rating per dose'
   street_index: 2
-  legality: "6P-X"
+  legality: '6P-X'
 links:
-  uses: [rule.chemistry.drug-exposure]
+  uses: [rule.chemistry.drug-exposure, rule.combat.barriers]
   requires: []
   component_of: []
-  interacts_with: []
+  interacts_with: [rule.combat.sr3-core-barrier-rating-effect-exact-p124-125]
 sources:
-  - {source: source.mm, page: 111, relation: defines, note: "Acids and Corrosives fictional game mechanics and statistics"}
+  - {source: source.mm, page: 111, relation: defines, note: 'Acids and Corrosives, Game Effects and local equipment row'}
 notes:
-  - "Preserved as Shadowrun tabletop mechanics; rating governs corrosive game effects."
+  - All values are fictional tabletop game abstractions; no real substance selection, preparation, amount or procedure is specified.
+data:
+  fictional_game_effects:
+    barrier:
+      comparison: Rating versus Barrier Rating
+      core_reference_printed: 'SR3 p124'
+      timing: end of Combat Turn
+      continuing_effect_turns: Rating
+      early_end_game_states: [washed_off, base_applied]
+    environmental_test_modifier: 4
+    environmental_test_condition: affected characters in the game area when fumes or smoke occur
+    game_weapon_damage_code: '(Rating)M Physical'
+    worn_gear_game_effect: severe damage; no separate numeric nonarmor rule stated
+    affected_armor_rating_changes: {Ballistic: -1, Impact: -1}
+headline: 'FASA7126 Man & Machine: Cyberware (FASA Corporation, 1999, fictional Shadowrun Third Edition tabletop RPG), printed p111/PDF112: equipment game-stat bindings'
+framing: reference_exact
