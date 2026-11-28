@@ -1,33 +1,33 @@
-{
-  "id": "entity.spell.shape-earth",
-  "record_type": "entity",
-  "name": "Shape Earth",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "manipulation",
-    "type": "P",
-    "target": "4",
-    "duration": "S",
-    "drain": "+2(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 146,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Moves and reshapes soil and rock up to Force-based volume and movement limits."
-  ]
-}
+id: entity.spell.shape-earth
+record_type: entity
+name: Shape Earth
+domain: spells
+status: ingested
+intrinsic:
+  category: manipulation
+  type: P
+  target: '4'
+  duration: S
+  drain: '+2(M)'
+links:
+  uses: [rule.magic.spell-characteristics]
+  requires: []
+  component_of: []
+  interacts_with: []
+sources:
+  - {source: source.mits, page: 146, relation: defines, note: Spell statistics and effect}
+  - {source: source.mits, page: 168, relation: summarizes, note: Spell table}
+notes:
+  - 'Moves and reshapes soil and rock. Volume is determined by caster Magic; movement is one meter per success per Combat Turn, capped at spell Force. Full material restrictions and persistence are in the source-specific rule.'
+source: source.mits
+printed_pages: '146, 168'
+pdf_pages: '147, 169'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  volume_cubic_meters: Caster Magic
+  effect_reference: rule.magic.mits-telekinetic-manipulation-effects-original
+  range: LOS(A)
+headline: 'FASA7907 Magic in the Shadows: Shape Earth volume limit (FASA Corporation, SR3, pp146 and 168/PDF147 and 169)'
+summary: 'Fictional Shadowrun tabletop spell; the original definition bases volume on caster Magic, not spell Force.'
+framing: reference_exact
