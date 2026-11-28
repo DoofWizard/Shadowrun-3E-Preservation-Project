@@ -1,33 +1,32 @@
-{
-  "id": "entity.spell.thunderclap",
-  "record_type": "entity",
-  "name": "Thunderclap",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "manipulation",
-    "type": "P",
-    "target": "4",
-    "duration": "I",
-    "drain": "(Damage Level -2)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 145,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Area-effect version of Thunderbolt."
-  ]
-}
+id: entity.spell.thunderclap
+record_type: entity
+name: Thunderclap
+domain: spells
+status: ingested
+intrinsic:
+  category: manipulation
+  type: P
+  target: '4'
+  duration: I
+  drain: '(Damage Level +2)'
+links:
+  uses: [rule.magic.spell-characteristics]
+  requires: []
+  component_of: []
+  interacts_with: []
+sources:
+  - {source: source.mits, page: 145, relation: defines, note: Spell statistics and effect}
+  - {source: source.mits, page: 168, relation: summarizes, note: Spell table}
+notes:
+  - Area-effect version of Thunderbolt; full effects and target qualifiers are preserved in the source-specific rule.
+source: source.mits
+printed_pages: '145, 168'
+pdf_pages: '146, 169'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  effect_reference: rule.magic.mits-elemental-manipulation-effects-original
+  range: LOS(A)
+headline: 'FASA7907 Magic in the Shadows: Thunderclap spell statistics (FASA Corporation, SR3, pp145 and 168/PDF146 and 169)'
+summary: 'Fictional Shadowrun tabletop spell; both the original definition and table specify Drain at Damage Level +2.'
+framing: reference_exact
