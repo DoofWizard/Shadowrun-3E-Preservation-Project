@@ -160,6 +160,11 @@ def execute_candidate(repo, head, source_dir, root, job, proof, codex):
         return proof
     if job["mode"] != "draft":
         raise ValueError("probe_cannot_execute")
+    if (proof.get("id") != job["id"] or proof.get("mode") != "draft"
+            or proof.get("checkout_commit") != head
+            or proof.get("manifest_blob") != job["manifest_blob"]
+            or proof.get("actual_verify_source", {}).get("status") != "source_pdf_hash_verified"):
+        raise ValueError("draft_proof_identity_mismatch")
     if snapshot(repo) != head:
         raise ValueError("checkout_changed_before_draft")
     pin(repo, head, job)
@@ -185,6 +190,8 @@ def execute_candidate(repo, head, source_dir, root, job, proof, codex):
         status = outcome.get("status")
         if status not in {"proposal_prepared", "review_only", "blocked"}:
             raise ValueError("unexpected_draft_runner_status")
+        if status != "blocked" and outcome.get("actual_verify_source", {}).get("status") != "source_pdf_hash_verified":
+            raise ValueError("draft_runner_source_verification_missing")
         receipt["status"] = {
             "proposal_prepared": "draft_awaiting_independent_owner_review",
             "review_only": "review_only_awaiting_owner_disposition",
