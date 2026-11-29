@@ -1,16 +1,41 @@
 id: rule.spirit-powers.aura-masking
 record_type: rule
-name: "Free Spirit Power: Aura Masking"
+name: 'Free Spirit Power: Aura Masking'
 domain: spirit-powers
 status: ingested
 effective: {status: current, source: source.mits, page: 117, basis: defines}
-scope: {applies_to: ["free spirits with Aura Masking"]}
+scope: {applies_to: [free spirits with Aura Masking]}
 resolution:
-  summary: "A free spirit can disguise its aura as its current physical form or as an ordinary spirit of its type. Spirit Energy substitutes for initiation grade when resolving masking. Initiates can penetrate the mask with the source's masking rules; astral questing to the native metaplane can reveal the spirit's true aura and true name."
-  inputs: ["Spirit Energy", "viewer initiation grade", "spirit Force"]
-  outputs: ["masked aura or penetrated mask"]
-  steps: []
+  summary: A free spirit may conceal its aura; an initiate may detect the masking and subsequently quest to identify its true aura.
+  inputs: [Spirit Energy, viewer initiation grade, spirit Force]
+  outputs: [masked aura, detected masking, or true aura after quest]
+  steps: [Choose disguise, Resolve detection test, Resolve astral quest if attempted]
 links: {uses: [rule.spirits.spirit-energy, option.magic.metamagic-masking], affects: [], modified_by: [], interacts_with: [procedure.magic.learn-free-spirit-true-name]}
 sources:
-  - {source: source.mits, pages: "117-118", relation: defines, note: "Aura Masking"}
+  - {source: source.mits, page: 117, relation: defines, note: Aura Masking}
 notes: []
+source: source.mits
+printed_pages: '117'
+pdf_pages: '118'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Aura Masking - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p117/PDF118
+summary: Fictional tabletop RPG power; masking, detection and quest requirements.
+data:
+  type: M
+  action: Automatic
+  range: Self
+  duration: Always
+  disguise_modes: [present physical form (animal or human), ordinary spirit of its type]
+  masking_grade_basis: Spirit Energy replaces initiation grade
+  eligible_viewer: initiate
+  detection_test: Magic Test
+  detection_target_number: spirit Force
+  required_successes: difference between viewer initiation grade and spirit Spirit Energy
+  detection_success: reveals masking and the metaplane where the true aura can be learned
+  true_aura_quest: {destination: native metaplane, quest_rating: Force + Spirit Energy}
+  quest_success: [true aura, true name automatically learned, ordinary assensing information]
+  free_spirit_viewer: GM makes a secret Force Test as under Masking p76 or allows penetration without a test
+  deliberate_masking: available as for an initiate with Masking p76
+  source_detail: rule.magic.mits-free-spirit-powers-original
