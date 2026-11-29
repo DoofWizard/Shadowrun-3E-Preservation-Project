@@ -1,16 +1,50 @@
 id: rule.spirits.loa-services
 record_type: rule
-name: "Loa Spirit Services and Possession"
+name: Loa Spirit Services and Possession
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 102, basis: defines}
-scope: {applies_to: ["loa spirits"]}
+scope: {applies_to: [loa spirits]}
 resolution:
-  summary: "Loa remain astral and may use powers for their summoner or perform watcher-like tasks. Their distinctive service is possession. Possession cancels remaining services, allows the loa to act through the host with Force-augmented physical Attributes and Force-based mental Attributes, and ends when the task is done, 12 hours pass, or the spirit is expelled. Host Willpower resists Stun Drain when the loa departs."
-  inputs: ["loa Force", "host", "remaining services", "task duration"]
-  outputs: ["astral service or possessed-host state"]
-  steps: []
+  summary: Loa provide astral services or use the possession power under loa-specific conditions. Possession has defined effects on service balances, host attributes, control, duration and departure Drain.
+  inputs: [loa Force, eligible host, services remaining, elapsed time, host Willpower and applicable loa advantages]
+  outputs: [astral service, possessed-host state, departure and resistance result]
+  steps: [Select service, Apply possession conditions if selected, Resolve termination and departure resistance]
 links: {uses: [rule.spirit-powers.possession], affects: [], modified_by: [], interacts_with: [entity.spirit.loa]}
 sources:
-  - {source: source.mits, pages: "102-103", relation: defines, note: "Loa Spirit Services / Possession / Domain"}
+  - {source: source.mits, pages: '102-103', relation: defines, note: Loa Spirit Services, Possession and Domain}
 notes: []
+source: source.mits
+printed_pages: '102-103'
+pdf_pages: '103-104'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Loa services - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp102-103/PDF103-104
+summary: Fictional tabletop RPG loa-specific service, possession and departure mechanics.
+data:
+  astral_only: true
+  materialization: false
+  manifestation: As for astrally projecting magicians (SR3 p173).
+  spirit_attribute_ratings: Force
+  available_services: [beneficial astral powers, watcher tasks, possession]
+  possession:
+    basis: Possession power on printed p99.
+    eligible_hosts: [summoning houngan, serviteur]
+    remaining_services: Cancelled when possession is used.
+    simultaneous_possessing_loa_per_houngan: 1
+    other_loa_when_houngan_possessed: Depart and lose outstanding services.
+    host_physical_attributes: Increase each by Force.
+    host_mental_attributes: Equal Force.
+    host_state: Spirit controls body; possessed character is unconscious and has no recollection of the possession interval.
+    power_access: Spirit may employ its powers through the host as if materialized.
+    control_transfer: Another houngan cannot control a loa occupying a living body.
+    exorcism: Any magician tradition may banish the spirit from host (SR3 p189).
+    end_condition: Earlier of task completion or 12 hours elapsed; exorcism may end possession earlier.
+    departure_damage: (Force)D Stun
+    departure_resistance: Host Willpower with applicable loa advantages.
+    departure_resistance_applies: Both voluntary and involuntary departure.
+  domain:
+    restriction: Determines where domain-specific powers may be used, not where loa may exist.
+    examples: Agwe Search only on open water; Shango Concealment only during storms or near fires.
+  source_detail: rule.magic.mits-loa-conjuring-services-original
