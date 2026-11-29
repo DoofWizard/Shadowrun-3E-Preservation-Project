@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 
-from corporate_download_index_receipts import MANIFEST, SOURCE, SOURCE_SHA, RECORD, PATH, SCOPES, adapt, sha, blob
+from corporate_download_index_receipts import MANIFEST, SOURCE, SOURCE_SHA, RECORD, PATH, SCOPES, QUALIFIER_KEY, QUALIFIER_METHOD, adapt, sha, blob
 from validator import parse
 
 
@@ -38,7 +38,7 @@ class CorporateDownloadIndexReceipts(unittest.TestCase):
         return adapt(receipt, snapshot, path, self.confirm if confirm is None else confirm,
                      parse=parse, semantic_bytes=self.semantic if semantic is None else semantic)
 
-    def test_positive_both_scopes(self):
+    def test_positive_all_scopes(self):
         for key, (printed, pdf) in SCOPES.items():
             doc = copy.deepcopy(self.doc)
             entry = doc.pop(self.key)
@@ -47,7 +47,25 @@ class CorporateDownloadIndexReceipts(unittest.TestCase):
                 entry['corrected_attribution'] = 'fixture'
             doc[key] = entry
             r, raw = self.receipt(doc)
+            if key == QUALIFIER_KEY:
+                r['method'] = QUALIFIER_METHOD
             self.assertEqual(self.check(r, raw)[-1], 'cd-framework-index-receipt/v1')
+
+    def test_qualifier_method_scope(self):
+        doc = copy.deepcopy(self.doc)
+        entry = doc.pop(self.key)
+        printed, pdf = SCOPES[QUALIFIER_KEY]
+        entry.update(printed=printed, pdf=pdf)
+        doc[QUALIFIER_KEY] = entry
+        r, raw = self.receipt(doc)
+        with self.assertRaisesRegex(ValueError, 'scope_shape'): self.check(r, raw)
+        r['method'] = 'unrecognized'
+        with self.assertRaisesRegex(ValueError, 'scope_shape'): self.check(r, raw)
+        r['method'] = QUALIFIER_METHOD
+        self.assertEqual(self.check(r, raw)[-1], 'cd-framework-index-receipt/v1')
+        r, raw = self.receipt()
+        r['method'] = QUALIFIER_METHOD
+        with self.assertRaisesRegex(ValueError, 'scope_shape'): self.check(r, raw)
 
     def test_receipt_shape_and_exact_flag(self):
         for change in ({'unexpected': 1}, {'actual_readback_exact': 1}, {'index_readback_bytes': True}, {'semantic_readback_bytes': 0}):
