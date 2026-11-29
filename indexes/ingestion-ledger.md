@@ -2306,6 +2306,25 @@ Checkpoint: two completed new transactions, one original catalogue batch, two di
 
 Coordinator new canonical fields 0, new transactions 0, bounded original verification progress: one Rigger coverage-only heading and illustration disposition, four independent record comparisons, 12 read-only NPC discrepancy corroborations (source gate blocked); new historical receipts 0, formal books 0, global page credit 0. Original source first; community comparison unnecessary. Private compact evidence uploaded and exact-byte read back. No ownership, protected paths, schedule or gate changes. Next: independent acceptance dependency with complete source/receipt evidence; original unreviewed Rigger mechanical heading, not completed chassis corrections; explicitly adjudicate the existing FanPro10654 intake row.
 
+### LA independent original/index comparison, 2026-11-29
+
+Read-only independent review at main snapshot `0d9cd43a167a454139c8cc1a016bdd79515afb9f`. Actual original verification: FanPro25006, 165 physical pages, SHA256 `5837dcdece5075140a57e743e0cd49a30d8530b13eb0ee94f39655f8b95ad6bf`, exact manifest blob `90cae8c7a434fec68797ff88f4ea847b4bb6195e`, `source_pdf_hash_verified`. Two batches of four bounded existing record scopes independently compared against original images, historical and current record bytes, and individual manifest registration transitions. No new mechanical discrepancy in these scopes. All eight index commits change only the LA manifest, predecessor lacks the relevant registration, semantic commit is an ancestor, index and live registrations identify the exact semantic commit/blob and verified gate. Six direct-parent transitions, two ancestry comparisons. These are independent evidence advances, not original journal recovery or formal acceptance.
+
+| Existing record | Printed/PDF | Semantic commit | Record blob | Index commit |
+|---|---|---|---|---|
+| rule.la.seers-divination-p155 | 155 | c96c097d48022336784aa2bb4ca4454eb8de71c6 | aed83dd53c8507389d1eaac839d5d3fdd0b8c16b | cd83dd663d89f7289f9af8453355ed620260f0bf |
+| rule.la.dive-host-p162 | 162 | 8a7abb664b970beb3457d9bacdebf9ad85881a17 | 8639d954e0536749a150d0df8380e96f58bd6e7a | 66a075bc953109e6312bba55656dc88ecd98b5a4 |
+| rule.la.brokerage-x-returns-p160-161 | 160–161 | dd274c1f4bf48b8bb302a6e49696801e4bcf2ab0 | d319a668e9067903cd98e32ec8bebf038f061600 | 6888dad60b05dca54147305278f33da2502f44ca |
+| rule.la.technicolor-wings-freight-p164 | 164 | ae774fe052bdd41d1efe6dad0aa961d3c84a9dd4 | 426815fdc56686764f7472fd14de1d60d46a50a9 | 199e48e0794c6f2754f88f9825d6f7bb786867e5 |
+| option.la.awakened-anarchists-p142 | 142 | df8a9d78fd758a8b1adea690880a5b2fd5e68b16 | f08bce00f2ba6bc0350a5993579885a367372432 | 5972211b8f8e5f53fa99e32c8227551d25291d80 |
+| option.la.metatype-group-qualifications-p145 | 145 | d9c03400b6383939b2487328321cc234cfd64f6a | fdc86d59ae71796bf7460c573d2caade42e69fdb | 503f6082df849248849330827656337bab56f6e7 |
+| option.la.mother-earth-magical-group-p148 | 148 | 6c244d28b5315210a1ed6563df143a65c736b5c7 | 1eff7f6a1939dd8b3bd8f84e2cf3b621c9e12050 | 80fc9c32826fb485de75a425481710ad2fe61f17 |
+| option.la.vigilia-p157-158 | 157–158 | a40bad780c78166aab47ea7e0929e9071234a994 | af94243cf90ad62deb3a84ae8813622204dbaf42 | 287ae207850276057ec5fc87480e39cb508d4b1f |
+
+LA whole-book status remains BLOCKED: successful historical archaeology baseline/plan/confirm/index journal for `option.la.archaeological-teams-p152-153` not recovered; failed 409 archive is not a substitute; Dragonheart external publication lineage unresolved; complete independent source inventory and actual validator acceptance not established. Next independently eligible LA scope: p149 character qualification and p162 separate game-economy record, then other as-yet independently unreviewed original checklist items. No repetitive archive search.
+
+Rigger Revised original fresh verification also passed, SHA256 `88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909`, 210 PDF pages, manifest `084e1a76da59bf19b0beb058e5cead5df9ff3e6b`, 226 registered records, no pending normalization. Bounded original review yielded no new correction; previously reconciled p18,59,102 comparisons and illustration dispositions not counted again. Publication-input transport run 46262143909 artifact 15310109043 SHA256 `6c011268f80ae6e875fb9efb4b1bce9b377305c2d0cfadc3e5da0ee005a1bc29`; 80 indexed members validated, 12 independently live-matched inputs, 97 tests passed. Private evidence archived and exact-byte read back. New coordinator canonical fields/transactions 0, eight bounded independent record comparisons in two batches, historic journal recoveries 0, accepted books 0, global page credit 0. No community work needed. No protected paths, gates, ownership or schedule changes.
+
 ## Completion rule
 
 A source is not marked `complete` until:
