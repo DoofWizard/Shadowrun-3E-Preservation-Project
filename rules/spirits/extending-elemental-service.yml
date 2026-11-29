@@ -6,7 +6,7 @@ status: ingested
 effective: {status: current, source: source.mits, page: 98, basis: extends}
 scope: {applies_to: ["bound elementals"]}
 resolution:
-  summary: "A mage may perform a new summoning ritual specifically to extend the service of an already-bound elemental. Each success on the new Conjuring Test adds one service. The mage resists Drain normally; if incapacitated or killed the elemental becomes uncontrolled, and a Rule-of-One result also releases it."
+  summary: "A mage repeats the summoning ritual for an already bound elemental. Each success on the Conjuring Test adds one service to the existing balance. Resolve Conjuring Drain normally. The elemental becomes uncontrolled if the damage knocks the mage unconscious or kills the mage, or if the Conjuring Test rolls all ones."
   inputs: ["bound elemental", "new Conjuring Test", "Drain"]
   outputs: ["additional services or uncontrolled elemental"]
   steps: []
@@ -14,3 +14,22 @@ links: {uses: [procedure.magic.summon-elemental], affects: [rule.magic.spirit-se
 sources:
   - {source: source.mits, page: 98, relation: extends, note: "Extending Elemental Service"}
 notes: []
+source: source.mits
+printed_pages: '98'
+pdf_pages: '99'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Extending Elemental Service, p98/PDF99"
+summary: "Source-reviewed fictional tabletop RPG mechanics from FASA Corporation, Magic in the Shadows (FASA7907, SR3), printed p98/PDF99."
+data:
+  requires_existing_bound_elemental: true
+  procedure: New summoning ritual for that elemental.
+  test: Conjuring Test
+  services_added_per_success: 1
+  applies_to: remaining service balance
+  drain: normal Conjuring Drain
+  uncontrolled_if:
+    - The Conjuring damage knocks the mage unconscious or kills the mage.
+    - All dice on the Conjuring Test show one.
+  all_ones_test_fails: true
