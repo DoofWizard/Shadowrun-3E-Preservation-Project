@@ -1,33 +1,31 @@
-{
-  "id": "entity.spell.cripple-limb",
-  "record_type": "entity",
-  "name": "Cripple Limb",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "health",
-    "type": "P",
-    "target": "B",
-    "duration": "S",
-    "drain": "+1(S)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 142,
-      "relation": "defines",
-      "note": "Fictional spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Fictional Shadowrun spell that imposes a game-system penalty on one organic limb while sustained."
-  ]
-}
+id: entity.spell.cripple-limb
+record_type: entity
+name: Cripple Limb
+domain: spells
+status: ingested
+intrinsic: {category: health, type: P, target: B, duration: S, drain: '+1(S)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 142, relation: defines, note: Fictional spell statistics and effect}
+notes:
+  - Fictional Shadowrun spell that imposes a game-system penalty on one organic limb while sustained.
+source: source.mits
+printed_pages: '141-142, 166'
+pdf_pages: '142-143, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Cripple Limb (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141-142 and 166)
+summary: Fictional tabletop health spell; preserves eligible limb scope, resistance, threshold, test modifier and range.
+data:
+  eligible_target: One organic limb touched by caster.
+  example_limbs: [arm, leg, tail, fin, wing]
+  resistance_attribute: Body
+  threshold: Body / 2
+  affected_limb_test_tn_modifier: Force + successes above Threshold
+  effect_duration: while sustained
+  default_range: touch
+  line_of_sight_conversion_drain_level_delta: 1
+  original_table_target_code: B(T)
+  original_table_range_code: T
+  effect_reference: rule.magic.mits-health-spell-effects-original
