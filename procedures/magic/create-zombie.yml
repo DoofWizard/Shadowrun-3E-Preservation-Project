@@ -1,31 +1,67 @@
 id: procedure.magic.create-zombie
 record_type: procedure
-name: "Create Zombie"
+name: Create Zombie
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 104, basis: defines}
-purpose: "Prepare a corpse and summon a minor spirit to animate it as a zombie."
+purpose: Resolve the fictional SR3 animation of a zombie by a houngan.
 prerequisites:
-  - "Eligible Voodoo practitioner"
-  - "reasonably fresh corpse"
-  - "ritual materials costing 1,000 nuyen x desired Force"
-inputs: ["desired Force", "Enchanting skill", "Conjuring skill", "ritual materials"]
+  - Houngan
+  - Reasonably fresh body
+  - Ritual materials costing 1000 nuyen per desired Force
+  - Hounfour rating at least desired Force
+inputs: [desired Force, Enchanting skill, Conjuring skill, ritual materials]
 stages:
   - id: prepare
-    name: "Prepare Corpse"
-    test_or_action: "Make an Enchanting Test against desired Force; base time 10 days divided by successes."
-    outputs: ["prepared corpse"]
+    name: Prepare Corpse
+    test_or_action: Enchanting Test at desired Force; ten days divided by successes.
+    outputs: [prepared body]
   - id: animate
-    name: "Summon Animating Spirit"
-    test_or_action: "Make a Conjuring Test against desired Force; ritual time equals desired Force in hours."
-    outputs: ["animated zombie and lifespan"]
+    name: Summon Animating Spirit
+    test_or_action: Conjuring Test at desired Force; hours equal desired Force.
+    outputs: [animated zombie and lifespan]
   - id: drain
-    name: "Drain Resistance"
-    test_or_action: "Resist Drain using the normal spirit-summoning Drain rules."
-    outputs: ["Drain resisted or suffered"]
-outcomes: ["controlled zombie", "failed preparation or animation"]
+    name: Drain Resistance
+    test_or_action: Use normal spirit-summoning Drain rules.
+    outputs: [Drain resisted or suffered]
+outcomes: [controlled zombie, failed preparation or animation]
 links: {uses: [entity.spirit.zombie], requires: [], produces: [entity.spirit.zombie], modified_by: []}
 sources:
-  - {source: source.mits, pages: "104-105", relation: defines, note: "Zombies"}
+  - {source: source.mits, pages: '104-105', relation: defines, note: Zombies}
 notes:
-  - "A houngan may control no more zombies than twice Charisma."
+  - A houngan may control no more zombies than twice Charisma.
+source: source.mits
+printed_pages: '104-105'
+pdf_pages: '105-106'
+edition_scope: SR3
+content_class: [rule_procedure]
+framing: reference_exact
+headline: Create Zombie - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp104-105/PDF105-106
+summary: Fictional tabletop mechanics from Magic in the Shadows, FASA Corporation, SR3.
+data:
+  preparation:
+    facility_minimum_rating: desired Force
+    material_cost_nuyen_per_force: 1000
+    test: Enchanting
+    target_number: desired Force
+    base_days: 10
+    duration: 10 days divided by successes
+    zero_successes: Ten days lost; repeat test.
+    all_ones: Body no longer eligible for animation.
+  animation:
+    test: Conjuring
+    target_number: desired Force
+    duration_hours: desired Force
+    lifespan_months_per_success: 1
+    expiration: Spirit departs and fictional body rapidly decomposes.
+    drain: Normal spirit-summoning Drain (SR3 p187).
+  control:
+    maximum_controlled: 2 * Charisma
+    replacement_at_limit: Creator may release an existing zombie to inanimate status before animating another.
+    loss_trigger: Houngan becomes unconscious or dies, including from Drain.
+    test_dice: Force of each controlled zombie
+    target_number: 6
+    test_scope: Separate test for each currently controlled zombie.
+    failure: Fictional zombie attacks nearby living beings indiscriminately for 2D6 Combat Turns, then collapses and disintegrates.
+    success: Spirit becomes free, remaining bound to its host body.
+  source_detail: rule.magic.mits-zombies-original
