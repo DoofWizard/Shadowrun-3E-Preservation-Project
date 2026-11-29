@@ -47,7 +47,7 @@ R3R_RECORDS = {
 }
 
 
-# The six newly recovered qualification receipts have two exact shapes.
+# The recovered qualification receipts have two exact shapes.
 # Unlike the older route receipts both contain an original parent manifest pin.
 R3R_QUAL_SHORT = {'status', 'semantic_commit', 'semantic_blob', 'index_commit',
                   'index_blob', 'historical_and_live_exact_readback', 'source_manifest_before_blob'}
@@ -59,6 +59,10 @@ R3R_QUAL_RECORDS = {
     'rules/vehicles/r3-revised-appendage-qualifications-p66-67.yml': ('66-67', '68-69', [66, 67], [68, 69]),
     'rules/vehicles/r3-revised-acv-terrain-qualifications-p67.yml': ('67', '69', [67, 67], [69, 69]),
     'rules/vehicles/r3-revised-aircraft-operation-qualifications-p68-69.yml': ('68-69', '70-71', [68, 69], [70, 71]),
+    'rules/vehicles/r3-revised-semiballistic-passenger-qualifications-p70-71.yml': ('70-71', '72-73', [70, 71], [72, 73]),
+    'rules/vehicles/r3-revised-suborbital-qualifications-p71.yml': ('71', '73', [71, 71], [73, 73]),
+    'rules/vehicles/r3-revised-optempo-combination-qualifications-p75-76.yml': ('75-76', '77-78', [75, 76], [77, 78]),
+    'rules/vehicles/r3-revised-aircraft-fuel-qualifications-p74.yml': ('74', '76', [74, 74], [76, 76]),
     'rules/vehicles/r3-revised-ship-crash-grounding-qualifications-p54-55.yml': ('54-55', '56-57', [54, 55], [56, 57]),
     'rules/vehicles/r3-revised-ship-damage-control-qualifications-p57-58.yml': ('57-58', '59-60', [57, 58], [59, 60]),
 }
