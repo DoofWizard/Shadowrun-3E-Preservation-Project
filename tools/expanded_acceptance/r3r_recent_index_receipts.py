@@ -183,3 +183,31 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
     if keys == LATEST:
         original_zip(prewrite_zip, receipt['prewrite_archive_sha256'], journal)
     return receipt['index_commit'], receipt['index_blob'], manifest_path, prior, schema
+
+
+def verify_artifact_bundle(receipt, receipt_raw, snapshot, manifest_path, transaction,
+                           transition, parent_snapshot, *, parse, artifact):
+    """Bind recent receipts after the production actual-Git transition check."""
+    require(transition.get('status') == 'new_or_changed_verified_registration'
+            and transition.get('index_commit') == transaction.get('index_commit'), 'actual_transition_required')
+    require(typed(json.loads(receipt_raw, object_pairs_hook=pairs), receipt), 'receipt_bytes')
+    require(isinstance(transaction.get('prewrite_journal_artifact'), dict), 'original_journal_required')
+    j = transaction['prewrite_journal_artifact']
+    require(all(k in j for k in ('baseline', 'candidate', 'plan')), 'original_journal_required')
+    journal = {k: artifact(j[k]) for k in ('baseline', 'candidate', 'plan')}
+    archive = None
+    if frozenset(receipt) == LATEST:
+        require('historical_prewrite_zip_artifact' in transaction, 'original_prewrite_zip_required')
+        archive = artifact(transaction['historical_prewrite_zip_artifact'])
+    index_commit, index_blob, path, prior, schema = adapt(
+        receipt, snapshot, manifest_path, transaction.get('confirm'), blob(parent_snapshot),
+        parent_snapshot=parent_snapshot, journal=journal, parse=parse, prewrite_zip=archive)
+    require((index_commit, index_blob, path) == (transaction['index_commit'], blob(snapshot), manifest_path),
+            'actual_index_identity')
+    require(transition.get('index_pointer') == '/' + REGS + '/' + str(len(parse(snapshot)[REGS]) - 1),
+            'actual_index_pointer')
+    return {'status': 'consistent_original_index_artifacts', 'schema': schema,
+            'index_commit': index_commit, 'index_blob': index_blob,
+            'receipt_sha256': sha(receipt_raw), 'snapshot_sha256': sha(snapshot),
+            'receipt_prior_blob': prior, 'receipt_prior_blob_checked': True,
+            'formal_acceptance': False}
