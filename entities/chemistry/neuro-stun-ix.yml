@@ -3,6 +3,11 @@ record_type: entity
 name: "Neuro-Stun IX"
 domain: chemistry
 status: ingested
+source: source.mm
+printed_pages: '121,157-158'
+pdf_pages: '122,158-159'
+edition_scope: SR3
+content_class: [equipment_stat]
 intrinsic:
   availability: "6/36 hrs"
   cost_nuyen_per_dose: 20
@@ -11,7 +16,19 @@ intrinsic:
   vector: "Contact or inhalation"
   speed: "1 Combat Turn"
   damage: "6S Stun"
+  addiction: '—'
+  tolerance: '—'
+  edge: '—'
+  fix_factor: '—'
 links: {uses: [rule.chemistry.drug-exposure], requires: [], component_of: [], interacts_with: []}
 sources:
   - {source: source.mm, page: 121, relation: defines, note: "Neuro-Stun IX game effects and statistics"}
+  - {source: source.mm, pages: '157-158', relation: defines, note: 'Consolidated fictional equipment tables'}
 notes: []
+data:
+  local_table_dash_fields: [addiction, tolerance, edge, fix_factor]
+  printed_121: Four explicit dash cells; no numeric zero inferred.
+  printed_157: Pharmaceutical Compounds (Effects) omits these four columns rather than providing replacement values.
+  character_effects_record: rule.chemistry.mm-compound-character-modifiers-p119-121
+headline: 'FASA7126 Man & Machine (FASA Corporation, 1999, fictional SR3 tabletop RPG), pp121,157-158/PDF122,158-159: Neuro-Stun IX original equipment rows'
+framing: reference_exact
