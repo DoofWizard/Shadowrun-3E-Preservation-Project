@@ -1,16 +1,40 @@
 id: rule.spirit-powers.human-form
 record_type: rule
-name: "Free Spirit Power: Human Form"
+name: 'Free Spirit Power: Human Form'
 domain: spirit-powers
 status: ingested
 effective: {status: current, source: source.mits, page: 118, basis: defines}
-scope: {applies_to: ["free spirits with Human Form"]}
+scope: {applies_to: [free spirits with Human Form]}
 resolution:
-  summary: "A free spirit can assume any desired metahuman form in a manner similar to materialization. Physical Attributes use the normal physical values for the spirit's type plus Spirit Energy; mental Attributes equal Force. The form gains Immunity to Normal Weapons based on Spirit Energy and can be changed by dematerializing and rematerializing."
-  inputs: ["chosen metahuman form", "Force", "Spirit Energy"]
-  outputs: ["materialized metahuman-form statistics"]
-  steps: []
+  summary: The spirit assumes a chosen metahuman form, with physical Attributes based on its type plus Spirit Energy and mental Attributes equal to Force. The action listing differs from the explicit procedure in the text.
+  inputs: [chosen metahuman form, Force, Spirit Energy]
+  outputs: [materialized metahuman-form statistics]
+  steps: [Choose appearance, Materialize using the body-text action, Apply Attributes and immunity, Return to astral plane using the body-text action]
 links: {uses: [rule.spirits.spirit-energy], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, page: 118, relation: defines, note: "Human Form"}
+  - {source: source.mits, page: 118, relation: defines, note: Human Form}
 notes: []
+source: source.mits
+printed_pages: '118'
+pdf_pages: '119'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Human Form - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p118/PDF119
+summary: Fictional tabletop RPG power; form statistics, immunity, initiative, disruption and differing action wording.
+data:
+  type: M
+  action_header: Exclusive Complex
+  range: LOS
+  duration: Sustained
+  physical_form: any desired metahuman appearance
+  physical_attributes: normal physical Attributes for its type (Critters p19) plus Spirit Energy to each
+  mental_attributes: Force
+  immunity: {power: Immunity to Normal Weapons, basis: Spirit Energy rather than Essence}
+  materialized_initiative_bonus: 10
+  create_form_action_body: Exclusive Simple
+  maintenance_effort: none
+  return_to_astral_action_body: Exclusive Simple
+  destroyed_form: spirit is disrupted
+  discrepancy: Header lists Exclusive Complex while the body explicitly specifies Exclusive Simple for both transitions; preserve both without silently resolving.
+  source_detail: rule.magic.mits-free-spirit-powers-original
