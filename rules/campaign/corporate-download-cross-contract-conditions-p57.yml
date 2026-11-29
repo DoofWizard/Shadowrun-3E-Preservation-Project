@@ -1,0 +1,46 @@
+id: rule.campaign.corporate-download-cross-contract-conditions-p57
+record_type: rule
+name: "CATCo experimental retainer contract conditions"
+domain: campaign
+status: ingested
+source: source.fasa-7125
+printed_pages: "56-57"
+pdf_pages: "62-63"
+edition_scope: SR3
+content_class: [rule_procedure]
+data:
+  publication: "FASA Corporation, Corporate Download (FASA7125, 1999), Shadowrun Third Edition fictional tabletop RPG"
+  scope: "Source-period fictional campaign option described by in-world author Chauffard; not a universal employment, payment or currency rule."
+  contract_conditions:
+    offer: "Leonard Aurelius's experimental unofficial CATCo contracts; guaranteed monthly stipend for priority access to a runner or team."
+    typical_duration_months: [3, 6]
+    ready_within_hours_of_initial_contact: 4
+    outside_work_expressly_forbidden: false
+    catco_call_takes_priority: true
+    contract_void_immediately_if: [failure_to_report_when_called, refusal_of_assignment]
+    previously_received_pay_recovery: usually_sought_by_fictional_employer
+    payment_alternative:
+      cash_currency: nuyen
+      catco_products_maximum_value_multiplier: 2
+    experimental_equipment_trial:
+      may_be_offered_at_no_cost: true
+      risks_and_availability: gamemaster_adjudication
+  currency_source_conflict:
+    printed_page_56_pdf_62:
+      currency: New Franc
+      rate_statement: {francs: 2, nuyen: 1}
+      internal_catco_use: true
+      internal_use_exception: Cross Global Development
+      issues_own_corporate_scrip: false
+    game_information_printed_page_129_pdf_135:
+      example: {francs: 2500, nuyen: 5000}
+      relation: "Existing retainer pay example; reference only, not a new general exchange-rate rule."
+    disposition: unresolved_original_source_conflict_do_not_apply_automatic_conversion
+  related_record: rule.campaign.corporate-download-big-ten-operations
+  nonduplication: "The Game Information record remains authoritative for its own printed p129 pay guidance, lifestyle alternative and paydata rate; this record adds only the distinct embedded profile conditions and preserves the conflicting source currency statements."
+sources:
+  - {source: source.fasa-7125, printed_pages: "56-57", pdf_pages: "62-63", relation: defines_source_specific_contract_conditions}
+  - {source: source.fasa-7125, printed_pages: "129", pdf_pages: "135", relation: conflicting_source_pay_example_only}
+headline: "Corporate Download: CATCo retainer conditions and source currency ambiguity"
+summary: "FASA Corporation, Corporate Download (FASA7125, 1999), fictional Shadowrun Third Edition campaign conditions, pp.56-57/PDF62-63, with original p129/PDF135 conflict retained. The distinct profile contract terms supplement rather than replace the existing Game Information record."
+framing: reference_exact
