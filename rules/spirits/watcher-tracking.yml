@@ -1,16 +1,64 @@
 id: rule.spirits.watcher-tracking
 record_type: rule
-name: "Watchers and Astral Tracking"
+name: 'Watchers and Astral Tracking'
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 101, basis: defines}
-scope: {applies_to: ["watchers ordered to locate a person, place, magical item, or their summoner"]}
+scope: {applies_to: [watchers assigned tracking tasks]}
 resolution:
-  summary: "A watcher can track a living person/place known to its summoner and can locate enchanted objects whose aura the summoner has assensed. Tracking uses a secret Force Test against a target number based on the summoner's Intelligence, modified for initiates. Search time depends on successes and target type. Astral barriers and metaplanar travel break the trail."
-  inputs: ["watcher Force", "summoner Intelligence/Magic", "target type", "barriers/metaplanar movement"]
-  outputs: ["target located, confused search, or failed trail"]
-  steps: []
+  summary: Watcher tracking depends on the summoner's familiarity with the target, the secret Force Test, and the target category. A broken trail has its own recovery test; finding the summoner uses a separate formula.
+  inputs: [watcher Force, summoner Intelligence and Magic, target category, target initiate grade, astral barriers and metaplanar travel]
+  outputs: [target located, confused search, failed trail, return attempt]
+  steps: [Establish eligible target, Roll secret Force Test, Determine search time, Resolve any broken trail or separate summoner search]
 links: {uses: [entity.spirit.watcher], affects: [], modified_by: [], interacts_with: [rule.magic.astral-barriers]}
 sources:
-  - {source: source.mits, page: 101, relation: defines, note: "Watchers and Astral Tracking"}
+  - {source: source.mits, page: 101, relation: defines, note: Watchers and Astral Tracking}
 notes: []
+source: source.mits
+printed_pages: '101'
+pdf_pages: '102'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Watcher tracking - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p101/PDF102
+summary: Fictional tabletop RPG astral tracking test, duration, trail interruption and summoner-location rules.
+data:
+  eligibility:
+    person_or_place: Known to summoner
+    enchanted_item: Summoner must have assensed item aura.
+    ordinary_nonliving_object: Ineligible even if familiar to summoner.
+  search_test:
+    roller: GM secretly
+    dice: watcher Force
+    target_number: 9 - summoner Intelligence
+    initiate_target_modifier: Add target initiate grade unless target is the watcher's own summoner.
+    base_hours: {living_being: 2, magical_item: 4, place: 6}
+    duration_hours: applicable base hours / successes
+    zero_successes: Confused search until watcher expires.
+  broken_trail:
+    triggers: [target enters magical barrier during search, target projects to metaplane during search]
+    test: Force (4)
+    any_success: Watcher attempts to return to summoner to report failure.
+    no_success: Wanders astral space until dissolution.
+  find_summoner:
+    target_number: max(2, 6 - summoner Magic)
+    base_hours: 2
+    duration_hours: 2 / successes
+  example:
+    force: 3
+    life_hours: 3
+    summoner_intelligence: 5
+    first_target_number: 4
+    first_successes: 1
+    search_minutes: 120
+    recipient_distance_km: 100
+    outbound_travel: A few minutes, exact duration unstated.
+    message_and_reply_minutes_approximate: 20
+    summoner_magic: 7
+    return_target_number: 2
+    return_successes: 3
+    return_minutes: 40
+    printed_total_minutes: 180
+    timing_qualification: Printed total sums 120, 20 and 40 without a separate outbound travel term.
+    outcome: Watcher expires before completing its report.
+  source_detail: rule.magic.mits-watcher-tracking-tasks-original
