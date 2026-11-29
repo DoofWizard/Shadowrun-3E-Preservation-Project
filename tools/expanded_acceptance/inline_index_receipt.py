@@ -461,6 +461,13 @@ def verify(git, manifest_path, transaction, transition):
     actual = git.read(manifest_path, commit)
     require(snapshot == actual, 'inline_index_snapshot_bytes_mismatch')
     r = json.loads(receipt, object_pairs_hook=pairs)
+    if manifest_path == 'sources/manifests/Rigger3Revised.yml':
+        from r3r_recent_index_receipts import is_recent, verify_artifact_bundle
+        if is_recent(r):
+            from validator import parse
+            return verify_artifact_bundle(r, receipt, snapshot, manifest_path, transaction, transition,
+                                          git.read(manifest_path, transition['index_parent']),
+                                          parse=parse, artifact=artifact)
     prior = None
     if ('prior_blob_sha' in r or 'exact_commit_and_branch_readback' in r or
             (manifest_path == 'sources/manifests/CannonCompanion.yml' and 'prior_blob' in r) or
