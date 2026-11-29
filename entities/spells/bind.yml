@@ -1,33 +1,30 @@
-{
-  "id": "entity.spell.bind",
-  "record_type": "entity",
-  "name": "Bind",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "manipulation",
-    "type": "P",
-    "target": "Q",
-    "duration": "S",
-    "drain": "+2(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 145,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Constrains a target's movement with magical bands."
-  ]
-}
+id: entity.spell.bind
+record_type: entity
+name: Bind
+domain: spells
+status: ingested
+intrinsic: {category: manipulation, type: P, target: Q, duration: S, drain: '+2(M)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 145, relation: defines, note: Spell statistics and effect}
+  - {source: source.mits, page: 168, relation: summarizes, note: Spell table}
+notes: [Constrains a fictional target's movement with magical bands.]
+source: source.mits
+printed_pages: '145, 168'
+pdf_pages: '146, 169'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: 'Bind (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp145 and 168/PDF146 and 169)'
+summary: Fictional tabletop spell with original resistance, movement and escape tests.
+data:
+  original_table_target_code: 'Q(R)'
+  range: LOS
+  caster_target_number: Target Quickness
+  resistance: Target Quickness Spell Resistance Test; no Combat Pool dice.
+  movement_restriction: Normal movement unavailable; crawling, hopping and dodging remain possible.
+  quickness_reduction: Caster successes capped at Force, for movement rate and Combat Pool calculations.
+  escape_test: Strength (Force); target must exceed caster Sorcery Test successes.
+  object_application: May limit moving or rotating components of inanimate objects; some drones or vehicles may continue moving depending on propulsion.
+  area_variant: Net
+  effect_reference: rule.magic.mits-telekinetic-manipulation-effects-original
