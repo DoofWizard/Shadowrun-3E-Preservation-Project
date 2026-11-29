@@ -1,16 +1,45 @@
 id: rule.spirit-powers.hidden-life
 record_type: rule
-name: "Free Spirit Power: Hidden Life"
+name: 'Free Spirit Power: Hidden Life'
 domain: spirit-powers
 status: ingested
 effective: {status: current, source: source.mits, page: 117, basis: defines}
-scope: {applies_to: ["free spirits with Hidden Life"]}
+scope: {applies_to: [free spirits with Hidden Life]}
 resolution:
-  summary: "The spirit permanently places its life force in a hiding place. While the hiding place survives, the spirit cannot be permanently destroyed by ordinary means and physical forms gain regeneration. The hiding place receives protection based on Force plus Spirit Energy. The life may be hidden in an animal or, at gamemaster discretion, a metahuman, with additional effects."
-  inputs: ["hiding place", "Force", "Spirit Energy"]
-  outputs: ["protected life force, regeneration, hiding-place protection"]
-  steps: []
+  summary: A free spirit stores its life force permanently in a location or object. Its physical forms regenerate, and its hiding place has supernatural protection. Destruction of that place destroys the spirit. The source also gives animal-host mechanics and a speculative metahuman-host option.
+  inputs: [hiding place, Force, Spirit Energy]
+  outputs: [protected life force, regeneration, hiding-place protection]
+  steps: [Select hiding place, Apply protection and physical-form regeneration, Apply host-specific effects if applicable]
 links: {uses: [rule.spirits.spirit-energy], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, pages: "117-118", relation: defines, note: "Hidden Life"}
-notes: []
+  - {source: source.mits, pages: '117-118', relation: defines, note: Hidden Life}
+notes: ['The original Spirit Battle rule on p95/PDF96 includes Hidden Life targets; retain the discrepancy without choosing precedence.']
+source: source.mits
+printed_pages: '117-118'
+pdf_pages: '118-119'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Hidden Life - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp117-118/PDF118-119
+summary: Fictional tabletop RPG power covering life-force protection, regeneration, and host-specific effects.
+data:
+  type: P
+  action: Automatic
+  range: Special
+  duration: Always
+  life_force_placement: Permanent
+  hiding_place_destroyed: Spirit destroyed
+  hiding_place_intact: Printed Hidden Life rule prohibits permanent banishment or destruction by any means, including knowledge of the true name.
+  physical_forms: All gain Regeneration (Critters p13).
+  failed_regeneration: Temporary disruption rather than destruction
+  hiding_place_armor: Force + Spirit Energy
+  armor_applies_to: [magical damage, mundane damage]
+  animal_hiding_place:
+    immunities: [age, normal weapons, pathogens, toxins]
+    regeneration: true
+    attribute_bonus: Force to all Attributes
+    control: Animal is controlled by the spirit.
+  metahuman_hiding_place:
+    certainty: Source presents the possibility and analogous animal benefits as rumor or supposition; effects on body and mind are unknown.
+    optional_mental_flaws: GM may assign Mental Flaws totaling Spirit Energy in value (SRComp p22); the number of flaws increases as Spirit Energy increases.
+  source_detail: rule.magic.mits-free-spirit-powers-original
