@@ -1,40 +1,35 @@
-{
-  "id": "option.magic.adept-power-distance-strike",
-  "record_type": "option",
-  "name": "Adept Power: Distance Strike",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 149,
-    "basis": "defines"
-  },
-  "option_for": [
-    "subsystem.magic.adepts"
-  ],
-  "selection": {
-    "timing": "adept power purchase",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Lets an adept transmit an unarmed attack over a short distance equal to Magic in meters."
-  ],
-  "links": {
-    "modifies": [
-      "subsystem.magic.adepts"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 149,
-      "relation": "defines",
-      "note": "Power cost: 2"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.adept-power-distance-strike
+record_type: option
+name: 'Adept Power: Distance Strike'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 149, basis: defines}
+option_for: [subsystem.magic.adepts]
+selection: {timing: adept power purchase, prerequisites: [], incompatible_with: []}
+effects:
+  - 'Resolve the fictional unarmed attack at a range of Magic meters, using the ordinary Unarmed Combat Test and unarmed damage code but no Reach modifiers.'
+  - 'The defender resolves resistance as for ranged combat using Combat Pool and Body; counterattacks are unavailable. Dodge successes exceeding attack successes negate the hit. An intervening astral barrier prevents the effect on either plane.'
+links: {modifies: [subsystem.magic.adepts], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 149, relation: defines, note: 'Power cost: 2'}
+  - {source: source.mits, page: 150, relation: defines, note: 'Continuation and worked example'}
+notes: []
+source: source.mits
+printed_pages: '149-150'
+pdf_pages: '150-151'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  power_cost: 2
+  range_meters: Magic
+  attack_test: Unarmed Combat
+  base_damage: standard unarmed attack
+  reach_modifiers_apply: false
+  defender: {resolution: ranged_combat_resistance, pools: [Combat Pool, Body], counterattack_allowed: false}
+  dodge: miss_if_defender_dodge_successes_exceed_attack_successes
+  astral_barrier: blocks_effect_on_either_plane
+  example: {attack_skill: 6, attack_pool: 4, attack_TN: 4, attack_successes: 6, dodge_pool: 5, dodge_TN: 4, dodge_successes: 4, body: 4, resistance_TN: 5, strength: 7, impact_armor: 2, resistance_successes: 2, base_damage: 5M, final_damage: Moderate, killing_hands: true}
+  detailed_rule: rule.magic.mits-adept-power-original-conditions
+headline: 'Distance Strike adept power (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp149-150/PDF150-151)'
+summary: 'Fictional SR3 adept option: unarmed resolution with ranged defense, dodge and barrier limits.'
+framing: reference_exact
