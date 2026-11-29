@@ -1,33 +1,27 @@
-{
-  "id": "entity.spell.camouflage",
-  "record_type": "entity",
-  "name": "Camouflage",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "illusion",
-    "type": "M",
-    "target": "4",
-    "duration": "S",
-    "drain": "(L)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 143,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Colors the subject to mimic surroundings and penalizes detection and attacks."
-  ]
-}
+id: entity.spell.camouflage
+record_type: entity
+name: Camouflage
+domain: spells
+status: ingested
+intrinsic: {category: illusion, type: M, target: '4', duration: S, drain: '(L)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 143, relation: defines, note: Spell statistics and effect}
+notes:
+  - Colors the subject to mimic surroundings and penalizes detection and attacks.
+source: source.mits
+printed_pages: '143, 167'
+pdf_pages: '144, 168'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Camouflage (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp143 and 167)
+summary: Fictional tabletop indirect illusion with a fixed modifier to seeing or attacking the subject at range; includes the original observer and range conditions.
+data:
+  target_number_modifier: 4
+  modified_tests: [Perception to see the subject, ranged combat attacks against the subject]
+  affects_living_observers: true
+  affects_technological_sensors: false
+  original_table_target_code: 4(R)
+  range: LOS
+  effect_reference: rule.magic.mits-illusion-spell-effects-original
