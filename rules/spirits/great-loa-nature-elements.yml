@@ -1,16 +1,46 @@
 id: rule.spirits.great-loa-nature-elements
 record_type: rule
-name: "Great Loa, Nature Spirits, and Spirits of the Elements"
+name: Great Loa, Nature Spirits, and Spirits of the Elements
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 107, basis: defines}
 scope: {applies_to: ["great loa, great nature spirits, and great form spirits of the elements"]}
 resolution:
-  summary: "Great loa can possess astrally active beings as well as ordinary eligible hosts, display their loa aspect physically, and gain Immunity (Normal Weapons) plus a loa-specific great-form power. Great nature spirits can cross domain lines, with land/sea/sky types gaining Storm and all great nature spirits able to Divinate. Great spirits of the elements also cross domain lines, count against Charisma-based spirit limits, gain Storm, and gain Cleansing."
-  inputs: ["great-form spirit family", "Force", "domain"]
-  outputs: ["expanded mobility and great-form powers"]
+  summary: "Great loa may possess additional astrally active hosts; great nature spirits and great spirits of the elements may cross domain boundaries. Additional powers and binding limits depend on spirit family."
+  inputs: [great-form spirit family, Force, domain]
+  outputs: [expanded mobility and great-form powers]
   steps: []
 links: {uses: [rule.spirits.great-form, rule.spirit-powers.storm, rule.spirit-powers.divination], affects: [], modified_by: [], interacts_with: [option.magic.metamagic-cleansing]}
 sources:
   - {source: source.mits, page: 107, relation: defines, note: "Great Loa / Great Nature Spirits / Great Spirits of the Elements"}
 notes: []
+source: source.mits
+printed_pages: '107'
+pdf_pages: '108'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Great Loa, Great Nature Spirits and Great Spirits of the Elements, p107/PDF108"
+summary: Source-reviewed fictional tabletop RPG mechanics from FASA Corporation, Magic in the Shadows (FASA7907, SR3), printed p107/PDF108.
+data:
+  great_loa:
+    additional_eligible_hosts: Astrally active characters and beings, in addition to houngans and serviteurs.
+    host_appearance: The loa's physical likeness covers the host's whole body.
+    possession_duration: At the loa's discretion.
+    power_while_possessing: Immunity (Normal Weapons)
+    additional_type_specific_power_reference: Loa Spirit Powers, printed p102.
+  great_nature_spirits:
+    may_cross_domains: true
+    storm_eligible_domains: [land, sea, sky]
+    divination_eligible_spirit_type: spirit of man
+    divination_question_scope: Questions concerning its domain.
+    simultaneous_power_target_count: Force
+    counts_toward_one_per_domain_limit: false
+    total_bound_spirit_limit: Shaman Charisma
+  great_spirits_of_elements:
+    may_cross_domains: true
+    counts_toward_bound_limit: 1
+    total_bound_spirit_limit: Magician Charisma
+    additional_powers: [Storm, Cleansing]
+    cleansing_technique: Use Cleansing metamagic (printed p74).
+    cleansing_test_stat: Spirit Essence in place of Sorcery.
