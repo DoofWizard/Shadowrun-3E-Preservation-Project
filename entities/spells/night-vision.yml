@@ -1,33 +1,32 @@
-{
-  "id": "entity.spell.night-vision",
-  "record_type": "entity",
-  "name": "Night Vision",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "detection",
-    "type": "P",
-    "target": "6",
-    "duration": "S",
-    "drain": "+1(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 141,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Grants voluntary subject low-light vision."
-  ]
-}
+id: entity.spell.night-vision
+record_type: entity
+name: Night Vision
+domain: spells
+status: ingested
+intrinsic:
+  category: detection
+  type: P
+  target: '6'
+  duration: S
+  drain: +1(M)
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 141, relation: defines, note: Spell statistics and effect}
+notes:
+  - Grants voluntary subject low-light vision.
+source: source.mits
+printed_pages: '141, 166'
+pdf_pages: '142, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  subject_voluntary: true
+  touch_subject_required: true
+  low_light_vision_reference: SR3 p300 low-light cybernetic enhancement
+  original_table_target_code: 6(R)
+  original_table_range_code: T/D
+  table_qualification: retain printed resistance code alongside the voluntary subject requirement without inferring that unwilling subjects are eligible
+  effect_reference: rule.magic.mits-detection-spell-effects-original
+headline: 'Night Vision (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141 and 166/PDF142 and 167)'
+summary: 'Fictional tabletop detection spell: preserves the touch requirement, core low-light reference and the printed table qualification.'
+framing: reference_exact
