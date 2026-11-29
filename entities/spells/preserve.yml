@@ -1,33 +1,34 @@
-{
-  "id": "entity.spell.preserve",
-  "record_type": "entity",
-  "name": "Preserve",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "health",
-    "type": "P",
-    "target": "4",
-    "duration": "P",
-    "drain": "+1(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 142,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Prevents inert organic matter from drying, decaying, or putrefying."
-  ]
-}
+id: entity.spell.preserve
+record_type: entity
+name: Preserve
+domain: spells
+status: ingested
+intrinsic:
+  category: health
+  type: P
+  target: '4'
+  duration: P
+  drain: '+1(M)'
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 142, relation: defines, note: Spell statistics and effect}
+notes:
+  - Prevents inert organic matter from drying, decaying, or putrefying.
+source: source.mits
+printed_pages: '141-142, 166'
+pdf_pages: '142-143, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Preserve (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141-142 and 166)
+summary: Fictional tabletop health spell; preserves its timing, material eligibility, effects, and original range rules.
+data:
+  duration_hours_after_permanence: (Force + successes) * 12
+  eligible_material: inert organic matter
+  effects: [prevents drying, prevents decay, prevents putrefaction]
+  original_examples: [food and drink, cadavers before autopsy, organic samples for ritual-sorcery material links]
+  default_range: touch
+  line_of_sight_conversion_drain_level_delta: 1
+  original_table_target_code: '4'
+  original_table_range_code: T
+  effect_reference: rule.magic.mits-health-spell-effects-original
