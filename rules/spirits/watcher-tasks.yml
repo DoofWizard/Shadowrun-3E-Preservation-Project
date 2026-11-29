@@ -1,16 +1,53 @@
 id: rule.spirits.watcher-tasks
 record_type: rule
-name: "Watcher Tasks"
+name: Watcher Tasks
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 101, basis: defines}
-scope: {applies_to: ["watcher spirits"]}
+scope: {applies_to: [watcher spirits]}
 resolution:
-  summary: "Watchers can perform simple astral errands including Air Cover, Alarm, Attack Dog, Bug, Courier and Irritant tasks. Instructions must remain simple and literal; complicated technological, arithmetic, or nuanced orders exceed watcher intelligence."
-  inputs: ["assigned task", "named people/places/targets", "watcher lifespan"]
-  outputs: ["guarding, pursuit, observation, message delivery, harassment, or failed/confused task"]
-  steps: []
+  summary: Watchers carry out simple astral assignments with task-specific limits and outcomes.
+  inputs: [assigned task, designated person or place, watcher Force and life span]
+  outputs: [guarding, pursuit, observation, delivery, manifestation, or confused task]
+  steps: [Choose task, Specify simple instructions, Apply task-specific conditions and life span]
 links: {uses: [entity.spirit.watcher, rule.spirits.watcher-tracking], affects: [], modified_by: [], interacts_with: [rule.magic.astral-security-patrolling]}
 sources:
-  - {source: source.mits, pages: "101-102", relation: defines, note: "Tasks for Watchers: Air Cover, Alarm, Attack Dog, Bug, Courier, Irritant"}
+  - {source: source.mits, pages: '101-102', relation: defines, note: Tasks for Watchers}
 notes: []
+source: source.mits
+printed_pages: '101-102'
+pdf_pages: '102-103'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Watcher tasks - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp101-102/PDF102-103
+summary: Fictional tabletop RPG task options and their action, patrol, observation and message limits.
+data:
+  complexity: Simple instructions; complicated orders confuse the watcher.
+  air_cover:
+    follows: Specified individual
+    attack_trigger: Target uses astral perception or projection.
+    trail_break: Magical barrier crossing or metaplanar projection; watcher loses target and wanders away.
+  alarm:
+    scope: Astral area; reacts only to astral intruders.
+    approximate_patrol_area_square_meters: 10000
+    maximum_recognized_exempt_individuals: Force
+    movement_meters_per_combat_turn: 5 * Force
+    response: Notify designated person of unauthorized astral presence, tracking that person if outside the guarded area; alternatively notify anyone found at a designated location.
+  attack_dog: Same guard assignment as Alarm, but attacks astral intruders rather than reporting them.
+  bug:
+    subject: Place or person known to summoner
+    observation_period: Specified duration or until specified event, then report.
+    clear_reports: Magical events and conversations between living people.
+    poorly_understood: Technology, communication calls, printed material and arithmetic.
+    event_conditions: Watcher may be confused or expire before the specified event.
+  courier:
+    recipient: Known person or place
+    message: Spoken message or simple still image no more complex than a two-dimensional photograph.
+    reply: Can collect a reply and bring it back if instructed.
+    tracking: Track destination if exact directions are unavailable; track summoner if summoner moves before reply delivery.
+  irritant:
+    subject: Specified person to follow, or designated location to remain at.
+    manifestation: Visible and audible on the physical plane.
+    behavior: Repeats assigned remarks or engages in assigned argument in the fictional scenario.
+  source_detail: rule.magic.mits-watcher-tracking-tasks-original
