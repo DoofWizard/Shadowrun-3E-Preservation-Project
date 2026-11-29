@@ -2506,6 +2506,30 @@ Shadows of Europe: owner-reported five bounded coverage-only heading scopes (Auv
 
 Acceptance infrastructure: successful history run 46313905218 artifact 15330584790, head cd4fed8c5bb6fdcaac76b0b8539cc0fe028b3477, SHA256 eaaad7ffc4adec18b41242d893d029324abd9567a23c0a326b3747827ed2e419. ZIP and bundle verified; 13,917 reachable commits and accepted core ancestor established. Independently matched 28 acceptance code/test pins; 80 selected tests passed, including changed Corporate Download successor, binding, triage and validator contracts. CI 46313905198 passed. The successor checker requires distinct original review and custody attestation; complete original checklist and independent source decision still required, no source PASS issued. Next: consume remaining original scope and actual receipt obligations, not repeat unchanged comparisons or relabel group receipts. Coordinator fields 1, transactions 1, new IDs 0, changed specialist registrations 4, additional existing equipment records compared 2, formal acceptance 0, historical receipt recovery 0, global pages 0. No community import or protected gate, schedule, ownership or checkpoint changes.
 
+### 2026-11-29 — Coordinator independent correction reconciliation
+
+Pinned main 26fa38ce35b2e87687816cb363399f777736a96f. Successful publication run 46320364019, artifact 15333726895, 1,246,198 bytes, SHA256 a1b3bc3979a17dafc3f8079239a4d8b36ec88ac497a46778b363de8f16565e3f: 80 indexed members validated; 14 needed members independently matched exact live blob/size pins. Fresh original verify-source returned source_pdf_hash_verified against exact full Rigger Revised, Corporate Download, SOTA2064 and MitS manifests. 29 connector preflight and 68 regression tests passed.
+
+Independent original-image and historical/current record/index reconciliation (not new coordinator publications or recovered historic gate journals):
+
+| Scope/path | Semantic commit | Blob | Individual manifest index |
+|---|---|---|---|
+| entities/gear/corporate-download-equipment.yml, p127/PDF133 | 9b75262aa7236c6e63bb45e5d5e30ba5ba2f67ca | 989163a0d8c956417ca9466120305c2a35998a05 | 26fa38ce35b2e87687816cb363399f777736a96f |
+| entities/spirits/element-manitou.yml, p106/PDF107 | 330c5e243364acd0b4a05bef3d330bf730b96d06 | 7e7f68bd68306995085e4475360c5485ae5de7c7 | 76e508a05469ad4c995832fe6ece78490d706f43 |
+| entities/spirits/ancestor.yml, pp106–107/PDF107–108 | e5f35b0e44f9df99c9115f26666334ab5cf9237a | 43fecb9d0a23739364e74fe4ea823cf6609a1a47 | 3750c635c5fe17e26e87a53b5ad20a4d6668565c |
+| procedures/magic/summon-ancestor-spirit.yml, pp106–107/PDF107–108 | ca159df6ea06880d9676f66aceef081dd7ccc7e4 | f2f8bcd0c7bbe6d410c29a10c7815768a79bccf2 | 3bba519e9712830f63db20124cc224a55b68e428 |
+| rules/spirits/great-elementals.yml, p107/PDF108 | 2dbffb248f8a25004776890ee481cfd4f9355261 | 60fa97d95eebfefa918a95e2240fdbbce511d196 | 739e649c282387aa51e53fdec9ec6714122fac87 |
+| rules/spirits/great-loa-nature-elements.yml, p107/PDF108 | 9d8896cecc6b84c63108ed300d9f98f431bd9578 | 339a569f376d0c68c3738059a63b087f20b5bf8c | 55bb5801219c14782a4a777509f3eba4bd6f944c |
+| references/sota64/adept-institutional-conditions-p56-59.yml | c010ca3e182aeeb229521161d7480f7f5db35287 | 6917b6d47a0304d3c2161dbe584e31b64f483dc4 | dc6d0aa0a00e83fd96b9e186072f21b9fe964980 |
+
+Corporate Download GM Smartcar four printed game-rule cross-references verified; no successor adjudication or overlapping coordinator write. MitS spirit profiles and procedures checked against original pp106–107: numeric and conditional fields agree within reviewed scope; ancestor great form not known, not proved impossible. SOTA64 five institutional context groups independently checked against original pp56–59/PDF57–60, including group continuity correction. Historical prewrite archive named in manifest did not surface in one bounded title search; current review does not establish historic custody. No new mechanical test inferred.
+
+Rigger Revised: 226 registrations, no pending normalization. Original pp126–131/PDF128–133 bounded checks of engine modifications, control systems, and p131 protections against existing overlapping source-local and shared records. Checked cost multipliers and availability already correctly distinguished from earlier Rigger 3; no new publishable omission established. Do not treat this as complete coverage of pp131–134.
+
+Shadows of Europe: four owner-reported scope reconciliations (pp43–73, 78–90, 174–181, 190–217) reflected in exact manifest-only commit diffs; not independently source-reviewed by coordinator this run. Keep remaining open original ranges and acceptance separate.
+
+Private independent-review receipt archived and byte-for-byte read back, SHA256 d9aa92fdbb7c24552a8f2f308e5f22eb94fa3b74819adba95d648d4c0aaf3704. Six newly changed specialist registrations independently reconciled; one additional existing SOTA record and bounded Rigger comparisons. Four owner-reported Europe scopes. New coordinator mechanics/transactions/record IDs 0; historic receipts recovered 0; formal acceptance 0; global pages 0. Next bounded work: resolve remaining actual SOTA63/64 acceptance dependencies using prepared original dossiers; continue open Rigger scopes without duplicating existing source-local qualifications. No community import, ownership, schedule or protected-gate change.
+
 ## Completion rule
 
 A source is not marked `complete` until:
