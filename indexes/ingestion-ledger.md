@@ -2452,6 +2452,37 @@ Pinned main 39ebc71c4a73aecc28791f8deaf44c012616585b. Publication input run 4630
 Two bounded original-source comparison batches; one existing specialist registration and two existing SOTA64 records compared, two prior Rigger index transitions reconciled for count correction. New coordinator mechanical fields/transactions 0, formal acceptance 0, global page advancement 0. No community comparison needed or protected gate/schedule/ownership change.
 
 
+
+### 2026-11-29 — Coordinator: R3R hydrofoil condition, seven specialist registrations and SOTA64 scope
+
+Pinned main 5f009dd710d55185291e5f648e2e1fe0d30679b9. Successful publication-input run 46310209391 artifact 15329562250, 1,239,452 bytes, SHA256 8ba343a2c124f25b514506a5b660852342ff8af935d136e21f5245a5aaedcac4. All 80 indexed ZIP members verified; 15 independently pinned members materialized. 68 regression tests and 29 connector-preflight tests passed. Fresh cataloged FanPro10662, FanPro25004, FASA7907 and FanPro25002 originals each returned source_pdf_hash_verified against exact pinned manifests. Sixteen selected source-cache image preps, zero initial cache hits; images independently inspected for the bounded comparisons below. Corporate Download manifest 1e0d1aa0c1cd2bfe1732948736e1842c570029d2 unchanged; exclusive SOTA source-local correction ownership retained.
+
+**Rigger Revised:** independently reviewed design enhancement record pp116–118/PDF118–120 and overlapping indexed scopes. Printed p117/PDF119 makes the hydrofoil's rating modifiers conditional on engagement. The prior record lacked that condition; bound data.hydrofoil.modifiers_apply_when in the same existing record, preserving numerical values and design costs, with no duplicate record. Source-reviewed baseline and same-substance candidate passed actual stage/prepare, normal Contents update, exact historical and live readback, actual confirm and separate source index. Semantic 8e565f232252c3a611bd1fba7c885179feba17e5 / blob ed798f64a5aea69b6dd90105e3af5ad05098d93d; index ebe192472f63d86d1a813b225b790999f686829c / manifest d1ddf7fb2943379eada537f119dce456ed26130e. Prior registration preserved in correction history. Prewrite and confirmed archive bytes independently rematerialized and SHA256 matched (9f86f379a60271d263b0d7eb336d347e08ea2420fb31e6fd4fcd104f29b0cbdf and 62c0c877eeef67697986e90aff65b6bad66d25e50e467053118868847ec5a6d7). 226 registrations, zero pending normalization at prior pinned manifest; this replaces one registration. One newly confirmed mechanical condition, zero new record IDs, no historical-edition novelty or page credit. Bounded pp118–119 comparison also finds existing profile, controls, setup/breakdown, storage and agility mechanics represented; preserve dedicated setup rounding limit. Do not infer full facilities coverage beyond inspected headings.
+
+**Changed specialist registrations:** exact historical/current semantic content and each direct individual manifest-only index transition verified (new pair absent in parent; observed in index). Five mechanical records in Magic in the Shadows and two fictional campaign guidance records in Shadows of Europe; not coordinator production or independently recovered original journals.
+
+| Record path | Semantic commit | Blob | Index commit |
+|---|---|---|---|
+| references/campaign/soe-oslo-stock-exchange-p145.yml | 467868ed6f68b1f492c74c0c7be9b99994d13ada | d2a667e5ece7f159166381bc6f9ca90c65e823c5 | 47b7cbd5c0edb20159d3f6f378b2442b12b45ee1 |
+| references/campaign/soe-oslo-policing-jurisdiction-p143-144.yml | 367060cfba56d3d8e745c28557924eaca8ac3d14 | ce717c8282d09609f4c1b3e83e5ef2d73ea08eb4 | 7460f77572333ce310815d972399a57977e26c7f |
+| rules/spirit-powers/divination.yml | 77a3d6111ea58c69b4d4088cea54135df97e982a | d68a7afb52f4459e7155e4152b7add16d94d8152 | 0f5f766890702499f5a35dfdb3094f379e567198 |
+| rules/spirit-powers/hidden-life.yml | 44a664aca7f99943b328106a3403d2dd7093a31d | 6290a8b9b5eb540d1c9c559421048d7d59ebf80e | 2a2a74b079df66c4828bd8ea7ab3895d167344ce |
+| rules/spirit-powers/possession.yml | d9a0773cfd018ccab2e0690e7efc16082e3351df | 37afc77e3dac8ae579ea44ee1d08e1588eb4a613 | 8972d36ad960ea892ad65d41777dc28f533fc431 |
+| rules/spirit-powers/search.yml | 8014ec37fb2cba6479a5ef47232ebdd8dd78e346 | fded476e9077245949639f15199d778eb1d7830b | e44b1335adc4a85c1fc815e47aacfa0e68cccbb0 |
+| rules/spirit-powers/storm.yml | 0a472edc314082ada411e0b7e7fd1a373ec27641 | fdd04949a65e6512818759c500c4210f05abb8c5 | 5f009dd710d55185291e5f648e2e1fe0d30679b9 |
+
+FASA7907 pp99–100,117–118/PDF100–101,118–119: independent original-image comparison confirms checked five power mechanics, including limits, optional scope, action/timing, qualifications and exceptions; retain the preexisting documented Hidden Life/Spirit Battle source discrepancy without adjudicating p95 anew. FanPro25002 pp143–145/PDF144–146: original-image checks confirm attributed fictional Oslo jurisdiction and fictional stock-exchange scenario conditions. No real-world assertions, additional mechanics, or source-wide closure inferred.
+
+**SOTA2064 acceptance evidence:** pp36–38/PDF37–39 independent comparisons of Communications, Surveillance Measures and Aliaschips records, including 14 market rows and checked game conditions. Exact current/historical semantic blobs match, and each separate manifest-only historical index adds its pair absent from its direct parent. Three semantic writes preceded the three distinct index writes; each semantic-to-index comparison is three commits ahead, zero behind. This is an observed historical order, not three newly executed transactions or recovered original journals.
+
+| Record path | Semantic commit | Blob | Index commit |
+|---|---|---|---|
+| equipment/sota64-communications-p36-37.yml | 5711d809a91843c6cda31f88d2380614e61fb658 | 51105be1a1ccd598072be44557fd9d35929eecae | 9d88503ab8d27fcb2c8d2bfed954ec224bb4e9fd |
+| equipment/sota64-surveillance-measures-p37-38.yml | dc7ad4e26800fd6160e1c4e891ecdd798c67af15 | 68e16c3b6115cde6720c556fce687aab6374cf1a | 2d25b8f9d8f469170764104dd550cf2c20d4ba33 |
+| equipment/sota64-aliaschips-p38.yml | b7513cb0b1665a443fef48a929caa5148cd48446 | f52078cc0e70fc5ded5f854aa51db61de7232606 | 92385653be3062d8eaa3ff9d80f1cffab9e70b3e |
+
+SOTA owner handoff, not a confirmed corpus-wide omission: printed p37/PDF38, Communications record data.RF_tracker_game_test.minimum_duration_combat_turns has an implicit subject. Original condition applies to the fictional transmitting device's operating time; independently check other bindings and clarify only if genuinely absent. Retain original numeric/optional distinctions. No formal acceptance decision; existing historical custody and other acceptance obligations remain. Next: owner SOTA resolves this bounded qualification and remaining Corporate Download operations; coordinator continues open Rigger design facilities and independently checks prepared near-closure acceptance evidence. No community comparison needed. New coordinator fields 1, transactions 1, new record IDs 0, changed specialist registrations reconciled 7, formal acceptance 0, global page credit 0. No protected gate, ownership, schedule or checkpoint change.
+
 ## Completion rule
 
 A source is not marked `complete` until:
