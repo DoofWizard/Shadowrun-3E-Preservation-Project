@@ -1,33 +1,36 @@
-{
-  "id": "entity.spell.eyes-of-the-pack",
-  "record_type": "entity",
-  "name": "Eyes of the Pack",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "detection",
-    "type": "M",
-    "target": "6",
-    "duration": "S",
-    "drain": "(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 141,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Lets the subject see through the eyes of voluntary metahuman targets within range."
-  ]
-}
+id: entity.spell.eyes-of-the-pack
+record_type: entity
+name: Eyes of the Pack
+domain: spells
+status: ingested
+intrinsic:
+  category: detection
+  type: M
+  target: 6
+  duration: S
+  drain: (M)
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 141, relation: defines, note: Spell statistics and effect}
+notes:
+  - The subject borrows the sight of a willing metahuman within the spell's range.
+source: source.mits
+printed_pages: '141'
+pdf_pages: '142'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  willing_metahuman_target_required: true
+  target_within_range_required: true
+  touch_subject_required: true
+  switching_requires_sustained_spell: true
+  switch_target_action: Simple Action
+  control_target_allowed: false
+  cast_through_borrowed_vision_allowed: false
+  astral_perception_through_borrowed_vision_allowed: false
+  perception_success_cap: casting successes
+  sensed_targets_resist: false
+  effect_reference: rule.magic.mits-detection-spell-effects-original
+headline: 'Eyes of the Pack (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p141/PDF142)'
+summary: 'Fictional tabletop detection spell: preserves willing-target eligibility, switching action, perception limit and restrictions on borrowed sight.'
+framing: reference_exact
