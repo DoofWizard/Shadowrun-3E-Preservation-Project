@@ -1,33 +1,27 @@
-{
-  "id": "entity.spell.deflect",
-  "record_type": "entity",
-  "name": "Deflect",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "manipulation",
-    "type": "P",
-    "target": "4",
-    "duration": "S",
-    "drain": "+2(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 145,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Turns aside ranged physical attacks by adding defensive dice."
-  ]
-}
+id: entity.spell.deflect
+record_type: entity
+name: Deflect
+domain: spells
+status: ingested
+intrinsic: {category: manipulation, type: P, target: '4', duration: S, drain: '+2(M)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 145, relation: defines, note: Spell statistics and effect}
+  - {source: source.mits, page: 168, relation: summarizes, note: Spell table}
+notes: [Turns aside ranged physical attacks by adding defensive dice.]
+source: source.mits
+printed_pages: '145, 168'
+pdf_pages: '146, 169'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: 'Deflect (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp145 and 168/PDF146 and 169)'
+summary: Fictional tabletop spell with original Combat Pool bonus and eligible tests.
+data:
+  range: LOS
+  bonus_combat_pool_dice_per_two_successes: 1
+  maximum_bonus_dice: spell Force
+  eligible_tests: [Dodge, Damage Resistance]
+  eligible_attack: ranged physical attacks only
+  visibility: Subtle effect can initially appear to be a missed shot or poor aim.
+  effect_reference: rule.magic.mits-telekinetic-manipulation-effects-original
