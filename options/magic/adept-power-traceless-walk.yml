@@ -1,40 +1,34 @@
-{
-  "id": "option.magic.adept-power-traceless-walk",
-  "record_type": "option",
-  "name": "Adept Power: Traceless Walk",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 151,
-    "basis": "defines"
-  },
-  "option_for": [
-    "subsystem.magic.adepts"
-  ],
-  "selection": {
-    "timing": "adept power purchase",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Lets the adept move over many surfaces without leaving obvious physical traces or normal footstep noise."
-  ],
-  "links": {
-    "modifies": [
-      "subsystem.magic.adepts"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 151,
-      "relation": "defines",
-      "note": "Power cost: 0.5"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.adept-power-traceless-walk
+record_type: option
+name: 'Adept Power: Traceless Walk'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 151, basis: defines}
+option_for: [subsystem.magic.adepts]
+selection: {timing: adept power purchase, prerequisites: [], incompatible_with: []}
+effects:
+  - 'The adept leaves no visible footprints on soft or brittle surfaces and produces no noise from ground contact. Clothing and equipment can still produce sound; hearing-based Perception Tests receive a +4 target-number modifier.'
+  - 'Ground-based motion and pressure sensors do not activate from this movement. The adept cannot cross liquid surfaces using this power, but can traverse deep snow without sinking. Nonvisual tracking, such as scent, remains possible.'
+links: {modifies: [subsystem.magic.adepts], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 151, relation: defines, note: 'Power cost: 0.5'}
+notes: []
+source: source.mits
+printed_pages: '151'
+pdf_pages: '152'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  power_cost: 0.5
+  visible_traces_on_soft_or_brittle_surfaces: false
+  ground_contact_noise: false
+  clothing_or_gear_noise_possible: true
+  hearing_perception_target_modifier: 4
+  ground_motion_or_pressure_sensors_triggered: false
+  liquid_surface_walking: false
+  deep_snow_sinking: false
+  nonvisual_tracking_possible: true
+  detailed_rule: rule.magic.mits-adept-power-original-conditions
+headline: 'Traceless Walk adept power (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p151/PDF152)'
+summary: 'Fictional SR3 adept option: terrain and contact effects with hearing, sensor and tracking qualifications.'
+framing: reference_exact
