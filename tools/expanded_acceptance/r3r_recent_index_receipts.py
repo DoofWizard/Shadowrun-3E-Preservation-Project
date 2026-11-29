@@ -40,6 +40,10 @@ RECORDS = {
         (COMPACT, 'rule.vehicles.r3-revised-new-skill-build-repair-markers-p24', (24, 24), (26, 26), 'rule_exact'),
     'rules/vehicles/r3-revised-trode-control-qualifications-p25.yml':
         (COMPACT, 'rule.vehicles.r3-revised-trode-control-qualifications-p25', (25, 25), (27, 27), 'rule_exact'),
+    'options/vehicles/r3-revised-robot-drone-phobia-condition-p25.yml':
+        (GRIDLINK, 'option.vehicles.r3-revised-robot-drone-phobia-condition-p25', (25, 25), (27, 27), 'character_option'),
+    'rules/vehicles/r3-revised-rigging-task-pool-qualifications-p25.yml':
+        (GRIDLINK, 'rule.vehicles.r3-revised-rigging-task-pool-qualifications-p25', (25, 25), (27, 27), 'rule_exact'),
     'rules/vehicles/r3-revised-gridlink-operation-p16.yml':
         (GRIDLINK, 'rule.vehicles.r3-revised-gridlink-operation-p16', (16, 16), (18, 18), 'rule_exact'),
     'rules/vehicles/r3-revised-fictional-host-classifications-p17.yml':
