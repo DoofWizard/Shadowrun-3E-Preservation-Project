@@ -1,40 +1,30 @@
-{
-  "id": "option.magic.adept-power-freefall",
-  "record_type": "option",
-  "name": "Adept Power: Freefall",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 150,
-    "basis": "defines"
-  },
-  "option_for": [
-    "subsystem.magic.adepts"
-  ],
-  "selection": {
-    "timing": "adept power purchase",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Each level cushions a limited falling distance and reduces falling damage calculations."
-  ],
-  "links": {
-    "modifies": [
-      "subsystem.magic.adepts"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 150,
-      "relation": "defines",
-      "note": "Power cost: 0.25 per level"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.adept-power-freefall
+record_type: option
+name: 'Adept Power: Freefall'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 150, basis: defines}
+option_for: [subsystem.magic.adepts]
+selection: {timing: adept power purchase, prerequisites: [], incompatible_with: []}
+effects:
+  - 'Each level protects against 2 meters of falling distance. Within that allowance, a safe landing surface requires no Damage Resistance Test and causes no falling injury. For a longer fall, subtract the protected distance before computing falling damage.'
+  - 'The protection against falling damage still applies on a hazardous landing surface; the gamemaster may assign separate damage from the surface itself.'
+links: {modifies: [subsystem.magic.adepts], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 150, relation: defines, note: 'Power cost: 0.25 per level'}
+notes: []
+source: source.mits
+printed_pages: '150'
+pdf_pages: '151'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  cost_per_level: 0.25
+  protected_distance_meters_per_level: 2
+  safe_surface_within_allowance: {falling_damage: false, damage_resistance_test: false}
+  longer_fall: subtract_protected_distance_before_damage_calculation
+  hazardous_surface: {falling_damage_protection_applies: true, separate_surface_damage_at_gamemaster_discretion: true}
+  detailed_rule: rule.magic.mits-adept-power-original-conditions
+headline: 'Freefall adept power (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p150/PDF151)'
+summary: 'Fictional SR3 adept option: two meters per level, conditional automatic protection and separate hazardous-surface damage.'
+framing: reference_exact
