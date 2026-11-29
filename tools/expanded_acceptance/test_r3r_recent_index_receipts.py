@@ -5,7 +5,7 @@ import json
 import unittest
 import zipfile
 from r3r_recent_index_receipts import (adapt, blob, sha, MANIFEST, SOURCE, SOURCE_SHA,
-                                       RECORDS, GRIDLINK, INTERMEDIATE, LATEST, REGS, folios, verify_artifact_bundle)
+                                       RECORDS, GRIDLINK, COMPACT, INTERMEDIATE, LATEST, REGS, folios, verify_artifact_bundle)
 
 
 def encode(obj):
@@ -43,6 +43,10 @@ def fixture(shape, record_path=None):
     receipt = dict(index_commit='b'*40, index_blob=blob(encode(after)))
     if shape == GRIDLINK:
         receipt.update(previous_manifest_blob=parent, historical_exact=True, live_exact=True, registrations=1)
+    elif shape == COMPACT:
+        receipt = dict(commit_sha=receipt['index_commit'], blob_sha=receipt['index_blob'],
+                       previous_manifest_blob=parent, exact_commit_and_live_readback=True,
+                       verified_semantic_records=1)
     elif shape == INTERMEDIATE:
         receipt.update(semantic_commit=sc, semantic_blob=sb, prior_blob=parent, exact_historical_readback=True,
                        exact_live_readback=True, registered_before=0, registered_after=1)
@@ -58,12 +62,12 @@ class TestRecentReceipt(unittest.TestCase):
     def check(self, case, *, repin=False):
         r, before, after, confirm, journal, archive = case
         if repin:
-            r['index_blob'] = blob(encode(after))
+            r['blob_sha' if 'blob_sha' in r else 'index_blob'] = blob(encode(after))
         return adapt(r, encode(after), MANIFEST, confirm, blob(encode(before)),
                      parent_snapshot=encode(before), journal=journal, parse=json.loads, prewrite_zip=archive)
 
-    def test_three_formats(self):
-        for shape in (GRIDLINK, INTERMEDIATE, LATEST):
+    def test_four_formats(self):
+        for shape in (GRIDLINK, COMPACT, INTERMEDIATE, LATEST):
             with self.subTest(shape=shape):
                 self.assertEqual(self.check(fixture(shape))[0], 'b'*40)
 
@@ -103,6 +107,30 @@ class TestRecentReceipt(unittest.TestCase):
     def test_bool_count(self):
         c = fixture(GRIDLINK); c[0]['registrations'] = True
         with self.assertRaisesRegex(ValueError, 'registration_count'): self.check(c)
+
+    def test_compact_readback_must_be_boolean_true(self):
+        c = fixture(COMPACT); c[0]['exact_commit_and_live_readback'] = 1
+        with self.assertRaisesRegex(ValueError, 'readback_flags'): self.check(c)
+
+    def test_compact_count_must_be_integer(self):
+        c = fixture(COMPACT); c[0]['verified_semantic_records'] = True
+        with self.assertRaisesRegex(ValueError, 'registration_count'): self.check(c)
+
+    def test_compact_wrong_parent(self):
+        c = fixture(COMPACT); c[0]['previous_manifest_blob'] = 'd'*40
+        with self.assertRaisesRegex(ValueError, 'parent_snapshot_pin'): self.check(c)
+
+    def test_compact_wrong_snapshot(self):
+        c = fixture(COMPACT); c[0]['blob_sha'] = 'd'*40
+        with self.assertRaisesRegex(ValueError, 'snapshot_pin'): self.check(c)
+
+    def test_compact_wrong_schema_for_record(self):
+        c = fixture(COMPACT); c[3]['path'] = 'rules/vehicles/r3-revised-gridlink-operation-p16.yml'
+        with self.assertRaisesRegex(ValueError, 'record_receipt_shape'): self.check(c)
+
+    def test_compact_unrelated_change(self):
+        c = fixture(COMPACT); c[2]['unrelated'] = 'changed'
+        with self.assertRaisesRegex(ValueError, 'unrelated_manifest_change'): self.check(c, repin=True)
 
     def test_bool_credit(self):
         c = fixture(LATEST); c[0]['global_page_credit'] = False
@@ -159,9 +187,10 @@ class TestRecentReceipt(unittest.TestCase):
 
     def bundle(self, shape, *, change=None):
         receipt, before, after, confirm, journal, archive = fixture(shape)
-        transaction = {'index_commit': receipt['index_commit'], 'confirm': confirm,
+        index_commit = receipt['commit_sha'] if shape == COMPACT else receipt['index_commit']
+        transaction = {'index_commit': index_commit, 'confirm': confirm,
                        'prewrite_journal_artifact': journal, 'historical_prewrite_zip_artifact': archive}
-        transition = {'status': 'new_or_changed_verified_registration', 'index_commit': receipt['index_commit'],
+        transition = {'status': 'new_or_changed_verified_registration', 'index_commit': index_commit,
                       'index_pointer': '/verified_semantic_records/0'}
         if change == 'pointer': transition['index_pointer'] = '/verified_semantic_records/1'
         if change == 'transition': transition['status'] = 'unverified'
@@ -170,7 +199,7 @@ class TestRecentReceipt(unittest.TestCase):
                                       transition, encode(before), parse=json.loads, artifact=lambda x:x)
 
     def test_bundle_formats(self):
-        for shape in (GRIDLINK, INTERMEDIATE, LATEST):
+        for shape in (GRIDLINK, COMPACT, INTERMEDIATE, LATEST):
             with self.subTest(shape=shape):
                 result = self.bundle(shape)
                 self.assertTrue(result['receipt_prior_blob_checked'])
