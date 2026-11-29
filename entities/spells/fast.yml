@@ -1,33 +1,34 @@
-{
-  "id": "entity.spell.fast",
-  "record_type": "entity",
-  "name": "Fast",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "health",
-    "type": "M",
-    "target": "4",
-    "duration": "P",
-    "drain": "-2(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 142,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Suppresses hunger and thirst sensations for a limited duration without eliminating physiological need."
-  ]
-}
+id: entity.spell.fast
+record_type: entity
+name: Fast
+domain: spells
+status: ingested
+intrinsic:
+  category: health
+  type: M
+  target: '4'
+  duration: P
+  drain: '-2(M)'
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 142, relation: defines, note: Spell statistics and effect}
+notes:
+  - Suppresses hunger and thirst sensations for a limited duration without eliminating physiological need.
+source: source.mits
+printed_pages: '141-142, 166'
+pdf_pages: '142-143, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Fast (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141-142 and 166)
+summary: Fictional tabletop health spell; preserves its temporary effect, permanent-spell timing, and original range rules.
+data:
+  duration_hours_after_permanence: (Force + successes) * 12
+  suppresses_hunger_and_thirst: true
+  suppresses_symptoms_of_deprivation: true
+  eliminates_food_or_water_need: false
+  default_range: touch
+  line_of_sight_conversion_drain_level_delta: 1
+  original_table_target_code: 4(V)
+  original_table_range_code: T
+  effect_reference: rule.magic.mits-health-spell-effects-original
