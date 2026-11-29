@@ -1,16 +1,46 @@
 id: rule.spirit-powers.storm
 record_type: rule
-name: "Spirit Power: Storm"
+name: 'Spirit Power: Storm'
 domain: spirit-powers
 status: ingested
 effective: {status: current, source: source.mits, page: 99, basis: defines}
-scope: {applies_to: ["spirits with the Storm power"]}
+scope: {applies_to: [spirits with the Storm power]}
 resolution:
-  summary: "A spirit can create a storm anywhere in its domain over a radius up to Force x 100 meters. The storm manifests appropriate environmental phenomena and can make one storm strike per Combat Turn as a service when ordered by its summoner. The strike uses the source's Force-based attack and damage rules."
-  inputs: ["Force", "domain", "target area", "service use"]
-  outputs: ["storm area, environmental effects, or storm strike"]
-  steps: []
+  summary: A spirit creates a domain-appropriate storm. A bound spirit can be directed to strike; the strike has separate action, service, damage and Drain rules.
+  inputs: [Force, domain, storm area, Guard protection, control status]
+  outputs: [storm area, environmental effects, or storm strike]
+  steps: [Determine storm radius and domain, Resolve any ordered storm strike, Apply protection exceptions and damage, Charge service and apply Drain]
 links: {uses: [], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, pages: "99-100", relation: defines, note: "Storm spirit power"}
+  - {source: source.mits, pages: '99-100', relation: defines, note: Storm spirit power}
 notes: []
+source: source.mits
+printed_pages: '99-100'
+pdf_pages: '100-101'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Spirit Storm - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp99-100/PDF100-101
+summary: Fictional tabletop RPG storm and storm-strike procedure.
+data:
+  type: P
+  action: Exclusive
+  range: LOS
+  duration: Sustained
+  maximum_radius_meters: 100 * Force
+  scope: Storm occurs within the spirit's domain and exhibits phenomena suited to that domain.
+  storm_spirit_exception: Storm spirits can create storms irrespective of the ground domain.
+  strike:
+    ordered_bound_spirit: A summoner may order a bound spirit already using Storm to strike.
+    affected: Everyone and everything in the storm area unless protected by the stated Guard exceptions.
+    guard_exceptions: A spirit of equal or greater Force, including the storm's own spirit, can Guard targets; a spirit of the domain in which the targets are situated may also Guard them.
+    action: Complex
+    maximum_per_combat_turn: 1
+    damage: (Force)S
+    armor_protection: false
+    combat_pool_resistance: true
+    vehicle_damage: (1/2 Force)M
+    service_cost: 1
+    summoner_drain: Resist as if conjuring the spirit for each ordered strike, with no second Great Form Drain Test.
+    uncontrolled_spirit_drain: (Force)D Stun damage each strike.
+  source_detail: rule.magic.mits-spirit-powers-original
