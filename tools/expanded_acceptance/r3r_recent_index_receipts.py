@@ -1,4 +1,4 @@
-"""Read-only adapter for three observed FanPro10662 original receipt layouts.
+"""Read-only adapter for four observed FanPro10662 original receipt layouts.
 
 This validates retained transaction/index evidence, not the accuracy of an
 original-page transcription. The existing production Git transition, review,
@@ -16,6 +16,8 @@ SOURCE_SHA = '88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909'
 REGS = 'verified_semantic_records'
 GRIDLINK = frozenset(('index_commit', 'index_blob', 'previous_manifest_blob',
                      'historical_exact', 'live_exact', 'registrations'))
+COMPACT = frozenset(('commit_sha', 'blob_sha', 'previous_manifest_blob',
+                     'exact_commit_and_live_readback', 'verified_semantic_records'))
 INTERMEDIATE = frozenset(('semantic_commit', 'semantic_blob', 'index_commit',
                          'index_blob', 'prior_blob', 'exact_historical_readback',
                          'exact_live_readback', 'registered_before', 'registered_after'))
@@ -30,6 +32,14 @@ ENTRY_KEYS = frozenset(('id', 'path', 'range_printed', 'range_pdf', 'content_cla
                        'contiguous_advance'))
 # Narrow source/record identities for the actual independently observed schemas.
 RECORDS = {
+    'rules/vehicles/r3-revised-autonav-gps-qualification-p13.yml':
+        (GRIDLINK, 'rule.vehicles.r3-revised-autonav-gps-qualification-p13', (13, 13), (15, 15), 'rule_exact'),
+    'rules/vehicles/r3-revised-multiple-build-repair-tests-p24.yml':
+        (COMPACT, 'rule.vehicles.r3-revised-multiple-build-repair-tests-p24', (24, 24), (26, 26), 'rule_exact'),
+    'rules/vehicles/r3-revised-new-skill-build-repair-markers-p24.yml':
+        (COMPACT, 'rule.vehicles.r3-revised-new-skill-build-repair-markers-p24', (24, 24), (26, 26), 'rule_exact'),
+    'rules/vehicles/r3-revised-trode-control-qualifications-p25.yml':
+        (COMPACT, 'rule.vehicles.r3-revised-trode-control-qualifications-p25', (25, 25), (27, 27), 'rule_exact'),
     'rules/vehicles/r3-revised-gridlink-operation-p16.yml':
         (GRIDLINK, 'rule.vehicles.r3-revised-gridlink-operation-p16', (16, 16), (18, 18), 'rule_exact'),
     'rules/vehicles/r3-revised-fictional-host-classifications-p17.yml':
@@ -88,7 +98,7 @@ def pairs(items):
 
 
 def is_recent(receipt):
-    return isinstance(receipt, dict) and frozenset(receipt) in (GRIDLINK, INTERMEDIATE, LATEST)
+    return isinstance(receipt, dict) and frozenset(receipt) in (GRIDLINK, COMPACT, INTERMEDIATE, LATEST)
 
 
 def folios(span):
@@ -132,10 +142,15 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
     require(pin(sc) and pin(sb) and confirm.get('expected_blob_sha') == sb
             and pin(confirm.get('candidate_sha256'), 64) and pin(confirm.get('immutable_sha256'), 64),
             'semantic_pins')
-    require(pin(receipt['index_commit']) and pin(receipt['index_blob']), 'index_pins')
+    index_commit = receipt['commit_sha'] if keys == COMPACT else receipt['index_commit']
+    index_blob = receipt['blob_sha'] if keys == COMPACT else receipt['index_blob']
+    require(pin(index_commit) and pin(index_blob), 'index_pins')
     if keys == GRIDLINK:
         prior, schema = receipt['previous_manifest_blob'], 'r3r-gridlink-append-index-receipt/v1'
         require(receipt['historical_exact'] is True and receipt['live_exact'] is True, 'readback_flags')
+    elif keys == COMPACT:
+        prior, schema = receipt['previous_manifest_blob'], 'r3r-compact-append-index-receipt/v1'
+        require(receipt['exact_commit_and_live_readback'] is True, 'readback_flags')
     elif keys == INTERMEDIATE:
         prior, schema = receipt['prior_blob'], 'r3r-intermediate-append-index-receipt/v1'
         require(receipt['exact_historical_readback'] is True and receipt['exact_live_readback'] is True,
@@ -146,11 +161,11 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
                 receipt['index_exact_historical_and_live_readback'] is True, 'readback_flags')
         require(type(receipt['global_page_credit']) is int and receipt['global_page_credit'] == 0,
                 'global_page_credit')
-    if keys != GRIDLINK:
+    if keys in (INTERMEDIATE, LATEST):
         require((receipt['semantic_commit'], receipt['semantic_blob']) == (sc, sb), 'semantic_identity')
     require(pin(prior) and pin(parent_blob) and prior == parent_blob
             and isinstance(parent_snapshot, bytes) and blob(parent_snapshot) == prior, 'parent_snapshot_pin')
-    require(isinstance(snapshot, bytes) and blob(snapshot) == receipt['index_blob'], 'snapshot_pin')
+    require(isinstance(snapshot, bytes) and blob(snapshot) == index_blob, 'snapshot_pin')
     before, after = parse(parent_snapshot), parse(snapshot)
     source = {'id': SOURCE, 'source_pdf_sha256': SOURCE_SHA, 'catalog_number': 'FanPro10662',
               'edition': 'Shadowrun Third Edition', 'publisher': 'FanPro'}
@@ -163,6 +178,8 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
                   {k:v for k,v in after.items() if k != REGS}), 'unrelated_manifest_change')
     if keys == GRIDLINK:
         require(type(receipt['registrations']) is int and receipt['registrations'] == len(new), 'registration_count')
+    elif keys == COMPACT:
+        require(type(receipt['verified_semantic_records']) is int and receipt['verified_semantic_records'] == len(new), 'registration_count')
     else:
         a, b = ('registered_before', 'registered_after') if keys == INTERMEDIATE else ('registrations_before', 'registrations_after')
         require(type(receipt[a]) is int and type(receipt[b]) is int
@@ -186,7 +203,7 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
     require(typed(entry, expected), 'registration_identity_or_digest')
     if keys == LATEST:
         original_zip(prewrite_zip, receipt['prewrite_archive_sha256'], journal)
-    return receipt['index_commit'], receipt['index_blob'], manifest_path, prior, schema
+    return index_commit, index_blob, manifest_path, prior, schema
 
 
 def verify_artifact_bundle(receipt, receipt_raw, snapshot, manifest_path, transaction,
