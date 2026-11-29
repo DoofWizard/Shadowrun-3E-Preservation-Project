@@ -1,29 +1,50 @@
 id: procedure.magic.summon-loa
 record_type: procedure
-name: "Conjure Loa Spirit"
+name: Conjure Loa Spirit
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 102, basis: defines}
-purpose: "Summon a loa spirit for a houngan and obtain services."
-prerequisites:
-  - "Houngan or other eligible Voodoo practitioner"
-inputs:
-  - "loa type"
-  - "Force"
-  - "Conjuring"
-  - "patron loa relationship"
+purpose: Summon a loa spirit and establish services under the SR3 loa-specific conjuring rules.
+prerequisites: [Only a houngan may summon loa spirits.]
+inputs: [loa type, Force, Conjuring, Charisma, patron loa relationship, applicable spirit foci]
 stages:
   - id: summon
-    name: "Conjuring Test"
-    test_or_action: "Use the nature-spirit summoning procedure; each success grants one service."
-    outputs: ["loa spirit and services"]
+    name: Conjuring Test
+    test_or_action: Use nature-spirit summoning with loa-specific limits and bonuses; Conjuring TN equals Force, one service per success.
+    outputs: [loa spirit and services]
   - id: drain
-    name: "Drain Resistance"
-    test_or_action: "Resist Drain with Charisma against the loa's Force, applying loa/totem advantages and spirit foci where relevant."
-    outputs: ["Drain resisted or suffered"]
-outcomes: ["summoned loa for up to 12 hours", "failed summoning"]
+    name: Drain Resistance
+    test_or_action: Charisma Test against spirit Force, applying applicable loa advantages and spirit foci; use nature-spirit or elemental Drain level.
+    outputs: [Drain resisted or suffered]
+outcomes: [loa spirit remains for up to 12 hours from summoning, spirit departs if Drain renders houngan unconscious, failed summoning]
 links: {uses: [entity.spirit.loa, procedure.magic.summon-nature-spirit], requires: [], produces: [entity.spirit.loa], modified_by: []}
 sources:
-  - {source: source.mits, page: 102, relation: defines, note: "Conjuring Loa Spirits"}
-notes:
-  - "Only one loa spirit may normally be bound at a time, and only one patron-loa spirit may be bound at a time; the source defines patron-loa dice bonuses."
+  - {source: source.mits, page: 102, relation: defines, note: Conjuring Loa Spirits}
+notes: []
+source: source.mits
+printed_pages: '102'
+pdf_pages: '103'
+edition_scope: SR3
+content_class: [rule_procedure]
+framing: reference_exact
+headline: Conjure Loa - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p102/PDF103
+summary: Fictional tabletop RPG conjuring procedure, patron exception, duration and Drain.
+data:
+  eligibility: Houngans only; any loa type may be summoned.
+  bound_limit_nonpatron: 1
+  bound_limit_patron: 1
+  patron_excluded_from_nonpatron_limit: true
+  patron_conjuring_bonus_dice: 2
+  basis: Nature spirit summoning (SR3 p186)
+  conjuring_target_number: spirit Force
+  extra_dice: Applicable loa spirit foci
+  service_per_success: 1
+  action: Exclusive Complex
+  expiration_hours: 12
+  expiration_basis: From summoning, regardless of time of day.
+  drain_attribute: Charisma
+  drain_target_number: spirit Force
+  drain_modifiers: All applicable loa advantages and spirit foci
+  drain_level: Nature spirit or elemental summoning (SR3 p187)
+  summoner_unconscious_from_drain: Spirit departs.
+  source_detail: rule.magic.mits-loa-conjuring-services-original
