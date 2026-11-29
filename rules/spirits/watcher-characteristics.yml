@@ -1,16 +1,41 @@
 id: rule.spirits.watcher-characteristics
 record_type: rule
-name: "Watcher Spirit Characteristics"
+name: Watcher Spirit Characteristics
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 101, basis: defines}
-scope: {applies_to: ["watcher spirits"]}
+scope: {applies_to: [watcher spirits]}
 resolution:
-  summary: "Watchers exist only on the astral plane and cannot materialize or ascend to a metaplane. Their Attributes equal Force. They can see/hear and manifest visibly/audibly, but cannot directly manipulate the physical world. They are bound to their summoner, use only Stun damage in astral combat, and have highly literal, limited intelligence."
-  inputs: ["watcher Force", "summoner"]
-  outputs: ["watcher Attributes, movement/task limitations, combat behavior"]
-  steps: []
+  summary: Watchers are astral-only spirits with Force-based attributes, limited task comprehension and restricted combat capabilities.
+  inputs: [watcher Force, summoner]
+  outputs: [watcher Attributes, task limits, combat behavior]
+  steps: [Apply plane and manifestation restrictions, Determine attributes and task capabilities, Apply combat and control restrictions]
 links: {uses: [entity.spirit.watcher], affects: [], modified_by: [], interacts_with: [subsystem.magic.astral]}
 sources:
-  - {source: source.mits, page: 101, relation: defines, note: "Characteristics of Watchers"}
+  - {source: source.mits, page: 101, relation: defines, note: Characteristics of Watchers}
 notes: []
+source: source.mits
+printed_pages: '101'
+pdf_pages: '102'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Watcher characteristics - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p101/PDF102
+summary: Fictional tabletop RPG watcher attributes, manifestation, control and damage restrictions.
+data:
+  plane: Astral only
+  materialization: false
+  metaplanar_travel: false
+  physical_perception: Sight and hearing
+  manifestation: Visible and audible to living beings on the physical plane (SR3 p173).
+  physical_interaction: Cannot touch physical objects or directly affect the physical plane.
+  attribute_ratings: Force
+  comprehension: Focused on assigned tasks and interprets instructions literally; unexpected difficulties often defeat it.
+  barrier_obstacle: May remain stopped at a barrier until duration expires.
+  banishing: Ordinary banishing applies.
+  astral_combat: May be engaged in ordinary astral combat.
+  transfer_control: Other magicians cannot take control from the summoner.
+  astral_damage: (Force)L Stun
+  physical_damage: false
+  immune_targets: Cannot damage astral forms that require Physical damage, including barriers and foci.
+  source_detail: rule.magic.mits-watcher-summoning-original
