@@ -2369,6 +2369,26 @@ Rigger Revised actual fresh verify-source passed, 210 pages, source SHA256 `88c3
 
 Publication input run 46273743447 artifact 15315401775 SHA256 `6bd8ad7416becaa2784c28b562949516fe1f80a463ab985a6318936ca594e8f8`, 80 indexed members verified, 19 independently pinned inputs, 97 tests passed. Private compact review evidence archived and exact-byte read back (SHA256 `9da2007ec46ebb7583b34a4189fa5d43923242828cdba29efe7d0a782e88257b`). New canonical fields/transactions 0, ten independent record comparisons in three batches, historical journal recovery 0, accepted whole books 0, global page credit 0. No community lookup needed. No protected gate, schedule, checkpoint or ownership changes.
 
+
+### 2026-11-29 — SOTA63/64 independent mechanical comparisons and historical index distinction
+
+Pinned review snapshot `c7684f5d78b0420b76e8151a6907a2c52b9a5061`. Fresh cataloged originals verified with actual source verifier against full exact manifests: SOTA63 `3b18d6a0cbe6062724f9c8aaae3056aaf283a0d7`, SOTA64 `49359da4e2bdd6d9708c6a6c1f0c96a6edfcde08`, Rigger Revised `084e1a76da59bf19b0beb058e5cead5df9ff3e6b`. Transport run 46280815362, artifact 15317554070, head `dc6f969c8078a9defdf109dfac4daefc5448e52a`, SHA256 `450e882f871ab366d891d1291a2c0d038436c24d2e696f499f6aa8c782b79cc1`; 80 members verified and 19 independently pinned inputs materialized. 120 preflight/unit tests passed. Eight bounded original-image, current/historical semantic-blob and historical registration comparisons; no new mechanical publication, no source-wide acceptance. Existing private review evidence archived and byte-readback verified, SHA256 `fc4253ddb7d42aa1f0c42c8f4afe1cdb977a74b9e673a19b48c6f66dfffbea46`.
+
+| Source | Scope | Exact semantic commit / blob | Historical index |
+|---|---|---|---|
+| 2064 | Running Ways / Lost, p60/PDF61 | `a0ab5f5b403d1ba05d06c54feab5af7fa632dcb6` / `81d029169c97d286523006a28c2de98bf3391853` | `d4248737069b6a23c2085c898c4b0e8f86edb823` |
+| 2064 | Adept ordeals, pp60–61/PDF61–62 | `a8cca937bab897d96a46c00133e66ab3eace3839` / `33508237e5d06f6e42a67fd98d43a5bdf2f5e112` | same grouped index |
+| 2064 | Adept/Infusion foci, p68/PDF69 | `8870f383a8379558d4a964061d9335be83eff19b` / `378650d096b0ea68df6fc921ce6b25130eaa416f` | same grouped index |
+| 2064 | Hermetic paradigms, p127/PDF128 | `0fed7862cd8d6bf24e7680b4d4459196b0493a30` / `b6e68bcaa41290c9ba3de441479295e1189a3a1c` | `41dc011ec4b19a9031ce906243226c602c72491c` |
+| 2063 | Symbolic Linking pp47–48/PDF48–49 | `2c30f593e32c923e7d20df52747c0d3ced82f45b` / `34e1ac0e6b28c15770f4c3022d09df8fb28cf309` | `4993b0017a2ab23a9e6af23a716b873f3134b55f` |
+| 2063 | Severing pp48–49/PDF49–50 | `84e3d8e8bae84bfc8e5c98444a8dc2014dcc05e6` / `c07b6a88420c69558b69d85b47c1375dcfc3c456` | `ade923085db3a25ed746b204f3dcfe53d0eadcb1` |
+| 2063 | Absorption p52/PDF53 | `4a0c57b2a40076aab4b8b813e633e037553009d8` / `1175b265870011409def5b4d46c7ddf1d2f7c1a3` | `95722ef423f33445390aa787cf669ec490ff1f6c` |
+| 2063 | Filtering pp52–53/PDF53–54 | `d3a7387b9103c6b8afcf3dafc33225c2409d1fb0` / `1d4848d830345868f86673f082d7ee6fc1f76c92` | `3a745ec9ca6d785895af5b41da06710cf632eea2` |
+
+All eight bounded field comparisons consistent. Acceptance engineering handoff: the three 2064 adept registrations appear together in historical index `d4248737069b6a23c2085c898c4b0e8f86edb823`, manifest blob `6f7803d94e99c77daade7ee84962a72a488f74a2`; absent in parent `4dece99376f792f4c461c4bf12c238e539b96760` manifest `1b1f7cf2b7fff9af2bcff31d851cbe6bf60da298`. This is grouped historical registration, not three individual index transitions. Preserve history; require existing original receipt evidence and authorized independent acceptance adjudication. Hermetic paradigms individually added in its index, parent `2437add1fa3f1cb5fd381686e13506a60a1725c7` (see exact parent in private evidence); not claimed immediate semantic parent. SOTA63 prior pp74–75 historical equipment debt and both books' outstanding directed-scope obligations remain distinct from the checked mechanical fields. No original journal recovery or fresh gate replay of these eight historical transactions claimed.
+
+FASA7125 enrollment and SOTA-exclusive correction owner confirmed against live ledger and source manifest `838cd54b7e0af3adf4d896ac91f3cd494859f6c1` at pinned snapshot; no new verified registrations then. No overlapping writer. Rigger Revised 226 registrations, no pending normalization at pinned snapshot. No community import, no global page credit, no protected path changes.
+
 ## Completion rule
 
 A source is not marked `complete` until:
