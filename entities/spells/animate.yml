@@ -1,33 +1,28 @@
-{
-  "id": "entity.spell.animate",
-  "record_type": "entity",
-  "name": "Animate",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "manipulation",
-    "type": "P",
-    "target": "OR",
-    "duration": "S",
-    "drain": "+1(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 145,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Causes one inanimate object to move according to its structure."
-  ]
-}
+id: entity.spell.animate
+record_type: entity
+name: Animate
+domain: spells
+status: ingested
+intrinsic: {category: manipulation, type: P, target: OR, duration: S, drain: '+1(M)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 145, relation: defines, note: Spell statistics and effect}
+  - {source: source.mits, page: 168, relation: summarizes, note: Spell table}
+notes: [Causes one inanimate object to move according to its structure.]
+source: source.mits
+printed_pages: '145, 168'
+pdf_pages: '146, 169'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: 'Animate (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp145 and 168/PDF146 and 169)'
+summary: Fictional tabletop spell with original whole-object scope and movement calculation.
+data:
+  range: LOS
+  target_scope: Entire inanimate object; movement follows its structure with magical flexibility.
+  excluded_scope: Moving only a component of the object.
+  movement_meters_per_turn: Magic multiplied by successes
+  printed_cap: Maximum equal to spell Force; parenthetical follows successes in original formula.
+  gm_may_reduce_rate: true
+  strength_or_quickness_if_needed: Caster successes
+  effect_reference: rule.magic.mits-telekinetic-manipulation-effects-original
