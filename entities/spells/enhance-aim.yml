@@ -1,33 +1,35 @@
-{
-  "id": "entity.spell.enhance-aim",
-  "record_type": "entity",
-  "name": "Enhance Aim",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "detection",
-    "type": "M",
-    "target": "6",
-    "duration": "S",
-    "drain": "(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 141,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Improves ranged attacks against targets within spell range."
-  ]
-}
+id: entity.spell.enhance-aim
+record_type: entity
+name: Enhance Aim
+domain: spells
+status: ingested
+intrinsic:
+  category: detection
+  type: M
+  target: '6'
+  duration: S
+  drain: (M)
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 141, relation: defines, note: Spell statistics and effect}
+notes:
+  - Improves ranged attacks against targets within spell range.
+source: source.mits
+printed_pages: '141, 166'
+pdf_pages: '142, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  touch_subject_required: true
+  applies_to: ranged attacks against targets within sense range
+  sorcery_net_successes_per_modifier: 2
+  target_number_delta_per_modifier: -1
+  maximum_modifier_magnitude: half spell Force
+  cumulative_with: [non-cyber targeting devices, optical-based cyberware]
+  not_cumulative_with: electronic-based cyberware
+  original_table_target_code: 6(R)
+  original_table_range_code: T/D
+  effect_reference: rule.magic.mits-detection-spell-effects-original
+headline: 'Enhance Aim (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141 and 166/PDF142 and 167)'
+summary: 'Fictional tabletop detection spell: defines the success-scaled target-number modifier, cap, compatibility and touch requirement.'
+framing: reference_exact
