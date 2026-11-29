@@ -11,7 +11,7 @@ corporations:
   Ares:
     hiring:
       normal_pay: "standard rates"
-      affiliation_hidden: true
+      affiliation_hidden: false
       gear_option: "If employer affiliation is revealed, Ares may offer hardware worth 120% of equivalent cash payment; half up front, remainder on completion."
       mixed_payment: "If nuyen and gear are mixed, the nuyen portion is reduced by 80%."
       company_men: "Private DocWagon contracts and approximately 20% higher pay than freelancers."
@@ -23,7 +23,7 @@ corporations:
       firewatch:
         squad_size: "5-7"
         composition: "at least one rigger and one Awakened member"
-        ratings: "Superior and Professional"
+        ratings: "At least Superior and Professional"
         awakened: "initiates of at least Grade 3; typically Shielding and Centering"
   Aztechnology:
     hiring:
@@ -33,18 +33,18 @@ corporations:
       exceptions: "Assassination-type work is normally handled internally by specialist assets."
     security:
       conventional: "ACS troops emphasize heavy firepower and coordinated response."
-      elite: "Leopard and Jaguar Guards are Equal or Superior and Professional; Awakened members are adepts."
+      elite: "Leopard Guards are Equal or Superior and Professional; at least one in five is Awakened, and a high proportion of those are adepts. Jaguar Guards are Superior and Professional."
       matrix: "Initial security decker is Equal and Professional; escalation adds deckers and high-grade gray IC."
   Cross:
     hiring:
       planning: "Historically detailed and controlled; source-period policy increasingly uses standard-pay runner teams."
-      retainer: "Selected retained teams receive lifestyle/support plus monthly compensation and difficult-job bonuses."
+      retainer: "Selected retained teams typically receive a Middle lifestyle or 2,500 francs (5,000 nuyen) per month, adjusted for experience, plus bonuses for difficult jobs."
       paydata_bonus: "Cross may buy useful extra paydata at 1.5 times normal value."
     security:
-      physical: "Facilities normally have at least one security decker and one security rigger; guards are Equal and Professional."
+      physical: "All fictional CATCo facilities have at least one security decker and one security rigger on duty at all times; guards are Equal and Professional."
       magical: "Relatively rare; Awakened guards are usually hermetic."
       matrix: "Deckers are Trained and Equal; software/decks are often Superior and sometimes Superhuman; pairs are common."
-      seraphim: "Agents are Professional and Superior, with alpha/beta-grade cyberware where useful."
+      seraphim: "Agents are Professional and Superior, specializing in one or two skills matching their specialty, with alpha/beta-grade cyberware where useful."
   MCT:
     hiring:
       pay: "Nearly double normal shadowrun rates."
@@ -140,3 +140,52 @@ corporations:
 
 sources:
   - {source: source.fasa-7125, printed_pages: "125-140", pdf_pages: "131-146", relation: defines_campaign_procedures}
+
+edition_scope: 'Shadowrun Third Edition, FASA Corporation Corporate Download (FASA7125, 1999); fictional tabletop campaign procedures and setting-specific NPC guidance.'
+content_class: [rule_procedure]
+data:
+  corrected_original_scopes:
+    Ares: {printed: '126-127', pdf: '132-133'}
+    Aztechnology: {printed: '127-128', pdf: '133-134'}
+    Cross: {printed: '128-129', pdf: '134-135'}
+  scope_limit: 'Targeted corrections to three corporate sections; remaining seven corporate sections retain prior text and await separately verified field correction. No source-wide acceptance.'
+  Ares:
+    hiring:
+      employer_disclosure: normally_disclosed
+      undisclosed_employer_payment: standard_cash_rates
+      vehicles_and_drones_negotiated_separately: true
+      offered_mission_medical_coverage_ends_at_run_completion: true
+    firewatch:
+      relative_npc_rating_minimum: Superior
+      professionalism: Professional
+      cyberware_minimum_grade_if_implanted: alpha
+    unseen_npc_ratings: {relative: Superhuman, professionalism: Professional}
+  Aztechnology:
+    direct_target_pay_guidance_multiplier: [2, 3]
+    direct_target_pay_excludes_subsidiaries: true
+    npc_templates:
+      ACS_soldiers_and_police: {relative: Inferior, professionalism: Semi-Trained}
+      ACS_guards: {relative: Equal, professionalism: Trained}
+      ACS_commanders: {relative_rating_steps_above_troops: 1}
+      ACS_awakened_guards: {relative: Equal, professionalism: Trained, minimum_per_guards: [1, 7]}
+      Leopard: {relative_options: [Equal, Superior], professionalism: Professional, minimum_awakened_per_guards: [1, 5], awakened_adept_proportion: high_not_all}
+      Jaguar: {relative: Superior, professionalism: Professional}
+      blood_mages: {minimum_initiate_grade: 8, relative_options: [Superior, Superhuman], professionalism: Professional}
+    fictional_matrix_search_test:
+      trigger: player_character_searches_Matrix_for_information_on_Aztechnology
+      pool: Aztechnology_Intelligence
+      target_number: {base: 6, add: player_character_Computer_Skill}
+      detection_successes_minimum: 1
+      response: gamemaster_discretion
+  Cross:
+    retainer_guidance:
+      lifestyle_alternative: Middle
+      cash_alternative_per_month: {francs: 2500, nuyen: 5000}
+      adjusted_for_experience: true
+      difficult_job_bonuses: true
+      corporate_products_possible: true
+    Ares_sponsored_run_pay_guidance_multiplier: [2, 3]
+    seraphim_specialized_matching_skills: [1, 2]
+headline: "Corporate Download: fictional SR3 corporate campaign and NPC rules"
+summary: "FASA Corporation, Corporate Download, FASA7125 (1999), Shadowrun Third Edition tabletop RPG. Original printed pp126-129/PDF132-135 corrections to Ares, Aztechnology and Cross within the existing pp125-140 record."
+framing: reference_exact
