@@ -1,33 +1,33 @@
-{
-  "id": "entity.spell.cause-allergy",
-  "record_type": "entity",
-  "name": "Cause Allergy",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "health",
-    "type": "P",
-    "target": "10 - Essence",
-    "duration": "S",
-    "drain": "+2(Allergy Level +1)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 142,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Temporarily gives the target an allergy to a specified material."
-  ]
-}
+id: entity.spell.cause-allergy
+record_type: entity
+name: Cause Allergy
+domain: spells
+status: ingested
+intrinsic: {category: health, type: P, target: '10 - Essence', duration: S, drain: '+2(Allergy Level +1)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 142, relation: defines, note: Spell statistics and effect}
+notes:
+  - Fictional magical effect temporarily imposes an allergy to a selected material.
+source: source.mits
+printed_pages: '141-142, 166'
+pdf_pages: '142-143, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Cause Allergy (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141-142 and 166)
+summary: Fictional tabletop health spell; preserves selection, resistance, severity staging, counterspell, and Drain and range qualifications.
+data:
+  selection: Caster selects material and starting allergy severity subject to gamemaster discretion.
+  resistance_attribute: Body
+  additional_successes_per_severity_increase: 2
+  severity_increase_per_increment: 1
+  maximum_severity: Severe
+  qualification: Severe fictional allergies to materials such as sunlight or iron may be fatal if sustained long enough.
+  counterspell: Alleviate Allergy cancels the effects while sustained.
+  allergy_severity_to_drain: {Nuisance: L, Mild: M, Moderate: S, Severe: D}
+  default_range: touch
+  line_of_sight_conversion_drain_level_delta: 1
+  original_table_target_code: '10 - Essence(R)'
+  original_table_range_code: T
+  effect_reference: rule.magic.mits-health-spell-effects-original
