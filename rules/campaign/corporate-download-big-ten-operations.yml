@@ -61,10 +61,10 @@ corporations:
       new_contractors: "5% above standard rates."
       repeat_contractors: "Future-run scale may rise to 25% above standard."
       gear: "May substitute discounted nuyen-for-gear arrangements and corporate equipment."
-      company_men: "Some teams are retained while still allowed outside jobs that do not involve Novatech."
+      company_men: "Some teams are retained, may accept outside jobs that do not involve Novatech, and must answer company calls."
     security:
       guards_and_riggers: "Equal and Professional"
-      awakened: "Equal and Professional; most are initiates"
+      awakened: "Equal and Professional; almost all are initiates"
       cats_combat_deckers: "Superior and Professional"
       other_cats: "Superior and Semi-Trained"
       black_omega: "Superhuman and Professional; initiates at least Grade 5"
@@ -79,7 +79,7 @@ corporations:
         maximum: "Gear portion never exceeds 50% of total pay."
     against_renraku:
       arcology_hazard: "Runs into the Arcology typically pay an extra 200% hazard premium."
-      extracted_items: "Renraku-related extracted items may be purchased at five times ordinary value."
+      extracted_items: "Other corporations may buy items extracted from the Renraku Arcology at five times ordinary value."
       matrix_data: "Datasteals/hacking against Renraku typically pay double normal rates."
     security:
       matrix_deckers: "Equal or Superior and Trained"
@@ -95,9 +95,9 @@ corporations:
     security:
       guards: "Superior and Professional; minimum Security Procedures 4; trained to recognize astral passage."
       basic_squad: "12 personnel: 10 guards, 1 initiated magician, 1 rigger."
-      site_commander: "Superhuman; specialized in tactics"
-      response: "High-threat armed response with air support available at major sites."
-      matrix_trace_modifier: "S-K trace IC gains +2 Rating when tracing within S-K PLTG or European, Russian or Middle Eastern grids."
+      site_commander: "Superhuman; specialized in tactics; applies to sites with more than one squad"
+      response: "The fictional source describes high-threat response teams within quick response distance of all S-K facilities."
+      matrix_trace_modifier: "Increase all ratings by 2 for determining how well trace IC locates a decker, when the host is on an S-K PLTG or European, Russian or Middle Eastern grids."
   Shiawase:
     hiring:
       standard_pay: true
@@ -148,7 +148,11 @@ data:
     Ares: {printed: '126-127', pdf: '132-133'}
     Aztechnology: {printed: '127-128', pdf: '133-134'}
     Cross: {printed: '128-129', pdf: '134-135'}
-  scope_limit: 'Targeted corrections to three corporate sections; remaining seven corporate sections retain prior text and await separately verified field correction. No source-wide acceptance.'
+    MCT: {printed: '130-131', pdf: '136-137'}
+    Novatech: {printed: '132-133', pdf: '138-139'}
+    Renraku: {printed: '133-135', pdf: '139-141'}
+    Saeder_Krupp: {printed: '135-137', pdf: '141-143'}
+  scope_limit: 'Targeted corrections to seven corporate sections; Shiawase, Wuxing and Yamatetsu retain prior text and await separate verified correction. No source-wide acceptance.'
   Ares:
     hiring:
       employer_disclosure: normally_disclosed
@@ -186,6 +190,29 @@ data:
       corporate_products_possible: true
     Ares_sponsored_run_pay_guidance_multiplier: [2, 3]
     seraphim_specialized_matching_skills: [1, 2]
+  MCT:
+    npc_equipment_guidance: {ordinary_guard_armor: medium_security_armor}
+    minimum_trained_guard_critter_handlers: 1
+    fictional_autogun_game_stats: {sensor_rating: 3, turret_arc_degrees: 60}
+  Novatech:
+    retainer_must_answer_company_calls: true
+    rival_run_pay_guidance: standard_or_less
+    Nakatomi_sponsored_rival_run_pay_multiplier: [2, 3]
+    guards_and_riggers_typical_weapon_skill_specializations: 2
+    awakened_guards_initiate_frequency: almost_all
+    Black_Omega_source_period_roster: {members: 12, minimum_cybermantic_magic_skilled_members: 2}
+    Black_Alpha_membership: [hermetics, adepts]
+  Renraku:
+    gear_exchange_excess_paid_by_runner: true
+    arcology_extracted_item_value_multiplier: 5
+    arcology_only: true
+    basic_guards_and_magicians_rating_by_site: {lower: [Inferior, Semi-Trained], upper: [Equal, Trained]}
+  Saeder_Krupp:
+    retainer_outside_jobs_allowed: true
+    trial_runs_typically_target_weakest_abilities: true
+    site_commander_required_if_squads_greater_than: 1
+    minimum_magicians_dedicated_to_magical_defenses_per_site: 1
+    matrix_trace_modifier: {delta: 2, applies_to: all_ratings_for_locating_decker, condition: host_on_SK_PLTG_or_European_Russian_Middle_Eastern_grids}
 headline: "Corporate Download: fictional SR3 corporate campaign and NPC rules"
-summary: "FASA Corporation, Corporate Download, FASA7125 (1999), Shadowrun Third Edition tabletop RPG. Original printed pp126-129/PDF132-135 corrections to Ares, Aztechnology and Cross within the existing pp125-140 record."
+summary: "FASA Corporation, Corporate Download, FASA7125 (1999), Shadowrun Third Edition tabletop RPG. Additional original printed pp130-137/PDF136-143 corrections to MCT, Novatech, Renraku and Saeder-Krupp; prior pp126-129 corrections retained."
 framing: reference_exact
