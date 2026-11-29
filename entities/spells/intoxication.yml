@@ -1,33 +1,31 @@
-{
-  "id": "entity.spell.intoxication",
-  "record_type": "entity",
-  "name": "Intoxication",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "health",
-    "type": "P",
-    "target": "B",
-    "duration": "P",
-    "drain": "+1(D)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 142,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Creates inebriation and target-number penalties; Detox can negate it."
-  ]
-}
+id: entity.spell.intoxication
+record_type: entity
+name: Intoxication
+domain: spells
+status: ingested
+intrinsic: {category: health, type: P, target: B, duration: P, drain: '+1(D)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 142, relation: defines, note: Spell statistics and effect}
+notes:
+  - Fictional magical inebriation imposes target-number penalties; Detox can negate it.
+source: source.mits
+printed_pages: '141-142, 166'
+pdf_pages: '142-143, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Intoxication (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141-142 and 166)
+summary: Fictional tabletop health spell; preserves the resistance dice, target-number modifier, magical counters, recovery interval and range.
+data:
+  resistance_dice: Body + blood filter rating
+  tn_modifier_per_net_success: 1
+  maximum_tn_modifier: Force
+  counterspells: [Antidote, Detox]
+  counterspell_toxin_strength: Force
+  natural_recovery_hours: Force / 2
+  default_range: touch
+  line_of_sight_conversion_drain_level_delta: 1
+  original_table_target_code: B(R)
+  original_table_range_code: T
+  effect_reference: rule.magic.mits-health-spell-effects-original
