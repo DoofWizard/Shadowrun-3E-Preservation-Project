@@ -1,33 +1,37 @@
-{
-  "id": "entity.spell.astral-window",
-  "record_type": "entity",
-  "name": "Astral Window",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "detection",
-    "type": "M",
-    "target": "F",
-    "duration": "S",
-    "drain": "(L)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 140,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Allows subject to see through astral barriers up to Force-based limits."
-  ]
-}
+id: entity.spell.astral-window
+record_type: entity
+name: Astral Window
+domain: spells
+status: ingested
+intrinsic:
+  category: detection
+  type: M
+  target: F
+  duration: S
+  drain: (L)
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 140, relation: defines, note: Spell statistics and effect}
+  - {source: source.mits, page: 141, relation: defines, note: Barrier contest and restrictions}
+notes:
+  - Astral Window permits the subject alone to view through an astral barrier when the casting and resistance conditions are met.
+source: source.mits
+printed_pages: '140-141'
+pdf_pages: '141-142'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  subject_must_be_willing: true
+  caster_must_touch_subject: true
+  subject_must_be_astrally_active: true
+  barrier_resistance_dice: barrier Force
+  barrier_force_visible_per_net_success: 1
+  maximum_visible_barrier_force: spell Force
+  barrier_remains_opaque_if: casting successes below barrier Force
+  only_subject_can_see_through: true
+  casting_through_barrier_allowed: false
+  barrier_creator_alerted_by_use: false
+  effect_reference: rule.magic.mits-detection-spell-effects-original
+headline: 'Astral Window (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp140-141/PDF141-142)'
+summary: 'Fictional tabletop spell: records the barrier contest, visibility cap, astral eligibility and restrictions in the active spell entity.'
+framing: reference_exact
