@@ -50,13 +50,13 @@ entities:
     type: "programming utility"
     function:
       - "Semi-expert system that can program simple utilities autonomously."
-      - "When installed and run, consumes Active Memory equal to its rating."
+      - "When installed and run, occupies its listed program size in Mp of Active Memory."
       - "Programs other utilities using a Computer Skill equal to its rating; utility must fit available Active Memory."
-      - "Task bonuses from options apply normally; options double memory as usual."
+      - "Normal task bonuses, including double memory and programming kits, apply; the Quick Coder cannot code utilities with special program options."
       - "Cannot program frames."
     assisted_programming:
-      test: "Use the average of the decker's Computer Skills, rounded up, when making the Computer Test."
-      quality_tradeoff: "If the Quick Coder is used for more than half of the utility's normal programming time, completed utility operates at one Rating lower than programmed."
+      test: "Use the average of the decker's and Quick Coder's Computer Skills, rounded up, for the Computer Test determining task period."
+      quality_tradeoff: "If the Quick Coder is used for more than half of the utility's programming days, completed utility operates at one Rating lower than programmed."
     bundle: "Can be installed on a new Babel deck for 75% of its normal cost."
     versions:
       rating_3: {size_mp: 54, cost: "5,400¥", availability: "2/7 days", street_index: 1}
@@ -75,7 +75,7 @@ entities:
       green_ring_8: {damage: "10S", speed: "Immediate"}
     exposure_effects:
       - "Cramping, nausea and double vision."
-      - "For every two boxes of damage from gas exposure, add +1 to all target numbers."
+      - "For every two boxes of fictional game damage from exposure to either named variant, add +1 to all target numbers; duration is ten cumulative game minutes per +1."
     persistence: "Gas oxidizes and becomes inert after 10 minutes of exposure to air."
     military_suit_market: {cost: "15,000¥", availability: "8/2 weeks", street_index: 2}
   - id: gear.robot.hachiman-series-security
@@ -92,9 +92,12 @@ entities:
       learning_pool: 3
       initiative: "6 + 4D6"
       fuel: "Electric (70 PF)"
+      economy_km_per_pf: 1.5
+      idle_minutes_per_pf: 10
+      setup_breakdown_time: "NA"
       cost: "70,000¥"
     features:
-      - "Ablative armor (11)"
+      - "Ablative armor (1)"
       - "remote mini-turret with Ultramax medium machine gun"
       - "remote control gear"
       - "rigger control gear"
@@ -105,3 +108,29 @@ entities:
 
 sources:
   - {source: source.fasa-7125, printed_pages: "127-132", pdf_pages: "133-138", relation: defines_gear}
+
+edition_scope: 'Shadowrun Third Edition (FASA 1999), including original printed references to earlier editions; successor equivalence not adjudicated here.'
+content_class: [equipment_stat]
+data:
+  verified_equipment_folios:
+    gm_smartcar: {printed: '127', pdf: '133'}
+    babel: {printed: '129-130', pdf: '135-136'}
+    quick_coder: {printed: '129-130', pdf: '135-136'}
+    mct_gas_trap: {printed: '131', pdf: '137'}
+    hachiman: {printed: '131-132', pdf: '137-138'}
+  gm_smartcar:
+    optional_sota_treatment: true
+    sota_reference: 'Shadowrun Companion p84'
+    panicbutton_call_mode: automatic_call
+    on_demand_activation: [button, spoken_keyphrase]
+  quick_coder:
+    active_memory_requirement: program_size_mp
+    special_program_options_allowed: false
+    programming_task_period_test: average_decker_and_utility_computer_skills_rounded_up
+    quality_threshold_basis: programming_days
+    original_programming_reference: 'Virtual Realities 2.0 p100'
+  hachiman:
+    original_robot_reference: 'Rigger 2 p67'
+headline: "Corporate Download: fictional SR3 equipment statistics and programming rules"
+summary: "FASA Corporation, Corporate Download, FASA7125 (1999), Shadowrun Third Edition tabletop RPG, printed pp127-132/PDF133-138. Original-source corrections to game equipment fields and their folio bindings."
+framing: reference_exact
