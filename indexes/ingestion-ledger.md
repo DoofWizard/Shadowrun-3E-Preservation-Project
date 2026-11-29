@@ -2346,6 +2346,29 @@ Separate independent folio dependency resolved: visually inspected both footer c
 
 Rigger Revised fresh original SHA256 `88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909`, 210 pages, actual source_pdf_hash_verified against exact manifest `084e1a76da59bf19b0beb058e5cead5df9ff3e6b`; 226 registered records, no pending normalization. Bounded p19–20/PDF21–22 review, illustration checks PDF10 and16; no new executable mechanics established. Publication input run 46265312942 artifact 15311374489 SHA256 `654f0ec58afe5b8709b00e89bc54373e72efc892f4301ae9dd7d01eebdb5186c`; all 80 archive members checked, 19 independently pinned files materialized; 29 preflight and 68 regression tests passed, 16 extra transition test setup errors due absent historical FASA7115-to-FASA7215 checkpoint-before fixture. No full-suite PASS or transition execution claimed. Private evidence SHA256 `fff61c1aebc81b2749604f95d2e8fe3c4ece63d91f65999524da0a884a327166`, uploaded and byte-for-byte read back. New canonical fields/transactions 0, three independent record batches and one folio dependency, historical journals recovered 0, books accepted 0, global advancement 0. No community work needed; no protected paths, ownership or gates changed.
 
+### FASA7907 independent active spell reconciliation at b4ce0298, 2026-11-29
+
+Read-only independent bounded source review pinned at main `b4ce02981902a80083936212ed6effbe1afc8b85`. Fresh authorized FASA7907 original SHA256 `d96829f0393ed61052d7d7b8ab9e355c37156788dd5594ff4bd1e30df6eed427`, 178 physical PDF pages, actual verify-source returned source_pdf_hash_verified against exact manifest `a7ea2316acd8734a0528537c728b37619a825cbc`. Three batches (4,2,4) of already-published spell records compared with original procedure and table images (printed pp140,148,165,169 / PDF141,149,166,170), historical and pinned current record content, and individual registration transitions. No new discrepancy established in these bounded records. Nine index transitions directly follow their semantic commit; Spirit Barrier index is two commits ahead, zero behind, with an intervening unrelated source commit. Each index changed only MitS manifest and the parent lacks the new semantic commit registration; index and pinned live registration match the individual semantic commit/blob. No original historical journal recovery or whole-book acceptance inferred.
+
+| Record | Semantic commit | Record blob | Index commit |
+|---|---|---|---|
+| Spiritbolt | 79cf556b289b3afcc6bda7715e7562d5dc02bf02 | e10a3cedcca0861368fbcdb8a591029ebfb0f333 | d4bdad1eddc7963c5247a3ca25c168f6a38a1101 |
+| Spiritblast | bae063034af99a3c75b03ac2ea53dab8501278ad | a36768b914c33721856770cec9813db18e8be65a | c6ec66bb56f5852a48058203b06d21baa80283c4 |
+| Wreck | 871edc50bac1bfef7c6bb851b395564c775f2de1 | df44c5ed49157067f76892fe21060b63d03b6e83 | 377ff982b2ccdd3d5562a721abb7357c373a6668 |
+| Ram | 1d109a9b72a4d15e412a388d5b50ec9984496173 | 4035b6e233651cb2fde9796b3267e1e5bf998ad7 | b4ce02981902a80083936212ed6effbe1afc8b85 |
+| Shattershield | cb66dee54dc438fe221e6dfc28de17b8b1559729 | 1f3f23a8aab399a61be42ab3035ae1e834d96340 | c72a514250a8f0b0d26486c86d0aef8d972df0c8 |
+| Analyze Magic | 95501bc6e05d3c22ca24545b466859e5f39a291d | cc7eb299f104af502fd4ecc7c479cf4b62af5e07 | 93b431ae267c713c49bdb72a27b97f464eac47bd |
+| Spell Wall | 8a8e3a97a9a647e41f5aa13e988931353f224e30 | 35b93b7f55759f41adcfa323728223e1c3a40df3 | 5ca7a561bc02fdbf711680cf7a282f5702ff5841 |
+| Spirit Barrier | 4ea60b713438be06d3b6eb45b4d287e64ed69b5d | 31053cb6909533e58be6d4b7c62c1b8b0a06159f | 1dd1182a997d9ecc37d6dd34ace2d373a68bae8d |
+| Shapechange | df3bece95bc97f729bf9bb2839eca2ff7530f628 | fe04c70bb250d5b11c11afe713a4fbceba764dc0 | 113db4af673d917184723f0963410e1dd0957695 |
+| Transform | f3fbe7c5ac37216a37fa9268dffbb80ea755a832 | d3c2610af32cd9811935b8911cbbc33c58a8eefb | 65a17631068e1f70779b5b2cb247d5a8781c2803 |
+
+MitS remains acceptance-blocked under the existing 45-scope checklist: Oath, Awakened Decking/Rigging, damaged p88, Free Spirit True Name/binding/banishment, historical journal custody and remaining independent inventory/validator obligations. No second owner semantic writes. Next bounded independent comparison: Fashion and Makeover source/table records (pp147–148,168–169), preserving any printed Drain conflict.
+
+Rigger Revised actual fresh verify-source passed, 210 pages, source SHA256 `88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909`, manifest `084e1a76da59bf19b0beb058e5cead5df9ff3e6b`, 226 registrations, zero pending normalization. Bounded remaining-page review: printed p21/PDF23 industry context only; printed p22/PDF24 creation-system choice already represented by existing priority and point-buy records (printed Companion p20 reference versus canonical p13 not independently adjudicated); p72/PDF74 optional advanced rules and economy overview already represented in existing option and fuel rules, historical original edition comparison not performed. Unnumbered illustration positions PDF25,49,75,89,99,105 visually inspected. Previously represented p107 ship classification not counted anew. No new canonical change. These are coverage-only observations, not formal source acceptance.
+
+Publication input run 46273743447 artifact 15315401775 SHA256 `6bd8ad7416becaa2784c28b562949516fe1f80a463ab985a6318936ca594e8f8`, 80 indexed members verified, 19 independently pinned inputs, 97 tests passed. Private compact review evidence archived and exact-byte read back (SHA256 `9da2007ec46ebb7583b34a4189fa5d43923242828cdba29efe7d0a782e88257b`). New canonical fields/transactions 0, ten independent record comparisons in three batches, historical journal recovery 0, accepted whole books 0, global page credit 0. No community lookup needed. No protected gate, schedule, checkpoint or ownership changes.
+
 ## Completion rule
 
 A source is not marked `complete` until:
