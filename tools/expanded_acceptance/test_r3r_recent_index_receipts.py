@@ -76,6 +76,22 @@ class TestRecentReceipt(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.check(fixture(shape, path))[0], 'b'*40)
 
+    def test_p25_character_option_and_task_pool_exact_scope(self):
+        for path, cls in (
+            ('options/vehicles/r3-revised-robot-drone-phobia-condition-p25.yml', 'character_option'),
+            ('rules/vehicles/r3-revised-rigging-task-pool-qualifications-p25.yml', 'rule_exact'),
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(self.check(fixture(GRIDLINK, path))[0], 'b'*40)
+                c = fixture(GRIDLINK, path); c[2][REGS][0]['content_class'] = 'equipment_stat'
+                with self.assertRaisesRegex(ValueError, 'registration_identity'): self.check(c, repin=True)
+                c = fixture(GRIDLINK, path); c[3]['pdf_pages'] = '28'
+                with self.assertRaisesRegex(ValueError, 'record_scope'): self.check(c)
+                c = fixture(GRIDLINK, path); c[0]['live_exact'] = False
+                with self.assertRaisesRegex(ValueError, 'readback_flags'): self.check(c)
+                c = fixture(COMPACT); c[3]['path'] = path
+                with self.assertRaisesRegex(ValueError, 'record_receipt_shape'): self.check(c)
+
     def test_wrong_source(self):
         c = fixture(LATEST); c[3]['source'] = 'source.other'
         with self.assertRaisesRegex(ValueError, 'verified_source_confirm'): self.check(c)
