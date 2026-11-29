@@ -1,16 +1,46 @@
 id: rule.spirit-powers.possession
 record_type: rule
-name: "Spirit Power: Possession"
+name: 'Spirit Power: Possession'
 domain: spirit-powers
 status: ingested
 effective: {status: current, source: source.mits, page: 99, basis: defines}
-scope: {applies_to: ["spirits with the Possession power"]}
+scope: {applies_to: [spirits with the Possession power]}
 resolution:
-  summary: "A spirit may possess a willing living host, or under the source's exceptions a bound serviteur. The spirit controls the body, adds its Force to physical Attributes, replaces the host's mental Attributes with its own, and can use its own and host skills/knowledge. Unwilling hosts impose an additional resistance modifier. The spirit is forced out by unconsciousness, death, banishing, or the end of the task."
-  inputs: ["spirit Force", "host", "willing/unwilling state"]
-  outputs: ["possessed state, modified Attributes, or expelled spirit"]
-  steps: []
+  summary: The spirit inhabits a living host according to the Possessing technique, with the specific spirit-power exceptions below. It uses both participants' knowledge and skills; its physical and mental attribute effects differ. Exorcism, host incapacitation, and banishing have distinct consequences.
+  inputs: [spirit Force, host, host willingness and astral activity]
+  outputs: [possessed state, modified Attributes, or expelled spirit]
+  steps: [Check host eligibility and applicable exceptions, Apply attribute and target-number modifiers, Resolve effects and departure under the listed conditions]
 links: {uses: [], affects: [], modified_by: [], interacts_with: [option.magic.metamagic-possessing]}
 sources:
-  - {source: source.mits, page: 99, relation: defines, note: "Possession spirit power"}
+  - {source: source.mits, page: 99, relation: defines, note: Possession spirit power}
+  - {source: source.mits, page: 118, relation: references, note: Free spirits use the p99 power}
 notes: []
+source: source.mits
+printed_pages: '99, 118'
+pdf_pages: '100, 119'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Spirit Possession - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp99 and 118/PDF100 and 119
+summary: Fictional tabletop RPG power with host eligibility, attribute changes, resistance modifiers, and effect-targeting distinctions.
+data:
+  type: M
+  action: Complex
+  range: LOS
+  duration: Sustained
+  basis: Metamagic Possessing, with the specific differences listed here.
+  willing_host: A living, astrally active host can invite the spirit to enter.
+  loa_exception: Loa summoners and serviteurs may be inhabited through their established magical link without the ordinary astral-activity requirement.
+  departure: The spirit decides when to leave unless exorcised.
+  knowledge_and_skills: Spirit and host knowledge and skills are available to the spirit.
+  physical_attribute_bonus: Force to all host physical Attributes
+  mental_attributes: Replace host mental Attributes with the spirit's.
+  unwilling_host_target_number_modifier: 2
+  modifier_scope: All of the spirit's target numbers while occupying an unwilling host.
+  host_unconscious_or_dead: Spirit returns unharmed to astral form.
+  banishing: Disrupts the occupying spirit rather than destroying it.
+  mana_effect_target: Spirit (mana spells and critter powers)
+  physical_effect_target: Host body only (physical spells and powers)
+  unavailable_powers: [corrosive secretions, engulf, materialization]
+  free_spirit_reference: Printed p118 refers to this power on p99; Personal Domain and Astral Gateway have separate exceptions.
+  source_detail: rule.magic.mits-spirit-powers-original
