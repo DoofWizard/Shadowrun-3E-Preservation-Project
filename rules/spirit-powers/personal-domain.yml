@@ -1,16 +1,44 @@
 id: rule.spirit-powers.personal-domain
 record_type: rule
-name: "Free Spirit Power: Personal Domain"
+name: 'Free Spirit Power: Personal Domain'
 domain: spirit-powers
 status: ingested
 effective: {status: current, source: source.mits, page: 118, basis: defines}
-scope: {applies_to: ["free spirits with Personal Domain"]}
+scope: {applies_to: [free spirits with Personal Domain]}
 resolution:
-  summary: "A free spirit selects a permanent domain where its powers are stronger. Within an area up to 10,000 square meters x Force, Spirit Energy doubles for powers and physical Attributes influenced by Spirit Energy. A possessing spirit can attempt to possess anyone in its personal domain. The domain cannot normally be changed."
-  inputs: ["chosen domain", "Force", "Spirit Energy"]
-  outputs: ["domain area and enhanced effective Spirit Energy"]
-  steps: []
+  summary: Select an irrevocable domain, double Spirit Energy for affected powers and physical Attributes within it, and apply the special Possession rule if the spirit has that power. Destruction or drastic alteration removes the enhancement.
+  inputs: [chosen domain, Force, Spirit Energy]
+  outputs: [domain area and enhanced effective Spirit Energy]
+  steps: [Choose eligible site, Apply area limit, Double Spirit Energy within domain, Apply special Possession rule if applicable]
 links: {uses: [rule.spirits.spirit-energy], affects: [], modified_by: [], interacts_with: [rule.spirit-powers.possession]}
 sources:
-  - {source: source.mits, page: 118, relation: defines, note: "Personal Domain"}
+  - {source: source.mits, page: 118, relation: defines, note: Personal Domain}
 notes: []
+source: source.mits
+printed_pages: '118'
+pdf_pages: '119'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Personal Domain - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p118/PDF119
+summary: Fictional tabletop RPG power; domain eligibility, area, Energy bonus, Possession and loss conditions.
+data:
+  type: P
+  action: Automatic
+  range: Special
+  duration: Always
+  nature_spirit_site: domain appropriate to the spirit type
+  area_limit_square_meters_per_force: 10000
+  within_domain:
+    spirit_energy_multiplier: 2
+    applies_to: all powers and physical Attributes influenced by Spirit Energy
+    example: {force: 4, spirit_energy: 3, effective_force_for_powers: 10}
+  possession:
+    requires_possession_power: true
+    target: anyone inside the personal domain, willing or unwilling, astrally active or not
+    procedure: target must engage in astral combat; spirit may possess target if spirit wins
+  change_domain: cannot change after selection
+  loss_trigger: physical destruction or drastic alteration of the domain
+  loss_effect: expanded power is lost
+  toxic_spirit_claim: Source presents transformation following destruction, especially pollution, as speculation, not a deterministic rule.
+  source_detail: rule.magic.mits-free-spirit-powers-original
