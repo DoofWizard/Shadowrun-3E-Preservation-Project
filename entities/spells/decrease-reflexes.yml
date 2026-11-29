@@ -1,33 +1,37 @@
-{
-  "id": "entity.spell.decrease-reflexes",
-  "record_type": "entity",
-  "name": "Decrease Reflexes",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "health",
-    "type": "P",
-    "target": "10 - Essence",
-    "duration": "S",
-    "drain": "varies"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 142,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Reduces available Initiative dice by one to three, depending on spell version."
-  ]
-}
+id: entity.spell.decrease-reflexes
+record_type: entity
+name: Decrease Reflexes
+domain: spells
+status: ingested
+intrinsic:
+  category: health
+  type: P
+  target: '10 - Essence'
+  duration: S
+  drain: varies
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 142, relation: defines, note: Spell statistics and effect}
+notes:
+  - Reduces available Initiative dice by one to three, depending on spell version.
+source: source.mits
+printed_pages: '141-142, 166'
+pdf_pages: '142-143, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Decrease Reflexes (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141-142 and 166)
+summary: Fictional tabletop spell; preserves three Drain variants, resistance, Initiative dice reduction and zero-dice handling.
+data:
+  resistance_attribute: Reaction
+  net_successes_per_die_removed: 2
+  variants:
+    - {maximum_dice_removed: 1, drain: '+2(D)'}
+    - {maximum_dice_removed: 2, drain: '+4(D)'}
+    - {maximum_dice_removed: 3, drain: '+6(D)'}
+  no_initiative_dice_remaining: Use Reaction for Initiative.
+  default_range: touch
+  line_of_sight_conversion_drain_level_delta: 1
+  original_table_target_code: 10 - Essence(R)
+  original_table_range_code: T
+  effect_reference: rule.magic.mits-health-spell-effects-original
