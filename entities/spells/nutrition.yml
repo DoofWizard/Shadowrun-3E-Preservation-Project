@@ -1,33 +1,35 @@
-{
-  "id": "entity.spell.nutrition",
-  "record_type": "entity",
-  "name": "Nutrition",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "health",
-    "type": "P",
-    "target": "4",
-    "duration": "P",
-    "drain": "+1(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 142,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Provides nourishment for a limited duration."
-  ]
-}
+id: entity.spell.nutrition
+record_type: entity
+name: Nutrition
+domain: spells
+status: ingested
+intrinsic:
+  category: health
+  type: P
+  target: '4'
+  duration: P
+  drain: '+1(M)'
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 142, relation: defines, note: Spell statistics and effect}
+notes:
+  - Provides nourishment for a limited duration.
+source: source.mits
+printed_pages: '141-142, 166'
+pdf_pages: '142-143, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Nutrition (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141-142 and 166)
+summary: Fictional tabletop health spell; preserves the nourishment duration, effects, and original range rules.
+data:
+  duration_hours: (Force + successes) * 12
+  nourishment_source: mana
+  prevents_starvation: true
+  prevents_dehydration: true
+  satisfies_hunger_or_thirst: false
+  default_range: touch
+  line_of_sight_conversion_drain_level_delta: 1
+  original_table_target_code: 4(V)
+  original_table_range_code: T
+  effect_reference: rule.magic.mits-health-spell-effects-original
