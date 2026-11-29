@@ -1,4 +1,4 @@
-"""Read-only adapter for the two observed FASA7125 framework index receipts.
+"""Read-only adapter for the observed FASA7125 framework index receipts.
 
 This is a byte-consistency diagnostic, not a custody attestation, proof of
 Git ancestry, successor-chain acceptance, or independent book verdict.
@@ -14,7 +14,10 @@ PATH = 'references/corporate/corporate-download-framework.yml'
 SCOPES = {
     'framework_chapter_campaign_conditions_2026_11_29': ([9, 14], [11, 16]),
     'framework_introduction_and_governance_correction_2026_11_29': ([5, 21, 23], [6, 24, 26]),
+    'framework_qualifier_correction_2026_11_29': ([11, 13, 21], [13, 15, 24]),
 }
+QUALIFIER_KEY = 'framework_qualifier_correction_2026_11_29'
+QUALIFIER_METHOD = 'fresh exact commit and main readbacks independently Git blob hashed in connector runtime; both match local prepared bytes'
 KEYS = {'semantic_commit', 'semantic_blob', 'semantic_readback_bytes',
         'index_commit', 'index_blob', 'index_readback_bytes',
         'actual_readback_exact', 'index_sha256'}
@@ -45,7 +48,7 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse, semantic_bytes):
     The outer checker still requires independent receipt custody and ancestry.
     """
     require(manifest_path == MANIFEST, 'cd_index_manifest_mismatch')
-    require(isinstance(receipt, dict) and set(receipt) == KEYS,
+    require(isinstance(receipt, dict) and set(receipt) in (KEYS, KEYS | {'method'}),
             'cd_index_receipt_shape')
     require(receipt['actual_readback_exact'] is True, 'cd_index_readback_required')
     require(all(is_hex(receipt[k], 40) for k in ('semantic_commit', 'semantic_blob', 'index_commit', 'index_blob'))
@@ -76,6 +79,10 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse, semantic_bytes):
     require(len(matches) == 1 and matches[0][0] in SCOPES, 'cd_index_registration_missing_or_duplicate')
     key, entry = matches[0]
     printed, pdf = SCOPES[key]
+    require((key == QUALIFIER_KEY and set(receipt) == KEYS | {'method'}
+             and receipt['method'] == QUALIFIER_METHOD)
+            or (key != QUALIFIER_KEY and set(receipt) == KEYS),
+            'cd_index_receipt_scope_shape')
     expected_keys = {'source', 'source_pdf_sha256', 'exact_verified_input_manifest_blob', 'actual_verify_source',
                      'record', 'path', 'printed', 'pdf', 'prior_blob', 'semantic_commit', 'semantic_blob',
                      'candidate_sha256', 'immutable_sha256', 'prewrite_archive_sha256', 'confirmation',
