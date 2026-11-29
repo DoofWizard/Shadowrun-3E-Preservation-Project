@@ -1,16 +1,43 @@
 id: rule.spirit-powers.animal-form
 record_type: rule
-name: "Free Spirit Power: Animal Form"
+name: 'Free Spirit Power: Animal Form'
 domain: spirit-powers
 status: ingested
 effective: {status: current, source: source.mits, page: 117, basis: defines}
-scope: {applies_to: ["free spirits with Animal Form"]}
+scope: {applies_to: [free spirits with Animal Form]}
 resolution:
-  summary: "A free spirit can materialize as a non-magical animal. Add Spirit Energy to the animal's normal physical Attributes and use spirit Force for mental Attributes. The form gains Immunity to Normal Weapons based on Spirit Energy, retains the spirit's other powers, and can speak if the spirit wishes. Destroying the animal form disrupts the spirit."
-  inputs: ["animal form", "Force", "Spirit Energy"]
-  outputs: ["materialized animal-form statistics"]
-  steps: []
+  summary: A free spirit can materialize as a nonmagical animal, modifying the animal's normal attributes and retaining its own powers.
+  inputs: [animal form, Force, Spirit Energy]
+  outputs: [materialized animal-form statistics]
+  steps: [Choose animal form, Materialize, Apply attribute and immunity rules, Return to astral plane]
 links: {uses: [rule.spirits.spirit-energy], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, page: 117, relation: defines, note: "Animal Form"}
+  - {source: source.mits, page: 117, relation: defines, note: Animal Form}
 notes: []
+source: source.mits
+printed_pages: '117'
+pdf_pages: '118'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Animal Form - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p117/PDF118
+summary: Fictional tabletop RPG power; animal form statistics, transitions, immunity, initiative and disruption.
+data:
+  type: P
+  action: Exclusive Simple
+  range: Self
+  duration: Special
+  form: nonmagical animal (Critters p19 statistics)
+  physical_attributes: normal animal physical Attributes plus Spirit Energy to each
+  mental_attributes: Force instead of normal animal mental Attributes
+  immunity: {power: Immunity to Normal Weapons, basis: Spirit Energy rather than Essence}
+  retains_other_powers: true
+  can_speak: true
+  materialized_initiative_bonus: 10
+  materialize_action: Exclusive Simple
+  maintenance_effort: none
+  return_to_astral_action: Exclusive Simple
+  destroyed_form: spirit is disrupted
+  nature_spirit_form: usually an animal native to its domain
+  elemental_form: rarely an animal; when used, a large powerful animal
+  source_detail: rule.magic.mits-free-spirit-powers-original
