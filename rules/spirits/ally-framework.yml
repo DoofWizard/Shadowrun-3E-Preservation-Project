@@ -1,16 +1,1 @@
-id: rule.spirits.ally-framework
-record_type: rule
-name: "Ally Spirit Framework"
-domain: spirits
-status: ingested
-effective: {status: current, source: source.mits, page: 107, basis: defines}
-scope: {applies_to: ["ally spirits"]}
-resolution:
-  summary: "An ally spirit is a unique spirit created by a magician from a custom formula. The creator sacrifices 1 point of Magic and spends Karma to determine Force, Attributes, skills, forms, powers, spells and Karma Pool. The ally is bound to the creator but grows more independent as it gains power; an escaped ally becomes a free spirit."
-  inputs: ["creator", "ally formula", "Magic sacrifice", "Karma design budget"]
-  outputs: ["custom ally spirit"]
-  steps: []
-links: {uses: [entity.spirit.ally], affects: [], modified_by: [], interacts_with: [subsystem.spirits.mits-expanded]}
-sources:
-  - {source: source.mits, pages: "107-111", relation: defines, note: "Ally Spirits / powers / services / designing an ally"}
-notes: []
+{"id":"rule.spirits.ally-framework","record_type":"rule","name":"Ally Spirit Framework","domain":"spirits","status":"ingested","effective":{"status":"current","source":"source.mits","page":107,"basis":"defines"},"scope":{"applies_to":["ally spirits"]},"resolution":{"summary":"An ally is a unique spirit created through a specific formula and Conjuring ritual. The magician invests one Magic Attribute point and Karma; growing power may increase independence. The creator selects the native metaplane, which grants no powers, and may release the ally voluntarily at the cost of the invested Magic Point.","inputs":["creator","ally formula","Magic sacrifice","Karma design budget","native metaplane"],"outputs":["custom ally spirit"],"steps":[]},"links":{"uses":["entity.spirit.ally"],"affects":[],"modified_by":[],"interacts_with":["subsystem.spirits.mits-expanded"]},"sources":[{"source":"source.mits","pages":"107-111","relation":"defines","note":"Ally Spirits / powers / services / designing an ally"}],"notes":[],"source":"source.mits","printed_pages":"107-111","pdf_pages":"108-112","edition_scope":"SR3","content_class":["rule_exact"],"framing":"reference_exact","headline":"Ally Framework: FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp107-111/PDF108-112","summary":"Fictional tabletop rule; Conjuring eligibility, native metaplane, creation and release conditions, and links to active procedures.","data":{"creation":{"eligibility":"magician able to use Conjuring","magic_attribute_points_invested":1,"requires_specific_formula":true,"method":"Conjuring ritual of summoning","design_rule":"rule.spirits.designing-ally","later_modifications":"ritual of change"},"native_plane":{"selected_by":"summoner","shaman":"shamanic metaplane","mage":"hermetic metaplane","grants_powers_or_abilities":false,"destruction_method":"appropriate astral quest to ally native metaplane"},"relationship":{"initially":"little personality and unquestioning obedience to creator","increased_power":"may become more independent and exceed creator control","escape_result":"free spirit","voluntary_release_allowed_anytime":true,"voluntary_release_magic_point_refund":false,"post_release_relationship_decision":"gamemaster","relationship_basis":"creator treatment of ally","possible_relationships":["companion","contact","enemy"],"escape_and_banishing_rule":"rule.spirits.losing-banishing-ally"},"powers_rule":"rule.spirits.ally-powers","services_rule":"rule.spirits.ally-services","source_detail":"rule.magic.mits-ally-powers-services-original"}}
