@@ -3,6 +3,7 @@ import re
 
 from source_index_receipts import MM, MM_SOURCE, MM_SHA, require
 from target_matrix_binding import target_matrix_table_pointer
+from corporate_download_binding import corporate_download_pointer
 
 
 def safe_git_path(path):
@@ -17,6 +18,8 @@ def substantive_pointer(binding, field, source=None, page=None):
     if pointer.startswith('/data/') and len(pointer) > len('/data/'):
         return True
     if target_matrix_table_pointer(binding, field, source, page):
+        return True
+    if corporate_download_pointer(binding, field, source, page):
         return True
     return (binding.get('mode', 'source_local') == 'source_local' and
             field.get('class') == 'equipment_stat' and path.startswith('entities/') and
