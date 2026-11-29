@@ -1,16 +1,1 @@
-id: rule.spirits.spirit-energy
-record_type: rule
-name: "Spirit Energy"
-domain: spirits
-status: ingested
-effective: {status: current, source: source.mits, page: 114, basis: defines}
-scope: {applies_to: ["free spirits"]}
-resolution:
-  summary: "Spirit Energy represents accumulated free-spirit power beyond Force. It augments Force-based powers and physical Attributes, adds to astral Initiative, and can vary by situation or personal domain. All free spirits begin with 1 Spirit Energy and may raise it by spending Good Karma equal to the new Spirit Energy rating."
-  inputs: ["Force", "Spirit Energy", "situation/personal domain"]
-  outputs: ["effective Force for powers, physical Attributes, astral Initiative"]
-  steps: []
-links: {uses: [entity.spirit.free-spirit], affects: [], modified_by: [], interacts_with: []}
-sources:
-  - {source: source.mits, page: 114, relation: defines, note: "Spirit Energy"}
-notes: []
+{"id":"rule.spirits.spirit-energy","record_type":"rule","name":"Spirit Energy","domain":"spirits","status":"ingested","effective":{"status":"current","source":"source.mits","page":114,"basis":"defines"},"scope":{"applies_to":["free spirits"]},"resolution":{"summary":"Free spirits receive one Spirit Energy point upon becoming free. Spirit Energy cannot exceed Force. It augments Force-based powers, physical Attributes, and astral Initiative; situational effects may alter effective Spirit Energy. Emergency use as Karma Pool permanently expends the points.","inputs":["Force","Spirit Energy","situation/personal domain"],"outputs":["effective Force for powers","physical Attributes","astral Initiative"],"steps":[]},"links":{"uses":["entity.spirit.free-spirit"],"affects":[],"modified_by":[],"interacts_with":[]},"sources":[{"source":"source.mits","page":114,"relation":"defines","note":"Spirit Energy"}],"notes":[],"source":"source.mits","printed_pages":"114","pdf_pages":"115","edition_scope":"SR3","content_class":["rule_exact"],"framing":"reference_exact","headline":"Spirit Energy: FASA7907 Magic in the Shadows, FASA Corporation, SR3, p114/PDF115","summary":"Fictional tabletop rule; Energy rating ceiling, advancement, effective Force, situational modifiers, and permanent emergency expenditure.","data":{"initial_rating":1,"initial_award":"on becoming free","maximum_rating":"Force","increase_one_good_karma_cost":"new Spirit Energy rating","force_based_powers":"Force + current Spirit Energy","physical_attributes":"calculated using Force + Spirit Energy","astral_initiative_bonus":"Spirit Energy","situational":{"personal_domain_multiplier":2,"other_modifiers":"gamemaster discretion","example_spirit_of_man_outside_urban_area_multiplier":0.5},"emergency_expenditure":{"usable_as":"Karma Pool","permanent_loss":true},"examples":{"increase":{"initial":1,"final":2,"good_karma":2},"innate_spell":{"force":4,"spirit_energy":3,"effective_spell_force":7},"physical_attributes":{"force":5,"spirit_energy":5,"effective_force":10},"resisting_binding":"spend one Spirit Energy to purchase a reroll or success"},"source_detail":"rule.magic.mits-free-spirit-origin-energy-original"}}
