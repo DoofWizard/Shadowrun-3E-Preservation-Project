@@ -4,9 +4,9 @@ name: "Spirit Disruption and Healing"
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 98, basis: extends}
-scope: {applies_to: ["spirits disrupted by astral or physical combat"]}
+scope: {applies_to: ["spirits disrupted by astral or physical combat", "spirit damage and recovery"]}
 resolution:
-  summary: "A spirit that takes Deadly Stun astrally or has its physical form destroyed is disrupted and normally cannot reappear for 28 days minus Force, minimum 24 hours. It returns to its native metaplane while disrupted. Bound elementals remain counted against the summoner's limit while disrupted. Ordinary spirit damage can be healed by returning home or by spending a service to recover Physical damage."
+  summary: "Spirit disruption sends the spirit to its native metaplane and prevents return for 28 days minus Force, with a 24-hour minimum. Disrupted bound elementals still occupy binding capacity. Watchers are destroyed rather than disrupted. Healing occurs on the next call after return home, or by the summoner spending a service and an Exclusive Complex Action to remove Physical damage. Early recall requires a native-plane astral quest at the spirit's Force; banished spirits cannot return."
   inputs: ["spirit Force", "disruption source", "services owed"]
   outputs: ["disrupted duration, healing, or release state"]
   steps: []
@@ -14,3 +14,37 @@ links: {uses: [], affects: [subsystem.spirits.mits-expanded], modified_by: [], i
 sources:
   - {source: source.mits, page: 98, relation: extends, note: "Disruption / Healing Spirits"}
 notes: []
+source: source.mits
+printed_pages: '98'
+pdf_pages: '99'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Spirit Disruption and Healing, p98/PDF99"
+summary: "Source-reviewed fictional tabletop RPG mechanics from FASA Corporation, Magic in the Shadows (FASA7907, SR3), printed p98/PDF99."
+data:
+  disruption:
+    astral_trigger: Deadly Stun damage in astral combat
+    physical_trigger: Destruction of physical form by Physical or Stun damage in physical combat
+    destination: native metaplane
+    return_delay_days: 28 minus Force
+    minimum_hours: 24
+    bound_elementals_count_against_limit: true
+    at_capacity: Release one elemental before conjuring a replacement.
+    watcher_exception: Knocked-out watchers are permanently destroyed, not disrupted.
+    early_return:
+      only_method: astral quest to spirit's native plane
+      quest_rating: spirit Force
+    banished_spirit_return_allowed: false
+  healing:
+    return_home: Wounds heal on the next call to perform a service after returning to the native plane.
+    summoner_action: Exclusive Complex Action
+    service_cost: 1
+    removes_all_physical_damage: true
+    removes_stun_damage: false
+    restores_force_lost_by_banishing: false
+    last_service: If healing consumes the last service, complete the current service and then depart.
+    natural_recovery:
+      condition_monitor_boxes: 1
+      interval_minutes: 1
+      requires_out_of_combat: true
