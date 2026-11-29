@@ -1,33 +1,32 @@
-{
-  "id": "entity.spell.alleviate-allergy",
-  "record_type": "entity",
-  "name": "Alleviate Allergy",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "health",
-    "type": "P",
-    "target": "10 - Essence",
-    "duration": "S",
-    "drain": "(Allergy Level)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 141,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Temporarily reduces an allergy's severity."
-  ]
-}
+id: entity.spell.alleviate-allergy
+record_type: entity
+name: Alleviate Allergy
+domain: spells
+status: ingested
+intrinsic: {category: health, type: P, target: '10 - Essence', duration: S, drain: '(Allergy Level)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 141, relation: defines, note: Spell statistics and effect}
+notes:
+  - Temporarily reduces an allergy's severity.
+source: source.mits
+printed_pages: '141, 166'
+pdf_pages: '142, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Alleviate Allergy (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141 and 166)
+summary: Fictional tabletop health spell; preserves the severity reduction, effect limitations, Drain and original range rules.
+data:
+  successes_per_severity_reduction: 2
+  severity_reduction_per_increment: 1
+  maximum_successes: Force
+  simultaneous_allergies_per_spell: 1
+  effect_scope: allergy effects only; does not remove the allergy
+  vulnerability_protection: false
+  allergy_severity_to_drain: {Nuisance: L, Mild: M, Moderate: S, Severe: D}
+  default_range: touch
+  line_of_sight_conversion_drain_level_delta: 1
+  original_table_target_code: '10 - Essence(V)'
+  original_table_range_code: T
+  effect_reference: rule.magic.mits-health-spell-effects-original
