@@ -5,7 +5,7 @@ import json
 import unittest
 import zipfile
 from r3r_recent_index_receipts import (adapt, blob, sha, MANIFEST, SOURCE, SOURCE_SHA,
-                                       RECORDS, GRIDLINK, INTERMEDIATE, LATEST, REGS, folios)
+                                       RECORDS, GRIDLINK, INTERMEDIATE, LATEST, REGS, folios, verify_artifact_bundle)
 
 
 def encode(obj):
@@ -149,6 +149,35 @@ class TestRecentReceipt(unittest.TestCase):
     def test_typed_registration(self):
         c=fixture(LATEST); c[2][REGS][0]['contiguous_advance']=0
         with self.assertRaisesRegex(ValueError, 'registration_identity'): self.check(c, repin=True)
+
+
+    def bundle(self, shape, *, change=None):
+        receipt, before, after, confirm, journal, archive = fixture(shape)
+        transaction = {'index_commit': receipt['index_commit'], 'confirm': confirm,
+                       'prewrite_journal_artifact': journal, 'historical_prewrite_zip_artifact': archive}
+        transition = {'status': 'new_or_changed_verified_registration', 'index_commit': receipt['index_commit'],
+                      'index_pointer': '/verified_semantic_records/0'}
+        if change == 'pointer': transition['index_pointer'] = '/verified_semantic_records/1'
+        if change == 'transition': transition['status'] = 'unverified'
+        if change == 'archive': del transaction['historical_prewrite_zip_artifact']
+        return verify_artifact_bundle(receipt, encode(receipt), encode(after), MANIFEST, transaction,
+                                      transition, encode(before), parse=json.loads, artifact=lambda x:x)
+
+    def test_bundle_formats(self):
+        for shape in (GRIDLINK, INTERMEDIATE, LATEST):
+            with self.subTest(shape=shape):
+                result = self.bundle(shape)
+                self.assertTrue(result['receipt_prior_blob_checked'])
+                self.assertFalse(result['formal_acceptance'])
+
+    def test_bundle_pointer(self):
+        with self.assertRaisesRegex(ValueError, 'actual_index_pointer'): self.bundle(LATEST, change='pointer')
+
+    def test_bundle_transition(self):
+        with self.assertRaisesRegex(ValueError, 'actual_transition_required'): self.bundle(LATEST, change='transition')
+
+    def test_bundle_original_archive(self):
+        with self.assertRaisesRegex(ValueError, 'original_prewrite_zip_required'): self.bundle(LATEST, change='archive')
 
 
 if __name__ == '__main__': unittest.main()
