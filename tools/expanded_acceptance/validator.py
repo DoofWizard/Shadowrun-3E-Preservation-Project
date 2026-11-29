@@ -15,6 +15,7 @@ import yaml
 
 from source_edition import manifest_edition_matches, record_edition_matches
 from binding_schema import safe_git_path, substantive_pointer, mm_registration, wastelands_registration
+from corporate_duplicate_folios import applies as cd_duplicate_applies, render_pins as cd_render_pins, validate as cd_validate_duplicates
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
 CLASSES = {'rule_exact', 'rule_procedure', 'equipment_stat', 'character_option', 'campaign_guidance'}
@@ -128,7 +129,7 @@ def artifact(a):
     return raw
 
 
-def assess(git, review, bindings, evidence, pdf_sha, pdf_count):
+def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_pins=None):
     s = review['source']
     need(review['protocol'] == PROTOCOL and evidence['protocol'] == PROTOCOL, 'schema_mismatch')
     need(review['reviewer'] and evidence['custodian'] and review['reviewer'] != evidence['custodian'], 'independent_review_required')
@@ -144,9 +145,12 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count):
     need(review['unresolved_fields'] == [], 'unresolved_original_fields')
     pages = review['pages']
     need([p['pdf'] for p in pages] == list(range(1, pdf_count + 1)), 'missing_duplicate_or_unordered_pdf_page')
+    duplicate_pages = cd_validate_duplicates(s, pages, duplicate_pixel_pins)
     fields = {}
     printed = set()
     for p in pages:
+        if p['pdf'] in duplicate_pages:
+            continue  # exact source-bound repeat; primary obligations remain mandatory
         need(type(p['pdf']) is int and p['image_review'] and p['heading'], 'page_review_missing')
         n = p['printed']
         need(n is None or (type(n) is int and n > 0 and n not in printed), 'invalid_printed_mapping')
@@ -281,7 +285,11 @@ def main():
             verification = json.loads(out)
         pdf_sha = sha(Path(a.pdf).read_bytes())
         need(verification['status'] == 'source_pdf_hash_verified' and verification['source'] == review['source']['id'] and verification['sha256'] == pdf_sha, 'actual_source_verification_required')
-        result = assess(git, review, bindings, evidence, pdf_sha, count)
+        duplicate_pixel_pins = None
+        if cd_duplicate_applies(review['source']):
+            with fitz.open(a.pdf) as doc:
+                duplicate_pixel_pins = cd_render_pins(doc)
+        result = assess(git, review, bindings, evidence, pdf_sha, count, duplicate_pixel_pins)
         # assess() is the structural comparison; the CLI additionally proves
         # each actual historical registration transition, for both layouts.
         from index_transition import verify as verify_index_transition
