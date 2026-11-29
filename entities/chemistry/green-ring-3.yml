@@ -3,6 +3,11 @@ record_type: entity
 name: "Green Ring 3"
 domain: chemistry
 status: ingested
+source: source.mm
+printed_pages: '118-119,157-158'
+pdf_pages: '119-120,158-159'
+edition_scope: SR3
+content_class: [equipment_stat]
 intrinsic:
   availability: "14/2 wks"
   cost_nuyen_per_dose: 500
@@ -11,8 +16,20 @@ intrinsic:
   vector: "Contact or inhalation"
   speed: "Immediate"
   damage: "8S"
+  addiction: '—'
+  tolerance: '—'
+  edge: '—'
+  fix_factor: '—'
 links: {uses: [rule.chemistry.drug-exposure], requires: [], component_of: [], interacts_with: []}
 sources:
   - {source: source.mm, pages: "118-119", relation: defines, note: "Green Ring 3 fictional gas game effects and statistics"}
+  - {source: source.mm, pages: '157-158', relation: defines, note: 'Consolidated fictional equipment tables'}
 notes:
   - "Fictional Shadowrun compound."
+data:
+  local_table_dash_fields: [addiction, tolerance, edge, fix_factor]
+  printed_119: Four explicit dash cells; no numeric zero inferred.
+  printed_157: Pharmaceutical Compounds (Effects) omits these four columns rather than providing replacement values.
+  character_effects_record: rule.chemistry.mm-compound-character-modifiers-p119-121
+headline: 'FASA7126 Man & Machine (FASA Corporation, 1999, fictional SR3 tabletop RPG), pp118-119,157-158/PDF119-120,158-159: Green Ring 3 original equipment rows'
+framing: reference_exact
