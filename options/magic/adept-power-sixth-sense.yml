@@ -1,40 +1,29 @@
-{
-  "id": "option.magic.adept-power-sixth-sense",
-  "record_type": "option",
-  "name": "Adept Power: Sixth Sense",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 151,
-    "basis": "defines"
-  },
-  "option_for": [
-    "subsystem.magic.adepts"
-  ],
-  "selection": {
-    "timing": "adept power purchase",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Adds dice to Reaction Tests for Surprise and represents immediate perception of personal danger."
-  ],
-  "links": {
-    "modifies": [
-      "subsystem.magic.adepts"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 151,
-      "relation": "defines",
-      "note": "Power cost: 0.25 per level"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.adept-power-sixth-sense
+record_type: option
+name: 'Adept Power: Sixth Sense'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 151, basis: defines}
+option_for: [subsystem.magic.adepts]
+selection: {timing: adept power purchase, prerequisites: [], incompatible_with: []}
+effects:
+  - 'Each level adds one die to Reaction Tests for Surprise only. It provides awareness of immediate personal danger but does not modify other Reaction Tests or Initiative rolls.'
+links: {modifies: [subsystem.magic.adepts], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 151, relation: defines, note: 'Power cost: 0.25 per level'}
+notes: []
+source: source.mits
+printed_pages: '151'
+pdf_pages: '152'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  cost_per_level: 0.25
+  surprise_reaction_dice_per_level: 1
+  other_reaction_tests_eligible: false
+  initiative_roll_eligible: false
+  core_reference: "SR3 p108"
+  detailed_rule: "rule.magic.mits-adept-power-original-conditions"
+headline: 'Sixth Sense adept power (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p151/PDF152)'
+summary: 'Fictional SR3 adept option: the additional dice apply to Surprise Reaction Tests only.'
+framing: reference_exact
