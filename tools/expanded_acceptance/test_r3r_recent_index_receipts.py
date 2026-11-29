@@ -22,8 +22,9 @@ def make_zip(journal, duplicate=False):
     return out.getvalue()
 
 
-def fixture(shape):
-    path, (_, rid, printed, pdf, cls) = next((p, v) for p, v in RECORDS.items() if v[0] == shape)
+def fixture(shape, record_path=None):
+    path, (_, rid, printed, pdf, cls) = next((p, v) for p, v in RECORDS.items()
+                                               if v[0] == shape and (record_path is None or p == record_path))
     journal = {'baseline': b'synthetic baseline', 'candidate': b'synthetic candidate'}
     sc, sb = 'a'*40, blob(journal['candidate'])
     plan = dict(protocol='sr3-gate/v1', status='preflighted', source=SOURCE, pdf_sha256=SOURCE_SHA,
@@ -65,6 +66,11 @@ class TestRecentReceipt(unittest.TestCase):
         for shape in (GRIDLINK, INTERMEDIATE, LATEST):
             with self.subTest(shape=shape):
                 self.assertEqual(self.check(fixture(shape))[0], 'b'*40)
+
+    def test_all_scoped_record_identities(self):
+        for path, (shape, *_) in RECORDS.items():
+            with self.subTest(path=path):
+                self.assertEqual(self.check(fixture(shape, path))[0], 'b'*40)
 
     def test_wrong_source(self):
         c = fixture(LATEST); c[3]['source'] = 'source.other'
