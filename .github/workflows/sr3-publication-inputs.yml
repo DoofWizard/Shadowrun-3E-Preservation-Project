@@ -47,6 +47,7 @@ jobs:
           root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "publication-inputs"
           root.mkdir()
           entries = []
+          tracked_manifests = set()
           listing = git("ls-tree", "-r", "-z", head, "--", "sources/manifests", "tools/ingestion", "WORKER_CHECKPOINT.yml")
           for item in listing.split(b"\0"):
               if not item:
@@ -54,9 +55,12 @@ jobs:
               meta, path = item.split(b"\t", 1)
               mode, kind, blob = meta.decode("ascii").split()
               name = path.decode("utf-8")
+              is_manifest = name.startswith("sources/manifests/") and name.endswith((".yml", ".yaml"))
+              if is_manifest:
+                  tracked_manifests.add(name)
               allowed = (
                   name == "WORKER_CHECKPOINT.yml"
-                  or bool(re.fullmatch(r"sources/manifests/[A-Za-z0-9_.-]+\.ya?ml", name))
+                  or bool(re.fullmatch(r"sources/manifests/[A-Za-z0-9_.&-]+\.ya?ml", name))
                   or bool(re.fullmatch(r"tools/ingestion/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:py|ya?ml|json)", name))
               )
               if not allowed:
@@ -72,9 +76,13 @@ jobs:
               assert target.read_bytes() == payload, name
               entries.append({"path": name, "git_blob": blob, "size": len(payload), "sha256": hashlib.sha256(payload).hexdigest()})
           paths = {row["path"] for row in entries}
+          assert tracked_manifests, "No tracked YAML manifests found"
+          missing_manifests = tracked_manifests - paths
+          assert not missing_manifests, f"Tracked manifests omitted: {sorted(missing_manifests)}"
           required = {
               "WORKER_CHECKPOINT.yml",
               "sources/manifests/ShadowsOfEurope.yml",
+              "sources/manifests/M&M.yml",
               "tools/ingestion/preservation_method.py",
               "tools/ingestion/connector_preflight.py",
               "tools/ingestion/ingestion_gate.py",
@@ -85,11 +93,12 @@ jobs:
               "protocol": "sr3-publication-inputs/v1",
               "snapshot_commit": head,
               "files": sorted(entries, key=lambda row: row["path"]),
+              "tracked_manifest_count": len(tracked_manifests),
               "source_pdf_verification": False,
               "canonical_publication": False,
           }
           (root / "input-index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-          print(f"Exported {len(entries)} exact Git blobs at {head}; no PDFs, private journals or canonical writes.")
+          print(f"Exported {len(entries)} exact Git blobs, including all {len(tracked_manifests)} tracked YAML manifests, at {head}; no PDFs, private journals or canonical writes.")
           PY
       - name: Upload immutable public-input artifact
         uses: actions/upload-artifact@v4
