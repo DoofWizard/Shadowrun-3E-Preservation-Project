@@ -6,7 +6,7 @@ status: ingested
 effective: {status: current, source: source.mits, page: 98, basis: extends}
 scope: {applies_to: ["bound elementals assigned as astral guards"]}
 resolution:
-  summary: "A mage can permanently assign an elemental to astrally guard a location by spending Good Karma equal to the spirit's Force. The elemental then no longer counts against the mage's normal Charisma-based bound-elemental limit and guards the site for one year and one day unless destroyed or banished."
+  summary: "A mage may bind an elemental to patrol and guard a site for a Good Karma payment equal to its Force. The guard is excluded from the mage's Charisma-based bound elemental limit. It serves for a year and a day unless banished or killed in astral combat. After disruption it returns to its post after 28 days minus Force."
   inputs: ["elemental Force", "Good Karma", "guard location"]
   outputs: ["permanent guard assignment"]
   steps: []
@@ -14,3 +14,23 @@ links: {uses: [rule.magic.spirit-services], affects: [subsystem.magic.astral-sec
 sources:
   - {source: source.mits, page: 98, relation: extends, note: "Binding Elemental Guards"}
 notes: []
+source: source.mits
+printed_pages: '98'
+pdf_pages: '99'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Binding Elemental Guards, p98/PDF99"
+summary: "Source-reviewed fictional tabletop RPG mechanics from FASA Corporation, Magic in the Shadows (FASA7907, SR3), printed p98/PDF99."
+data:
+  binding_good_karma_cost: Force
+  counts_against_charisma_limit: false
+  service: patrol and guard the site
+  duration_years: 1
+  additional_duration_days: 1
+  early_termination: [banishment, killed in astral combat]
+  disruption:
+    returns_to_guard_post: true
+    return_delay_days: 28 minus Force
+    general_disruption_minimum_hours: 24
+    general_minimum_note: The general disruption paragraph specifies the minimum; the guard paragraph does not repeat it.
