@@ -38,7 +38,7 @@ contact_knowledge:
   fixer_or_mr_johnson: "-2"
   works_for_corporation: "-2"
   procedure:
-    - "For information concerning a corporation, use its Counter-Intelligence as the target number for the contact's Intelligence or Etiquette Test, then apply the contact-knowledge modifiers."
+    - "If using the Shadowrun Companion p67 Contact Knowledge rules, use the subject corporation's Counter-Intelligence as TN for the contact's Intelligence or Etiquette Test and apply the appropriate contact-knowledge modifiers."
     - "If testing what one corporation knows about another, roll the investigating corporation's Intelligence against the subject corporation's Counter-Intelligence, applying appropriate Intelligence modifiers."
 
 asset_rating_scale:
@@ -82,22 +82,95 @@ megacorporate_asset_ratings:
   Yamatetsu: {Aerospace: 7, Agriculture: 7, Biotech: 8, Chemicals: 6, Computer_Engineering: 6, Computer_Science: 5, Consumer_Goods: 4, Cybernetics: 9, Entertainment: 3, Finance: 8, Heavy_Industry: 3, Military_Technology: 4, Mystical_Goods: 6, Service: 8, Total: 84}
 
 rating_change_cycle:
-  cadence: "Once every six months of game time."
+  cadence: "Optional random method once every six months of game time."
   efficiency_test:
     target_number: 4
-    effect: "Each success adds one point to an Asset Rating chosen by the gamemaster; a given Asset Rating can increase by no more than 1 from this test."
+    effect: "Each success adds one point to an Asset Rating chosen by the gamemaster or randomly; a given Asset Rating can increase by no more than 1 from this test."
   publicity_test:
     target_number: 8
     effect: "The corporation loses three Asset points chosen by the gamemaster/randomly, reduced by one point per success; successes beyond three have no additional effect."
   black_ops_test:
-    test: "Opposed test: acting corporation's Black Ops vs target corporation's Security."
+    test: "Roll acting corporation's Black Ops dice against target corporation's Security as TN."
     zero_successes: "Acting corporation loses one Asset point."
     one_success: "Break even."
     two_or_more_successes: "Acting corporation gains one Asset point and target corporation loses one matching Asset point."
   intelligence_test:
-    test: "Opposed/targeted as Intelligence vs another corporation's Counter-Intelligence."
+    test: "Roll acting corporation's Intelligence dice against target corporation's Counter-Intelligence as TN."
     effect: "Works like Black Ops Test for asset-rating gain/loss."
   note: "Changed Asset Ratings must concern the same category on both sides when transferred/lost through competitive tests."
 
 sources:
   - {source: source.fasa-7125, printed_pages: "119-125", pdf_pages: "125-131", relation: defines_rules}
+
+edition_scope: Shadowrun Third Edition, FASA Corporation, Corporate Download (FASA7125), 1999; fictional tabletop RPG
+content_class: [rule_exact]
+data:
+  source_page_binding:
+    printed_to_pdf: {"119": 125, "120": 126, "122": 128, "123": 129, "124": 130, "125": 131}
+    unnumbered_illustration_pdf: 127
+  attribute_application:
+    benchmark_only: true
+    subsidiary_or_division_difference: {typical_maximum_points: [2, 3], absolute_limit: false}
+    intelligence_noncorporate_tn: {book: Shadowrun Companion, printed_page: 67, table: Contact Knowledge}
+    intelligence_successes: determine information detail
+    gm_other_modifiers_allowed: true
+    optional_wrong_party_test:
+      prerequisite: use Walls Have Ears rules in Shadowrun Companion p63
+      intelligence_points_per_step: 2
+      tn_modifier_per_full_step: -2
+      apply_appropriate_intelligence_modifiers: true
+    intelligence_modifiers:
+      - {corporation: Ares, tn_modifier: -1, subject: "Military technology, UCAS government, Cross or bug spirits"}
+      - {corporation: Aztechnology, tn_modifier: -3, subject: Aztlan}
+      - {corporation: Cross, tn_modifier: -1, subject: Ares}
+      - {corporation: Cross, tn_modifier: -3, subject: Québec}
+      - {corporation: Cross, tn_modifier: 1, subject: Agriculture}
+      - {corporation: MCT, tn_modifier: -1, subject: "Robotics, drone technology or non-sentient Awakened beings"}
+      - {corporation: MCT, tn_modifier: -2, subject: Yakuza}
+      - {corporation: MCT, tn_modifier: 1, subject: Other criminal syndicates}
+      - {corporation: Novatech, tn_modifier: -1, subject: Renraku}
+      - {corporation: Novatech, tn_modifier: -2, subject: The Matrix}
+      - {corporation: Renraku, tn_modifier: -2, subject: The Matrix and otaku}
+      - {corporation: Saeder_Krupp, tn_modifier: -1, subject: "Awakened World, Europe or Middle East"}
+      - {corporation: Saeder_Krupp, tn_modifier: -3, subject: Dragons}
+      - {corporation: Shiawase, tn_modifier: -2, subject: Biotechnology or environmental projects}
+      - {corporation: Wuxing, tn_modifier: -1, subject: Triads}
+      - {corporation: Wuxing, tn_modifier: -2, subject: PPG member corporations}
+      - {corporation: Wuxing, tn_modifier: 1, subject: Yakuza}
+      - {corporation: Yamatetsu, tn_modifier: -1, subject: Metahuman concerns or PPG member corporations}
+      - {corporation: Yamatetsu, tn_modifier: -2, subject: Undersea operations}
+    publicity: game tests for effectiveness of fictional corporate media responses, product promotion or public criticism of opponents
+    efficiency: game tests for decision and reaction timing; may be TN for fictional attempts using false credentials or paperwork
+    black_ops_scenario_test: {type: opposed, acting_attribute: Black_Ops, opposing_attribute: Security, scope: optional scenario resolution; distinct from periodic asset tests}
+    security_tn: {benchmark: true, high_security_typical_increase: [1, 2], less_sensitive_facilities: lower ratings}
+  asset_classification:
+    total_excludes_corporate_attributes: true
+    indicative_total_ranges: {AAA: [75, 90], AA: [50, 80], A: [25, 70], unrated_below: 50}
+    AAA_status: Corporate Court seat determines AAA status even outside indicative range
+    ranges_are_guidance: true
+  ratings_cycle_qualifications:
+    optional_random_method: true
+    efficiency_gain_selection: [gamemaster, random]
+    periodic_tests_use_target_attribute_as_tn: true
+    player_assignment_optional: one or two corporations per player; players select assets and competitors for game resolution
+    ordinary_player_runs_usually_do_not_change_asset_ratings: true
+  source_examples:
+    printed_p122_intelligence:
+      Novatech_example_intelligence: 6
+      Novatech_table_intelligence: 5
+      Renraku_counter_intelligence: 6
+      topic_modifier: -1
+      final_tn: 5
+      successes: 4
+      disposition: preserve printed example separately; table remains unchanged
+    printed_p125_Ares_asset_cycle:
+      initial_total: 83
+      efficiency: {dice: 6, tn: 4, successes: 3, delta: 3, resulting_assets: {Cybernetics: 5, Mystical_Goods: 5, Computer_Science: 6}}
+      publicity: {dice: 8, tn: 8, successes: 1, delta: -2, resulting_assets: {Military_Technology: 10, Agriculture: 2}}
+      black_ops: {dice: 7, tn: 8, successes: 0, delta: -1, resulting_assets: {Computer_Engineering: 3}}
+      intelligence: {dice: 6, tn: 7, successes: 0, delta: -1, resulting_assets: {Consumer_Goods: 7}}
+      rival_tests: {delta: -2, resulting_assets: {Entertainment: 6, Biotech: 2}}
+      final_total: 80
+headline: "Fictional Shadowrun Third Edition tabletop RPG: Corporate Download corporate rating mechanics"
+summary: "FASA Corporation, Corporate Download (FASA7125, 1999), printed pp119-125/PDF125-131. Fictional corporation Attributes, Intelligence modifiers and optional Asset Rating simulation; prior numeric table values retained."
+framing: reference_exact
