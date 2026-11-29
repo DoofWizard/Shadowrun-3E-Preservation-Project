@@ -1,16 +1,38 @@
 id: rule.spirit-powers.wealth
 record_type: rule
-name: "Free Spirit Power: Wealth"
+name: 'Free Spirit Power: Wealth'
 domain: spirit-powers
 status: ingested
 effective: {status: current, source: source.mits, page: 118, basis: defines}
-scope: {applies_to: ["free spirits with Wealth"]}
+scope: {applies_to: [free spirits with Wealth]}
 resolution:
-  summary: "A free spirit can create precious stones or metals. The base value is 1,000 nuyen x Force, then multiplied by a D6 result plus Spirit Energy. The spirit may produce this wealth once every 30 days, and created material bears the spirit's astral signature."
-  inputs: ["Force", "Spirit Energy", "D6 roll"]
-  outputs: ["value of created material"]
-  steps: []
+  summary: Value equals 1000 nuyen times Force times the sum of D6 dice numbering the spirit's Spirit Energy; creation is available once per 30 days.
+  inputs: [Force, Spirit Energy, Spirit Energy D6 dice]
+  outputs: [value of created material]
+  steps: [Determine base value, Roll dice equal to Spirit Energy, Multiply base by dice sum]
 links: {uses: [rule.spirits.spirit-energy], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, page: 118, relation: defines, note: "Wealth"}
+  - {source: source.mits, page: 118, relation: defines, note: Wealth}
 notes: []
+source: source.mits
+printed_pages: '118'
+pdf_pages: '119'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Wealth - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p118/PDF119
+summary: Fictional tabletop RPG power; value formula, dice count, interval, signature and sale qualifications.
+data:
+  type: P
+  action: Exclusive Complex
+  range: LOS
+  duration: Permanent
+  base_nuyen_per_force: 1000
+  dice: {count: Spirit Energy, sides: 6, aggregation: sum}
+  value_nuyen: base_nuyen_per_force * Force * dice_sum
+  interval_days: 30
+  material: Precious metals or stones; spirits familiar with metahuman society may create other valuables such as fine fabrics or artwork.
+  astral: {appears_magical_when_assensed: true, creator_signature_permanent: true}
+  sale: GM adjudicates market and sale difficulty; generated value is not guaranteed liquid cash.
+  example: {force: 4, spirit_energy: 3, dice_count: 3, base_nuyen: 4000}
+  source_detail: rule.magic.mits-free-spirit-powers-original
