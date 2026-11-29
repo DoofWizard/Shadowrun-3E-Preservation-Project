@@ -6,11 +6,43 @@ status: ingested
 effective: {status: current, source: source.mits, page: 129, basis: defines}
 scope: {applies_to: ["hive insect spirits"]}
 resolution:
-  summary: "Hive insects organize around a Queen and commonly include worker and soldier spirits. Ant, Fly, Termite, and Wasp hives differ in social structure and preferred environments, but all prioritize expansion and protection of the Queen. Before the Queen is summoned, an insect shaman's controlled true-form workers and soldiers are capped by Potency; after the Queen's arrival, hive growth shifts toward the Queen."
+  summary: "Hive composition and control limits depend on whether a Queen has been summoned. Worker and soldier types each occur as true-form or flesh-form spirits. Use the original daily summoning budget and true-form caps after the Queen arrives."
   inputs: ["insect family", "Potency", "Magic", "Queen present or absent"]
   outputs: ["controlled-hive composition and population limits"]
   steps: []
 links: {uses: [rule.magic.potency, rule.spirits.insect-forms], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, page: 129, relation: defines, note: "Hive Insect Spirits / Ant, Fly, Termite and Wasp Spirits / Building the Hive"}
+  - {source: source.mits, page: 129, relation: defines, note: Hive Insect Spirits / Ant / Fly / Termite / Wasp / Building the Hive}
+  - {source: source.mits, page: 130, relation: extends, note: Building the Hive continuation}
 notes: []
+source: source.mits
+printed_pages: '129-130'
+pdf_pages: '130-131'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Insect Hive Structure, pp129-130/PDF130-131"
+summary: "Source-reviewed fictional tabletop RPG mechanics from FASA Corporation, Magic in the Shadows (FASA7907, SR3), printed pp129-130/PDF130-131."
+data:
+  families: [Ant, Fly, Termite, Wasp]
+  forms_per_type: [true-form, flesh-form]
+  functions: {worker: hive labor, soldier: hive and Queen protection}
+  ant:
+    queens_per_hive: 1
+    subtle_group_size: [2, 4]
+    subtle_group_condition: Shaman persuades Queen that a large deployment is counterproductive.
+    typical_hive: underground
+  fly: {caste_system: false, non_queen_sex: male, roles: [worker, soldier]}
+  termite: {castes: [worker, soldier, Queen], typical_hive: aboveground}
+  wasp: {caste_system: false, multiple_females_per_hive_possible: true, sexually_mature_female: Queen, hive_location_requirement: elevated and open to air}
+  before_queen:
+    true_form_count_max: Potency * 10
+    true_form_total_force_max: Magic * Potency * 5
+    flesh_forms_count_against_total: false
+    obedience: Shaman unless Queen explicitly countermanded.
+  after_queen:
+    daily_joint_summoning_force_points: Queen Force + Queen Spirit Energy + shaman Magic + shaman Potency
+    soldier_cost_points: 2 * soldier Force
+    worker_cost_points: worker Force
+    true_form_soldier_count_max: Queen Force * shaman Charisma
+    true_form_worker_count_max: Queen Force * shaman Willpower * 10
