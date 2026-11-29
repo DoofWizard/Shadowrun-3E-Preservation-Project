@@ -1,16 +1,40 @@
 id: rule.spirits.great-elementals
 record_type: rule
-name: "Great Elementals"
+name: Great Elementals
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 107, basis: defines}
-scope: {applies_to: ["great form elementals"]}
+scope: {applies_to: [great form elementals]}
 resolution:
-  summary: "Great elementals can use powers on multiple targets up to Force, may affect areas with Engulf, and gain dramatic element-specific physical effects. Fire can ignite materials, water can burst plumbing/flood, air can generate fierce winds, and earth can cause localized tremors."
-  inputs: ["elemental type", "Force", "target area"]
-  outputs: ["multi-target powers and element-specific area effects"]
+  summary: Great elementals may apply powers to a Force-based number of targets at once, make an area Engulf attack, and create element-specific environmental effects in physical form.
+  inputs: [elemental type, Force, target area]
+  outputs: [multi-target powers and element-specific area effects]
   steps: []
 links: {uses: [rule.spirits.great-form], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, page: 107, relation: defines, note: "Great Elementals"}
+  - {source: source.mits, page: 107, relation: defines, note: Great Elementals}
 notes: []
+source: source.mits
+printed_pages: '107'
+pdf_pages: '108'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Great Elementals, p107/PDF108"
+summary: Source-reviewed fictional tabletop RPG mechanics from FASA Corporation, Magic in the Shadows (FASA7907, SR3), printed p107/PDF108.
+data:
+  simultaneous_power_target_count: Force
+  area_engulf:
+    radius_meters: Force
+    targets: All targets within the radius, subject to friendly exclusions.
+    may_exclude_friendly_targets: true
+  environmental_effects:
+    requires_physical_form: true
+    range: Line of sight
+    fire: May ignite flammable materials in the game.
+    water: May rupture water mains or pipes, flood plumbing, or direct water.
+    air: Winds create Difficult Ground (SR3 p112).
+    earth:
+      tremor_magnitude: [4, 5]
+      scale: Richter
+      effects: Damage to fragile structures or items and Difficult Ground.
