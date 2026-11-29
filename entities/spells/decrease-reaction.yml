@@ -1,33 +1,37 @@
-{
-  "id": "entity.spell.decrease-reaction",
-  "record_type": "entity",
-  "name": "Decrease Reaction",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "health",
-    "type": "M",
-    "target": "10 - Essence",
-    "duration": "S",
-    "drain": "+1(D)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 142,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Reduces Reaction by 1 per two net successes, up to Force."
-  ]
-}
+id: entity.spell.decrease-reaction
+record_type: entity
+name: Decrease Reaction
+domain: spells
+status: ingested
+intrinsic:
+  category: health
+  type: M
+  target: '10 - Essence'
+  duration: S
+  drain: '+1(D)'
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 142, relation: defines, note: Spell statistics and effect}
+notes:
+  - Reduces Reaction by 1 per two net successes, up to Force.
+source: source.mits
+printed_pages: '141-142, 166'
+pdf_pages: '142-143, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Decrease Reaction (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141-142 and 166)
+summary: Fictional tabletop spell; preserves Reaction resistance, reduction, initiative and cyberware qualifications.
+data:
+  resistance_attribute: Reaction
+  net_successes_per_reduction: 2
+  reduction_per_increment: 1
+  maximum_reduction: Force
+  reaction_zero_rolls_initiative_dice: true
+  reaction_zero_surprise_tests: automatic failure
+  affects_cyberware_boosted_reaction: false
+  default_range: touch
+  line_of_sight_conversion_drain_level_delta: 1
+  original_table_target_code: 10 - Essence(R)
+  original_table_range_code: T
+  effect_reference: rule.magic.mits-health-spell-effects-original
