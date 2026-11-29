@@ -1,0 +1,32 @@
+id: rule.vehicles.r3-revised-extended-range-game-resolution-p56-57
+record_type: rule
+status: source_reviewed
+source: source.fanpro-10662
+printed_pages: '56-57'
+pdf_pages: '58-59'
+edition_scope: FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG
+content_class: [rule_exact]
+framing: reference_exact
+headline: FanPro10662 fictional SR3 extended-range vehicle-combat resolution pp56-57/PDF58-59
+summary: Source-specific optional vehicle-combat tracking and dice resolution for fictional game projectiles; retain the ordinary game procedures as comparators.
+data:
+  publication: {title: Rigger 3 Revised, publisher: FanPro, edition: Shadowrun Third Edition, catalog_number: FanPro10662, source_pdf_sha256: 88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909}
+  tabletop_scope:
+    applies_to: [anti-ship missiles, torpedoes]
+    optional_gm_extension: ordinary rockets and missiles with game range greater than 1 kilometer
+  game_actor_resolution:
+    use_vehicle_tracking: true
+    game_maneuver_sequence: [accelerate, ram]
+    handling_rating: 4
+    initiative: projectile Intelligence Rating + 2D6
+    driving_test_rating: projectile Intelligence Rating
+    directly_controlled_driving_test_rating: controlling rigger Vehicle skill
+    nwcn_direct_control: use direct-control drone game rules
+    default_game_speed_meters_per_turn: {anti_surface_missiles: 1000, anti_air_missiles: 5000}
+    explicit_item_speed_overrides_default: true
+  game_defense:
+    resolution_reference: aircraft attack procedure with standard vehicle combat and extended-range game rules
+    success_conditions: [projectile destroyed in game, projectile fails a Crash Test]
+  existing_bindings:
+    - {path: procedure/vehicles/naval-weapon-control.yml, blob: f18e6e67e7722ddd06380b76f150b6ec00549764}
+    - {path: procedures/combat/missile-combat.yml, blob: f7a61c8682b49cf5dfe272caf23638dda1a01004}
