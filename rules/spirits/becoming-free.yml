@@ -1,17 +1,43 @@
 id: rule.spirits.becoming-free
 record_type: rule
-name: "Becoming a Free Spirit"
+name: Becoming a Free Spirit
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 113, basis: defines}
-scope: {applies_to: ["uncontrolled spirits eligible to become free"]}
+scope: {applies_to: [uncontrolled spirits eligible to become free]}
 resolution:
-  summary: "When a spirit becomes uncontrolled, the gamemaster may determine whether it becomes free. A Force (6) Test can be used randomly, with target-number reduction for spirits strongly associated with metahumanity. On success the spirit becomes free, gains a true name, one point of Spirit Energy, new powers, and a Karma Pool equal to what it had when it went free."
-  inputs: ["spirit Force", "spirit history/type", "uncontrolled state"]
-  outputs: ["free-spirit state or return/hostile reaction"]
-  steps: []
+  summary: When control is lost, determine freedom by GM decision or the specified Force test. Uncontrolled allies always become free. Newly free spirits retain Force and Karma Pool, acquire a true name, Spirit Energy and additional powers.
+  inputs: [spirit Force, spirit history/type, uncontrolled state]
+  outputs: [free-spirit state or type-dependent failure outcome]
+  steps: [Check eligibility, Determine freedom, Apply immediate changes]
 links: {uses: [entity.spirit.free-spirit], affects: [], modified_by: [], interacts_with: [rule.spirits.losing-banishing-ally]}
 sources:
-  - {source: source.mits, pages: "113-114", relation: defines, note: "Free Spirits / Born Free"}
-notes:
-  - "Watchers and ancestor spirits do not normally become free under these rules."
+  - {source: source.mits, pages: '113-114', relation: defines, note: Free Spirits / Born Free}
+notes: []
+source: source.mits
+printed_pages: '113-114'
+pdf_pages: '114-115'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Becoming a Free Spirit - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp113-114/PDF114-115
+summary: Fictional tabletop RPG rules for eligibility, Force test, failure outcomes and immediate changes.
+data:
+  definition: Escaped spirit electing to remain in the physical world instead of its native metaplane; an NPC with independent goals and will.
+  eligible: [ally, elemental, loa, blood spirit, nature spirit, spirit of the elements, insect spirit, zombie]
+  excluded: [ancestor spirit]
+  watcher_qualification: The source describes watchers as unable to survive free spirits as far as current in-world knowledge establishes.
+  trigger: Spirit becomes uncontrolled.
+  gm_may_decide: true
+  favorable_conditions: {force_greater_than: 6, association: lengthy association with metahumans, examples: [elemental bound longer than a few weeks, spirit of man]}
+  random_test: {dice: Force, default_tn: 6, favorable_tn: 4, minimum_successes: 1}
+  uncontrolled_ally_always_free: true
+  failure:
+    return_to_metaplane: [nature spirit, loa, spirit of the elements]
+    attack_summoner: [elemental, blood spirit, zombie]
+    other_types: no additional failure result specified here
+  initial: {retain_force: true, retain_karma_pool: true, gains_true_name: true, spirit_energy: 1, gains_additional_powers: true}
+  advancement: Force and Spirit Energy increase through Good Karma acquired from others, not earned directly by the spirit.
+  donor_qualification: Printed p114 mentions metahumans; detailed gift eligibility is specified on p116.
+  domain: {may_cross_domains: true, domain_specific_powers: available in domains of the same kind}
+  source_detail: rule.magic.mits-free-spirit-origin-energy-original
