@@ -1,33 +1,34 @@
-{
-  "id": "entity.spell.translate",
-  "record_type": "entity",
-  "name": "Translate",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "detection",
-    "type": "M",
-    "target": "4",
-    "duration": "S",
-    "drain": "(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 141,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Creates a low-level telepathic translation link."
-  ]
-}
+id: entity.spell.translate
+record_type: entity
+name: Translate
+domain: spells
+status: ingested
+intrinsic:
+  category: detection
+  type: M
+  target: '4'
+  duration: S
+  drain: (M)
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 141, relation: defines, note: Spell statistics and effect}
+notes:
+  - Creates a low-level telepathic translation link.
+source: source.mits
+printed_pages: '141, 166'
+pdf_pages: '142, 167'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  touch_subject_required: true
+  target_voluntary: true
+  effect: subject and target can understand each other's speech
+  quality_determined_by: Sorcery Test successes
+  maximum_successes: spell Force
+  limitation: conveys intent better than exact wording; unsuitable for delicate diplomacy requiring a skilled translator
+  original_table_target_code: 4(V)
+  original_table_range_code: T/D
+  effect_reference: rule.magic.mits-detection-spell-effects-original
+headline: 'Translate (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp141 and 166/PDF142 and 167)'
+summary: 'Fictional tabletop detection spell: defines voluntary target eligibility, translation quality, success cap and limitations.'
+framing: reference_exact
