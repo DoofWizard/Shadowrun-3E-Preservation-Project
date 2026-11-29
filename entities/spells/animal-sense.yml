@@ -1,33 +1,41 @@
-{
-  "id": "entity.spell.animal-sense",
-  "record_type": "entity",
-  "name": "Animal (Sense)",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "detection",
-    "type": "M",
-    "target": "W",
-    "duration": "S",
-    "drain": "(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 140,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Lets a voluntary subject borrow one sense from a normal animal."
-  ]
-}
+id: entity.spell.animal-sense
+record_type: entity
+name: Animal (Sense)
+domain: spells
+status: ingested
+intrinsic:
+  category: detection
+  type: M
+  target: W
+  duration: S
+  drain: (M)
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 140, relation: defines, note: Spell statistics and effect}
+notes:
+  - A willing subject temporarily uses a single borrowed animal sense in place of the corresponding personal sense.
+source: source.mits
+printed_pages: '140'
+pdf_pages: '141'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  willing_subject_required: true
+  touch_subject_required: true
+  animal_must_be_non_sentient: true
+  animal_must_be_non_paranormal: true
+  animal_resists: true
+  sensed_targets_resist: false
+  perception_success_cap: casting successes
+  replaces_subject_sense: true
+  control_animal_allowed: false
+  target_spells_through_sense_allowed: false
+  animal_must_be_within_range: true
+  switch_animal_action: Simple Action
+  switch_animal_condition: spell sustained and replacement animal within range
+  distinct_spell_required_per_sense: true
+  sonar_requires_animal_with_sonar: true
+  effect_reference: rule.magic.mits-detection-spell-effects-original
+headline: 'Animal (Sense) (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p140/PDF141)'
+summary: 'Fictional tabletop detection spell: makes eligibility, resistance, perception cap, sense switching and prohibited uses explicit in the active entity.'
+framing: reference_exact
