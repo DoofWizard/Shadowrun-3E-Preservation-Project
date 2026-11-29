@@ -1,33 +1,27 @@
-{
-  "id": "entity.spell.physical-camouflage",
-  "record_type": "entity",
-  "name": "Physical Camouflage",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "illusion",
-    "type": "P",
-    "target": "4",
-    "duration": "S",
-    "drain": "+1(L)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 143,
-      "relation": "defines",
-      "note": "Fictional spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Fictional Shadowrun illusion that provides camouflage and also affects technological sensors."
-  ]
-}
+id: entity.spell.physical-camouflage
+record_type: entity
+name: Physical Camouflage
+domain: spells
+status: ingested
+intrinsic: {category: illusion, type: P, target: '4', duration: S, drain: '+1(L)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 143, relation: defines, note: Fictional spell statistics and effect}
+notes:
+  - Fictional Shadowrun illusion that provides camouflage and also affects technological sensors.
+source: source.mits
+printed_pages: '143, 167'
+pdf_pages: '144, 168'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Physical Camouflage (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp143 and 167)
+summary: Fictional tabletop indirect illusion with a fixed modifier to seeing or attacking the subject at range; includes the original observer and range conditions.
+data:
+  target_number_modifier: 4
+  modified_tests: [Perception to see the subject, ranged combat attacks against the subject]
+  affects_living_observers: true
+  affects_technological_sensors: true
+  original_table_target_code: 4(R)
+  range: LOS
+  effect_reference: rule.magic.mits-illusion-spell-effects-original
