@@ -1,17 +1,49 @@
 id: entity.spirit.zombie
 record_type: entity
-name: "Zombie"
+name: Zombie
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 104, basis: defines}
 intrinsic:
-  type: "corpse animated by a minor spirit"
+  type: corpse animated by a minor spirit
   dual_natured: true
-  lifespan: "1 month per Conjuring success"
-  physical_attributes: "Half original body's Attributes, rounded down; Strength and Body additionally increased by spirit Force"
-  mental_attributes: "Equal to spirit Force"
+  lifespan: 1 month per Conjuring success
+  physical_attributes: Half original body's Attributes, rounded down; Strength and Body additionally increased by spirit Force
+  mental_attributes: Equal to spirit Force
 links: {uses: [subsystem.spirits.mits-expanded], requires: [], component_of: [], interacts_with: []}
 sources:
-  - {source: source.mits, pages: "104-105", relation: defines, note: "Zombie creation, control, characteristics and limits"}
+  - {source: source.mits, pages: '104-105', relation: defines, note: Zombie creation, control, characteristics and limits}
 notes:
-  - "Fictional Shadowrun spirit-animated corpse."
+  - Fictional Shadowrun spirit-animated corpse.
+source: source.mits
+printed_pages: '104-105'
+pdf_pages: '105-106'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Zombie characteristics - FASA7907 Magic in the Shadows, SR3, pp104-105/PDF105-106
+summary: Fictional tabletop RPG entity from Magic in the Shadows, FASA Corporation, SR3.
+data:
+  dual_natured: true
+  pain_immunity: true
+  body: floor(C_body / 2) + Force
+  quickness: floor(C_quickness / 2)
+  strength: floor(C_strength / 2) + Force
+  charisma: Force
+  willpower: Force
+  intelligence: Force
+  C_definition: Original character Attribute or racial average of the body
+  essence_notation_as_printed: FZ
+  reaction: (Quickness + Intelligence) / 2, calculated normally
+  initiative: Reaction + 1D6
+  attack: Strength(M)
+  combat_pool: Calculate normally
+  skills: None
+  intelligence_use: Limited to situations such as Perception Tests
+  karma: None
+  cyberware: Only cyberware modifying physical Attributes functions
+  authorized_commanders: Summoner or designees
+  continuing_order: Creator line of sight not required
+  new_order: Creator line of sight required
+  lifespan_months_per_conjuring_success: 1
+  source_detail: rule.magic.mits-zombies-original
