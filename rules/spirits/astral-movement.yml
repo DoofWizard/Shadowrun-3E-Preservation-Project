@@ -6,7 +6,7 @@ status: ingested
 effective: {status: current, source: source.mits, page: 96, basis: extends}
 scope: {applies_to: ["spirits unless a spirit type says otherwise"]}
 resolution:
-  summary: "Spirits normally move through astral space at Force x 5 meters per turn at slow speed and can accelerate up to Force x 1,000 kph. Spirits can also take a Complex Action to travel directly between the physical/astral planes and their native metaplane; astral barriers do not block this metaplanar movement."
+  summary: "Spirits use Force-based astral speeds and can travel to and from their native metaplane with a Complex Action, bypassing astral barriers. Calling, domain, free-spirit, Assensing and astral quest rules govern the remaining cases."
   inputs: ["Force", "movement mode", "native metaplane"]
   outputs: ["astral speed or metaplanar relocation"]
   steps: []
@@ -14,3 +14,38 @@ links: {uses: [], affects: [subsystem.spirits.mits-expanded], modified_by: [], i
 sources:
   - {source: source.mits, pages: "96-98", relation: extends, note: "Astral Movement / Metaplanar Travel / calling spirits through metaplanes"}
 notes: []
+source: source.mits
+printed_pages: '96, 98'
+pdf_pages: '97, 99'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Spirit Astral Movement and Metaplanar Travel, pp96 and 98/PDF97 and 99"
+summary: "Source-reviewed fictional tabletop RPG mechanics from FASA Corporation, Magic in the Shadows (FASA7907, SR3), printed pp96 and 98/PDF97 and 99."
+data:
+  slow_astral_meters_per_turn: Force * 5
+  maximum_fast_astral_kph: Force * 1000
+  exception: Applies unless otherwise stated.
+  metaplanar_travel:
+    action: Complex Action
+    route: Direct physical or astral space to native metaplane and vice versa.
+    astral_barriers_impede: false
+    non_native_planes: Most spirits cannot travel to other metaplanes.
+    standby: Usually waits on native metaplane.
+    called_spirit_arrival: In astral space in summoner's presence only.
+    domain_limited_return: Only within its domain.
+    barrier_shortcut_service_cost: 1
+  free_spirits:
+    any_metaplane: true
+    direct_arrival: Physical or astral location previously visited.
+    unfamiliar_location: Travel by normal or astral means.
+  assensing_for_spirits:
+    required_successes: 5
+    reveals: [number of on-call spirits in metaplanes, types of on-call spirits in metaplanes]
+    reveals_force: false
+  astral_quest:
+    bound_spirit_may_accompany_or_be_called: true
+    freedom_test: Automatic Opposed Test
+    spirit_stat: Force
+    quester_stat: Charisma
+    spirit_native_plane_force_multiplier: 2
