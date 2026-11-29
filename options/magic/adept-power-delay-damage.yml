@@ -1,40 +1,29 @@
-{
-  "id": "option.magic.adept-power-delay-damage",
-  "record_type": "option",
-  "name": "Adept Power: Delay Damage",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 149,
-    "basis": "defines"
-  },
-  "option_for": [
-    "subsystem.magic.adepts"
-  ],
-  "selection": {
-    "timing": "adept power purchase",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Lets an adept defer the effect of a successful unarmed attack for up to 24 hours; silent form conceals the attack's magical charge more effectively."
-  ],
-  "links": {
-    "modifies": [
-      "subsystem.magic.adepts"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 149,
-      "relation": "defines",
-      "note": "Power cost: 1 (Obvious) or 2 (Silent)"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.adept-power-delay-damage
+record_type: option
+name: 'Adept Power: Delay Damage'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 149, basis: defines}
+option_for: [subsystem.magic.adepts]
+selection: {timing: adept power purchase, prerequisites: [], incompatible_with: []}
+effects:
+  - 'In the fictional game, this power postpones unresolved unarmed-combat damage for a predetermined interval of at most 24 hours. The Silent form changes the apparent attack, not the astral detection threshold of the magical charge. Either form is detectable with at least two Assensing Test successes.'
+links: {modifies: [subsystem.magic.adepts], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 149, relation: defines, note: 'Power cost: 1 (Obvious) or 2 (Silent)'}
+notes: []
+source: source.mits
+printed_pages: '149'
+pdf_pages: '150'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  cost_obvious: 1
+  cost_silent: 2
+  maximum_delay_hours: 24
+  silent_form_distinction: apparent_attack_not_astral_charge_detection
+  charge_assensing_successes_minimum: 2
+  detailed_rule: rule.magic.mits-adept-power-original-conditions
+headline: 'Delay Damage adept power (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p149/PDF150)'
+summary: 'Fictional Shadowrun tabletop RPG option. The original specifies a shared astral detection threshold rather than a special Silent-form concealment bonus.'
+framing: reference_exact
