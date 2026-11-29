@@ -40,6 +40,8 @@ RECORDS = {
         (COMPACT, 'rule.vehicles.r3-revised-new-skill-build-repair-markers-p24', (24, 24), (26, 26), 'rule_exact'),
     'rules/vehicles/r3-revised-modification-example-capacity-p112.yml':
         (COMPACT, 'rule.vehicles.r3-revised-modification-example-capacity-p112', (112, 112), (114, 114), 'rule_exact'),
+    'rules/vehicles/r3-revised-mechanic-scheduling-p124.yml':
+        (COMPACT, 'rule.vehicles.r3-revised-mechanic-scheduling-p124', (124, 124), (126, 126), 'rule_exact'),
     'rules/vehicles/r3-revised-trode-control-qualifications-p25.yml':
         (COMPACT, 'rule.vehicles.r3-revised-trode-control-qualifications-p25', (25, 25), (27, 27), 'rule_exact'),
     'options/vehicles/r3-revised-robot-drone-phobia-condition-p25.yml':
