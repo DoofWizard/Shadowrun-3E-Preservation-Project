@@ -1,16 +1,35 @@
 id: rule.spirit-powers.divination
 record_type: rule
-name: "Spirit Power: Divination"
+name: 'Spirit Power: Divination'
 domain: spirit-powers
 status: ingested
 effective: {status: current, source: source.mits, page: 99, basis: defines}
-scope: {applies_to: ["spirits with the Divination power"]}
+scope: {applies_to: [spirits with the Divination power]}
 resolution:
-  summary: "A spirit can make a limited prediction about the next actions of beings in its domain. It rolls Force as a Divination Test; successes determine how much information is revealed. Answers are brief and intentionally cryptic rather than certain future knowledge."
-  inputs: ["Force", "question/situation"]
-  outputs: ["limited predictive answer"]
-  steps: []
+  summary: The spirit predicts possible immediate actions of entities in its own domain; the number of successes controls the information returned.
+  inputs: [Force, question or situation]
+  outputs: [limited predictive answer]
+  steps: [Roll Force dice for Divination, Determine information by successes, Limit the answer to twice Force in words]
 links: {uses: [], affects: [], modified_by: [], interacts_with: [option.magic.metamagic-divining]}
 sources:
-  - {source: source.mits, page: 99, relation: defines, note: "Divination spirit power"}
+  - {source: source.mits, page: 99, relation: defines, note: Divination spirit power}
 notes: []
+source: source.mits
+printed_pages: '99'
+pdf_pages: '100'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Spirit Divination - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p99/PDF100
+summary: "Fictional tabletop RPG power: Force-based prediction with a strict answer-length limit."
+data:
+  type: M
+  action: Exclusive Complex
+  range: Self
+  duration: Instant
+  test_dice: Force
+  information_basis: Divination Test successes
+  maximum_answer_words: 2 * Force
+  prediction_scope: Next actions of entities within the spirit's domain; limited prediction, not certainty.
+  adjudication: GM chooses specificity to suit the story; player characters interpret the result.
+  source_detail: rule.magic.mits-spirit-powers-original
