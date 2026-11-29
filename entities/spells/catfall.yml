@@ -1,33 +1,25 @@
-{
-  "id": "entity.spell.catfall",
-  "record_type": "entity",
-  "name": "Catfall",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "manipulation",
-    "type": "P",
-    "target": "4",
-    "duration": "S",
-    "drain": "+1(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 145,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Reduces falling harm and extends safe falling distance."
-  ]
-}
+id: entity.spell.catfall
+record_type: entity
+name: Catfall
+domain: spells
+status: ingested
+intrinsic: {category: manipulation, type: P, target: '4', duration: S, drain: '+1(M)'}
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 145, relation: defines, note: Spell statistics and effect}
+  - {source: source.mits, page: 168, relation: summarizes, note: Spell table}
+notes: [Reduces falling harm and extends safe falling distance.]
+source: source.mits
+printed_pages: '145, 168'
+pdf_pages: '146, 169'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: 'Catfall (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp145 and 168/PDF146 and 169)'
+summary: Fictional tabletop spell with original safe-fall distance and excess-fall calculation.
+data:
+  range: LOS
+  landing: Subject always lands upright.
+  safe_fall_meters: Successes multiplied by spell Force
+  excess_fall: Subtract safe distance from actual distance before calculating damage.
+  effect_reference: rule.magic.mits-telekinetic-manipulation-effects-original
