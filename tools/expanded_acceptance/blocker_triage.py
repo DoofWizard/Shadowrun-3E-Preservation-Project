@@ -13,6 +13,7 @@ import re
 from collections import Counter
 from pathlib import Path
 from binding_schema import substantive_pointer
+from corporate_duplicate_folios import validate as cd_validate_duplicates
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
 HEX64 = re.compile(r'[a-f0-9]{64}\Z')
@@ -76,6 +77,11 @@ def scan(review, bindings, evidence):
     observed = [p.get('pdf') for p in pages if isinstance(p, dict)]
     if type(expected_count) is not int or observed != list(range(1, expected_count+1)):
         add('inventory', 'source', 'physical_page_coverage_unproven')
+    duplicate_pages = set()
+    try:
+        duplicate_pages = cd_validate_duplicates(source, pages, structural_only=True)
+    except (ValueError, TypeError, KeyError) as exc:
+        add('inventory', 'duplicate scans', str(exc))
     printed = set()
     if not isinstance(review.get('unrepresented_printed'), list):
         add('inventory', 'source', 'unrepresented_printed_folios_list_missing')
@@ -91,6 +97,8 @@ def scan(review, bindings, evidence):
         if not isinstance(page, dict):
             add('inventory', 'page', 'invalid_page_entry'); continue
         n = page.get('pdf')
+        if type(n) is int and n in duplicate_pages:
+            continue  # structural check only; production CLI proves actual raster pins
         if not page.get('image_review') or not page.get('heading'):
             add('original_review', 'PDF '+str(n), 'original_page_image_heading_review_missing')
         folio = page.get('printed')
