@@ -36,6 +36,10 @@ RECORDS = {
         (INTERMEDIATE, 'rule.vehicles.r3-revised-fictional-host-classifications-p17', (17, 17), (19, 19), 'rule_exact'),
     'rules/vehicles/r3-revised-extended-range-game-resolution-p56-57.yml':
         (INTERMEDIATE, 'rule.vehicles.r3-revised-extended-range-game-resolution-p56-57', (56, 57), (58, 59), 'rule_exact'),
+    'equipment/vehicles/r3-revised-zeppelin-catalogue-qualifiers-p192.yml':
+        (INTERMEDIATE, 'equipment.vehicles.r3-revised-zeppelin-catalogue-qualifiers-p192', (192, 192), (194, 194), 'equipment_stat'),
+    'equipment/vehicles/r3-revised-special-vehicle-catalogue-qualifiers-p193.yml':
+        (INTERMEDIATE, 'equipment.vehicles.r3-revised-special-vehicle-catalogue-qualifiers-p193', (193, 193), (195, 195), 'equipment_stat'),
     'rules/vehicles/r3-revised-fuel-code-economy-units-p61-62.yml':
         (LATEST, 'rule.vehicles.r3-revised-fuel-code-economy-units-p61-62', (61, 62), (63, 64), 'rule_exact'),
     'rules/vehicles/r3-revised-body-nominal-mass-p61-62.yml':
