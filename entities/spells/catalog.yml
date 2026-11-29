@@ -1,33 +1,34 @@
-{
-  "id": "entity.spell.catalog",
-  "record_type": "entity",
-  "name": "Catalog",
-  "domain": "spells",
-  "status": "ingested",
-  "intrinsic": {
-    "category": "detection",
-    "type": "P",
-    "target": "6",
-    "duration": "S",
-    "drain": "+1(M)"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.spell-characteristics"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 141,
-      "relation": "defines",
-      "note": "Spell statistics and effect"
-    }
-  ],
-  "notes": [
-    "Compiles an itemized list of nonliving items within the spell area."
-  ]
-}
+id: entity.spell.catalog
+record_type: entity
+name: Catalog
+domain: spells
+status: ingested
+intrinsic:
+  category: detection
+  type: P
+  target: 6
+  duration: S
+  drain: +1(M)
+links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 141, relation: defines, note: Spell statistics and effect}
+notes:
+  - Produces an inventory of inanimate objects in the spell area.
+source: source.mits
+printed_pages: '141'
+pdf_pages: '142'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  sense_type: area
+  inventory_scope: all non-living items within spell area
+  touch_subject_required: true
+  inventory_output_requires_successful_sorcery_test: true
+  inventory_quantity_output: subject may write or dictate quantities of items in range
+  extra_successes: increase descriptive detail
+  caster_exact_item_and_quantity_recall_after_spell_ends: false
+  items_unrecognizable_by_subject_on_sight: listed as unknown
+  effect_reference: rule.magic.mits-detection-spell-effects-original
+headline: 'Catalog (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p141/PDF142)'
+summary: 'Fictional tabletop detection spell: preserves the inventory test, output, success scaling and recognition and recall limits.'
+framing: reference_exact
