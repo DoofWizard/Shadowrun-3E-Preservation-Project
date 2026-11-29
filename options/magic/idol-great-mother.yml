@@ -1,44 +1,36 @@
-{
-  "id": "option.magic.idol-great-mother",
-  "record_type": "option",
-  "name": "Idol: Great Mother",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 161,
-    "basis": "defines"
-  },
-  "option_for": [
-    "rule.magic.shamanic-tradition"
-  ],
-  "selection": {
-    "timing": "idol selection",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Totem class: idol",
-    "Environment: Anywhere",
-    "Advantage: +2 dice for health spells",
-    "Advantage: +2 dice for field and forest spirits and all spirits of the waters",
-    "Disadvantage: -2 dice while in the presence of corruption."
-  ],
-  "links": {
-    "modifies": [
-      "rule.magic.shamanic-tradition"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 161,
-      "relation": "defines",
-      "note": "Great Mother idol"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.idol-great-mother
+record_type: option
+name: 'Idol: Great Mother'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 161, basis: defines}
+option_for: [rule.magic.shamanic-tradition]
+selection: {timing: idol selection, prerequisites: [], incompatible_with: []}
+effects:
+  - 'Totem class: idol'
+  - 'Environment: Anywhere'
+  - 'Advantage: +2 dice for health spells'
+  - 'Advantage: +2 dice for field and forest spirits and all spirits of the waters'
+  - 'Disadvantage: -2 dice in the presence of corruption; the affected test scope is not specified.'
+  - 'Conduct: The fictional shaman cannot refuse aid to anyone who needs it, and must oppose environmental, social, political and magical corruption under a strict moral code.'
+links: {modifies: [rule.magic.shamanic-tradition], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 161, relation: defines, note: Great Mother idol}
+notes: []
+source: source.mits
+printed_pages: '161'
+pdf_pages: '162'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  environment: anywhere
+  health_spell_dice_modifier: 2
+  field_forest_and_all_water_spirit_dice_modifier: 2
+  corruption_dice_modifier: -2
+  corruption_modifier_test_scope: not specified by original
+  refuse_needed_aid: prohibited
+  oppose_corruption_required: [environmental, social, political, magical]
+  detailed_rule: rule.magic.mits-idol-original-conditions
+headline: Great Mother idol option (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p161/PDF162)
+summary: "Fictional SR3 option: restores mandatory aid and opposition to corruption, without inferring the scope of its dice penalty."
+framing: reference_exact
