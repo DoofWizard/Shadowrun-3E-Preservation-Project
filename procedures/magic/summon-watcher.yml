@@ -1,31 +1,65 @@
 id: procedure.magic.summon-watcher
 record_type: procedure
-name: "Summon Watcher Spirit"
+name: Summon Watcher Spirit
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 100, basis: defines}
-purpose: "Conjure a short-lived watcher spirit to perform simple astral tasks."
-prerequisites:
-  - "Magician is able to use Conjuring"
-inputs:
-  - "desired watcher Force"
-  - "Conjuring skill"
-  - "Magic Attribute"
-  - "desired life span"
+purpose: Conjure a temporary astral spirit for simple tasks.
+prerequisites: [Magician capable of summoning spirits with Conjuring]
+inputs: [desired Force, Conjuring, Magic, Charisma, life span, Karma or ritual materials for weeks]
 stages:
   - id: conjure
-    name: "Conjuring Test"
-    test_or_action: "Roll Conjuring against a target number equal to watcher Force. Each success grants one hour of life."
-    outputs: ["watcher spirit with life span"]
+    name: Conjuring Test
+    test_or_action: Roll Conjuring against watcher Force; one hour per success.
+    outputs: [generated life span]
   - id: drain
-    name: "Drain Resistance"
-    test_or_action: "Resist Stun Drain with Charisma against a target number based on Force plus life span."
-    outputs: ["Drain suffered or resisted"]
-outcomes:
-  - "watcher exists for the generated life span"
-  - "summoning fails"
+    name: Drain Resistance
+    test_or_action: Resist Light Stun Drain with Charisma against Force plus life span in hours; initiates may use Centering and summoner may shorten duration.
+    outputs: [Drain suffered or resisted]
+outcomes: [watcher exists until dismissed or duration expires, summoning fails]
 links: {uses: [entity.spirit.watcher], requires: [], produces: [entity.spirit.watcher], modified_by: []}
 sources:
-  - {source: source.mits, pages: "100-101", relation: defines, note: "Watcher Spirits / summoning and extended-duration watchers"}
-notes:
-  - "Watcher Force may not exceed one-half the summoner's Magic, rounded up. The summoner can maintain a number of watchers equal to Charisma."
+  - {source: source.mits, pages: '100-101', relation: defines, note: Watcher Spirits and summoning example}
+notes: []
+source: source.mits
+printed_pages: '100-101'
+pdf_pages: '101-102'
+edition_scope: SR3
+content_class: [rule_procedure]
+framing: reference_exact
+headline: Summon Watcher - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp100-101/PDF101-102
+summary: Fictional tabletop RPG procedure for watcher creation, duration, Drain and resource limits.
+data:
+  eligibility: Any magician capable of summoning spirits with Conjuring.
+  equipment_and_timing: Generally no special equipment, possible at any time.
+  maximum_force: ceil(Magic / 2)
+  conjuring_test: Conjuring (watcher Force)
+  life_hours_per_success: 1
+  drain_code: (Force + life span hours)L Stun
+  physical_drain: false
+  drain_resistance: Charisma Test (SR3 p162)
+  initiate_centering: Allowed to reduce Drain.
+  shortening: Summoner may reduce life span to reduce Drain.
+  simultaneous_limit: Charisma
+  counts_against_elemental_binding_limit: false
+  voluntary_dismissal: Summoner may dissolve own watchers remotely or before expiry.
+  extended_life:
+    duration_unit: weeks
+    karma_plus_material_units: equals life span in weeks
+    material_unit_nuyen: 1000
+    payment_example: Five weeks can cost 5 Karma, 5 material units, or 2 Karma and 3 units.
+  expiry: Dissolves when allotted time runs out, whether measured in hours or weeks.
+  watcher_karma_point_maximum: 1
+  source_example:
+    magic: 6
+    conjuring: 7
+    force: 3
+    conjuring_rolls: [1, 1, 2, 3, 4, 4, 6]
+    successes: 4
+    life_hours: 4
+    drain: 7L
+    charisma: 4
+    drain_rolls: [2, 2, 3, 7]
+    drain_successes: 1
+    stun_boxes: 1
+  source_detail: rule.magic.mits-watcher-summoning-original
