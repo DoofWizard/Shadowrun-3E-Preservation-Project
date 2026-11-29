@@ -1,26 +1,47 @@
 id: procedure.magic.summon-ancestor-spirit
 record_type: procedure
-name: "Summon Ancestor Spirit"
+name: Summon Ancestor Spirit
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 106, basis: defines}
-purpose: "Summon an ancestor spirit using personal fetishes connected to the ancestor."
+purpose: Summon an ancestor spirit using ancestor-specific fetishes.
 prerequisites:
-  - "Eligible shamanic practitioner"
-  - "Up to three appropriate ancestral fetishes"
-inputs: ["desired Force", "fewer/missing fetishes", "relatives participating"]
+  - Eligible shamanic practitioner
+  - Three appropriate fetishes ordinarily; missing fetishes affect service count.
+inputs: [desired Force, number of missing fetishes, relatives present including shaman]
 stages:
   - id: prepare
-    name: "Prepare Fetishes"
-    test_or_action: "Use three ancestor-appropriate fetishes where possible; missing fetishes reduce services."
-    outputs: ["prepared summoning"]
+    name: Prepare Fetishes
+    test_or_action: Prepare three appropriate fetishes; the GM may subtract one service for each missing fetish.
+    outputs: [prepared summoning]
   - id: ritual
-    name: "Summoning Ritual"
-    test_or_action: "Perform ritual for Force hours divided by participating relatives, then resolve normal summoning/service/Drain tests."
-    outputs: ["ancestor spirit and services"]
-outcomes: ["summoned ancestor spirit", "failed summoning"]
+    name: Summoning Ritual
+    test_or_action: Divide desired Force by the number of relatives present including the shaman for ritual hours; calculate services and Drain normally.
+    outputs: [ancestor spirit and services]
+outcomes: [summoned ancestor spirit, failed summoning]
 links: {uses: [entity.spirit.ancestor], requires: [], produces: [entity.spirit.ancestor], modified_by: []}
 sources:
-  - {source: source.mits, pages: "106-107", relation: defines, note: "Summoning Ancestor Spirits"}
+  - {source: source.mits, pages: '106-107', relation: defines, note: Summoning Ancestor Spirits}
 notes:
-  - "Only one ancestor spirit may be summoned at a time; summoning another causes the prior one and its services to vanish."
+  - A shaman may have only one summoned ancestor spirit at a time; a new one replaces the prior one and cancels its remaining services.
+source: source.mits
+printed_pages: '106-107'
+pdf_pages: '107-108'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Summon Ancestor Spirit, pp106-107/PDF107-108"
+summary: Fictional tabletop RPG summoning mechanics in FASA Corporation's Magic in the Shadows (FASA7907, SR3), pp106-107/PDF107-108.
+data:
+  expected_fetishes: 3
+  missing_fetish_service_reduction_each: 1
+  reduction_discretion: Gamemaster
+  duration_hours_formula: desired Force / number of the spirit's relatives present
+  denominator_includes_shaman: true
+  participants_required_to_be_willing: false
+  services_calculation: Normal
+  drain_calculation: Normal
+  simultaneous_ancestor_spirit_limit: 1
+  replacement: Previous ancestor spirit vanishes and its services are lost.
+  known_great_form_exists: false
+  detailed_rule: rule.magic.mits-ancestor-spirits-original
