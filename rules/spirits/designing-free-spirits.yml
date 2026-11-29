@@ -1,16 +1,71 @@
 id: rule.spirits.designing-free-spirits
 record_type: rule
-name: "Designing Free Spirits"
+name: Designing Free Spirits
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 118, basis: defines}
-scope: {applies_to: ["gamemaster creation of free spirits"]}
+scope: {applies_to: [gamemaster creation of free spirits]}
 resolution:
-  summary: "The source provides random generation tables for spirit type, Force, Spirit Energy, great-form status, and additional free-spirit powers. Force is normally 2D6; Spirit Energy is 2D6 x 10 percent of Force, rounded up. A free spirit automatically gains 1D3 free-spirit powers on going free and can gain additional powers as Force rises."
-  inputs: ["spirit type table", "2D6 Force roll", "Spirit Energy roll", "power rolls"]
-  outputs: ["generated free spirit"]
-  steps: []
+  summary: Random generation uses the type, Force, Spirit Energy, great form and power procedures below; becoming free grants 1D3 powers, distinct from the random design procedure.
+  inputs: [spirit type table, 2D6 Force roll, Spirit Energy roll, power rolls]
+  outputs: [generated free spirit]
+  steps: [Determine type, Determine great form, Determine Force and Spirit Energy, Determine powers]
 links: {uses: [entity.spirit.free-spirit, rule.spirits.spirit-energy], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, pages: "118-120", relation: defines, note: "Designing Free Spirits / generation and power tables"}
+  - {source: source.mits, pages: '118-120', relation: defines, note: Designing Free Spirits / generation and power tables}
 notes: []
+source: source.mits
+printed_pages: '118-120'
+pdf_pages: '119-121'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Designing Free Spirits - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp118-120/PDF119-121
+summary: Fictional tabletop RPG generation procedure including type, attributes, powers and free ally design.
+data:
+  type_die: 1D6
+  type_tables:
+    basic: {'1': other, '2-3': elemental, '4': nature, '5': ally, '6': toxic nature}
+    other: {'1-2': elements, '3': loa, '4': insect, '5': blood_or_zombie, '6': unclassified}
+    blood_or_zombie: {'1-3': blood spirit, '4-6': zombie}
+    elemental: {'1-3': fire_or_water, '4-6': air_or_earth}
+    fire_or_water: {'1-3': fire, '4-6': water}
+    air_or_earth: {'1-3': air, '4-6': earth}
+    nature: {'1-2': man, '3-4': land, '5': sky, '6': water}
+    man: {'1-3': city, '4-5': hearth, '6': field}
+    land: {'1': desert, '2-3': forest, '4': mountain, '5-6': prairie}
+    sky: {'1': mist, '2-3': storm, '4-6': wind}
+    water: {'1-2': lake, '3-4': river, '5': sea, '6': swamp}
+    elements: {'1': gnome, '2': manitou, '3-4': salamander, '5': sylph, '6': undine}
+    loa: {'1': agwe_or_azaca, '2': Erzulie, '3': damballah_or_obatala, '4': Ghede, '5': ogoun_or_shango, '6': Legba}
+    agwe_or_azaca: {'1-3': Agwe, '4-6': Azaca}
+    damballah_or_obatala: {'1-3': Damballah, '4-6': Obatala}
+    ogoun_or_shango: {'1-3': Ogoun, '4-6': Shango}
+    insect: {'1': ant, '2': fly, '3': mantid, '4': roach, '5': wasp, '6': other_insect}
+    other_insect: {'1': beetle, '2': cicada, '3': firefly, '4-5': mosquito, '6': termite}
+  redirects: Roll again on each indicated subtable; toxic uses nature table; unclassified may be chosen by GM or rerolled.
+  insect_form: {dice: 1D6, '1-5': true form, '6': flesh form}
+  great_form: {dice: 2D6, qualifying_results: [2, 12]}
+  force: {dice: 2D6, gm_may_choose: true}
+  spirit_energy: {dice: 2D6, percent_per_point: 10, basis: Force, rounding: ceiling, exception_percent: {'11': 0, '12': 10}}
+  powers:
+    retains_type_powers: true
+    newly_freed_additional: 1D3
+    further_powers: acquired as Force increases
+    random_design_count: 1D6
+    per_power_roll: 3D6
+    columns: [elemental or blood, nature or elements, ally or loa, insect]
+    rows:
+      '3-4': [Animal Form, Human Form, Animal Form, Personal Domain]
+      '5-6': [Astral Gateway, Possession, Astral Gateway, Dispelling]
+      '7': [Possession, Astral Gateway, Possession or Sorcery, Possession]
+      '8-9': [Aura Masking, Aura Masking, Human Form, Human Form]
+      '10-11': [Human Form, Animal Form, Hidden Life, Aura Masking]
+      '12-13': [Sorcery, Personal Domain, Aura Masking, Astral Gateway]
+      '14': [Dispelling, Dispelling, Aura Masking, Sorcery]
+      '15-16': [Hidden Life, Hidden Life, Dispelling, Hidden Life]
+      '17': [Wealth, Wealth, Wealth, Animal Form]
+      '18': [Personal Domain, Sorcery, Personal Domain, Wealth]
+    gm_may_choose_other_powers: true
+  free_ally: {retains_summoner_assigned_powers: true, design_as_ally_first: true, estimated_karma_dice: one open-ended D6 per Force point, karma_sum_multiplier: 2}
+  source_detail: rule.magic.mits-free-spirit-generation-original
