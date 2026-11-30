@@ -6,7 +6,7 @@ status: ingested
 effective: {status: current, source: source.mits, page: 132, basis: defines}
 scope: {applies_to: ["insect spirits whose Queen/Mother dies or who otherwise break free"]}
 resolution:
-  summary: "Most insect spirits die with their Queen/Mother, but exceptional spirits can become free. A target-number Force Test can determine this, with good-merge flesh forms receiving a bonus. A freed insect spirit gains 1D3 free-spirit powers and 1 Spirit Energy but loses any Queen/Mother-specific reproductive or summoning authority."
+  summary: "The GM may adjudicate the freedom of an insect spirit or use the original optional Force Test after the death of its Queen or Mother. A successful spirit becomes independent and gains free-spirit capabilities, but cannot propagate other insect spirits."
   inputs: ["spirit Force", "Queen/Mother Force and Spirit Energy", "good-merge status"]
   outputs: ["free-spirit state or death"]
   steps: []
@@ -14,3 +14,38 @@ links: {uses: [entity.spirit.free-spirit, rule.spirits.becoming-free], affects: 
 sources:
   - {source: source.mits, page: 132, relation: defines, note: "Free Insect Spirits"}
 notes: []
+source: source.mits
+printed_pages: '132'
+pdf_pages: '133'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Free Insect Spirits, printed p132/PDF133"
+summary: "Source-verified fictional Shadowrun Third Edition rules from FASA Corporation, Magic in the Shadows (FASA7907), printed p132/PDF133; freedom tests, advancement and true-name quest restrictions."
+data:
+  freedom:
+    normal_hive_candidates: Queens; subordinate insects usually perish when their Queen dies.
+    exceptional_hive_candidates: Subordinates may go free under unusual conditions on the death of their Queen, particularly good merges.
+    solitary_likelihood: Greater than hive spirits; especially Mothers.
+    gm_discretion: The GM may decide whether any individual spirit becomes free; free insect spirits are rare.
+    optional_test_trigger: Death of Queen or Mother.
+    test_dice: individual insect spirit Force
+    normal_target_number: 2 * Queen_or_Mother Force + Queen_or_Mother Spirit Energy
+    good_merge_target_number: Queen_or_Mother Force + Queen_or_Mother Spirit Energy
+    success: Individual spirit becomes free.
+  immediate_changes:
+    free_spirit_powers: 1D3
+    spirit_energy_points: 1
+    bound_to_queen_or_shaman: false
+    retains_other_abilities: true
+    advancement: Ordinary free spirit rules (MitS p114).
+    can_summon_or_produce_insect_spirits: false
+  optional_spirit_feeding:
+    availability: Many, but not all, free insect spirits acquire this power upon becoming free.
+    reference_power: Essence Drain (Critters p10)
+    valid_targets: spirits only
+    force_points_drained_per_karma_point: 4
+  free_spirit_roles: [trickster, shadow, hunter]
+  true_name_quest:
+    eligible_magicians: insect shamans only
+    other_questers: In the fictional source, other questers die or become insane.
