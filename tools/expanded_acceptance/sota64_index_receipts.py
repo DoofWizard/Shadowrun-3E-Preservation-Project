@@ -21,6 +21,17 @@ ADEPT_RECORDS = {
     METAMAGIC: ("rule.magic.sota64-adept-metamagic-p61-64", [61, 64], [62, 65]),
 }
 
+WORD = "rules/magic/sota64-espionage-sound-barrier-word-recognition-p33.yml"
+SENSORS = "equipment/sota64-vehicle-accessories-p39.yml"
+EDGES = "options/character-creation/sota64-espionage-edges-flaws-p32-33.yml"
+GAMES_RECORDS = {
+    WORD: ("rule.magic.sota64-espionage-sound-barrier-word-recognition-p33", [33, 33], [34, 34]),
+    SENSORS: ("equipment.sota64-vehicle-accessories-p39", [39, 39], [40, 40]),
+    EDGES: ("option.character-creation.sota64-espionage-edges-flaws-p32-33", [32, 33], [33, 34]),
+}
+GAMES_CLASSES = {WORD: 'rule_exact', SENSORS: 'equipment_stat', EDGES: 'character_option'}
+GAMES_SCHEMAS = {WORD: 'word-recognition', SENSORS: 'sensor-options', EDGES: 'espionage-edges'}
+
 
 def require(ok, code):
     if not ok:
@@ -42,7 +53,7 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
             confirm.get('status') == 'verified' and confirm.get('source') == SOURCE and
             confirm.get('pdf_sha256') == PDF_SHA, 'sota64_index_verified_source_required')
     path = confirm.get('path')
-    require(isinstance(path, str) and path in (RECORDS | ADEPT_RECORDS),
+    require(isinstance(path, str) and path in (RECORDS | ADEPT_RECORDS | GAMES_RECORDS),
             'sota64_index_record_path_unsupported')
     if path == METAMAGIC:
         required = {'status', 'index_commit_sha', 'index_blob_sha', 'index_sha256',
@@ -62,17 +73,29 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
         schema = 'sota64-adept-metamagic-index-receipt/v1'
     else:
         required = {'path', 'commit_sha', 'content_sha', 'blob_sha', 'live_and_committed_readbacks_equal'}
+        if path == SENSORS:
+            required |= {'local_exact_blob_matches', 'prior_index_409_resolved'}
+        elif path == EDGES:
+            required = (required - {'content_sha'}) | {'local_exact_blob_matches'}
         require(set(receipt) == required, 'sota64_index_receipt_schema_mismatch')
         require(receipt['path'] == MANIFEST and receipt['live_and_committed_readbacks_equal'] is True,
                 'sota64_index_original_readback_missing')
+        if path in (SENSORS, EDGES):
+            require(receipt['local_exact_blob_matches'] is True, 'sota64_index_original_local_readback_missing')
+        if path == SENSORS:
+            require(receipt['prior_index_409_resolved'] is True, 'sota64_index_conflict_disposition_missing')
         commit, blob = receipt['commit_sha'], receipt['blob_sha']
-        require(receipt['content_sha'] == blob, 'sota64_index_pin_or_alias_mismatch')
-        schema = ('sota64-adept-powers-index-receipt/v1' if path == POWERS else
-                  'sota64-old-world-magic-index-receipt/v1')
+        if 'content_sha' in required:
+            require(receipt['content_sha'] == blob, 'sota64_index_pin_or_alias_mismatch')
+        if path in GAMES_RECORDS:
+            schema = 'sota64-' + GAMES_SCHEMAS[path] + '-index-receipt/v1'
+        else:
+            schema = ('sota64-adept-powers-index-receipt/v1' if path == POWERS else
+                      'sota64-old-world-magic-index-receipt/v1')
     require(pin(commit) and pin(blob), 'sota64_index_pin_or_alias_mismatch')
     require(hashlib.sha1(f'blob {len(snapshot)}\0'.encode() + snapshot).hexdigest() == blob,
             'sota64_index_snapshot_blob_mismatch')
-    rid, printed, pdf = (RECORDS | ADEPT_RECORDS)[path]
+    rid, printed, pdf = (RECORDS | ADEPT_RECORDS | GAMES_RECORDS)[path]
     require(confirm.get('record_id') == rid and confirm.get('printed_pages') == folios(printed) and
             confirm.get('pdf_pages') == folios(pdf), 'sota64_index_record_scope_mismatch')
     require(all(pin(confirm.get(k)) for k in ('commit_sha', 'readback_blob_sha', 'expected_blob_sha')) and
@@ -88,7 +111,7 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
     matches = [e for e in regs if isinstance(e, dict) and (e.get('id') == rid or e.get('path') == path)]
     require(len(matches) == 1, 'sota64_index_unique_registration_required')
     expected = {'id': rid, 'path': path, 'range_printed': printed, 'range_pdf': pdf,
-                'content_class': 'rule_exact', 'commit': confirm['commit_sha'],
+                'content_class': GAMES_CLASSES.get(path, 'rule_exact'), 'commit': confirm['commit_sha'],
                 'blob': confirm['readback_blob_sha'], 'gate': 'verified', 'contiguous_advance': False}
     entry = matches[0]
     require(set(entry) == set(expected) and all(type(entry[k]) is type(v) and entry[k] == v
