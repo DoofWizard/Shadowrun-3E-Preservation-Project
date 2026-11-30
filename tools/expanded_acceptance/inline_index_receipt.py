@@ -529,6 +529,10 @@ def verify(git, manifest_path, transaction, transition):
     require(snapshot == actual, 'inline_index_snapshot_bytes_mismatch')
     r = json.loads(receipt, object_pairs_hook=pairs)
     if manifest_path == 'sources/manifests/Rigger3Revised.yml':
+        from r3r_worksheet_literal_receipt import ID as literal_id, verify as verify_literals
+        if r.get('record_id') == literal_id:
+            from validator import parse
+            return verify_literals(git, r, receipt, snapshot, transaction, transition, parse)
         from r3r_vehicle_threshold_receipt import ID as threshold_id, verify as verify_threshold
         if r.get('record_id') == threshold_id:
             from validator import parse
