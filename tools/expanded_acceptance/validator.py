@@ -15,7 +15,9 @@ import yaml
 
 from source_edition import manifest_edition_matches, record_edition_matches
 from binding_schema import safe_git_path, substantive_pointer, mm_registration, wastelands_registration
-from r3r_remote_sheet import location as remote_sheet_location, inventory as remote_sheet_inventory, core_binding as remote_sheet_core_binding
+from r3r_remote_sheet import (location as remote_sheet_location, inventory as remote_sheet_inventory,
+    core_binding as remote_sheet_core_binding, monitor_binding as remote_sheet_monitor_binding,
+    monitor_record as remote_sheet_monitor_record, monitor_value_matches as remote_sheet_monitor_value_matches)
 from corporate_duplicate_folios import applies as cd_duplicate_applies, render_pins as cd_render_pins, validate as cd_validate_duplicates
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
@@ -327,10 +329,20 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
                         mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, ip)
                         if historical_ip != ip:
                             mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, historical_ip)
-            need(record_edition_matches(s, r) or r3r_sheet_record(s, path, r), 'record_source_or_edition_mismatch:' + path)
+            need(record_edition_matches(s, r) or r3r_sheet_record(s, path, r) or remote_sheet_monitor_record(s, path, r), 'record_source_or_edition_mismatch:' + path)
             cache[path] = r
         r = cache[path]
         need(r['content_class'] == [f['class']], 'bound_class_mismatch:' + fid)
+        if p['printed'] is None and remote_sheet_monitor_binding(s, p, f, b):
+            # All source-local archival/registration and class checks above
+            # remain mandatory; this exception only resolves page/value binding.
+            comparisons = evidence.get('worksheet_cross_page_comparisons', {})
+            need(isinstance(comparisons, dict), 'r3r_remote_sheet_monitor_comparison_inventory_required')
+            need(remote_sheet_monitor_value_matches(git, s, p, f, b, r,
+                 comparisons.get(fid),
+                 review['reviewer'], evidence['custodian']),
+                 'r3r_remote_sheet_monitor_cross_page_evidence_required:' + fid)
+            continue
         if p['printed'] is None:
             need(r3r_sheet_binding(s, p, b, f, r), 'bound_unnumbered_page_mismatch:' + fid)
         else:
