@@ -162,6 +162,7 @@ def scan(review, bindings, evidence):
         add('receipt', 'source', 'transaction_inventory_missing'); transactions = {}
     checked_cd_chains = set()
     checked_cd_contracts = set()
+    checked_cd_equipment = set()
     checked_mits_elements = set()
     for fid in sorted(set(fields) & set(bindings)):
         b = bindings[fid]
@@ -234,6 +235,34 @@ def scan(review, bindings, evidence):
                         for member in ('prewrite_archive', 'confirmed_archive'):
                             check_chain_artifact(revision.get(member), 'cd_chain_missing_' + member + ':' + key)
             check_chain_artifact(t.get('independent_attestation'), 'cd_chain_independent_custody_and_successor_review_required')
+        elif layout == 'cd-equipment-chain/v1':
+            if path in checked_cd_equipment:
+                continue
+            checked_cd_equipment.add(path)
+            from corporate_equipment_chain import CHAIN, PATH, SOURCE_IDENTITY
+            if path != PATH or any(type(source.get(k)) is not type(v) or source.get(k) != v for k,v in SOURCE_IDENTITY.items()):
+                add('receipt', path, 'cd_equipment_layout_or_source_mismatch')
+            def check_equipment_artifact(item, label):
+                if not isinstance(item, dict) or not all(item.get(k) for k in ('bytes_base64', 'sha256', 'original_locator')):
+                    add('receipt', path, label)
+                    return
+                try:
+                    raw = base64.b64decode(item['bytes_base64'], validate=True)
+                    if hashlib.sha256(raw).hexdigest() != item['sha256']:
+                        add('receipt', path, 'cd_equipment_artifact_pin_mismatch:' + label)
+                except (ValueError, TypeError):
+                    add('receipt', path, 'cd_equipment_invalid_artifact_bytes:' + label)
+            revisions = t.get('revisions')
+            if not isinstance(revisions, list) or len(revisions) != len(CHAIN):
+                add('receipt', path, 'cd_equipment_two_original_revisions_required')
+            else:
+                for key, rev in zip(CHAIN, revisions):
+                    if not isinstance(rev, dict) or set(rev) != {'registration_key', 'prewrite_archive', 'confirmed_archive'} or rev['registration_key'] != key:
+                        add('receipt', path, 'cd_equipment_revision_order:' + key)
+                    else:
+                        for member in ('prewrite_archive', 'confirmed_archive'):
+                            check_equipment_artifact(rev.get(member), 'cd_equipment_missing_' + member + ':' + key)
+            check_equipment_artifact(t.get('independent_attestation'), 'cd_equipment_independent_custody_required')
         elif layout == 'cd-contract-original/v1':
             if path in checked_cd_contracts:
                 continue
