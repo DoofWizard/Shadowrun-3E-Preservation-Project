@@ -488,7 +488,8 @@ def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
           (manifest_path == 'sources/manifests/M&M.yml' and 'semantic_live_and_commit_exact' in r)):
         from r3r_mm_index_receipts import adapt
         commit, recorded_blob, path, prior, schema = adapt(r, snapshot_raw, manifest_path, confirm, parent_blob)
-    elif manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and 'live_and_committed_readbacks_equal' in r:
+    elif manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and (
+            'live_and_committed_readbacks_equal' in r or 'index_commit_sha' in r):
         from sota64_index_receipts import adapt
         from validator import parse
         commit, recorded_blob, path, prior, schema = adapt(
