@@ -7,9 +7,32 @@ effective: {status: current, source: source.mits, page: 17, basis: extends}
 option_for: [subsystem.magic.traditions-expanded]
 selection: {timing: "magical tradition/path selection", prerequisites: [], incompatible_with: []}
 effects:
-  - "Uses the hermetic approach to magic and may be expressed through different hermetic schools."
-  - "Elemental mages specialize more narrowly in elemental magical practice."
+  - "Hermetic mages may follow a general practice or a specialized hermetic school."
+  - "A specialized school grants one additional die for magical operations using its circle or library, and a one-die penalty using a circle or library based on a different school."
+  - "A full hermetic magician may permanently align with an element for two extra dice on spells and spirits of that element and one fewer die on spells and spirits of its opposite element."
 links: {modifies: [rule.magic.hermetic-tradition], requires: [], interacts_with: [subsystem.magic.conjuring]}
 sources:
   - {source: source.mits, page: 17, relation: extends, note: "Path of the Mage / Hermetic Schools / Elemental Mages"}
 notes: []
+source: source.mits
+printed_pages: '17'
+pdf_pages: '18'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  hermetic_school:
+    specialized_school_optional: true
+    matching_circle_or_library_dice_modifier: 1
+    nonmatching_circle_or_library_dice_modifier: -1
+    applies_to: Magical operations using the circle or library.
+  elemental_mage:
+    eligible_character: Full hermetic magician only.
+    permanent_alignment: true
+    aligned_spell_and_spirit_dice_modifier: 2
+    opposed_spell_and_spirit_dice_modifier: -1
+    opposing_element_pairs: [[fire, water], [earth, air]]
+    fire_example: {combat_spell_dice_modifier: 2, fire_elemental_dice_modifier: 2, illusion_spell_dice_modifier: -1, water_elemental_dice_modifier: -1}
+  source_detail: rule.magic.mits-magical-paths-original
+headline: "Path of the Mage: FASA7907 Magic in the Shadows, FASA Corporation, SR3, p17/PDF18"
+summary: "Fictional tabletop RPG character options; hermetic school modifiers and elemental mage eligibility, dice and opposing elements."
+framing: reference_exact
