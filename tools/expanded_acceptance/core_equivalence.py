@@ -122,8 +122,6 @@ def verify(git, source, original_field, original_page, binding,
                 entry.get('path') == path and entry.get('blob') == git_blob(raw) and
                 entry.get('gate') == 'verified']
     check(len(matching) == 1, 'core_record_not_uniquely_indexed_in_accepted_snapshot')
-    check(typed(ptr(rec, selected_pointer)) == typed(original_field['value']),
-          'original_and_core_typed_values_differ')
     comparison = proof.get('comparisons', {}).get(original_field['id'])
     check(isinstance(comparison, dict), 'independent_equivalence_comparison_missing')
     check(comparison.get('source_field_id') == original_field['id'] and
@@ -137,6 +135,16 @@ def verify(git, source, original_field, original_page, binding,
           comparison.get('lineage') == original_field['lineage'],
           'comparison_source_or_field_binding_mismatch')
     relation = comparison.get('relation')
+    if relation == 'r3r_remote_sheet_reference':
+        from r3r_remote_sheet import core_value_matches
+        check(core_value_matches(source, original_page, original_field, binding,
+              core_id, pointer, ptr(rec, selected_pointer), comparison),
+              'remote_sheet_core_reference_mismatch')
+        result_status = 'CORE_REMOTE_SHEET_REFERENCE_CANDIDATE'
+    else:
+        check(original_page.get('printed') is not None, 'unnumbered_cross_source_equivalence_unsupported')
+        check(typed(ptr(rec, selected_pointer)) == typed(original_field['value']),
+              'original_and_core_typed_values_differ')
     if relation == 'indexed_action_reference':
         # FASA7905a p130 is a consolidated ACTION INDEX, explicitly referring
         # readers to SR3 and other books for the rules. It is NOT an alternate
@@ -184,7 +192,7 @@ def verify(git, source, original_field, original_page, binding,
               comparison.get('core_condition_pointer') == core_condition_pointer,
               'full_core_action_condition_not_preserved')
         result_status = 'CORE_ACTION_INDEX_REFERENCE_CANDIDATE'
-    else:
+    elif relation != 'r3r_remote_sheet_reference':
         check(relation == 'exact_restatement' and
               all(comparison.get(k) == 'identical' for k in
                   ('rule_scope','conditions','exceptions','units','optional_status')),
