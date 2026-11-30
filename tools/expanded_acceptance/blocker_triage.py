@@ -156,6 +156,7 @@ def scan(review, bindings, evidence):
     if not isinstance(transactions, dict):
         add('receipt', 'source', 'transaction_inventory_missing'); transactions = {}
     checked_cd_chains = set()
+    checked_mits_elements = set()
     for fid in sorted(set(fields) & set(bindings)):
         b = bindings[fid]
         if not isinstance(b, dict):
@@ -225,6 +226,24 @@ def scan(review, bindings, evidence):
                         for member in ('prewrite_archive', 'confirmed_archive'):
                             check_chain_artifact(revision.get(member), 'cd_chain_missing_' + member + ':' + key)
             check_chain_artifact(t.get('independent_attestation'), 'cd_chain_independent_custody_and_successor_review_required')
+        elif layout == 'mits-elemental-compact/v1':
+            if path in checked_mits_elements:
+                continue
+            checked_mits_elements.add(path)
+            from mits_elemental_acceptance import scope
+            if not scope(source, path):
+                add('receipt', path, 'mits_element_layout_or_source_mismatch')
+            for key in ('prewrite_archive', 'confirmed_archive', 'independent_attestation'):
+                item = t.get(key)
+                if not isinstance(item, dict) or not all(item.get(k) for k in ('bytes_base64', 'sha256', 'original_locator')):
+                    add('receipt', path, 'mits_element_missing_' + key)
+                    continue
+                try:
+                    raw = base64.b64decode(item['bytes_base64'], validate=True)
+                    if hashlib.sha256(raw).hexdigest() != item['sha256']:
+                        add('receipt', path, 'mits_element_artifact_pin_mismatch:' + key)
+                except (ValueError, TypeError):
+                    add('receipt', path, 'mits_element_invalid_artifact_bytes:' + key)
         elif layout is None:
             for k in ('plan','confirm','baseline_sha256','prewrite_journal_artifact','historical_confirm_artifact','editorial_review_artifact','historical_index_receipt_artifact','historical_index_snapshot_artifact','index_commit','index_pointer'):
                 if not t.get(k):
