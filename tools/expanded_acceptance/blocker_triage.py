@@ -14,6 +14,7 @@ from collections import Counter
 from pathlib import Path
 from binding_schema import substantive_pointer
 from corporate_duplicate_folios import validate as cd_validate_duplicates
+from r3r_remote_sheet import location as remote_sheet_location, inventory as remote_sheet_inventory, core_binding as remote_sheet_core_binding
 from validator import r3r_sheet_location, r3r_sheet_review, R3R_SHEET_PATH
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
@@ -112,7 +113,9 @@ def scan(review, bindings, evidence):
             add('inventory', 'PDF '+str(n), 'original_field_inventory_missing'); continue
         if r3r_sheet_location(source, page) and not r3r_sheet_review(source, page):
             add('inventory', 'PDF '+str(n), 'r3r_sheet_exact_unnumbered_review_required')
-        if page.get('disposition') == 'mechanical' and folio is None and not r3r_sheet_review(source, page):
+        if remote_sheet_location(source, page) and not remote_sheet_inventory(source, page):
+            add('inventory', 'PDF '+str(n), 'r3r_remote_sheet_complete_inventory_required')
+        if page.get('disposition') == 'mechanical' and folio is None and not (r3r_sheet_review(source, page) or remote_sheet_inventory(source, page)):
             add('inventory', 'PDF '+str(n), 'unsupported_unnumbered_mechanics')
         if page.get('disposition') == 'mechanical' and not ff:
             add('inventory', 'PDF '+str(n), 'mechanical_page_has_no_original_derived_fields')
@@ -172,7 +175,7 @@ def scan(review, bindings, evidence):
         if not substantive_pointer(b, fields[fid], source, field_pages[fid]):
             add('binding', fid, 'substantive_canonical_path_and_pointer_required'); continue
         mode = b.get('mode', 'source_local')
-        if field_pages[fid].get('printed') is None and (mode != 'source_local' or path != R3R_SHEET_PATH):
+        if field_pages[fid].get('printed') is None and not ((mode == 'source_local' and path == R3R_SHEET_PATH) or remote_sheet_core_binding(source, field_pages[fid], fields[fid], b)):
             add('binding', fid, 'unnumbered_binding_requires_supported_source_local_path'); continue
         if mode == 'sr3-accepted-core-equivalence/v1':
             core = evidence.get('accepted_core_equivalence')
