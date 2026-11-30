@@ -11,6 +11,40 @@ def safe_git_path(path):
         r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*', path))) and not {'.', '..'}.intersection(path.split('/'))
 
 
+def mits_elemental_pointer(binding, field, source, page):
+    """Admit only original p106/PDF107 elemental game-stat fields, not receipts."""
+    identity = {
+        'id': 'source.mits', 'catalog': 'FASA7907', 'publisher': 'FASA Corporation',
+        'edition': 'SR3', 'physical_pages': 178, 'manifest': 'sources/manifests/MitS.yml',
+        'sha256': 'd96829f0393ed61052d7d7b8ab9e355c37156788dd5594ff4bd1e30df6eed427',
+    }
+    if not all(isinstance(x, dict) for x in (binding, field, source, page)):
+        return False
+    if any(type(source.get(k)) is not type(v) or source.get(k) != v for k, v in identity.items()):
+        return False
+    if (type(page.get('printed')) is not int or page['printed'] != 106 or
+            type(page.get('pdf')) is not int or page['pdf'] != 107 or
+            field.get('class') != 'rule_exact' or
+            binding.get('mode', 'source_local') != 'source_local'):
+        return False
+    paths = {f'entities/spirits/element-{n}.yml': count for n, count in
+             [('gnome', 6), ('salamander', 8), ('sylph', 8), ('undine', 8)]}
+    path, pointer = binding.get('path'), binding.get('pointer')
+    if not isinstance(path, str) or path not in paths or not isinstance(pointer, str):
+        return False
+    if pointer in ('/intrinsic/domain', '/intrinsic/weakness'):
+        return field.get('kind') in ('rule', 'row', 'condition', 'exception')
+    if field.get('kind') not in ('rule', 'row'):
+        return False
+    allowed = ({f'/intrinsic/attributes/{a}' for a in 'B Q S C W I E R'.split()} |
+               {'/intrinsic/initiative/physical', '/intrinsic/initiative/astral',
+                '/intrinsic/attack', '/intrinsic/powers'} |
+               {f'/intrinsic/powers/{i}' for i in range(paths[path])})
+    if path == 'entities/spirits/element-gnome.yml':
+        allowed.add('/intrinsic/reach_bonus')
+    return pointer in allowed
+
+
 def substantive_pointer(binding, field, source=None, page=None):
     pointer, path = binding.get('pointer'), binding.get('path')
     if not isinstance(pointer, str) or not safe_git_path(path):
@@ -20,6 +54,8 @@ def substantive_pointer(binding, field, source=None, page=None):
     if target_matrix_table_pointer(binding, field, source, page):
         return True
     if corporate_download_pointer(binding, field, source, page):
+        return True
+    if mits_elemental_pointer(binding, field, source, page):
         return True
     return (binding.get('mode', 'source_local') == 'source_local' and
             field.get('class') == 'equipment_stat' and path.startswith('entities/') and
