@@ -6,7 +6,7 @@ status: ingested
 effective: {status: current, source: source.mits, page: 83, basis: extends}
 scope: {applies_to: ["dual-natured items, astrally perceiving characters, dual beings, and foci attempting to cross astral barriers without destroying them"]}
 resolution:
-  summary: "Dual-natured beings and active magical items may sometimes force their way through an astral barrier. The source uses opposed or threshold-style tests based on the item's Force, the character's Charisma, the barrier's Force, and the entity's nature; failure may deactivate foci, disrupt perceivers, or inflict damage on dual beings."
+  summary: When physical momentum forces a dual-natured item or being into a barrier, resolve an expedited test against barrier Force rather than ordinary astral combat. Outcomes depend on successes and the traveler type.
   inputs: ["barrier Force", "entity/item Force or Charisma", "entity type"]
   outputs: ["passes barrier, is blocked, deactivated, disrupted, or damaged"]
   steps: []
@@ -14,3 +14,36 @@ links: {uses: [rule.magic.astral-barriers], affects: [], modified_by: [], intera
 sources:
   - {source: source.mits, page: 83, relation: extends, note: "Pressing Through a Barrier"}
 notes: []
+source: source.mits
+printed_pages: '83'
+pdf_pages: '84'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Pressing Through an Astral Barrier - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p83/PDF84
+summary: Fictional tabletop forced barrier-crossing procedure with test thresholds and outcomes.
+data:
+  trigger: Physical momentum forces the item or being into a barrier; an expedited alternative when ordinary astral combat is impractical.
+  target_number: barrier Force
+  success_threshold: floor(barrier Force / 2)
+  focus:
+    test_dice: focus Force
+    at_or_above_threshold: passes unharmed
+    positive_below_threshold: forcibly deactivated
+    zero_successes: forcibly deactivated; barrier may attempt to destroy enchantment
+    enchantment_destruction_test: {test_dice: barrier Force, target_number: 2 * focus Force, minimum_successes: 1}
+  astrally_perceiving_character:
+    test_dice: Charisma
+    at_or_above_threshold: passes unharmed
+    positive_below_threshold: drops astral perception or projects if able; on projection astral form remains outside while body crosses
+    zero_successes: disrupted
+  dual_being:
+    procedure: use perceiving-character rules
+    unable_to_project: forced across; resist Deadly Stun with Willpower, power equal to twice barrier Force
+    magic_loss_check: if being has Magic and takes Deadly Stun
+  barrier_after_breach: not defeated; full Force in immediate astral combat
+  physical_observer_perception_tn: 10
+  astral_visible_effect: bright flash
+  notifications: barrier creator aware of successful or attempted crossing regardless of outcome; bonded focus owner also aware of focus conflict
+  source_ambiguity: At barrier Force 1 the rounded-down threshold is zero, overlapping the explicit zero-success outcome; original supplies no precedence.
+  source_detail: rule.magic.mits-astral-barriers-original
