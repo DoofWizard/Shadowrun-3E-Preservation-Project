@@ -18,7 +18,7 @@ sources:
   - {source: source.mits, page: 146, relation: defines, note: Spell statistics and effect}
   - {source: source.mits, page: 168, relation: summarizes, note: Spell table}
 notes:
-  - 'Moves and reshapes soil and rock. Volume is determined by caster Magic; movement is one meter per success per Combat Turn, capped at spell Force. Full material restrictions and persistence are in the source-specific rule.'
+  - The fictional spell reshapes soil and rock; tunnels, trenches and earthen barriers are example applications in the game.
 source: source.mits
 printed_pages: '146, 168'
 pdf_pages: '147, 169'
@@ -28,6 +28,16 @@ data:
   volume_cubic_meters: Caster Magic
   effect_reference: rule.magic.mits-telekinetic-manipulation-effects-original
   range: LOS(A)
-headline: 'FASA7907 Magic in the Shadows: Shape Earth volume limit (FASA Corporation, SR3, pp146 and 168/PDF147 and 169)'
-summary: 'Fictional Shadowrun tabletop spell; the original definition bases volume on caster Magic, not spell Force.'
+  movement_meters_per_combat_turn: min(Sorcery successes, Force)
+  eligible_material: [soil, rock]
+  excluded_material: Processed mineral materials, including glass, metal and concrete.
+  minimum_force: Material Barrier Rating
+  barrier_ratings:
+    loose_soil: 1
+    packed_earth: 2
+    gravel_or_loose_rock: 4
+    stone: 6 or greater
+  persistence: Shape remains after the spell ends; it collapses if the material cannot support that form.
+headline: 'FASA7907 Shape Earth — original SR3 material, movement and persistence rules (FASA Corporation, Magic in the Shadows, pp146 and 168/PDF147 and 169)'
+summary: Fictional tabletop spell with original material eligibility, movement, minimum Force and persistence rules.
 framing: reference_exact
