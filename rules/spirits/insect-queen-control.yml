@@ -6,11 +6,53 @@ status: ingested
 effective: {status: current, source: source.mits, page: 130, basis: defines}
 scope: {applies_to: ["insect Queens and their shamans"]}
 resolution:
-  summary: "A Queen can command hive insect spirits directly and can redistribute Spirit Energy in ways that alter the shaman's Potency and the hive's available Force. The Queen and shaman constantly compete for control; an insect shaman may summon only one Queen, and if that Queen is banished or destroyed the source removes the shaman's insect magic."
+  summary: "In the fictional SR3 system, a Queen's Spirit Energy allocation changes the shaman's Potency, while the shaman may exchange Potency to increase her Force or Spirit Energy. The Queen and shaman are NPCs. Her status determines the shaman's continuing access to magic and the hive's continued existence."
   inputs: ["Queen Force", "Queen Spirit Energy", "shaman Potency", "shaman Magic/Charisma"]
   outputs: ["hive Force allocation, Potency changes, control state"]
   steps: []
 links: {uses: [rule.magic.potency, rule.spirits.insect-hive], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, page: 130, relation: defines, note: "Queen Spirits"}
+  - {source: source.mits, page: 130, relation: defines, note: "Building the Hive continuation / Queen Spirits"}
 notes: []
+source: source.mits
+printed_pages: '130'
+pdf_pages: '131'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Queen and Shaman Control, printed p130/PDF131"
+summary: "Source-verified fictional Shadowrun Third Edition rules from FASA Corporation, Magic in the Shadows (FASA7907), printed p130/PDF131; Queen autonomy, Potency and control outcomes."
+data:
+  actors: {queen: NPC, insect_shaman: NPC}
+  command_precedence: The hive spirits follow the shaman's orders unless their Queen expressly directs otherwise.
+  spirit_energy:
+    basis: free spirit rules (MitS p114)
+    free_before_autonomy: false
+    allocation_to_shaman_potency: All or part of the Queen's Spirit Energy may be added to the shaman's Potency after summoning.
+    allocation_change: At the Queen's discretion.
+    allocated_energy_can_bolster_queen_force: false
+  potency_exchange: {shaman_potency_points: 2, queen_force_or_spirit_energy_points: 1}
+  queen_summoning:
+    required: false
+    maximum_per_shaman: 1
+    before_summoning: The Queen is the shaman's personal totem and magical focus even before her arrival.
+    without_physical_presence: The shaman's powers reach a limit without the Queen's active presence on the physical plane.
+  freedom:
+    initial_attempts: Begin nearly immediately once the Queen is in the physical world.
+    eligible_routes: [ordinary spirit freedom rules, ally escape procedure (MitS p107), whenever shaman Potency increases or decreases]
+    gamemaster_discretion: The GM may free the NPC Queen when appropriate for the adventure.
+  outcomes:
+    banished_or_destroyed:
+      shaman_magic: All magic lost permanently; the shaman becomes mundane.
+      mental_flaw_points: Queen Spirit Energy
+      mental_flaw_reference: SRComp p22
+    disrupted:
+      queen_derived_additional_potency_available: false
+      extra_spirits_controlled_using_that_potency_available: false
+      duration: Until Queen returns to the world.
+    destroyed:
+      workers_and_soldiers: Destroyed regardless of whether summoned by Queen or shaman.
+      exception: Workers or soldiers that become free spirits survive (MitS p132).
+    free:
+      shaman_retains_power: Only if the Queen chooses to permit it.
+      willing_alliance: Spirit pact (MitS p124).
