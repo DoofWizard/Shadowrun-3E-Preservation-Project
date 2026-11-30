@@ -2,7 +2,7 @@
 import copy
 import unittest
 from corporate_contract_receipt import (KEY, LAYOUT, PATH, RECORD, SID, SHA, SOURCE_IDENTITY,
-                                        transition, attest, bind, verify)
+                                        transition, attest, bind, verify, registration)
 
 
 class ContractTests(unittest.TestCase):
@@ -46,6 +46,39 @@ class ContractTests(unittest.TestCase):
         live[KEY]['confirmation'] = 'pending'
         with self.assertRaises(ValueError):
             transition(self.before,self.after,live)
+
+    def test_exact_registration_schema(self):
+        expected = {'record': RECORD, 'path': PATH, 'confirmation': 'verified'}
+        entry = {**expected, 'newly_confirmed_contract_field_groups': ['duration', 'readiness', 'outside_work_and_priority',
+                 'cancellation_and_pay_recovery', 'product_payment', 'experimental_equipment_option'], 'disposition': 'synthetic only'}
+        registration(entry, expected)
+        for edit in ({'record_id':'other'}, {'path':'other'}, {'confirmation':'pending'},
+                     {'newly_confirmed_contract_field_groups':['duration']}, {'disposition':''}):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                registration({**entry,**edit}, expected)
+
+    def test_triage_requires_actual_independent_attestation(self):
+        from blocker_triage import scan
+        from test_blocker_triage import TriageTests
+        f = TriageTests(); f.setUp()
+        f.review['source'] = SOURCE_IDENTITY.copy()
+        f.bindings['a']['path'] = PATH
+        f.evidence['transactions'] = {PATH: {'layout': LAYOUT}}
+        codes = {b['code'] for b in scan(f.review, f.bindings, f.evidence)['blockers']}
+        self.assertIn('cd_contract_missing_independent_attestation', codes)
+        self.assertIn('cd_contract_missing_prewrite_archive', codes)
+        self.assertIn('cd_contract_missing_confirmed_archive', codes)
+        self.assertNotIn('cd_contract_layout_or_source_mismatch', codes)
+
+    def test_validator_dispatch_fails_closed_without_attestation(self):
+        from test_validator import AcceptanceTests
+        from unittest.mock import patch
+        f = AcceptanceTests(); f.setUp()
+        f.evidence['transactions'][f.path] = {'layout': LAYOUT}
+        with patch('corporate_contract_receipt.bind', side_effect=ValueError('cd_contract_independent_custody_required')) as adapter:
+            with self.assertRaisesRegex(ValueError, 'cd_contract_independent_custody_required'):
+                f.run_assess()
+            adapter.assert_called_once()
 
     def test_attestation(self):
         attest(self.attestation,self.diagnostic,'inventory','custodian')
