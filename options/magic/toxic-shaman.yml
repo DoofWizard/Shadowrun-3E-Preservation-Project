@@ -1,19 +1,60 @@
 id: option.magic.toxic-shaman
 record_type: option
-name: "Toxic Shaman"
+name: Toxic Shaman
 domain: magic
 status: ingested
-effective: {status: current, source: source.mits, page: 124, basis: defines}
-option_for: [rule.magic.shamanic-tradition]
+effective:
+  status: current
+  source: source.mits
+  page: 124
+  basis: defines
+option_for:
+- rule.magic.shamanic-tradition
 selection:
-  timing: "NPC magical-threat creation"
+  timing: NPC magical-threat creation
   prerequisites: []
   incompatible_with: []
 effects:
-  - "Uses a corrupted shamanic path associated with ecological destruction, pollution, and toxic domains."
-  - "Toxic shamans are broadly divided into avengers and poisoners, with their totem's ideals twisted according to that alignment."
-  - "Typical starting Potency is 1D6 ÷ 2, rounded down."
-links: {modifies: [rule.magic.shamanic-tradition], requires: [rule.magic.potency], interacts_with: [rule.magic.toxic-domains]}
+- Represents a fictional corrupted shamanic path associated with ecological destruction,
+  pollution and toxic domains.
+- The source generally divides toxic shamans into avengers and poisoners, who interpret
+  their totems according to their alignment.
+- Toxic shamans retain standard totem modifiers and must follow the distorted ways
+  of their totems.
+- Typical starting Potency is 1D6 divided by 2, rounded down.
+links:
+  modifies:
+  - rule.magic.shamanic-tradition
+  requires:
+  - rule.magic.potency
+  interacts_with:
+  - rule.magic.toxic-domains
+  - rule.magic.mits-toxic-shaman-spirits-original
 sources:
-  - {source: source.mits, pages: "124-126", relation: defines, note: "Toxic Shamans, avengers/poisoners, toxic totems and Toxic Potency"}
+- source: source.mits
+  pages: 124-126
+  relation: defines
+  note: Toxic Shamans / Toxic Totems / Toxic Potency
 notes: []
+source: source.mits
+printed_pages: 124-126
+pdf_pages: 125-127
+edition_scope: SR3
+content_class:
+- character_option
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows (SR3): Toxic Shaman'
+summary: Source-reviewed fictional NPC character option, FASA Corporation, Magic in
+  the Shadows (FASA7907), Shadowrun Third Edition, printed pp124-126/PDF125-127.
+data:
+  alignments:
+  - avenger
+  - poisoner
+  standard_totem_modifiers_retained: true
+  totem_conduct_requirement: Must follow the distorted ways of the totem, as a non-toxic
+    shaman must follow its totem.
+  typical_totems:
+    avenger: wilderness
+    poisoner: urban
+  typical_starting_potency_formula: floor(1D6 / 2)
+  source_detail: rule.magic.mits-toxic-shaman-spirits-original
