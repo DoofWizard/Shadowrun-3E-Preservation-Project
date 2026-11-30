@@ -268,6 +268,9 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
             elif e.get('layout') == 'cd-framework-chain/v1':
                 from corporate_download_successor import bind_chain
                 r, archive_diagnostics[path] = bind_chain(git, s, path, e, review['reviewer'], evidence['custodian'], parse, artifact)
+            elif e.get('layout') == 'cd-contract-original/v1':
+                from corporate_contract_receipt import bind
+                r, archive_diagnostics[path] = bind(git, s, path, e, review['reviewer'], evidence['custodian'], parse, artifact)
             elif e.get('layout') == 'mits-elemental-compact/v1':
                 from mits_elemental_acceptance import bind
                 r, archive_diagnostics[path] = bind(git, s, path, e, review['reviewer'], evidence['custodian'], artifact)
@@ -373,6 +376,13 @@ def main():
                 transitions[path] = {'status': 'new_or_changed_verified_registration',
                                      'layout': d['layout'], 'revisions': d['revisions'], 'formal_acceptance': False}
                 continue
+            if e.get('layout') == 'cd-contract-original/v1':
+                d = result['archive_diagnostics'][path]
+                need(d['status'] == 'consistent_independently_bound_contract', 'cd_contract_independent_binding_required')
+                transitions[path] = {'status': 'new_or_changed_verified_registration', 'layout': d['layout'],
+                                     'index_commit': d['index_commit'], 'index_parent': d['index_parent'],
+                                     'index_pointer': d['index_pointer'], 'formal_acceptance': False}
+                continue
             if e.get('layout') == 'mits-elemental-compact/v1':
                 d = result['archive_diagnostics'][path]
                 need(d['status'] == 'consistent_independently_bound_elemental_history', 'mits_element_independent_binding_required')
@@ -396,7 +406,7 @@ def main():
         original_index_artifacts = {}
         for path, transition in transitions.items():
             e = evidence['transactions'][path]
-            if e.get('layout') not in ('split_archive/v1', 'cd-framework-chain/v1', 'mits-elemental-compact/v1'):
+            if e.get('layout') not in ('split_archive/v1', 'cd-framework-chain/v1', 'mits-elemental-compact/v1', 'cd-contract-original/v1'):
                 original_index_artifacts[path] = verify_inline_index_receipt(
                     git, review['source']['manifest'], e, transition)
         result['original_inline_index_artifacts'] = original_index_artifacts
@@ -417,7 +427,7 @@ def main():
                 (t / name).write_bytes(git.read('tools/ingestion/' + name))
             for path in sorted({b['path'] for b in bindings.values() if b.get('mode', 'source_local') == 'source_local'}):
                 e = evidence['transactions'][path]
-                if e.get('layout') in ('split_archive/v1', 'cd-framework-chain/v1', 'mits-elemental-compact/v1'):
+                if e.get('layout') in ('split_archive/v1', 'cd-framework-chain/v1', 'mits-elemental-compact/v1', 'cd-contract-original/v1'):
                     continue  # The bound archive backend ran the actual gate rechecks.
                 j = e['prewrite_journal_artifact']
                 (t / 'baseline.yml').write_bytes(artifact(j['baseline']))
