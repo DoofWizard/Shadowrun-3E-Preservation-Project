@@ -6,11 +6,11 @@ status: ingested
 effective: {status: current, source: source.mits, page: 132, basis: defines}
 scope: {applies_to: ["insect spirits whose Queen/Mother dies or who otherwise break free"]}
 resolution:
-  summary: "The GM may adjudicate the freedom of an insect spirit or use the original optional Force Test after the death of its Queen or Mother. A successful spirit becomes independent and gains free-spirit capabilities, but cannot propagate other insect spirits."
+  summary: "The GM may adjudicate the freedom of an insect spirit or use the original optional Force Test after the death of its Queen or Mother. A successful spirit becomes independent and gains free-spirit capabilities. The general prohibition on Queen-style propagation is distinct from the specific free Mother production rule."
   inputs: ["spirit Force", "Queen/Mother Force and Spirit Energy", "good-merge status"]
   outputs: ["free-spirit state or death"]
   steps: []
-links: {uses: [entity.spirit.free-spirit, rule.spirits.becoming-free], affects: [], modified_by: [], interacts_with: [rule.spirits.insect-forms]}
+links: {uses: [entity.spirit.free-spirit, rule.spirits.becoming-free], affects: [], modified_by: [], interacts_with: [rule.spirits.insect-forms, rule.spirits.solitary-insect-spirits]}
 sources:
   - {source: source.mits, page: 132, relation: defines, note: "Free Insect Spirits"}
 notes: []
@@ -21,7 +21,7 @@ edition_scope: SR3
 content_class: [rule_exact]
 framing: reference_exact
 headline: "FASA7907 Magic in the Shadows (SR3): Free Insect Spirits, printed p132/PDF133"
-summary: "Source-verified fictional Shadowrun Third Edition rules from FASA Corporation, Magic in the Shadows (FASA7907), printed p132/PDF133; freedom tests, advancement and true-name quest restrictions."
+summary: "Source-verified fictional Shadowrun Third Edition rules from FASA Corporation, Magic in the Shadows (FASA7907), printed p132/PDF133; freedom tests, advancement, reproduction scope and true-name quest restrictions."
 data:
   freedom:
     normal_hive_candidates: Queens; subordinate insects usually perish when their Queen dies.
@@ -39,7 +39,9 @@ data:
     bound_to_queen_or_shaman: false
     retains_other_abilities: true
     advancement: Ordinary free spirit rules (MitS p114).
-    can_summon_or_produce_insect_spirits: false
+    can_summon_or_produce_insect_spirits_as_queen: false
+    specific_free_mother_production_rule: rule.spirits.solitary-insect-spirits
+    source_scope_note: The general Free Insect Spirits passage restricts Queen-style summoning or production. The adjacent Building the Nest passage expressly permits a free Mother to produce another Mother, which also becomes free. Both source clauses apply to their stated subjects; no broader reproduction permission is inferred.
   optional_spirit_feeding:
     availability: Many, but not all, free insect spirits acquire this power upon becoming free.
     reference_power: Essence Drain (Critters p10)
