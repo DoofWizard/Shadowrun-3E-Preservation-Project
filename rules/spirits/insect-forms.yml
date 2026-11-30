@@ -6,11 +6,55 @@ status: ingested
 effective: {status: current, source: source.mits, page: 128, basis: defines}
 scope: {applies_to: ["insect spirits"]}
 resolution:
-  summary: "Insect spirits appear as either true-form spirits or flesh-form hybrids. True forms follow ordinary spirit rules, are astral/materializing spirits with Force Attributes and vulnerability to insecticides. Flesh forms permanently merge with a host body, become dual-natured, and combine host and spirit traits according to worker or soldier type and the degree of transformation."
-  inputs: ["spirit type", "host body", "transformation result"]
-  outputs: ["true-form or flesh-form insect spirit statistics"]
+  summary: "True-form insect spirits use ordinary spirit rules with a special banishing modifier. Flesh forms are permanent, dual-natured beings whose physical statistics depend on the host and worker or soldier classification."
+  inputs: ["spirit type", "host attributes", "spirit Force", "transformation result"]
+  outputs: ["spirit form", "attributes", "powers and weaknesses"]
   steps: []
-links: {uses: [], affects: [subsystem.spirits.mits-expanded], modified_by: [], interacts_with: []}
+links: {uses: [], affects: [subsystem.spirits.mits-expanded], modified_by: [], interacts_with: [procedure.magic.summon-insect-spirit]}
 sources:
-  - {source: source.mits, page: 128, relation: defines, note: "Insect Forms / True-Form Insect Spirits / Flesh-Form Insect Spirits"}
+  - {source: source.mits, page: 128, relation: defines}
 notes: []
+source: source.mits
+printed_pages: '128'
+pdf_pages: '129'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Insect Spirit Forms, printed p128/PDF129"
+summary: "Source-reviewed fictional Shadowrun Third Edition rules from FASA Corporation, Magic in the Shadows (FASA7907), printed p128/PDF129; insect spirit forms and their mechanical distinctions."
+data:
+  physical_plane_anchor:
+    ordinary_requirement: Most insect spirits require a host body to anchor them to the physical plane.
+    exception: The most powerful may exist on the physical plane solely in spirit form.
+    qualifying_force_threshold: Not specified.
+  true_form:
+    ordinary_spirit_rules: true
+    appearance: Human-sized actual insect form.
+    astral_operation_and_materialization: true
+    winged_materialized_flight: true
+    materialized_vertical_surface_movement: true
+    has_force_attribute: true
+    insecticide_vulnerability: true
+    effective_force_for_banishing: 2 * Force
+    worker_and_soldier_forms: true
+    queen_mother: Always true form except mantids (MitS p131).
+    queen_mother_typical_length_meters: [4, 6]
+  flesh_form:
+    appearance: Hybrid of host and insect.
+    dual_natured: true
+    has_force_attribute: true
+    banishable: false
+    original_host_will: Overridden permanently by the fictional insect spirit.
+    worker:
+      physical_attributes_each: host physical attribute - 1
+      mental_attributes_each: spirit Force
+      power: Skill
+      weakness: Reduced Senses (Sight)
+      insecticide_vulnerability: false
+    soldier:
+      physical_attributes_each: host physical attribute + spirit Force
+      mental_attributes_each: spirit Force
+      insecticide_vulnerability: false
+      natural_armor: none
+      manufactured_armor_permitted: true
+    solitary_flesh_forms_both_sexes: Use soldier statistics.
