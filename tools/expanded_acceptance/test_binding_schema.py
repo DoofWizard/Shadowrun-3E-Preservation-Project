@@ -41,6 +41,34 @@ class BindingSchemaTests(unittest.TestCase):
         self.assertFalse(substantive_pointer(dict(b, pointer='/intrinsic/'), f))
         self.assertTrue(substantive_pointer(dict(b, pointer='/data/row'), f))
 
+    def test_mits_elemental_intrinsics_are_narrowly_admitted(self):
+        source = dict(id='source.mits', catalog='FASA7907', publisher='FASA Corporation',
+                      edition='SR3', physical_pages=178, manifest='sources/manifests/MitS.yml',
+                      sha256='d96829f0393ed61052d7d7b8ab9e355c37156788dd5594ff4bd1e30df6eed427')
+        page = dict(printed=106, pdf=107)
+        field = {'class': 'rule_exact', 'kind': 'row'}
+        for name, count in [('gnome', 6), ('salamander', 8), ('sylph', 8), ('undine', 8)]:
+            b = dict(path=f'entities/spirits/element-{name}.yml', pointer='/intrinsic/attack')
+            for pointer in ['/intrinsic/domain', '/intrinsic/weakness', '/intrinsic/powers',
+                            '/intrinsic/initiative/physical', '/intrinsic/initiative/astral',
+                            *[f'/intrinsic/attributes/{a}' for a in 'B Q S C W I E R'.split()],
+                            *[f'/intrinsic/powers/{i}' for i in range(count)]]:
+                self.assertTrue(substantive_pointer(dict(b, pointer=pointer), field, source, page))
+            self.assertEqual(substantive_pointer(dict(b, pointer='/intrinsic/reach_bonus'), field, source, page), name == 'gnome')
+            for pointer in ['/intrinsic', '/intrinsic/attributes', '/intrinsic/spirit_family',
+                            '/intrinsic/attributes/X', f'/intrinsic/powers/{count}',
+                            '/intrinsic/powers/00', '/intrinsic/powers/-1', '/headline']:
+                self.assertFalse(substantive_pointer(dict(b, pointer=pointer), field, source, page))
+            for k, v in source.items():
+                self.assertFalse(substantive_pointer(b, field, dict(source, **{k: None}), page))
+            for bad_page in [dict(printed=105, pdf=106), dict(printed=106, pdf=106),
+                             dict(printed='106', pdf=107), dict(printed=106, pdf=107.0)]:
+                self.assertFalse(substantive_pointer(b, field, source, bad_page))
+            self.assertFalse(substantive_pointer(dict(b, path='entities/spirits/element-manitou.yml'), field, source, page))
+            self.assertFalse(substantive_pointer(dict(b, mode='sr3-accepted-core-equivalence/v1'), field, source, page))
+            self.assertFalse(substantive_pointer(b, dict(field, kind='summary'), source, page))
+            self.assertFalse(substantive_pointer(b, dict(field, **{'class': 'rule_procedure'}), source, page))
+
     def test_exact_nested_registration(self):
         self.assertTrue(mm_registration(self.s, self.r, self.p, self.c, self.base, self.entry, self.pointer))
         for k, v in [('printed', '41'), ('blob', '0'*40), ('baseline_sha256', '0'*64), ('gate', 'pending'), ('content_class', 'rule_exact')]:
