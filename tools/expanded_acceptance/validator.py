@@ -21,6 +21,62 @@ PROTOCOL = 'sr3-expanded-acceptance/v1'
 CLASSES = {'rule_exact', 'rule_procedure', 'equipment_stat', 'character_option', 'campaign_guidance'}
 
 
+# Source-pinned exception for the genuinely unnumbered R3R vehicle sheet.
+# This is only a page/edition binding, never a receipt or publication gate.
+R3R_SHEET_SOURCE = {'id': 'source.fanpro-10662', 'catalog': 'FanPro10662',
+                    'publisher': 'FanPro', 'edition': 'SR3', 'physical_pages': 210,
+                    'manifest': 'sources/manifests/Rigger3Revised.yml',
+                    'sha256': '88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909'}
+R3R_SHEET_LABEL = 'unnumbered Vehicle Record Sheet after printed p205'
+R3R_SHEET_PATH = 'rules/vehicles/r3-revised-optempo-record-sheet-conflict-pdf208.yml'
+R3R_SHEET_SCOPE = ('FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG; '
+                   'unnumbered original record sheet PDF208, compared with printed p75/PDF77.')
+
+
+def r3r_sheet_location(source, page):
+    return (all(type(source.get(k)) is type(v) and source.get(k) == v
+                for k, v in R3R_SHEET_SOURCE.items()) and
+            type(page.get('pdf')) is int and page['pdf'] == 208)
+
+
+def r3r_sheet_review(source, page):
+    return (r3r_sheet_location(source, page) and 'printed' in page and
+            page['printed'] is None and page.get('unnumbered_label') == R3R_SHEET_LABEL and
+            page.get('heading') == 'Vehicle Record Sheet' and
+            page.get('disposition') == 'mechanical' and bool(page.get('image_review')))
+
+
+def r3r_sheet_record(source, path, record):
+    if not r3r_sheet_location(source, {'pdf': 208}) or path != R3R_SHEET_PATH:
+        return False
+    data = record.get('data', {})
+    pub, sheet = data.get('publication', {}), data.get('original_sheet', {})
+    return (record.get('source') == source['id'] and
+            record.get('id') == 'rule.vehicles.r3-revised-optempo-record-sheet-conflict-pdf208' and
+            record.get('edition_scope') == R3R_SHEET_SCOPE and
+            record.get('printed_pages') == R3R_SHEET_LABEL and record.get('pdf_pages') == '208' and
+            record.get('content_class') == ['rule_exact'] and
+            all(pub.get(k) == v for k, v in {'title': 'Rigger 3 Revised', 'publisher': 'FanPro',
+                'catalog_number': 'FanPro10662', 'edition': 'Shadowrun Third Edition',
+                'source_pdf_sha256': source['sha256']}.items()) and
+            ('source_id' not in pub or pub['source_id'] == source['id']) and
+            ('original_file_sha256' not in pub or pub['original_file_sha256'] == source['sha256']) and
+            'printed_folio' in sheet and sheet['printed_folio'] is None and
+            type(sheet.get('physical_pdf_page')) is int and sheet['physical_pdf_page'] == 208 and
+            sheet.get('heading') == 'Vehicle Record Sheet')
+
+
+def r3r_sheet_binding(source, page, binding, field, record):
+    return (r3r_sheet_review(source, page) and binding.get('mode', 'source_local') == 'source_local' and
+            field.get('class') == 'rule_exact' and
+            (binding.get('pointer') == '/data/original_sheet/optempo_cost_formula/divisor' or
+             field.get('lineage') == 'preserved_variant') and
+            binding.get('pointer') in ('/data/original_sheet/optempo_cost_formula',
+                '/data/original_sheet/optempo_cost_formula/numerator',
+                '/data/original_sheet/optempo_cost_formula/divisor') and
+            r3r_sheet_record(source, binding.get('path'), record))
+
+
 class Blocked(ValueError):
     pass
 
@@ -158,8 +214,10 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
             printed.add(n)
         fs = p['fields']
         need(isinstance(fs, list), 'field_inventory_required')
+        if r3r_sheet_location(s, p):
+            need(r3r_sheet_review(s, p), 'r3r_sheet_exact_unnumbered_review_required')
         if p['disposition'] == 'mechanical':
-            need(fs and n is not None, 'missing_page_mechanics_or_unsupported_unnumbered_mechanics')
+            need(fs and (n is not None or r3r_sheet_review(s, p)), 'missing_page_mechanics_or_unsupported_unnumbered_mechanics')
         else:
             need(not fs and p['disposition'] in ('zero_rules', 'owner_omission') and p['reason'], 'explicit_zero_rule_disposition_required')
             if p['disposition'] == 'owner_omission':
@@ -193,6 +251,7 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
     for fid, (f, p) in fields.items():
         b = bindings[fid]
         if b.get('mode') == 'sr3-accepted-core-equivalence/v1':
+            need(p['printed'] is not None, 'unnumbered_cross_source_equivalence_unsupported')
             from core_equivalence import verify as verify_accepted_core_equivalence
             archive_diagnostics['core_equivalence:' + fid] = verify_accepted_core_equivalence(
                 git, s, f, p, b, evidence.get('accepted_core_equivalence'),
@@ -259,11 +318,14 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
                         mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, ip)
                         if historical_ip != ip:
                             mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, historical_ip)
-            need(record_edition_matches(s, r), 'record_source_or_edition_mismatch:' + path)
+            need(record_edition_matches(s, r) or r3r_sheet_record(s, path, r), 'record_source_or_edition_mismatch:' + path)
             cache[path] = r
         r = cache[path]
         need(r['content_class'] == [f['class']], 'bound_class_mismatch:' + fid)
-        need(p['printed'] in page_set(r['printed_pages']) and p['pdf'] in page_set(r['pdf_pages']), 'bound_page_mismatch:' + fid)
+        if p['printed'] is None:
+            need(r3r_sheet_binding(s, p, b, f, r), 'bound_unnumbered_page_mismatch:' + fid)
+        else:
+            need(p['printed'] in page_set(r['printed_pages']) and p['pdf'] in page_set(r['pdf_pages']), 'bound_page_mismatch:' + fid)
         need(encoded(ptr(r, b['pointer'])) == encoded(f['value']), 'typed_field_mismatch:' + fid)
     return {'protocol': PROTOCOL, 'status': 'PASS', 'source': s['id'], 'manifest_blob': blob(mr), 'head': git.head, 'source_sha256': pdf_sha, 'fields': len(fields), 'physical_pages_checked': pdf_count, 'records_checked': len(cache), 'accepted_core_match_candidates': sum(k.startswith('core_equivalence:') for k in archive_diagnostics), 'archive_diagnostics': archive_diagnostics, 'formal_acceptance': False, 'engine_certified': False, 'global_pages_advanced': 0}
 
