@@ -18,6 +18,7 @@ from r3r_remote_sheet import (location as remote_sheet_location, inventory as re
     core_binding as remote_sheet_core_binding, monitor_binding as remote_sheet_monitor_binding,
     monitor_comparison as remote_sheet_monitor_comparison)
 from r3r_vehicle_sheet import inventory as vehicle_sheet_inventory, core_binding as vehicle_sheet_core_binding
+from r3r_vehicle_threshold_receipt import binding_matches as vehicle_threshold_binding
 from validator import r3r_sheet_location, r3r_sheet_review, R3R_SHEET_PATH
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
@@ -180,7 +181,7 @@ def scan(review, bindings, evidence):
         if not substantive_pointer(b, fields[fid], source, field_pages[fid]):
             add('binding', fid, 'substantive_canonical_path_and_pointer_required'); continue
         mode = b.get('mode', 'source_local')
-        if field_pages[fid].get('printed') is None and not ((mode == 'source_local' and path == R3R_SHEET_PATH) or remote_sheet_core_binding(source, field_pages[fid], fields[fid], b) or remote_sheet_monitor_binding(source, field_pages[fid], fields[fid], b) or vehicle_sheet_core_binding(source, field_pages[fid], fields[fid], b)):
+        if field_pages[fid].get('printed') is None and not ((mode == 'source_local' and path == R3R_SHEET_PATH) or remote_sheet_core_binding(source, field_pages[fid], fields[fid], b) or remote_sheet_monitor_binding(source, field_pages[fid], fields[fid], b) or vehicle_sheet_core_binding(source, field_pages[fid], fields[fid], b) or vehicle_threshold_binding(source, field_pages[fid], fields[fid], b)):
             add('binding', fid, 'unnumbered_binding_requires_supported_source_local_path'); continue
         if mode == 'sr3-accepted-core-equivalence/v1':
             core = evidence.get('accepted_core_equivalence')
@@ -206,6 +207,8 @@ def scan(review, bindings, evidence):
         t = transactions[path]
         if not isinstance(t, dict):
             add('receipt', path, 'invalid_transaction_evidence'); continue
+        if vehicle_threshold_binding(source, field_pages[fid], fields[fid], b) and not t.get('historical_prewrite_archive_artifact'):
+            add('receipt', path, 'missing_historical_prewrite_archive_artifact')
         layout = t.get('layout')
         if layout == SPLIT:
             for k in ('pre_base64','post_base64','pre_sha256','post_sha256','attestation_base64','attestation_sha256'):
