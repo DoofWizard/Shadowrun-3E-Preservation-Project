@@ -14,6 +14,7 @@ from collections import Counter
 from pathlib import Path
 from binding_schema import substantive_pointer
 from corporate_duplicate_folios import validate as cd_validate_duplicates
+from validator import r3r_sheet_location, r3r_sheet_review, R3R_SHEET_PATH
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
 HEX64 = re.compile(r'[a-f0-9]{64}\Z')
@@ -109,6 +110,10 @@ def scan(review, bindings, evidence):
         ff = page.get('fields')
         if not isinstance(ff, list):
             add('inventory', 'PDF '+str(n), 'original_field_inventory_missing'); continue
+        if r3r_sheet_location(source, page) and not r3r_sheet_review(source, page):
+            add('inventory', 'PDF '+str(n), 'r3r_sheet_exact_unnumbered_review_required')
+        if page.get('disposition') == 'mechanical' and folio is None and not r3r_sheet_review(source, page):
+            add('inventory', 'PDF '+str(n), 'unsupported_unnumbered_mechanics')
         if page.get('disposition') == 'mechanical' and not ff:
             add('inventory', 'PDF '+str(n), 'mechanical_page_has_no_original_derived_fields')
         if page.get('disposition') not in ('mechanical','zero_rules','owner_omission'):
@@ -165,6 +170,8 @@ def scan(review, bindings, evidence):
         if not substantive_pointer(b, fields[fid], source, field_pages[fid]):
             add('binding', fid, 'substantive_canonical_path_and_pointer_required'); continue
         mode = b.get('mode', 'source_local')
+        if field_pages[fid].get('printed') is None and (mode != 'source_local' or path != R3R_SHEET_PATH):
+            add('binding', fid, 'unnumbered_binding_requires_supported_source_local_path'); continue
         if mode == 'sr3-accepted-core-equivalence/v1':
             core = evidence.get('accepted_core_equivalence')
             if not isinstance(core, dict) or core.get('protocol') != mode or not core.get('receipt_commit') or not core.get('receipt_blob'):
