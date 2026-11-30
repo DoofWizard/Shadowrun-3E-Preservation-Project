@@ -4,13 +4,95 @@ name: "Solitary Insect Spirits"
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 130, basis: defines}
-scope: {applies_to: ["beetle, cicada, firefly, mantid, mosquito, and roach insect spirits"]}
+scope: {applies_to: ["solitary insect spirits"]}
 resolution:
-  summary: "Solitary insect spirits do not require a hive. Their shamans typically summon male and female/Mother spirits rather than workers and soldiers. The source gives species-specific reproductive, behavioral and social rules, with Mothers generally being the more powerful leaders."
-  inputs: ["solitary insect type", "shaman Magic/Willpower", "Mother present or absent"]
-  outputs: ["spirit mix and species-specific behavior"]
+  summary: "Solitary spirits need no hive. Male and female forms use the soldier physical attributes when flesh forms. Mother spirits allow a shaman to exceed the ordinary population limit, subject to the separate summoning budget. Mantids use their own summoning and reproduction rules."
+  inputs: ["insect type", "shaman Magic", "shaman Willpower", "shaman Potency", "Mother Force and Spirit Energy"]
+  outputs: ["summoning capacity", "spirit form", "species-specific rules"]
   steps: []
-links: {uses: [rule.spirits.insect-forms], affects: [], modified_by: [], interacts_with: []}
+links: {uses: [rule.spirits.insect-forms], affects: [], modified_by: [], interacts_with: [rule.spirits.free-insect-spirits]}
 sources:
-  - {source: source.mits, pages: "130-132", relation: defines, note: "Solitary Insect Spirits and species descriptions"}
+  - {source: source.mits, page: 130, relation: defines}
+  - {source: source.mits, page: 131, relation: defines}
+  - {source: source.mits, page: 132, relation: defines}
 notes: []
+source: source.mits
+printed_pages: '130-132'
+pdf_pages: '131-133'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Solitary Insect Spirits, printed pp130-132/PDF131-133"
+summary: "Source-reviewed fictional Shadowrun Third Edition rules from FASA Corporation, Magic in the Shadows (FASA7907), printed pp130-132/PDF131-133; solitary spirit forms, species mechanics and nest summoning."
+data:
+  general:
+    hive_required: false
+    nests_optional: true
+    leave_nest: At will, subject to shaman control.
+    mother_can_produce_mothers: Usually possible, unlike Queens.
+    sexes: [male, female]
+    flesh_form_physical_attributes: Soldier attributes for either sex.
+    all_females_mothers: false
+    cicada_exception: All females are Mothers.
+  beetles:
+    male: Winged soldier.
+    female: Wingless.
+    usual_mothers_per_nest: 1
+    occasional_mothers_per_nest: 2
+    hard_cap: false
+    summoning: Building the Nest procedure.
+  cicada_summoning: Building the Nest procedure.
+  firefly_summoning: Building the Nest procedure.
+  mantids:
+    controlled_female_max: 1
+    controlled_male_max: shaman Magic
+    female_summoning: Queen summoning rules.
+    male_summoning: Standard insect summoning (MitS p128).
+    reproduction_interval_weeks: 2D6
+    consumed_male_min: 1
+    consumed_force_max: female Force + female Spirit Energy
+    partial_consumption: Male retains unconsumed Force and is first in the next cycle.
+    merging_hours: male Force
+    offspring_force_budget: 2 * consumed Force
+    host: Human of the same sex as the created spirit.
+    male_investment_per_force: 1
+    female_investment_per_force: 2
+    investiture_hours_per_force: 1
+    female_form: Flesh form without visible insect traits, with Aura Masking and host memories and mimicry.
+    male_form: true form
+    merge_different_forms: true
+    controlled_female_offspring_permission: Required from shaman for female offspring.
+    alternative_force_source: Other insect spirits may substitute for male mantids.
+  mosquitoes:
+    female_attack:
+      prerequisite: Successful ordinary attack that inflicts damage.
+      next_action: Opposed Force versus unaugmented Body Test.
+      damage_boxes_per_success: 1
+      continuation: Until target breaks away or dies.
+      other_actions_allowed: false
+      escape: Opposed Strength Test.
+    cocoon_location: Still or slowly moving water.
+    incubation_days: 10
+  roaches:
+    multiple_mothers_possible: true
+    more_than_three_mothers: Rare, not a hard limit.
+    incubation_days: 10
+  building_nest:
+    excluded_species: mantids
+    ordinary_summoning: Standard insect summoning for either sex (MitS p128).
+    shaman_population_max: (Magic + Willpower) * Potency
+    at_cap: Further summoning requires Mother assistance.
+    mother_assistance_population_cap: none
+    mother_investiture_days: 10
+    mother_drain_effective_force: ceil(1.5 * Force)
+    example_force_5_effective_force: 8
+    mother_spirit_energy: true
+    other_free_spirit_powers: Only when Mother becomes free.
+    mother_form: True form, except mantids.
+    offspring_force_daily_total_max: Mother Force + Mother Spirit Energy
+    offspring_individual_force_max: Mother Force
+    mother_production_days: 2 * producing Mother Force
+    new_mother_force: Producing Mother's Force.
+    mother_production_permission: Shaman permits or producing Mother is free.
+    other_production_during_mother_production: false
+    offspring_of_free_mother_free: true
