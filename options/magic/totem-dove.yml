@@ -1,45 +1,37 @@
-{
-  "id": "option.magic.totem-dove",
-  "record_type": "option",
-  "name": "Totem: Dove",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 154,
-    "basis": "defines"
-  },
-  "option_for": [
-    "rule.magic.shamanic-tradition"
-  ],
-  "selection": {
-    "timing": "totem selection",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Environment: Forests and savannah",
-    "Advantage: +2 dice for health spells",
-    "Advantage: +1 die for detection spells",
-    "Advantage: +1 die for spirits of the sky",
-    "Disadvantage: Cannot cast combat spells",
-    "Disadvantage: Must make Willpower (6) to purposely inflict physical damage on a metahuman."
-  ],
-  "links": {
-    "modifies": [
-      "rule.magic.shamanic-tradition"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 154,
-      "relation": "defines",
-      "note": "Dove totem"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.totem-dove
+record_type: option
+name: 'Totem: Dove'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 154, basis: defines}
+option_for: [rule.magic.shamanic-tradition]
+selection: {timing: totem selection, prerequisites: [], incompatible_with: []}
+effects:
+  - 'Environment: Forests and savannah'
+  - 'Advantage: +2 dice for health spells'
+  - 'Advantage: +1 die for detection spells'
+  - 'Advantage: +1 die for spirits of the sky'
+  - 'Disadvantage: Cannot cast combat spells'
+  - 'Disadvantage: A successful Willpower (6) Test is required for the fictional shaman to deliberately inflict physical damage on a metahuman.'
+links: {modifies: [rule.magic.shamanic-tradition], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 154, relation: defines, note: Dove totem}
+notes: []
+source: source.mits
+printed_pages: '154'
+pdf_pages: '155'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  environment: [forests, savannah]
+  health_spell_dice_modifier: 2
+  detection_spell_dice_modifier: 1
+  sky_spirit_dice_modifier: 1
+  combat_spells_allowed: false
+  deliberate_physical_damage_to_metahuman_test:
+    attribute: Willpower
+    target_number: 6
+    successful_test_required: true
+headline: 'Dove animal totem option (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p154/PDF155)'
+summary: 'FASA Corporation, Magic in the Shadows, Shadowrun Third Edition fictional tabletop RPG: original character-option bonuses, prohibition, and conditional test.'
+framing: reference_exact
