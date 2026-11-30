@@ -6,7 +6,7 @@ status: ingested
 effective: {status: current, source: source.mits, page: 80, basis: defines}
 scope: {applies_to: ["astral forms moving through natural Earth"]}
 resolution:
-  summary: "Natural Earth is unusually dense on the astral plane. Astral travelers may pass through it, but movement is slow and requires repeated Charisma Tests; earth elementals and gnomes can assist. Failure can prevent further progress, and travelers may abandon the attempt and return by the route taken."
+  summary: A single successful Charisma Test determines traversal time through natural Earth; failed attempts permit bounded retries with increasing target numbers. Following or returning through Earth requires its own test.
   inputs: ["distance through Earth", "Charisma", "assistance"]
   outputs: ["travel time, progress, or failed passage"]
   steps: []
@@ -14,3 +14,25 @@ links: {uses: [rule.magic.astral-projection], affects: [], modified_by: [], inte
 sources:
   - {source: source.mits, pages: "80-82", relation: defines, note: "Passing Through Earth"}
 notes: []
+source: source.mits
+printed_pages: '80, 82'
+pdf_pages: '81, 83'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Passing Through Earth - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp80, 82/PDF81, 83
+summary: Fictional tabletop astral movement procedure with time calculation, assistance and retry rules.
+data:
+  eligible_material: Natural rock and soil connected to the living Earth; worked or detached material is not astrally solid under this rule.
+  base_minutes_per_meter: 30
+  test_attribute: Charisma
+  base_target_number: 4
+  success_time_minutes: distance in meters * 30 / successes
+  assistance: Earth elemental or gnome may add its Force in dice as a service or favor.
+  zero_successes: No passage.
+  additional_attempts_maximum: Charisma
+  target_number_increase_per_additional_attempt: 2
+  abandoning_attempt: May stop and return to the starting point at normal movement.
+  following_or_returning: No lasting passage; another traveler or a return through Earth requires a new Charisma Test.
+  projection_duration_warning: true
+  source_detail: rule.magic.mits-astral-terrain-passage-original
