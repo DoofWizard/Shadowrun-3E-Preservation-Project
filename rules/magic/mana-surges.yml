@@ -1,20 +1,44 @@
 id: rule.magic.mana-surges
 record_type: rule
-name: "Mana Surges"
+name: Mana Surges
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 86, basis: defines}
-scope: {applies_to: ["magic used inside an active mana surge"]}
+scope: {applies_to: [Sorcery and Conjuring within a mana surge]}
 resolution:
-  summary: "Mana surges are temporary storms of magical energy that unpredictably alter magic. A surge can change spell Force or Drain, disrupt ritual-sorcery links, and cause summoned spirits to appear at a Force different from that intended. Astral perception can detect a surge."
-  inputs: ["surge effect roll", "spell Force", "Drain code", "summoning Force", "background count"]
-  outputs: ["modified spell Force, Drain, ritual link, or spirit Force"]
-  steps:
-    - "If required, determine the surge effect with the Mana Surge Table."
-    - "For Sorcery, apply the Force-increase/decrease or Drain-change result."
-    - "For Conjuring, resolve the responding spirit at the surge-modified Force and resist Drain from that actual Force."
-links: {uses: [subsystem.magic.sorcery, subsystem.magic.conjuring], affects: [], modified_by: [], interacts_with: [subsystem.magic.astral-terrain]}
+  summary: A mana surge changes spell or spirit Force or Drain, or affects ritual linking; fixed magical abilities are unaffected.
+  inputs: [surge effect, spell Force, Drain code, summoning Force, background count]
+  outputs: [modified spell Force, Drain, ritual link, or spirit Force]
+  steps: [Detect the surge, Determine its effect, Resolve the affected Sorcery or Conjuring test]
+links: {uses: [subsystem.magic.sorcery, subsystem.magic.conjuring, rule.magic.mits-mana-surges-original], affects: [], modified_by: [], interacts_with: [subsystem.magic.astral-terrain]}
 sources:
-  - {source: source.mits, pages: "86-87", relation: defines, note: "Mana Surges / Mana Surge, Force and Drain tables / Sorcery Effects / Conjuring Effects"}
-notes:
-  - "Surges affect mana-manipulating magic; relatively fixed magical abilities such as astral projection and adept/critter powers are not normally altered."
+  - {source: source.mits, pages: '86-87', relation: defines, note: Mana Surges and effect tables}
+notes: [The original gives no rounding instruction for halved Force.]
+source: source.mits
+printed_pages: '86-87'
+pdf_pages: '87-88'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Mana Surges - SR3 original procedure
+summary: Fictional tabletop mechanics from FASA7907 Magic in the Shadows, FASA Corporation, SR3, printed pp86-87/PDF87-88.
+data:
+  affected_skills: [Sorcery, Conjuring]
+  fixed_abilities_affected: false
+  detection: {test: Astral Perception, base_tn: 6, add_background_count: true}
+  area_duration: GM discretion
+  effect_selection: {gm_choice: true, dice: 1D6, decrease: [1, 2], increase: [3, 4], drain: [5, 6]}
+  force_decrease: {dice: 1D6, no_change: [1, 6], subtract_1: [2], subtract_2: [3], subtract_3: [4], halve: [5]}
+  force_increase: {dice: 1D6, no_change: [1, 6], add_1: [2], add_2: [3], add_3: [4], double: [5]}
+  drain_change: {dice: 1D6, no_change: [1, 6], increase_one_level: [2, 3], decrease_one_level: [4, 5]}
+  sorcery:
+    minimum_force: 1
+    resolve_tests_and_drain_at_modified_force: true
+    above_magic: physical Drain and standard penalties
+    deadly_drain_increase_tn: 2
+    below_light_due_to_force_decrease: GM chooses Light or no Drain
+    planes: [physical, astral]
+    ritual_link_tn_change_instead: GM discretion
+  conjuring:
+    drain_uses_actual_spirit_force: true
+    higher_force: Spirit performs requested service but is stubborn and insubordinate.
