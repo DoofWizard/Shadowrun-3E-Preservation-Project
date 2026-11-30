@@ -6,11 +6,36 @@ status: ingested
 effective: {status: current, source: source.mits, page: 84, basis: defines}
 scope: {applies_to: ["magical activity at mana-rich sites"]}
 resolution:
-  summary: "Some locations contain a beneficial concentration of mana rather than hostile background count. These power sites or manalines can enhance compatible magic and may be hidden or difficult to identify."
+  summary: Power sites and manalines grant a pool of extra dice each turn for Magical Skill and astral tests, without reducing Drain. Aspected power may favor, hinder or leave particular activities unaffected.
   inputs: ["site rating", "magical tradition/aspect", "magical action"]
   outputs: ["beneficial magical modifier"]
   steps: []
 links: {uses: [rule.magic.background-count], affects: [], modified_by: [], interacts_with: [subsystem.magic.astral-terrain]}
 sources:
   - {source: source.mits, page: 84, relation: defines, note: "Power Sites"}
+  - {source: source.mits, page: 85, relation: extends, note: Using Power Sites/Manalines and Aspected Power}
 notes: []
+source: source.mits
+printed_pages: '84-85'
+pdf_pages: '85-86'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Power Sites - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp84-85/PDF85-86
+summary: Fictional tabletop magic rules for extra dice, gathering tests, Drain and aspected mana.
+data:
+  ordinary_rating_range: [1, 5]
+  per_turn_bonus_dice: site or manaline rating
+  eligible_tests: [Magical Skill, astral]
+  bonus_allocation: divide the available dice among eligible tests as desired each turn
+  reduces_drain: false
+  simultaneous_magician_use: true
+  talismongering_gathering_test_bonus_dice: site or manaline rating when gathering materials within its area
+  manalines: rare regional mana channels; may connect sites, change direction, disappear or appear
+  aspected_power:
+    effects: [favors specified activities, hinders specified activities, leaves other activities unaffected]
+    gm_selects_aspect_and_effects: true
+    toxic_count: power site for toxic shamans; ordinary background count for others
+    specific_skill_example: Mojave Desert aspect opposes Conjuring
+    increased_penalties: GM may assign stronger penalties for opposed activities; no fixed multiplier specified.
+  source_detail: rule.magic.mits-power-sites-aspected-power-original
