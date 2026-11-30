@@ -1,18 +1,1 @@
-id: entity.magic.anchoring-focus
-record_type: entity
-name: "Anchoring Focus"
-domain: magic
-status: ingested
-intrinsic:
-  availability: "4/48 hrs"
-  expendable_cost: "Force x 3,000 nuyen"
-  reusable_cost: "Force x 30,000 nuyen"
-  street_index: 2
-  expendable_bond_karma: "1 x Force"
-  permanent_bond_karma: "3 x Force"
-links: {uses: [option.magic.metamagic-anchoring], requires: [], component_of: [], interacts_with: []}
-sources:
-  - {source: source.mits, page: 45, relation: defines, note: "Anchoring Foci"}
-  - {source: source.mits, page: 169, relation: clarifies, note: "Magical Gear Table pricing/availability"}
-notes:
-  - "Stores or maintains spells for use through the Anchoring metamagic technique."
+{"id":"entity.magic.anchoring-focus","record_type":"entity","name":"Anchoring Focus","domain":"magic","status":"ingested","intrinsic":{"availability":"4/48 hrs (expendable); 5/48 hrs (reusable)","expendable_cost":"Force x 3,000 nuyen","reusable_cost":"Force x 30,000 nuyen","street_index":2,"expendable_bond_karma":"1 x Force","permanent_bond_karma":"3 x Force"},"links":{"uses":["option.magic.metamagic-anchoring"],"requires":[],"component_of":[],"interacts_with":[]},"sources":[{"source":"source.mits","page":45,"relation":"defines","note":"Anchoring Foci"},{"source":"source.mits","page":169,"relation":"clarifies","note":"Magical Gear Table pricing/availability"}],"notes":["Stores or maintains spells for use through the Anchoring metamagic technique."],"source":"source.mits","printed_pages":"45,169","pdf_pages":"46,170","edition_scope":"SR3","content_class":["rule_exact"],"framing":"reference_exact","headline":"Anchoring Focus (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp45 and 169/PDF46 and 170)","summary":"Fictional tabletop item: variant-specific availability, bonding, spell maintenance, storage and purchase conditions.","data":{"campaign_approval":"advanced focus option","enchant_and_use_requires":"initiate using Anchoring metamagic","maintained_spell":{"like_sustaining_focus":true,"may_switch_off_and_on_without_breaking":true},"stored_spell":"inactive until activated","maximum_total_spell_force":"focus Force","bond_before_use":true,"variants":{"expendable":{"unbonded_availability_tn":4,"unbonded_availability_hours":48,"unbonded_cost_nuyen_per_force":3000,"ordinary_bond_karma_per_force":1,"first_bond_karma_per_force":2},"reusable_permanent":{"unbonded_availability_tn":5,"unbonded_availability_hours":48,"unbonded_cost_nuyen_per_force":30000,"ordinary_bond_karma_per_force":3,"first_bond_karma_per_force":5}},"bonded_purchase":{"availability_tn_increment":2,"availability_hours_increment":48,"street_index_multiplier":2,"base_cost_multiplier":5,"linked_spell_surcharge_nuyen_per_force":1000,"examples_printed_page":71},"detailed_rules":["rule.magic.mits-new-foci-original","rule.magic.mits-gear-market-original-qualifiers","rule.magic.mits-first-bonding-stacked-foci"]}}
