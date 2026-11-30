@@ -1,17 +1,1 @@
-id: rule.magic.focus-addiction
-record_type: rule
-name: "Focus Addiction"
-domain: magic
-status: ingested
-effective: {status: optional, source: source.mits, page: 45, basis: adds_option}
-scope: {applies_to: ["magicians relying heavily on active foci"]}
-resolution:
-  summary: "When the total Force of active foci exceeds the source-defined threshold relative to Magic, the magician can be required to make Magic Tests. Failure can lead to Magic loss and a talisman geas tied to the abused focus, representing dependence on foci."
-  inputs: ["Magic Attribute", "total Force of active foci"]
-  outputs: ["no effect, Magic-loss check, or focus-dependent geas"]
-  steps: []
-links: {uses: [rule.magic.magic-loss, option.magic.geas-talisman], affects: [subsystem.magic.foci], modified_by: [], interacts_with: []}
-sources:
-  - {source: source.mits, pages: "45-46", relation: adds_option, note: "Focus Addiction"}
-notes:
-  - "Presented as a gamemaster option for campaigns where focus proliferation needs a limiting mechanic."
+{"id":"rule.magic.focus-addiction","record_type":"rule","name":"Focus Addiction","domain":"magic","status":"ingested","effective":{"status":"optional","source":"source.mits","page":45,"basis":"adds_option"},"scope":{"applies_to":["magicians relying heavily on active foci"]},"resolution":{"summary":"Optional campaign rule; each Combat Turn above twice Magic in total active focus Force requires a Magic Test against half active Force rounded down. Failure requires an immediate Magic loss check.","inputs":["Magic Attribute","total Force of active foci"],"outputs":["no effect, Magic-loss check, or focus-dependent geas"],"steps":["Calculate total Force of active foci","If greater than twice Magic, make the Magic Test","On failure immediately check for Magic loss","If Magic is lost and a geas is chosen, tie a talisman geas to one focus used"]},"links":{"uses":["rule.magic.magic-loss","option.magic.geas-talisman"],"affects":["subsystem.magic.foci"],"modified_by":[],"interacts_with":[]},"sources":[{"source":"source.mits","pages":"45-46","relation":"adds_option","note":"Focus Addiction"}],"notes":["Optional GM rule for campaigns with excessive use of foci."],"source":"source.mits","printed_pages":"45-46","pdf_pages":"46-47","edition_scope":"SR3","content_class":["rule_procedure"],"framing":"reference_exact","headline":"Focus Addiction (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp45-46/PDF46-47)","summary":"Optional fictional tabletop rule: specifies the threshold, mandatory test when enabled, Magic loss check and talisman geas.","data":{"optional_gm_rule":true,"check_interval":"each Combat Turn","trigger":{"active_force_comparison":"greater_than","magic_multiplier":2},"test":{"attribute":"Magic","target_number":"half total active focus Force","rounding":"down"},"success":"no effect","failure":"immediate Magic loss check (SR3 p160)","geas":{"eligible_when":"Magic lost through focus abuse and magician elects geas","type":"talisman","selected_focus":"one of the foci used","magic_point_permanently_tied":true,"casting_as_if_point_retained_requires_active_focus":true,"removal":"initiation (MitS p57)"},"example":{"magician":"Gus","magic":6,"sustaining_foci_force":[4,4],"spirit_focus_force":2,"power_focus_force":4,"fireball_spell_focus_force":3,"threshold":12,"initial_active_force":10,"later_active_force":17,"test_target":8,"outcome":"failed test requires Magic loss check","further_risk":"Magic loss without compensating talisman geas lowers threshold"},"detailed_rule":"rule.magic.mits-focus-addiction-original"}}
