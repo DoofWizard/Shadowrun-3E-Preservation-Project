@@ -7,9 +7,57 @@ effective: {status: current, source: source.mits, page: 19, basis: extends}
 option_for: [subsystem.magic.traditions-expanded]
 selection: {timing: "magical tradition/path selection", prerequisites: [], incompatible_with: []}
 effects:
-  - "Centers magical practice on loa, patron relationships and Voodoo ritual practice."
-  - "The source distinguishes houngans, mambo practitioners, vodounistas and obeiyifa, and introduces loa spirits and zombies as related spirit forms."
+  - "In the fictional game tradition, full magicians follow a patron loa and may conjure loa spirits only."
+  - "The source provides distinct restrictions for aspected practitioners and personal spirit-holding foci, specified below."
 links: {modifies: [rule.magic.traditions], requires: [], interacts_with: [subsystem.spirits.mits-expanded]}
 sources:
   - {source: source.mits, pages: "19-20", relation: extends, note: "Path of Voodoo"}
 notes: []
+source: source.mits
+printed_pages: '19-20'
+pdf_pages: '20-21'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  houngan:
+    full_magician: true
+    allowed_conjuring: [loa spirits]
+    prohibited_conjuring: [nature spirits, elementals, spirits of the elements]
+    patron_selected_by_player: true
+    patron_modifiers: Same model as totem modifiers.
+    urban_wilderness_division: false
+    minor_deviation: Loss of patron advantages.
+    serious_deviation: Possible loss of one Magic Point or possession by fictional loa spirit.
+    hounfour: Shamanic lodge rules, SR3 p166.
+    zombie_reference: MitS p104.
+  voodounista:
+    aspect: shamanist
+    spells: Patron-bonus spells only.
+    spirits: Associated patron loa spirit only.
+    astral_perception: Standard.
+  other_aspects:
+    sorcerer: Shamanic sorcerer rules.
+    conjurer: Loa spirits only.
+    patron_modifiers: Normal for both.
+    aspect_restrictions: Standard SR3 p160 restrictions.
+  obeyifa:
+    aspect: aspected magician
+    conjuring: Nature spirits only; standard nature-spirit conjuring rules with a personal gris-gris required for every summoning.
+    gris_gris_creation: Same time, cost and difficulty as expendable spell focus; made by its user, not purchased.
+    additional_conjuring_aid: false
+    maximum_spirit_force: Gris-gris Force.
+    command: Summoner only.
+    retention: Until services exhausted or spirit otherwise leaves; sunrise, sunset and summoner unconsciousness do not release it; summoner death frees it.
+    outside_domain: Transport and use allowed; domain-specific powers unavailable.
+    simultaneous_spirit_limit: Charisma.
+    spirits_per_gris_gris: 1
+    dual_natured_when_occupied_only: true
+    re_enchant_after_departure: true
+    other_magicians: May banish, cannot control the retained spirit.
+    enchanting: Full standard access.
+    sorcery: false
+    astral_perception: Standard for aspected magicians.
+  source_detail: rule.magic.mits-magical-paths-original
+framing: reference_exact
+headline: "Path of Voodoo: FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp19-20/PDF20-21"
+summary: "Fictional tabletop RPG character option: patron loa, aspected magic and spirit-holding focus mechanics."
