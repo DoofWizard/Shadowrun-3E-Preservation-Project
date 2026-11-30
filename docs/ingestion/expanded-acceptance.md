@@ -1335,3 +1335,35 @@ The acceptance validator now dispatches the exact four-revision framework chain 
 The four previously recovered original journal pairs and three successor links were tested with the new implementation against authenticated complete history snapshot 5fdea83597c71900e252c920b2d111e3ba49c7b6 (13,871 commits); current framework/manifest and required dependency blobs independently matched initial live main 5859322e597ba137a4db4e1178e5d761bf7107f6. All eight actual historical prepare/confirm replays matched; four actual archive substitution/order/completeness adversarial cases blocked and the missing attestation blocked. Fresh original FASA7125 verify-source and 29 editorial preflight tests passed. Focused acceptance regression: 71 local tests passed, including ten new tests. Full local discovery did not complete within the tool's 120-second execution boundary.
 
 Implementation: 65f63f2d0a59c3533c581556e56ba4074d74e103 / blob 20edad39244312896d479b308bc67a12700f3704. Tests: 3e62d2d3c9021a8fb5c9ceb06a277a5619a9dc57 / 456acb7d5349801654dd5859326677288610040a. Validator integration: 4dc0c0860522479964fa81b9e002f246fe34e305 / 925a28a63af892aa9c96f972c163c3751dff15af. Blocker triage: ebd4e86a967ffb362287752182b9130209c6d4bf / f45abcba6c089d83c1e4ff7c6904f8195725a942. Each tested byte sequence was published through ordinary Contents and matched exact commit and live path readback. The currently registered four historical corrections remain distinct; future source revisions require a new independently reviewed chain rather than assumed acceptance. Whole-book independent inventory and authenticated custody/chronology attestation remain outstanding. No new canonical mechanics, formal book acceptance or global page advancement.
+
+## FASA7125 contract original archive binding (2026-11-30)
+
+The source-pinned acceptance-only backend `cd-contract-original/v1` is restricted to
+`rules/campaign/corporate-download-cross-contract-conditions-p57.yml` from FASA
+Corporation's Corporate Download (FASA7125, 1999, SR3 fictional tabletop RPG),
+printed pp56-57/PDF62-63. The separate printed p129/PDF135 currency example is
+retained as a conflicting source reference, not an automatic conversion rule.
+The outer independently reviewed inventory must bind any p129 obligation to
+the appropriate original record/page; this adapter does not expand page scope.
+
+Use original artifact objects `prewrite_archive`, `confirmed_archive` and
+`independent_attestation` (each requires original_locator, sha256, bytes_base64)
+with the independently pinned complete evidence input. The adapter checks exact
+original ZIP members, baseline/candidate/plan/confirm, original index receipt and
+snapshot, exact historical source identity, original review pins, new-record
+parent absence, single-path semantic/index commits, append-only unique root
+registration, unchanged current record and registration, and actual unchanged
+prepare/confirm. The attestation protocol is `sr3-cd-contract-review/v1`;
+`corporate_contract_receipt.attest` specifies the exact required transaction
+pins, source/page/conflict and independent reviewer/custody conditions.
+Independent custody and chronology must actually be established by the
+coordinator; the diagnostic's bytes and Boolean requirements cannot prove
+historical chronology or supply an independent attestation.
+
+The original archived contract pair passed the bounded diagnostic against
+authenticated historical Git objects. A real partial-input validator attempt
+returned BLOCKED (independent_review_required); no full source PASS, formal
+acceptance, new canonical mechanics or global page credit. The current
+source-owner equipment successor chain is a distinct obligation and remains
+unsupported by this single-new-record adapter. No source or protected gate
+changes are authorized by this backend.
