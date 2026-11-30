@@ -3,12 +3,12 @@ import copy
 import hashlib
 import json
 import unittest
-from sota64_index_receipts import MANIFEST, SOURCE, PDF_SHA, RECORDS, adapt, folios
+from sota64_index_receipts import MANIFEST, SOURCE, PDF_SHA, RECORDS, ADEPT_RECORDS, POWERS, METAMAGIC, adapt, folios
 
 
 class Sota64IndexTests(unittest.TestCase):
     def fixture(self, path):
-        rid, p, q = RECORDS[path]
+        rid, p, q = (RECORDS | ADEPT_RECORDS)[path]
         confirm = dict(protocol='sr3-gate/v1', status='verified', source=SOURCE, pdf_sha256=PDF_SHA,
                        path=path, record_id=rid, printed_pages=folios(p), pdf_pages=folios(q),
                        commit_sha='a'*40, readback_blob_sha='b'*40, expected_blob_sha='b'*40,
@@ -62,6 +62,56 @@ class Sota64IndexTests(unittest.TestCase):
         r, raw = self.pack(bad)
         with self.assertRaises(ValueError):
             adapt(r, raw, MANIFEST, c, parse=json.loads)
+
+    def adept_fixture(self, path):
+        c, doc = self.fixture(path)
+        r, raw = self.pack(doc)
+        if path == METAMAGIC:
+            r = dict(status='verified', index_commit_sha=r['commit_sha'], index_blob_sha=r['blob_sha'],
+                     index_sha256=hashlib.sha256(raw).hexdigest(), semantic_commit_sha=c['commit_sha'],
+                     semantic_blob_sha=c['readback_blob_sha'], record_id=c['record_id'], source=SOURCE,
+                     exact_bytes_match=True, global_contiguous_pages=0)
+        return c, doc, r, raw
+
+    def test_adept_receipts_through_inline_route(self):
+        from inline_index_receipt import verify_bytes
+        for path, name in ((POWERS, 'powers'), (METAMAGIC, 'metamagic')):
+            c, doc, r, raw = self.adept_fixture(path)
+            result = verify_bytes(json.dumps(r).encode(), raw, MANIFEST, 'e'*40,
+                                  hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(), confirm=c)
+            self.assertEqual(result['schema'], f'sota64-adept-{name}-index-receipt/v1')
+            self.assertFalse(result['formal_acceptance'])
+
+    def test_adept_receipts_cannot_cross_schema(self):
+        cp, dp, rp, bp = self.adept_fixture(POWERS)
+        cm, dm, rm, bm = self.adept_fixture(METAMAGIC)
+        for c, r, raw in ((cp, rm, bp), (cm, rp, bm)):
+            with self.assertRaises(ValueError):
+                adapt(r, raw, MANIFEST, c, parse=json.loads)
+
+    def test_metamagic_rejects_false_flags_aliases_and_semantic_substitution(self):
+        c, doc, r, raw = self.adept_fixture(METAMAGIC)
+        for changes in ({'exact_bytes_match': 1}, {'global_contiguous_pages': False},
+                        {'global_contiguous_pages': 1}, {'status':'indexed'},
+                        {'index_sha256':'0'*64}, {'semantic_commit_sha':'0'*40},
+                        {'semantic_blob_sha':'0'*40}, {'source':'other'},
+                        {'record_id':'other'}, {'commit_sha':'0'*40}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                adapt(dict(r, **changes), raw, MANIFEST, c, parse=json.loads)
+
+    def test_adept_rejects_changed_source_scope_registration(self):
+        for path in ADEPT_RECORDS:
+            c, doc, r, raw = self.adept_fixture(path)
+            for change in ({'printed_pages':'1'}, {'pdf_pages':'1'}, {'record_id':'other'},
+                           {'readback_blob_sha':'0'*40}, {'source':'other'}):
+                with self.subTest(path=path, change=change), self.assertRaises(ValueError):
+                    adapt(r, raw, MANIFEST, dict(c, **change), parse=json.loads)
+            bad=copy.deepcopy(doc); bad['verified_semantic_records'].append(bad['verified_semantic_records'][0])
+            new=json.dumps(bad).encode(); b=hashlib.sha1(f'blob {len(new)}\0'.encode()+new).hexdigest()
+            rr=(dict(r, index_blob_sha=b, index_sha256=hashlib.sha256(new).hexdigest()) if path==METAMAGIC
+                else dict(r, content_sha=b, blob_sha=b))
+            with self.assertRaises(ValueError):
+                adapt(rr, new, MANIFEST, c, parse=json.loads)
 
 
 if __name__ == '__main__':
