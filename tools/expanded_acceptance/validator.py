@@ -20,6 +20,7 @@ from r3r_remote_sheet import (location as remote_sheet_location, inventory as re
     monitor_record as remote_sheet_monitor_record, monitor_value_matches as remote_sheet_monitor_value_matches)
 from r3r_vehicle_sheet import inventory as vehicle_sheet_inventory, core_binding as vehicle_sheet_core_binding
 from r3r_vehicle_threshold_receipt import record_matches as vehicle_threshold_record, binding_matches as vehicle_threshold_binding
+from r3r_worksheet_literal_receipt import record_matches as worksheet_literal_record, binding_matches as worksheet_literal_binding
 from corporate_duplicate_folios import applies as cd_duplicate_applies, render_pins as cd_render_pins, validate as cd_validate_duplicates
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
@@ -332,7 +333,7 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
                         mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, ip)
                         if historical_ip != ip:
                             mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, historical_ip)
-            need(record_edition_matches(s, r) or r3r_sheet_record(s, path, r) or remote_sheet_monitor_record(s, path, r) or vehicle_threshold_record(s, path, r), 'record_source_or_edition_mismatch:' + path)
+            need(record_edition_matches(s, r) or r3r_sheet_record(s, path, r) or remote_sheet_monitor_record(s, path, r) or vehicle_threshold_record(s, path, r) or worksheet_literal_record(s, path, r), 'record_source_or_edition_mismatch:' + path)
             cache[path] = r
         r = cache[path]
         need(r['content_class'] == [f['class']], 'bound_class_mismatch:' + fid)
@@ -347,7 +348,7 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
                  'r3r_remote_sheet_monitor_cross_page_evidence_required:' + fid)
             continue
         if p['printed'] is None:
-            need(r3r_sheet_binding(s, p, b, f, r) or (vehicle_threshold_binding(s, p, f, b) and vehicle_threshold_record(s, b['path'], r)), 'bound_unnumbered_page_mismatch:' + fid)
+            need(r3r_sheet_binding(s, p, b, f, r) or (vehicle_threshold_binding(s, p, f, b) and vehicle_threshold_record(s, b['path'], r)) or (worksheet_literal_binding(s, p, f, b) and worksheet_literal_record(s, b['path'], r)), 'bound_unnumbered_page_mismatch:' + fid)
         else:
             need(p['printed'] in page_set(r['printed_pages']) and p['pdf'] in page_set(r['pdf_pages']), 'bound_page_mismatch:' + fid)
         need(encoded(ptr(r, b['pointer'])) == encoded(f['value']), 'typed_field_mismatch:' + fid)
