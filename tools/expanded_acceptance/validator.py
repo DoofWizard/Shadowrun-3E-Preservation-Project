@@ -15,6 +15,7 @@ import yaml
 
 from source_edition import manifest_edition_matches, record_edition_matches
 from binding_schema import safe_git_path, substantive_pointer, mm_registration, wastelands_registration
+from r3r_remote_sheet import location as remote_sheet_location, inventory as remote_sheet_inventory, core_binding as remote_sheet_core_binding
 from corporate_duplicate_folios import applies as cd_duplicate_applies, render_pins as cd_render_pins, validate as cd_validate_duplicates
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
@@ -216,8 +217,10 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
         need(isinstance(fs, list), 'field_inventory_required')
         if r3r_sheet_location(s, p):
             need(r3r_sheet_review(s, p), 'r3r_sheet_exact_unnumbered_review_required')
+        if remote_sheet_location(s, p):
+            need(remote_sheet_inventory(s, p), 'r3r_remote_sheet_complete_inventory_required')
         if p['disposition'] == 'mechanical':
-            need(fs and (n is not None or r3r_sheet_review(s, p)), 'missing_page_mechanics_or_unsupported_unnumbered_mechanics')
+            need(fs and (n is not None or r3r_sheet_review(s, p) or remote_sheet_inventory(s, p)), 'missing_page_mechanics_or_unsupported_unnumbered_mechanics')
         else:
             need(not fs and p['disposition'] in ('zero_rules', 'owner_omission') and p['reason'], 'explicit_zero_rule_disposition_required')
             if p['disposition'] == 'owner_omission':
@@ -251,7 +254,7 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
     for fid, (f, p) in fields.items():
         b = bindings[fid]
         if b.get('mode') == 'sr3-accepted-core-equivalence/v1':
-            need(p['printed'] is not None, 'unnumbered_cross_source_equivalence_unsupported')
+            need(p['printed'] is not None or remote_sheet_core_binding(s, p, f, b), 'unnumbered_cross_source_equivalence_unsupported')
             from core_equivalence import verify as verify_accepted_core_equivalence
             archive_diagnostics['core_equivalence:' + fid] = verify_accepted_core_equivalence(
                 git, s, f, p, b, evidence.get('accepted_core_equivalence'),
