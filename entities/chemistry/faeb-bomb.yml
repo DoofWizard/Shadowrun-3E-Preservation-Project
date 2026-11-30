@@ -4,8 +4,8 @@ name: FAE Bomb
 domain: chemistry
 status: ingested
 source: source.mm
-printed_pages: '157'
-pdf_pages: '158'
+printed_pages: '113, 157'
+pdf_pages: '114, 158'
 edition_scope: SR3
 content_class: [equipment_stat]
 intrinsic:
@@ -16,11 +16,16 @@ intrinsic:
 links: {uses: [], requires: [], component_of: [], interacts_with: []}
 sources:
   - {source: source.mm, page: 157, relation: defines, note: 'Equipment Table, fictional game purchase statistics.'}
+  - {source: source.mm, page: 113, relation: defines, note: 'Original local table, alternate fictional currency expression.'}
 notes:
   - 'Preserved as Shadowrun tabletop game data.'
 data:
   price_basis: per_kilo
   currency: nuyen
   rating_dependent_price: true
-headline: 'FASA7126 Man & Machine (FASA Corporation, SR3 tabletop RPG), p157/PDF158: FAE Bomb equipment purchase entry'
+  source_price_variants:
+    printed_113: {cost_nuyen_per_kilo: 'Rating^2 x 5'}
+    printed_157: {cost_nuyen_per_kilo: 'Rating x 500'}
+  price_formula_reconciliation: unresolved_source_variant
+headline: 'FASA7126 Man & Machine (FASA Corporation, SR3 tabletop RPG), pp113 and 157/PDF114 and 158: original fictional purchase-price variants'
 framing: reference_exact
