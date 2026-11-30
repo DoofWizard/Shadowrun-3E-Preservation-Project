@@ -4,27 +4,54 @@ name: "Summon Insect Spirit"
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 128, basis: defines}
-purpose: "Summon a worker, soldier, or Queen/Mother insect spirit and incubate it in a physical host."
-prerequisites:
-  - "Insect shaman"
-  - "Living host body for incubation"
-inputs: ["desired insect-spirit type", "Force", "host Willpower", "Conjuring", "Invoking if summoning Queen/Mother"]
+purpose: "Resolve fictional SR3 insect spirit summoning, incubation and the Transformation Table."
+prerequisites: ["Insect shaman", "Prepared living host for ordinary incubation"]
+inputs: ["insect spirit type", "Force", "host Willpower", "Conjuring", "Invoking for Queen or Mother"]
 stages:
   - id: summon
     name: "Summon Spirit"
-    test_or_action: "Use the ordinary Conjuring procedure for worker or soldier spirits; a Queen/Mother requires an initiate who knows Invoking."
+    test_or_action: "Ordinary Conjuring for workers and soldiers; an initiate with Invoking uses the additional great-form rules for Queens or Mothers."
     outputs: ["summoned insect spirit"]
   - id: incubate
     name: "Incubate in Host"
-    test_or_action: "The spirit inhabits the host for Force weeks, then the host makes an Opposed Willpower versus Force test; Queen/Mother assistance raises the host target number."
-    outputs: ["transformation result"]
+    test_or_action: "After Force weeks, resolve an Opposed Test of host Willpower versus spirit Force. Queen or Mother assistance increases the host target number by 2."
+    outputs: ["host net successes"]
   - id: transform
     name: "Resolve Transformation"
-    test_or_action: "Use host net successes to determine whether the host is destroyed and a true form emerges or whether a flesh-form hybrid of varying quality is produced."
-    outputs: ["true-form spirit or flesh-form spirit"]
+    test_or_action: "Apply the printed Transformation Table and starting Karma Pool."
+    outputs: ["true form or flesh form"]
 outcomes: ["true-form insect spirit", "flesh-form insect spirit"]
 links: {uses: [rule.spirits.insect-forms, option.magic.metamagic-invoking], requires: [], produces: [], modified_by: []}
 sources:
-  - {source: source.mits, pages: "128-129", relation: defines, note: "Summoning Insect Spirits / incubation / Transformation Table"}
-notes:
-  - "Once incubation begins, the source states the host cannot be saved by later banishing or killing the spirit."
+  - {source: source.mits, page: 128, relation: defines}
+  - {source: source.mits, page: 129, relation: defines}
+notes: []
+source: source.mits
+printed_pages: '128-129'
+pdf_pages: '129-130'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Insect Spirit Summoning, printed pp128-129/PDF129-130"
+summary: "Source-reviewed fictional Shadowrun Third Edition rules from FASA Corporation, Magic in the Shadows (FASA7907), printed pp128-129/PDF129-130; summoning procedure and original Transformation Table."
+data:
+  domain: any
+  summoning:
+    worker_soldier: Ordinary Conjuring (SR3 p186).
+    queen_mother: Initiate with Invoking; also apply Great Form summoning (MitS p106).
+    host: Prepared living body, usually metahuman; animal or paracritter may also serve.
+    incubation_weeks: spirit Force
+    transformation_test: Opposed host Willpower versus spirit Force.
+    queen_mother_assistance_host_tn_modifier: 2
+    incubation_irreversibility: Once incubation begins, the fictional host ordinarily cannot be saved, including by banishing or destroying the spirit; GM discretion remains.
+  transformation_table:
+    - {host_net_successes: '0 or fewer', result: True form emerges; the fictional host does not survive.}
+    - {host_net_successes: '1-2', result: Flesh form with major insect-shaped changes in body proportions and limbs.}
+    - {host_net_successes: '3', result: Flesh form with several insect characteristics.}
+    - {host_net_successes: '4', result: Flesh form with one insect characteristic.}
+    - {host_net_successes: '5+', result: Good merge flesh form retaining host appearance and gaining Aura Masking; memories and mimicry of host become available; remains controlled by Queen or shaman rather than becoming free. Worker spirits seldom use mimicry.}
+  starting_karma_pool:
+    flesh_form: 1
+    true_form: 2
+    queen_mother: 4
+    good_merge: ceil(host Karma Pool / 2)
