@@ -6,7 +6,7 @@ status: ingested
 effective: {status: current, source: source.mits, page: 82, basis: defines}
 scope: {applies_to: ["astral travelers moving through opaque solid material"]}
 resolution:
-  summary: "When an astral traveler moves blindly through large opaque objects, the gamemaster may make secret Intelligence Tests to determine whether the traveler deviates from the intended route. Repeated failures can leave the traveler completely lost and force retreat to the body or home metaplane."
+  summary: During blind transit through a sufficiently large solid object, the GM secretly tests Intelligence. Zero successes diverts the traveler; an all-ones roll, not repeated failures, triggers complete loss.
   inputs: ["Intelligence", "time traveling blind", "object thickness"]
   outputs: ["on course, diverted, or lost state"]
   steps: []
@@ -14,3 +14,22 @@ links: {uses: [rule.magic.astral-projection], affects: [], modified_by: [], inte
 sources:
   - {source: source.mits, page: 82, relation: defines, note: "Getting Lost"}
 notes: []
+source: source.mits
+printed_pages: '82'
+pdf_pages: '83'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Getting Lost in Astral Space - FASA7907 Magic in the Shadows, FASA Corporation, SR3, p82/PDF83
+summary: Fictional tabletop astral navigation test and distinct failure outcomes.
+data:
+  visibility: An astral form inside opaque material cannot see.
+  applicability: Large solid objects more than a few meters thick that take more than one Action to cross; excludes objects with open spaces such as buildings.
+  test_attribute: Intelligence
+  base_target_number: 4
+  target_number_increase_per_30_minutes_blind: 1
+  secret_gm_roll: true
+  zero_successes: Wrong direction; detected when the traveler fails to emerge where and when expected.
+  all_ones: Completely lost; character must attempt to return to physical body; spirit must return to home metaplane.
+  guides: Earth elementals and gnomes can guide as a service or favor and never get lost.
+  source_detail: rule.magic.mits-astral-terrain-passage-original
