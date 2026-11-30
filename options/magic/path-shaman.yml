@@ -5,14 +5,56 @@ domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 16, basis: extends}
 option_for: [subsystem.magic.traditions-expanded]
-selection:
-  timing: "magical tradition/path selection"
-  prerequisites: []
-  incompatible_with: []
+selection: {timing: magical tradition/path selection, prerequisites: [], incompatible_with: []}
 effects:
-  - "Uses shamanic/totemic relationships as the magician's central magical framework."
-  - "The source expands shamanic practice with wilderness/urban shamans, spirits of the elements, ancestor shamans and pantheism."
-links: {modifies: [rule.magic.shamanic-tradition], requires: [], interacts_with: [subsystem.magic.conjuring]}
+  - Shamanic style choices, including the totem, are permanent.
+  - Wilderness and urban variants extend spirit service duration but restrict summonable spirit types.
+  - Elemental-spirit and ancestor-spirit variants substitute specified spirits for spirits of man.
+  - Pantheists receive variable lunar-cycle bonuses instead of fixed totem modifiers and have special conduct and quest requirements.
+links: {modifies: [rule.magic.shamanic-tradition], requires: [], interacts_with: [subsystem.magic.conjuring, rule.magic.mits-magical-paths-original]}
 sources:
-  - {source: source.mits, page: 16, relation: extends, note: "Path of the Shaman"}
+  - {source: source.mits, pages: '16-17', relation: extends, note: Path of the Shaman}
 notes: []
+source: source.mits
+printed_pages: '16-17'
+pdf_pages: '17-18'
+edition_scope: SR3
+content_class: [character_option]
+framing: reference_exact
+headline: FASA7907 Magic in the Shadows (SR3), Path of the Shaman, printed pp16-17/PDF17-18
+summary: Fictional Shadowrun Third Edition option from FASA Corporation, Magic in the Shadows (FASA7907), printed pp16-17/PDF17-18; variant conjuring access, duration, lunar bonuses and quest exceptions.
+data:
+  style_choices_permanent: true
+  wilderness: {summonable_nature_types: [land, sky, water], excluded_nature_types: [man], duration: Until the later of the next sunrise or sunset.}
+  urban: {summonable_nature_types: [man, sky], excluded_nature_types: [land, water], duration: 'A day and a night, in either order.'}
+  wilderness_and_urban: {banish_any_spirit: true, control_only_summonable_spirits: true}
+  spirits_of_elements:
+    allowed_types: [salamander, gnome, sylph, undine, manitou]
+    maximum_selected_types: 1
+    choice_appropriate_to_tradition: true
+    replaces: spirits of man
+    eligible: [full magician shaman, aspected shamanic conjurer]
+    excluded: [wilderness shaman, urban shaman, aspected shamanist]
+  ancestor:
+    full_magician_variant: true
+    replaces: spirits of man
+    corresponding_totem_modifiers_transfer: true
+    other_nature_spirits_normal: true
+    shamanist_eligibility: Totem grants an advantage for spirits of man; the corresponding access and bonus transfer to ancestor spirits.
+    shamanic_conjurer_access: Same spirits as the full ancestor shaman.
+  pantheist:
+    fixed_totem_modifiers: false
+    bonus_cycle_days: 28
+    initial_spell_bonus_dice: 2
+    initial_spirit_bonus_dice: 2
+    spell_categories: [combat, detection, health, illusion, manipulation]
+    nature_spirit_types: [land, man, sky, water]
+    change_trigger: Beginning of each new moon.
+    gm_selection: One spell category and one nature spirit type suited to the character's current goals.
+    behavioral_code_required: true
+    violation_magic_loss_points: 1
+    recovery: The original recommends many rituals of apology and repentance; no fixed numerical recovery procedure specified here.
+    astral_quest_metaplanes_required: 4
+    astral_quest_failure: Failure at any one of the four shamanic metaplanes invalidates the whole quest; restart.
+    shamanist_allowed: false
+    other_aspected_magicians_allowed: true
