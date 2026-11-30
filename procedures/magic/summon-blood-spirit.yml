@@ -1,25 +1,45 @@
 id: procedure.magic.summon-blood-spirit
 record_type: procedure
-name: "Summon Blood Spirit"
+name: Summon Blood Spirit
 domain: magic
 status: ingested
 effective: {status: restricted, source: source.mits, page: 134, basis: defines}
-purpose: "Summon a fictional blood spirit using the restricted Sacrificing metamagic rules."
+purpose: Resolve the restricted fictional blood spirit summoning rules in the tabletop RPG.
 prerequisites:
-  - "initiate who knows Sacrificing"
-inputs: ["desired Force", "Conjuring", "source-defined fictional sacrifice limit"]
+  - Initiate who knows the Sacrificing metamagic technique.
+  - Desired Force within the applicable fictional Blood Spirit Table limit.
+inputs: [desired Force, Conjuring, source-defined fictional sacrifice category]
 stages:
   - id: ritual
-    name: "Conjuring Ritual"
-    test_or_action: "Perform the source's Force-based ritual and resolve a Conjuring Test against desired Force."
-    outputs: ["blood spirit and services or failed ritual"]
+    name: Conjuring Test
+    test_or_action: Resolve the fictional ritual over a number of hours equal to desired Force; roll Conjuring against desired Force.
+    outputs: [blood spirit and one service per success, unsuccessful summoning]
   - id: drain
-    name: "Drain Resistance"
-    test_or_action: "Resist summoning Drain normally."
-    outputs: ["Drain resisted or suffered"]
-outcomes: ["bound blood spirit", "uncontrolled/free blood spirit on failure conditions"]
-links: {uses: [entity.spirit.blood-spirit, option.magic.sacrificing], requires: [], produces: [entity.spirit.blood-spirit], modified_by: []}
+    name: Drain Resistance
+    test_or_action: Resist standard summoning Drain under SR3 p162.
+    outputs: [Drain resisted or suffered]
+outcomes: [bound blood spirit, unsuccessful summoning; elemental control rules apply]
+links: {uses: [entity.spirit.blood-spirit, option.magic.sacrificing, rule.magic.mits-blood-spirit-original], requires: [], produces: [entity.spirit.blood-spirit], modified_by: []}
 sources:
-  - {source: source.mits, page: 134, relation: defines, note: "Summoning Blood Spirits"}
+  - {source: source.mits, page: 134, relation: defines, note: Summoning Blood Spirits / Blood Spirit Table}
 notes:
-  - "This record preserves tabletop procedure structure and does not reproduce real-world harmful instructions."
+  - Restricted fictional tabletop procedure. The source-specific supplement gives the category-based maximum Force and other spirit limitations.
+source: source.mits
+printed_pages: '134'
+pdf_pages: '135'
+edition_scope: SR3
+content_class: [rule_procedure]
+framing: reference_exact
+headline: FASA7907 Magic in the Shadows p134 Blood Spirit summoning game mechanics
+summary: FASA Corporation, Magic in the Shadows, FASA7907, Shadowrun Third Edition, printed p134/PDF135.
+data:
+  ritual_hours: desired Force
+  conjuring_test_target_number: desired Force
+  services_per_conjuring_success: 1
+  binding_and_control: {source: SR3, printed_page: 187, method: elemental}
+  remote_service_allowed: true
+  remote_service: {source: SR3, printed_page: 187, method: elemental}
+  drain: {source: SR3, printed_page: 162, method: standard summoning Drain}
+  maximum_force_reference: rule.magic.mits-blood-spirit-original
+  awakened_animal_maximum_force_bonus: 1
+  great_form_eligibility: The fictional sacrifice category is initiate or equivalently Awakened critter; the conjurer may use Invoking.
