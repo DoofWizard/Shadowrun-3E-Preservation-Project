@@ -6,7 +6,7 @@ status: ingested
 effective: {status: current, source: source.mits, page: 83, basis: defines}
 scope: {applies_to: ["magical and astral activity in areas emotionally or magically charged"]}
 resolution:
-  summary: "Background count measures local astral disturbance from intense emotion, ecological devastation, prolonged magic and similar causes. Ratings normally range from 1 to 5. The count modifies Magical Skill tests and astral tests in the area and increases Drain target numbers; it also leaves astral impressions that can reveal the emotional character of past events."
+  summary: Ordinary background count modifies local Magical Skill and astral target numbers by its rating; Drain resistance uses one point of penalty per two rating points. Astral impressions indicate general emotions, not exact events.
   inputs: ["background-count rating", "magical/astral test", "Drain"]
   outputs: ["target-number modifier, Drain modifier, astral impression"]
   steps: []
@@ -22,3 +22,31 @@ sources:
   - {source: source.mits, pages: "83-84", relation: defines, note: "Background Count and Background Count Levels Table"}
   - {source: source.fanpro-10664, pages: "52-53", pdf_pages: "53-54", relation: extends, note: "Filtering reduces effective background count for one initiate; geomancy may imprint sites"}
 notes: []
+source: source.mits
+printed_pages: '83-84'
+pdf_pages: '84-85'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Background Count - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp83-84/PDF84-85
+summary: Fictional tabletop magic rule, including local test modifiers, Drain resistance, and detection conditions.
+data:
+  ordinary_rating_range: [1, 5]
+  rating_assignment: GM sets rating; when several categories apply, use the highest only.
+  generating_conditions: [strong positive or negative emotion, absence or destruction of nature, strong or prolonged magical activity]
+  plane_scope: [physical, astral]
+  magical_skill_tests: [Sorcery, Conjuring, Enchanting]
+  magical_skill_test_tn_modifier: background count rating
+  astral_test_tn_modifier: background count rating
+  drain_resistance_tn_modifier: floor(background count rating / 2)
+  nonastrally_active_awakened_detection:
+    trigger: entering the area
+    test: Magic
+    target_number: 12 - background count rating
+    minimum_successes: 1
+    secret_gm_roll: true
+    result: presence and approximate rating
+  astral_detection: immediately noticeable when assensing; only general emotional impressions, not exact event reconstruction
+  persistence: GM determines fading based on intensity after source disappears; ordinarily hours or days, sometimes weeks; Cleansing may remove it.
+  special_cases: ratings above 5 are mana warps; power sites and aspected power have separate effects.
+  source_detail: rule.magic.mits-background-count-original
