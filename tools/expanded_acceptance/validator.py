@@ -83,6 +83,53 @@ def r3r_sheet_binding(source, page, binding, field, record):
             r3r_sheet_record(source, binding.get('path'), record))
 
 
+# The existing Optempo conflict record explicitly retains the separately
+# printed p75 formulation. Do not widen general record folio coverage.
+R3R_OPTEMPO_PRINTED = {
+    'printed_page': 75, 'physical_pdf_page': 77,
+    'heading': 'Calculating Optempo Rates',
+    'numerator': 'vehicle base value including all modifications, excluding Street Index',
+    'divisor': 100000, 'rounding': 'nearest tenth',
+    'output_unit': 'nuyen per kilometer',
+}
+
+
+def r3r_optempo_printed_binding(source, page, binding, field, record):
+    return (r3r_sheet_record(source, binding.get('path'), record) and
+            type(page.get('printed')) is int and page['printed'] == 75 and
+            type(page.get('pdf')) is int and page['pdf'] == 77 and
+            page.get('disposition') == 'mechanical' and bool(page.get('image_review')) and
+            field.get('heading') == 'Calculating Optempo Rates' and
+            field.get('class') == 'rule_exact' and field.get('kind') in ('row', 'rule') and
+            field.get('lineage') == 'preserved_variant' and
+            binding.get('mode', 'source_local') == 'source_local' and
+            binding.get('pointer') == '/data/compared_original_rule' and
+            encoded(field.get('value')) == encoded(R3R_OPTEMPO_PRINTED) and
+            encoded(record.get('data', {}).get('compared_original_rule')) == encoded(R3R_OPTEMPO_PRINTED))
+
+
+def r3r_optempo_variant_pair(source, fields, bindings, conflicts, fid):
+    # The two exact, separately located variants must be explicitly paired;
+    # a different conflict group is not evidence for this cross-page binding.
+    f, p = fields[fid]
+    if not all(type(source.get(k)) is type(v) and source.get(k) == v
+               for k, v in R3R_SHEET_SOURCE.items()):
+        return False
+    for other, (of, op) in fields.items():
+        ob = bindings[other]
+        if (other != fid and r3r_sheet_review(source, op) and
+                of.get('heading') == 'Optempo Cost' and of.get('class') == 'rule_exact' and
+                of.get('kind') in ('row', 'rule') and of.get('lineage') == 'preserved_variant' and
+                encoded(of.get('value')) == encoded({'numerator': 'Maintenance Cost', 'divisor': 100000}) and
+                ob.get('path') == R3R_SHEET_PATH and ob.get('mode', 'source_local') == 'source_local' and
+                ob.get('pointer') == '/data/original_sheet/optempo_cost_formula'):
+            if any(set(c.get('fields', [])) == {fid, other} and
+                   c.get('disposition') == 'preserve_distinct_variants' and c.get('reason')
+                   for c in conflicts):
+                return True
+    return False
+
+
 class Blocked(ValueError):
     pass
 
@@ -349,6 +396,9 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
             continue
         if p['printed'] is None:
             need(r3r_sheet_binding(s, p, b, f, r) or (vehicle_threshold_binding(s, p, f, b) and vehicle_threshold_record(s, b['path'], r)) or (worksheet_literal_binding(s, p, f, b) and worksheet_literal_record(s, b['path'], r)), 'bound_unnumbered_page_mismatch:' + fid)
+        elif r3r_optempo_printed_binding(s, p, b, f, r):
+            need(r3r_optempo_variant_pair(s, fields, bindings, conflicts, fid),
+                 'r3r_optempo_exact_variant_pair_required:' + fid)
         else:
             need(p['printed'] in page_set(r['printed_pages']) and p['pdf'] in page_set(r['pdf_pages']), 'bound_page_mismatch:' + fid)
         need(encoded(ptr(r, b['pointer'])) == encoded(f['value']), 'typed_field_mismatch:' + fid)
