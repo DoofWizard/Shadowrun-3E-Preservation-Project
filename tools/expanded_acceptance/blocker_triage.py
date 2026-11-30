@@ -14,7 +14,9 @@ from collections import Counter
 from pathlib import Path
 from binding_schema import substantive_pointer
 from corporate_duplicate_folios import validate as cd_validate_duplicates
-from r3r_remote_sheet import location as remote_sheet_location, inventory as remote_sheet_inventory, core_binding as remote_sheet_core_binding
+from r3r_remote_sheet import (location as remote_sheet_location, inventory as remote_sheet_inventory,
+    core_binding as remote_sheet_core_binding, monitor_binding as remote_sheet_monitor_binding,
+    monitor_comparison as remote_sheet_monitor_comparison)
 from validator import r3r_sheet_location, r3r_sheet_review, R3R_SHEET_PATH
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
@@ -175,7 +177,7 @@ def scan(review, bindings, evidence):
         if not substantive_pointer(b, fields[fid], source, field_pages[fid]):
             add('binding', fid, 'substantive_canonical_path_and_pointer_required'); continue
         mode = b.get('mode', 'source_local')
-        if field_pages[fid].get('printed') is None and not ((mode == 'source_local' and path == R3R_SHEET_PATH) or remote_sheet_core_binding(source, field_pages[fid], fields[fid], b)):
+        if field_pages[fid].get('printed') is None and not ((mode == 'source_local' and path == R3R_SHEET_PATH) or remote_sheet_core_binding(source, field_pages[fid], fields[fid], b) or remote_sheet_monitor_binding(source, field_pages[fid], fields[fid], b)):
             add('binding', fid, 'unnumbered_binding_requires_supported_source_local_path'); continue
         if mode == 'sr3-accepted-core-equivalence/v1':
             core = evidence.get('accepted_core_equivalence')
@@ -192,6 +194,10 @@ def scan(review, bindings, evidence):
         if mode != 'source_local':
             add('equivalence', fid, 'external_equivalence_requires_own_reviewed_lineage_and_accepted_target_proof')
             continue
+        if remote_sheet_monitor_binding(source, field_pages[fid], fields[fid], b):
+            comparisons = evidence.get('worksheet_cross_page_comparisons', {})
+            if not isinstance(comparisons, dict) or not remote_sheet_monitor_comparison(source, fields[fid], comparisons.get(fid), review.get('reviewer'), evidence.get('custodian')):
+                add('equivalence', fid, 'r3r_remote_sheet_monitor_cross_page_evidence_required')
         if path not in transactions:
             add('receipt', path, 'no_accepted_transaction_evidence'); continue
         t = transactions[path]
