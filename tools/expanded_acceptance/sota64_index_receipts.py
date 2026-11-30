@@ -1,6 +1,6 @@
 """Exact archived SOTA2064 correction index receipt adapter.
 
-Only the two observed Old World Magic receipt shapes are admitted. Caller
+Only observed, source-local correction receipt shapes are admitted. Caller
 must still prove independent artifact custody and the actual Git transition.
 """
 import hashlib
@@ -12,6 +12,13 @@ PDF_SHA = 'b74cb698dd52ae232883b7fab8b66f4986b6bb996f5982b370aee3a445d86758'
 RECORDS = {
     'rules/magic/sota64-neo-pagan-wicca-p122-124.yml': ('rule.magic.sota64-neo-pagan-wicca-p122-124', [122, 124], [123, 125]),
     'rules/magic/sota64-traditional-witches-charms-p125.yml': ('rule.magic.sota64-traditional-witches-charms-p125', [125, 125], [126, 126]),
+}
+
+POWERS = "rules/magic/sota64-adept-powers-p64-68.yml"
+METAMAGIC = "rules/magic/sota64-adept-metamagic-p61-64.yml"
+ADEPT_RECORDS = {
+    POWERS: ("rule.magic.sota64-adept-powers-p64-68", [64, 68], [65, 69]),
+    METAMAGIC: ("rule.magic.sota64-adept-metamagic-p61-64", [61, 64], [62, 65]),
 }
 
 
@@ -29,22 +36,43 @@ def folios(span):
 
 
 def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
-    required = {'path', 'commit_sha', 'content_sha', 'blob_sha', 'live_and_committed_readbacks_equal'}
-    require(manifest_path == MANIFEST and isinstance(receipt, dict) and set(receipt) == required,
+    require(manifest_path == MANIFEST and isinstance(receipt, dict),
             'sota64_index_receipt_schema_mismatch')
-    require(receipt['path'] == MANIFEST and receipt['live_and_committed_readbacks_equal'] is True,
-            'sota64_index_original_readback_missing')
-    commit, blob = receipt['commit_sha'], receipt['blob_sha']
-    require(pin(commit) and pin(blob) and receipt['content_sha'] == blob,
-            'sota64_index_pin_or_alias_mismatch')
-    require(hashlib.sha1(f'blob {len(snapshot)}\0'.encode() + snapshot).hexdigest() == blob,
-            'sota64_index_snapshot_blob_mismatch')
     require(isinstance(confirm, dict) and confirm.get('protocol') == 'sr3-gate/v1' and
             confirm.get('status') == 'verified' and confirm.get('source') == SOURCE and
             confirm.get('pdf_sha256') == PDF_SHA, 'sota64_index_verified_source_required')
     path = confirm.get('path')
-    require(isinstance(path, str) and path in RECORDS, 'sota64_index_record_path_unsupported')
-    rid, printed, pdf = RECORDS[path]
+    require(isinstance(path, str) and path in (RECORDS | ADEPT_RECORDS),
+            'sota64_index_record_path_unsupported')
+    if path == METAMAGIC:
+        required = {'status', 'index_commit_sha', 'index_blob_sha', 'index_sha256',
+                    'semantic_commit_sha', 'semantic_blob_sha', 'record_id', 'source',
+                    'exact_bytes_match', 'global_contiguous_pages'}
+        require(set(receipt) == required, 'sota64_index_receipt_schema_mismatch')
+        require(receipt['status'] == 'verified' and receipt['exact_bytes_match'] is True and
+                type(receipt['global_contiguous_pages']) is int and receipt['global_contiguous_pages'] == 0,
+                'sota64_index_original_readback_missing')
+        require((receipt['source'], receipt['record_id'], receipt['semantic_commit_sha'],
+                 receipt['semantic_blob_sha']) == (SOURCE, confirm.get('record_id'),
+                 confirm.get('commit_sha'), confirm.get('readback_blob_sha')),
+                'sota64_index_semantic_identity_mismatch')
+        require(receipt['index_sha256'] == hashlib.sha256(snapshot).hexdigest(),
+                'sota64_index_snapshot_digest_mismatch')
+        commit, blob = receipt['index_commit_sha'], receipt['index_blob_sha']
+        schema = 'sota64-adept-metamagic-index-receipt/v1'
+    else:
+        required = {'path', 'commit_sha', 'content_sha', 'blob_sha', 'live_and_committed_readbacks_equal'}
+        require(set(receipt) == required, 'sota64_index_receipt_schema_mismatch')
+        require(receipt['path'] == MANIFEST and receipt['live_and_committed_readbacks_equal'] is True,
+                'sota64_index_original_readback_missing')
+        commit, blob = receipt['commit_sha'], receipt['blob_sha']
+        require(receipt['content_sha'] == blob, 'sota64_index_pin_or_alias_mismatch')
+        schema = ('sota64-adept-powers-index-receipt/v1' if path == POWERS else
+                  'sota64-old-world-magic-index-receipt/v1')
+    require(pin(commit) and pin(blob), 'sota64_index_pin_or_alias_mismatch')
+    require(hashlib.sha1(f'blob {len(snapshot)}\0'.encode() + snapshot).hexdigest() == blob,
+            'sota64_index_snapshot_blob_mismatch')
+    rid, printed, pdf = (RECORDS | ADEPT_RECORDS)[path]
     require(confirm.get('record_id') == rid and confirm.get('printed_pages') == folios(printed) and
             confirm.get('pdf_pages') == folios(pdf), 'sota64_index_record_scope_mismatch')
     require(all(pin(confirm.get(k)) for k in ('commit_sha', 'readback_blob_sha', 'expected_blob_sha')) and
@@ -68,4 +96,4 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
             'sota64_index_registration_mismatch')
     # The original compact receipt does not assert an index parent digest.
     # Full Git transition verification remains external; do not invent one.
-    return commit, blob, MANIFEST, None, 'sota64-old-world-magic-index-receipt/v1'
+    return commit, blob, MANIFEST, None, schema
