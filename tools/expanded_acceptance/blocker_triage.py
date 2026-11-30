@@ -161,6 +161,7 @@ def scan(review, bindings, evidence):
     if not isinstance(transactions, dict):
         add('receipt', 'source', 'transaction_inventory_missing'); transactions = {}
     checked_cd_chains = set()
+    checked_cd_contracts = set()
     checked_mits_elements = set()
     for fid in sorted(set(fields) & set(bindings)):
         b = bindings[fid]
@@ -233,6 +234,24 @@ def scan(review, bindings, evidence):
                         for member in ('prewrite_archive', 'confirmed_archive'):
                             check_chain_artifact(revision.get(member), 'cd_chain_missing_' + member + ':' + key)
             check_chain_artifact(t.get('independent_attestation'), 'cd_chain_independent_custody_and_successor_review_required')
+        elif layout == 'cd-contract-original/v1':
+            if path in checked_cd_contracts:
+                continue
+            checked_cd_contracts.add(path)
+            from corporate_contract_receipt import PATH, SOURCE_IDENTITY
+            if path != PATH or any(type(source.get(k)) is not type(v) or source.get(k) != v for k,v in SOURCE_IDENTITY.items()):
+                add('receipt', path, 'cd_contract_layout_or_source_mismatch')
+            for key in ('prewrite_archive', 'confirmed_archive', 'independent_attestation'):
+                item = t.get(key)
+                if not isinstance(item, dict) or not all(item.get(k) for k in ('bytes_base64', 'sha256', 'original_locator')):
+                    add('receipt', path, 'cd_contract_missing_' + key)
+                    continue
+                try:
+                    raw = base64.b64decode(item['bytes_base64'], validate=True)
+                    if hashlib.sha256(raw).hexdigest() != item['sha256']:
+                        add('receipt', path, 'cd_contract_artifact_pin_mismatch:' + key)
+                except (ValueError, TypeError):
+                    add('receipt', path, 'cd_contract_invalid_artifact_bytes:' + key)
         elif layout == 'mits-elemental-compact/v1':
             if path in checked_mits_elements:
                 continue
