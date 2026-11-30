@@ -13,7 +13,7 @@ links: {uses: [rule.magic.spell-characteristics], requires: [], component_of: []
 sources:
   - {source: source.mits, page: 141, relation: defines, note: Spell statistics and effect}
 notes:
-  - Provides medical information about a target's health, injuries, illnesses, or other conditions.
+  - Provides medical information about a fictional target's health, injuries, illnesses, or other conditions.
 source: source.mits
 printed_pages: '141,166'
 pdf_pages: '142,167'
@@ -24,6 +24,12 @@ data:
   table_target: W(R)
   table_range: T/D
   effect_reference: rule.magic.mits-detection-spell-effects-original
+  touch_subject_required: true
+  maximum_successes: spell Force
+  information_thresholds:
+    - {successes: 1, information: [healthy or ill, general Essence classification normal or low]}
+    - {successes: 3, information: specific illness or injury}
+    - {successes: 5, information: specific viruses or internal injuries}
 headline: 'FASA7907 Magic in the Shadows: Diagnose (FASA Corporation, SR3, p141/PDF142; p166/PDF167)'
-summary: 'Fictional tabletop RPG detection spell; the original definition and spell table both specify instantaneous duration.'
+summary: 'Fictional tabletop RPG detection spell; records the instantaneous duration, touch requirement, Force cap and three diagnostic information thresholds.'
 framing: reference_exact
