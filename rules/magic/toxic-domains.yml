@@ -1,17 +1,84 @@
 id: rule.magic.toxic-domains
 record_type: rule
-name: "Toxic Domains and Toxic Nature Spirits"
+name: Toxic Domains and Toxic Nature Spirits
 domain: magic
 status: ingested
-effective: {status: current, source: source.mits, page: 126, basis: defines}
-scope: {applies_to: ["toxic shamans and nature spirits in corrupted domains"]}
+effective:
+  status: current
+  source: source.mits
+  page: 126
+  basis: defines
+scope:
+  applies_to:
+  - toxic shamans and nature spirits in corrupted domains
 resolution:
-  summary: "A toxic domain is an area where natural or human conditions have been badly corrupted. Such areas usually carry strong background count. Only toxic shamans can summon or control toxic nature spirits there; toxic spirits inherit the ordinary powers of their nature-spirit type and additionally gain corrosive-secretion and noxious-breath style powers. Their Force is increased by the domain's background count for summoning resistance and game effects."
-  inputs: ["domain type", "background count", "nature-spirit type", "summoner"]
-  outputs: ["toxic-spirit eligibility, adjusted Force, and powers"]
+  summary: Most toxic domains have strong background count. Only toxic shamans may
+    summon or control toxic spirits; the summoning and Drain-resistance tests use
+    chosen Force, but the resulting spirit has Force increased by the domain background
+    count.
+  inputs:
+  - domain type
+  - background count
+  - nature-spirit type
+  - summoner
+  - chosen Force
+  outputs:
+  - toxic-spirit eligibility
+  - adjusted Force
+  - and powers
   steps: []
-links: {uses: [rule.magic.background-count], affects: [], modified_by: [], interacts_with: [subsystem.spirits.mits-expanded]}
+links:
+  uses:
+  - rule.magic.background-count
+  affects: []
+  modified_by: []
+  interacts_with:
+  - subsystem.spirits.mits-expanded
+  - rule.magic.mits-toxic-shaman-spirits-original
 sources:
-  - {source: source.mits, pages: "126-127", relation: defines, note: "Toxic Domains / Toxic Nature Spirits / Rare Toxics"}
-notes:
-  - "Toxic spirits are not constrained by normal domain boundaries in the same way as ordinary nature spirits."
+- source: source.mits
+  pages: 126-127
+  relation: defines
+  note: Toxic Domains / Toxic Nature Spirits / Rare Toxics
+notes: []
+source: source.mits
+printed_pages: 126-127
+pdf_pages: 127-128
+edition_scope: SR3
+content_class:
+- rule_exact
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows (SR3): Toxic Domains and Toxic Nature Spirits'
+summary: Source-reviewed fictional Shadowrun Third Edition tabletop rules, FASA Corporation,
+  Magic in the Shadows (FASA7907), printed pp126-127/PDF127-128; toxic spirit test
+  and effective Force distinction.
+data:
+  domains:
+    background_count: Most toxic domains have strong background count.
+    spirits_of_man: Toxicity depends on extreme human misery or extreme regimentation
+      and repression, not environmental pollution alone.
+    ordinary_shaman_nature_spirit_summoning: prohibited in toxic domains
+  toxic_spirits:
+    summoning_eligibility: toxic shamans only
+    control_eligibility: toxic shamans only
+    other_magicians_may_banish: true
+    lost_control_contest: Spirit becomes free rather than transferred to challenger.
+    summoning_test_force: chosen Force
+    drain_resistance_test_force: chosen Force
+    actual_spirit_force: chosen Force + toxic domain background count
+    inherited_powers: All normal nature-spirit powers and abilities of corresponding
+      type.
+    additional_powers:
+    - Corrosive Secretions
+    - Noxious Breath
+    toxic_appearance_apparent: true
+    domain_boundary_exception: A toxic shaman may send a summoned toxic spirit in
+      physical form outside its domain.
+    free_spirit_pact: A toxic free spirit may make a Spirit Pact with a toxic shaman
+      in addition to its other free-spirit powers.
+  rare_toxics:
+    toxic_wu_jen: same rules as toxic shamans
+    toxic_elemental_spirits: convert spirits of the elements using the same method
+      as nature spirits
+    printed_cross_reference: Domain Phenomenon, p. XX
+  source_detail: rule.magic.mits-toxic-shaman-spirits-original
