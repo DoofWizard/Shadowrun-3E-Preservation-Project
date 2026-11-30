@@ -45,6 +45,14 @@ def transition(before, after, live):
             exact(matching_registrations(live), [live[KEY]]), 'cd_contract_registration_changed_or_duplicate')
 
 
+def registration(entry, expected):
+    groups = ['duration', 'readiness', 'outside_work_and_priority', 'cancellation_and_pay_recovery',
+              'product_payment', 'experimental_equipment_option']
+    require(isinstance(entry, dict) and set(entry) == set(expected) | {'newly_confirmed_contract_field_groups', 'disposition'} and
+            all(exact(entry[k],v) for k,v in expected.items()) and exact(entry['newly_confirmed_contract_field_groups'], groups) and
+            isinstance(entry['disposition'], str) and entry['disposition'].strip(), 'cd_contract_index_binding_mismatch')
+
+
 def verify(git, source, transaction, parse, artifact):
     require(all(type(source.get(k)) is type(v) and source.get(k) == v for k,v in SOURCE_IDENTITY.items()), 'cd_contract_source_identity')
     require(transaction.get('layout') == LAYOUT, 'cd_contract_layout')
@@ -80,7 +88,7 @@ def verify(git, source, transaction, parse, artifact):
                     'conflict_reference':{'printed':129,'pdf':135},'semantic_commit':sem,'semantic_blob':blob(raw),
                     'candidate_sha256':sha(raw),'immutable_sha256':plan['immutable_sha256'],'prewrite_archive_sha256':sha(pre),
                     'confirmation':'verified','new_global_contiguous_pages':0}
-    require(all(exact(e.get(k),v) for k,v in expect_entry.items()), 'cd_contract_index_binding_mismatch')
+    registration(e, expect_entry)
     require(review.get('source') == SID and review.get('source_sha256') == SHA and review.get('verified_manifest_blob') == expect_entry['exact_verified_input_manifest_blob'] and
             review.get('source_verification') == 'source_pdf_hash_verified' and review.get('current_canonical_snapshot') == sp and
             exact(review.get('primary_printed'),[56,57]) and exact(review.get('conflict_printed'),[129]) and
