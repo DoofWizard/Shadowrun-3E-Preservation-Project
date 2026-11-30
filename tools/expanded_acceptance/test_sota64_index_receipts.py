@@ -3,12 +3,12 @@ import copy
 import hashlib
 import json
 import unittest
-from sota64_index_receipts import MANIFEST, SOURCE, PDF_SHA, RECORDS, ADEPT_RECORDS, POWERS, METAMAGIC, adapt, folios
+from sota64_index_receipts import MANIFEST, SOURCE, PDF_SHA, RECORDS, ADEPT_RECORDS, POWERS, METAMAGIC, GAMES_RECORDS, GAMES_CLASSES, WORD, SENSORS, EDGES, adapt, folios
 
 
 class Sota64IndexTests(unittest.TestCase):
     def fixture(self, path):
-        rid, p, q = (RECORDS | ADEPT_RECORDS)[path]
+        rid, p, q = (RECORDS | ADEPT_RECORDS | GAMES_RECORDS)[path]
         confirm = dict(protocol='sr3-gate/v1', status='verified', source=SOURCE, pdf_sha256=PDF_SHA,
                        path=path, record_id=rid, printed_pages=folios(p), pdf_pages=folios(q),
                        commit_sha='a'*40, readback_blob_sha='b'*40, expected_blob_sha='b'*40,
@@ -16,7 +16,7 @@ class Sota64IndexTests(unittest.TestCase):
         doc = dict(id=SOURCE, catalog_number='FanPro25004', publisher='FanPro', edition='SR3',
                    source_pdf_sha256=PDF_SHA, physical_pdf_pages=170,
                    verified_semantic_records=[dict(id=rid, path=path, range_printed=p[:], range_pdf=q[:],
-                   content_class='rule_exact', commit='a'*40, blob='b'*40, gate='verified', contiguous_advance=False)])
+                   content_class=GAMES_CLASSES.get(path, 'rule_exact'), commit='a'*40, blob='b'*40, gate='verified', contiguous_advance=False)])
         return confirm, doc
 
     def pack(self, doc):
@@ -112,6 +112,54 @@ class Sota64IndexTests(unittest.TestCase):
                 else dict(r, content_sha=b, blob_sha=b))
             with self.assertRaises(ValueError):
                 adapt(rr, new, MANIFEST, c, parse=json.loads)
+
+    def games_fixture(self, path):
+        c, doc = self.fixture(path)
+        r, raw = self.pack(doc)
+        if path == SENSORS:
+            r.update(local_exact_blob_matches=True, prior_index_409_resolved=True)
+        elif path == EDGES:
+            del r['content_sha']
+            r['local_exact_blob_matches'] = True
+        return c, doc, r, raw
+
+    def test_games_receipts_through_inline_route(self):
+        from inline_index_receipt import verify_bytes
+        for path, name in ((WORD, 'word-recognition'), (SENSORS, 'sensor-options'), (EDGES, 'espionage-edges')):
+            c, doc, r, raw = self.games_fixture(path)
+            result = verify_bytes(json.dumps(r).encode(), raw, MANIFEST, 'e'*40, r['blob_sha'], confirm=c)
+            self.assertEqual(result['schema'], f'sota64-{name}-index-receipt/v1')
+            self.assertFalse(result['formal_acceptance'])
+
+    def test_games_rejects_local_flags_and_receipt_aliases(self):
+        for path in (WORD, SENSORS, EDGES):
+            c, doc, r, raw = self.games_fixture(path)
+            variants = [{'live_and_committed_readbacks_equal': 1}, {'manifest_path': MANIFEST}]
+            if path in (SENSORS, EDGES): variants += [{'local_exact_blob_matches': 1}]
+            if path == SENSORS: variants += [{'prior_index_409_resolved': False}, {'prior_index_409_resolved': 1}]
+            if path != EDGES: variants += [{'content_sha': '0'*40}]
+            else: variants += [{'content_sha': r['blob_sha']}]
+            for change in variants:
+                with self.subTest(path=path, change=change), self.assertRaises(ValueError):
+                    adapt(dict(r, **change), raw, MANIFEST, c, parse=json.loads)
+
+    def test_games_rejects_wrong_class_scope_and_duplicate(self):
+        for path in GAMES_RECORDS:
+            c, doc, r, raw = self.games_fixture(path)
+            for change in ({'content_class':'campaign_guidance'}, {'range_pdf':[1,1]}, {'gate':'pending'},
+                           {'contiguous_advance':0}, {'id':'other'}, {'path':'rules/other.yml'}):
+                bad = copy.deepcopy(doc); bad['verified_semantic_records'][0].update(change)
+                new = json.dumps(bad).encode(); b = hashlib.sha1(f'blob {len(new)}\0'.encode()+new).hexdigest()
+                rr = dict(r, blob_sha=b)
+                if 'content_sha' in rr: rr['content_sha']=b
+                with self.subTest(path=path, change=change), self.assertRaises(ValueError):
+                    adapt(rr, new, MANIFEST, c, parse=json.loads)
+            bad=copy.deepcopy(doc);bad['verified_semantic_records'].append(bad['verified_semantic_records'][0])
+            new=json.dumps(bad).encode();b=hashlib.sha1(f'blob {len(new)}\0'.encode()+new).hexdigest()
+            rr=dict(r,blob_sha=b)
+            if 'content_sha' in rr:rr['content_sha']=b
+            with self.assertRaises(ValueError):
+                adapt(rr,new,MANIFEST,c,parse=json.loads)
 
 
 if __name__ == '__main__':
