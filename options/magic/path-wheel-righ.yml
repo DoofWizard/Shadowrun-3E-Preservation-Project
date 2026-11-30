@@ -5,10 +5,30 @@ domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 21, basis: extends}
 option_for: [subsystem.magic.traditions-expanded]
-selection: {timing: "Path of the Wheel specialization", prerequisites: [], incompatible_with: []}
+selection: {timing: Path of the Wheel specialization, prerequisites: [Most enlightened elves, NPC only], incompatible_with: []}
 effects:
-  - "Represents the Righ path, the leadership-oriented branch of the Path of the Wheel."
-links: {modifies: [rule.magic.traditions], requires: [], interacts_with: []}
+  - All spells receive four bonus dice.
+  - Dispelling receives one bonus die.
+  - Spells cast in Meath receive one additional die.
+  - May summon elementals, nature spirits and spirits of the elements.
+links: {modifies: [rule.magic.traditions], requires: [], interacts_with: [rule.magic.mits-magical-paths-original]}
 sources:
-  - {source: source.mits, page: 21, relation: extends, note: "Path of the Righ"}
+  - {source: source.mits, page: 21, relation: extends, note: Path of the Righ}
 notes: []
+source: source.mits
+printed_pages: '21'
+pdf_pages: '22'
+edition_scope: SR3
+content_class: [character_option]
+framing: reference_exact
+headline: FASA7907 Magic in the Shadows (SR3), Path of the Righ, printed p21/PDF22
+summary: Fictional Shadowrun Third Edition option from FASA Corporation, Magic in the Shadows (FASA7907), printed p21/PDF22; eligibility, spell and dispelling modifiers, and conjuring access.
+data:
+  npc_only: true
+  race: elf
+  eligibility: Restricted to the most enlightened elves; rare even among NPCs.
+  spell_bonus_dice: 4
+  dispelling_bonus_dice: 1
+  additional_spell_dice_in_meath: 1
+  bonuses_cumulative_unless_specified: true
+  summonable_spirit_classes: [elementals, nature spirits, spirits of the elements]
