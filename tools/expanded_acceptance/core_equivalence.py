@@ -141,6 +141,12 @@ def verify(git, source, original_field, original_page, binding,
               core_id, pointer, ptr(rec, selected_pointer), comparison),
               'remote_sheet_core_reference_mismatch')
         result_status = 'CORE_REMOTE_SHEET_REFERENCE_CANDIDATE'
+    elif relation == 'r3r_vehicle_sheet_damage_modifiers_reference':
+        from r3r_vehicle_sheet import core_value_matches
+        check(core_value_matches(source, original_page, original_field, binding,
+              core_id, pointer, ptr(rec, selected_pointer), comparison),
+              'vehicle_sheet_core_reference_mismatch')
+        result_status = 'CORE_VEHICLE_SHEET_REFERENCE_CANDIDATE'
     else:
         check(original_page.get('printed') is not None, 'unnumbered_cross_source_equivalence_unsupported')
         check(typed(ptr(rec, selected_pointer)) == typed(original_field['value']),
@@ -192,7 +198,7 @@ def verify(git, source, original_field, original_page, binding,
               comparison.get('core_condition_pointer') == core_condition_pointer,
               'full_core_action_condition_not_preserved')
         result_status = 'CORE_ACTION_INDEX_REFERENCE_CANDIDATE'
-    elif relation != 'r3r_remote_sheet_reference':
+    elif relation not in ('r3r_remote_sheet_reference', 'r3r_vehicle_sheet_damage_modifiers_reference'):
         check(relation == 'exact_restatement' and
               all(comparison.get(k) == 'identical' for k in
                   ('rule_scope','conditions','exceptions','units','optional_status')),
