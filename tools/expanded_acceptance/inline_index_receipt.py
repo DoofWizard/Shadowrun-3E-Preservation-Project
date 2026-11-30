@@ -38,6 +38,64 @@ def artifact(a):
     return raw
 
 
+def optempo_receipt(r, snapshot_raw, confirm, parent_blob, semantic_commit, semantic_blob):
+    """The retained physical-only R3R worksheet receipt, not a page advance."""
+    from validator import parse, R3R_SHEET_SOURCE, R3R_SHEET_PATH, R3R_SHEET_LABEL
+    from index_transition import _identity, _gate, _registrations
+    required = {'status', 'path', 'commit', 'blob', 'prior_blob', 'registration_pointer',
+                'historical_live_content_equal', 'exact_proposal_blob_match', 'manifest_sha256',
+                'semantic_commit', 'semantic_blob', 'range_printed', 'range_pdf',
+                'global_pages_advanced', 'utc'}
+    require(set(r) == required, 'optempo_receipt_fields')
+    require(r['status'] == 'indexed' and r['historical_live_content_equal'] is True
+            and r['exact_proposal_blob_match'] is True, 'optempo_receipt_readback')
+    require(type(r['global_pages_advanced']) is int and r['global_pages_advanced'] == 0
+            and r['range_printed'] == [] and r['range_pdf'] == [208, 208]
+            and all(type(n) is int for n in r['range_pdf']), 'optempo_receipt_folios')
+    require(isinstance(r['utc'], str) and r['utc'].strip(), 'optempo_receipt_timestamp')
+    require(all(isinstance(x, str) and re.fullmatch(r'[0-9a-f]{40}', x)
+                for x in (parent_blob, semantic_commit, semantic_blob)), 'optempo_external_pins')
+    require(r['prior_blob'] == parent_blob, 'optempo_parent_blob_mismatch')
+    require((r['semantic_commit'], r['semantic_blob']) == (semantic_commit, semantic_blob),
+            'optempo_semantic_pin_mismatch')
+    require(r['manifest_sha256'] == digest(snapshot_raw), 'optempo_snapshot_digest')
+    source_sha = R3R_SHEET_SOURCE['sha256']
+    record_id = 'rule.vehicles.r3-revised-optempo-record-sheet-conflict-pdf208'
+    require(isinstance(confirm, dict) and confirm.get('protocol') == 'sr3-gate/v1'
+            and confirm.get('status') == 'verified' and confirm.get('source') == R3R_SHEET_SOURCE['id']
+            and confirm.get('pdf_sha256') == source_sha and confirm.get('path') == R3R_SHEET_PATH
+            and confirm.get('record_id') == record_id and confirm.get('printed_pages') == R3R_SHEET_LABEL
+            and confirm.get('pdf_pages') == '208', 'optempo_confirm_identity')
+    require(confirm.get('commit_sha') == semantic_commit and
+            confirm.get('expected_blob_sha') == confirm.get('readback_blob_sha') == semantic_blob,
+            'optempo_confirm_semantic')
+    m = parse(snapshot_raw)
+    require(isinstance(m, dict) and m.get('id') == R3R_SHEET_SOURCE['id']
+            and m.get('catalog_number') == R3R_SHEET_SOURCE['catalog']
+            and m.get('edition') == 'Shadowrun Third Edition' and m.get('publisher') == 'FanPro'
+            and m.get('source_pdf_sha256') == source_sha, 'optempo_manifest_identity')
+    p = r['registration_pointer']
+    require(isinstance(p, str) and re.fullmatch(r'/verified_semantic_records/(0|[1-9][0-9]*)', p),
+            'optempo_registration_pointer')
+    records = m.get('verified_semantic_records')
+    require(isinstance(records, list) and p == f'/verified_semantic_records/{len(records)-1}',
+            'optempo_registration_pointer')
+    entry = records[-1]
+    identity = (record_id, R3R_SHEET_PATH, semantic_commit, semantic_blob)
+    require(isinstance(entry, dict) and _identity(entry) == identity and _gate(entry) == 'verified'
+            and list(_registrations(m, identity)) == [(identity, 'verified')], 'optempo_registration_identity')
+    require(entry.get('range_printed') == [] and entry.get('range_pdf') == [208, 208]
+            and all(type(n) is int for n in entry['range_pdf'])
+            and entry.get('original_printed_pages') == R3R_SHEET_LABEL
+            and entry.get('content_class') == 'rule_exact' and entry.get('original_source_sha256') == source_sha
+            and entry.get('contiguous_advance') is False, 'optempo_registration_folios')
+    require(all(isinstance(entry.get(k), str) and re.fullmatch(r'[0-9a-f]{64}', entry[k])
+                for k in ('baseline_sha256', 'candidate_sha256', 'immutable_sha256'))
+            and all(entry[k] == confirm.get(k) for k in ('candidate_sha256', 'immutable_sha256')),
+            'optempo_registration_digest')
+    return r['commit'], r['blob'], r['path'], r['prior_blob'], 'r3r-optempo-physical-index-receipt/v1'
+
+
 def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
                  historical_blob, parent_blob=None, *,
                  semantic_commit=None, semantic_blob=None, confirm=None):
@@ -423,6 +481,9 @@ def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
         commit, recorded_blob, path = r['commit_sha'], r['blob_sha'], manifest_path
         prior = r['previous_manifest_blob'] if has_parent else None
         schema = 'r3r-compact-count-parent-index-receipt/v1' if has_parent else 'r3r-compact-count-index-receipt/v1'
+    elif manifest_path == 'sources/manifests/Rigger3Revised.yml' and 'exact_proposal_blob_match' in r:
+        commit, recorded_blob, path, prior, schema = optempo_receipt(
+            r, snapshot_raw, confirm, parent_blob, semantic_commit, semantic_blob)
     elif (manifest_path == 'sources/manifests/Rigger3Revised.yml' or
           (manifest_path == 'sources/manifests/M&M.yml' and 'semantic_live_and_commit_exact' in r)):
         from r3r_mm_index_receipts import adapt
@@ -480,6 +541,22 @@ def verify(git, manifest_path, transaction, transition):
             (manifest_path == 'sources/manifests/Rigger3Revised.yml' and
              ('source_manifest_before_blob' in r or 'prior_blob' in r or 'previous_manifest_blob' in r))):
         prior = blob(git.read(manifest_path, transition['index_parent']))
+    if manifest_path == 'sources/manifests/Rigger3Revised.yml' and 'exact_proposal_blob_match' in r:
+        from validator import parse, encoded
+        require(transition['index_pointer'] == r.get('registration_pointer'), 'optempo_transition_pointer')
+        confirm = transaction['confirm']
+        result = verify_bytes(receipt, snapshot, manifest_path, commit, blob(actual), prior,
+                              semantic_commit=confirm['commit_sha'],
+                              semantic_blob=confirm['readback_blob_sha'], confirm=confirm)
+        before = parse(git.read(manifest_path, transition['index_parent']))
+        after = parse(snapshot)
+        require(isinstance(before, dict) and isinstance(before.get('verified_semantic_records'), list),
+                'optempo_parent_registration_missing')
+        entry = after['verified_semantic_records'].pop()
+        require(entry['baseline_sha256'] == transaction.get('baseline_sha256'),
+                'optempo_baseline_digest_mismatch')
+        require(encoded(before) == encoded(after), 'optempo_index_not_single_append')
+        return result
     if 'registration_key' in r:
         key = r['registration_key']
         require(isinstance(key, str) and transition['index_pointer'] == '/' +
