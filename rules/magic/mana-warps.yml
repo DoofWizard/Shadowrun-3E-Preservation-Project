@@ -1,21 +1,55 @@
 id: rule.magic.mana-warps
 record_type: rule
-name: "Mana Warps"
+name: Mana Warps
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 85, basis: defines}
-scope: {applies_to: ["magical and astral activity in background counts above 5"]}
+scope: {applies_to: [magical and astral activity in background counts above 5]}
 resolution:
-  summary: "Background counts above 5 are mana warps. They suppress effective Magic/Force, impose extreme target-number and Drain modifiers, and physically damage astrally active beings. Warp severity is rated 6–10 and uses the source's Warp Effects Table."
-  inputs: ["warp rating", "Magic or Force", "Magical/Astral Test", "Drain", "astral-active state"]
-  outputs: ["effective Magic/Force reduction", "test modifier", "Drain modifier", "astral damage"]
-  steps:
-    - "Reduce effective Magic/Force by the rating-specific amount."
-    - "Apply the warp's Magical/Astral target-number modifier."
-    - "Apply the warp's Drain Power and Drain Level modifiers."
-    - "Astrally active beings resist the listed damage each Combat Turn."
-links: {uses: [rule.magic.background-count], affects: [subsystem.magic.astral-terrain], modified_by: [], interacts_with: []}
+  summary: Mana warps are background counts above 5. They reduce effective Magic, critter Essence and spirit Force, change local magical and astral tests and Drain, and cause Physical damage to astrally active beings.
+  inputs: [warp rating, effective attribute, magical or astral test, Drain, astral activity]
+  outputs: [effective attribute reduction, test modifier, Drain modifier, astral damage]
+  steps: [Apply rating-specific attribute and test changes, Recalculate dependent magic values, Check astral activation and resist ongoing damage, Apply special spirit and dual-being conditions]
+links: {uses: [rule.magic.background-count, rule.magic.mits-mana-warps-original], affects: [subsystem.magic.astral-terrain], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, pages: "85-86", relation: defines, note: "Mana Warps / Warp Effects Table / Deep Space"}
-notes:
-  - "Warp Effects Table: rating 6 => Magic -2, 6L astral damage, +6 magical/astral TN, Drain Power +3, Drain Level +1; 7 => -4, 7M, +7, +3, +1; 8 => -6, 8S, +8, +4, +2; 9 => -9, 10D, +9, +4, +2; 10 => -12, 14D, +10, +5, +3."
+  - {source: source.mits, pages: '85-86', relation: defines, note: Mana Warps and Deep Space}
+notes: [Original altitude milestones and stated maximum retained without extrapolation.]
+source: source.mits
+printed_pages: '85-86'
+pdf_pages: '86-87'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: Mana Warps - SR3 original procedure
+summary: Fictional tabletop mechanics from FASA7907 Magic in the Shadows, FASA Corporation, SR3, printed pp85-86/PDF86-87.
+data:
+  minimum_rating: 6
+  maximum_rating: 10
+  table_columns: [rating, attribute_reduction, astral_physical_damage, test_tn_increase, drain_power_increase, drain_level_increase]
+  warp_effects:
+    - [6, 2, 6L, 6, 3, 1]
+    - [7, 4, 7M, 7, 3, 1]
+    - [8, 6, 8S, 8, 4, 2]
+    - [9, 9, 10D, 9, 4, 2]
+    - [10, 12, 14D, 10, 5, 3]
+  attributes:
+    reduction_targets: {character: Magic, critter: Essence, spirit: Force}
+    duration: while inside warp
+    recalculate_dependent_values: [Spell Pool, physical Drain eligibility, other dependent factors]
+    adept_active_power_point_cap: effective Magic
+    at_zero: {Magic: no magic use, Essence: no critter powers, Force: spirit disrupted}
+  activation: {abilities: [astral perception, astral projection], test: Willpower, tn: background count, failure: no activation}
+  damage: {interval: end of each Combat Turn, type: Physical, resistance: Willpower, initiated_add_astral_pool: true, includes: [dual beings, spirits]}
+  dual_beings: {test: Willpower, tn: 6, failure: violent and irrational behavior, seeks_exit: true}
+  summoned_or_called_spirit: {opposed_test: unmodified spirit Force versus summoner unmodified Magic, spirit_wins: returns to metaplane}
+  test_modifiers: {applies_to: [local Magical Skill tests, local Astral Tests], tn_increase: warp rating, drain_modifiers_apply_to: all Drain tests}
+  optional_mental_flaw: {cost: hours of significant astrally active exposure, gm_discretion_after: [disruption, severe Drain damage]}
+  deep_space:
+    gaiasphere_approx_km: 80
+    count_at_71_km: 1
+    count_increase_per_additional_km: 1
+    stated_maximum: {altitude_km: 81, rating: 10}
+    large_orbital_facility_reduction: [1, 2]
+    typical_small_craft_reduction: negligible
+    return_test: {attribute: Intelligence, tn: 6}
+    fast_astral_movement: "Immediate exposure to deepest warp, normally 14D Physical per Combat Turn"
