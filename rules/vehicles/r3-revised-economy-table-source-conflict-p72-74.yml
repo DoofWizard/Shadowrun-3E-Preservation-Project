@@ -1,0 +1,47 @@
+id: rule.vehicles.r3-revised-economy-table-source-conflict-p72-74
+record_type: rule
+status: source_reviewed
+source: source.fanpro-10662
+printed_pages: '72,74'
+pdf_pages: '74,76'
+edition_scope: FanPro LLC, Rigger 3 Revised (FanPro10662), 2003, fictional Shadowrun Third Edition tabletop RPG
+content_class: [rule_exact]
+headline: FanPro10662 Rigger 3 Revised fictional SR3 Economy Rating table and prose discrepancy (printed pp72,74 / PDF74,76)
+summary: Preserves the visible optional tabletop Economy expressions and their unresolved conflict with the prose and existing canonical normalization, without selecting a formula.
+framing: reference_exact
+data:
+  publication:
+    title: Rigger 3 Revised
+    publisher: FanPro LLC
+    catalog_number: FanPro10662
+    edition: Shadowrun Third Edition, revised first printing 2003
+    original_pdf_sha256: 88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909
+  optional: true
+  printed_prose:
+    printed_page: 72
+    physical_pdf_page: 74
+    economy_unit: kilometers per unit of fuel
+    baseline_condition: travel at standard Speed Rating
+    faster_than_speed_or_vehicle_combat: greater fuel consumption
+  printed_table:
+    printed_page: 74
+    physical_pdf_page: 76
+    heading: Economy Rating Table
+    rows:
+      - {condition: less than Speed Rating, expression: Base Economy Rating}
+      - {condition: 1 to 1.5 times Speed Rating, expression: Base Economy Rating + 2}
+      - {condition: vehicle combat, expression: (Base Economy Rating + 2) + .5}
+    transcription_scope: The additive-looking operator glyphs and leading decimal point are retained as visible in this scan; mathematical intent is not inferred.
+  existing_canonical_binding:
+    path: rules/vehicles/fuel-consumption.yml
+    blob: e89be31faa117c8053644af84f528d968cfcff15
+    record_id: rule.vehicles.fuel-consumption
+    existing_speed_row: Economy divided by 2
+    existing_combat_row: Economy divided by 2 then divided by 5
+  unresolved_conflict:
+    speed_boundary: Prose describes baseline at standard Speed Rating while table uses less than Speed Rating for the base row.
+    operators_and_decimal: Visible table expressions differ from existing normalized division expressions and conflict with the prose direction of fuel consumption.
+    effective_formula_selected: false
+    engine_ready: false
+    historical_edition_difference_established: false
+    scope: Preserve this revised-printing source discrepancy; do not replace the shared effective rule or infer an official correction.
