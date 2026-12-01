@@ -1,16 +1,73 @@
 id: rule.magic.awakened-skill-restrictions
 record_type: rule
-name: "Expanded Awakened Skills"
+name: Expanded Awakened Skills
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 30, basis: extends}
-scope: {applies_to: ["Awakened characters using specialized magical Active and Knowledge Skills"]}
+scope: {applies_to: [Awakened characters using specialized magical Active and Knowledge Skills]}
 resolution:
-  summary: "The source adds and clarifies specialized magical skills including Centering, Divining, Enchanting, Ritual Sorcery, Spell Design and Talismongering. Individual skills have explicit applicability limits and often cannot default in the same way as ordinary skills."
-  inputs: ["magical skill", "character magical capabilities"]
-  outputs: ["permitted test and defaulting behavior"]
+  summary: Magical Active Skills and Knowledge Skills have different eligibility, defaulting and specialization rules; Ritual Sorcery is a Sorcery specialization.
+  inputs: [magical skill, character magical capabilities]
+  outputs: [permitted test and defaulting behavior]
   steps: []
-links: {uses: [rule.skills.skill-ratings], affects: [], modified_by: [], interacts_with: [subsystem.magic.enchanting, procedure.magic.ritual-sorcery, procedure.magic.spell-design]}
+links: {uses: [rule.skills.skill-ratings, rule.magic.mits-awakened-skills-original], affects: [], modified_by: [], interacts_with: [subsystem.magic.enchanting, procedure.magic.ritual-sorcery, procedure.magic.spell-design]}
 sources:
-  - {source: source.mits, page: 30, relation: extends, note: "Awakened Skills"}
+  - {source: source.mits, page: 30, relation: extends, note: Awakened Skills}
 notes: []
+source: source.mits
+printed_pages: '30'
+pdf_pages: '31'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+data:
+  centering:
+    category: Active Magical Skill
+    linked_attribute: Willpower
+    technique_user: initiate
+    minimum_magic_attribute: 1
+    maximum_rating: linked creative skill rating
+    default_allowed: false
+    specializations: []
+    associated_skill: creative skill representing the art used for Centering
+  divining:
+    category: Active Magical Skill
+    linked_attribute: Willpower
+    technique_user: initiate
+    minimum_magic_attribute: 1
+    maximum_rating: linked prediction skill rating
+    default_allowed: false
+    specializations: []
+    associated_skill: prediction skill representing the divination method
+  enchanting:
+    category: Active Magical Skill
+    linked_attribute: Willpower
+    minimum_magic_attribute: 1
+    purpose: create magical goods
+    background_knowledge_skill: Talismongering
+    power_focus_bonus_dice_allowed: false
+    default_allowed: false
+    specializations:
+      Alchemy: refining magical materials
+      Artificing: manufacturing foci
+  ritual_sorcery:
+    category: specialization
+    parent_skill: Sorcery
+    parent_category: Active Magical Skill
+    purpose: Sorcery performed by ritual teams
+  spell_design:
+    category: Academic Knowledge Skill
+    linked_attribute: Intelligence
+    purpose: theory and application of spell formulae and spell design
+    default_allowed_to: [Intelligence, other Magical Knowledge Skills]
+    specializations: [Spell Category]
+  talismongering:
+    category: Knowledge Skill
+    linked_attribute: Intelligence
+    background_skill_for: Enchanting
+    purpose: analysis, gathering and manufacture of magical materials; focus design
+    default_allowed_to: [Intelligence, other Magical Knowledge Skills]
+    specializations: [Analysis, Gathering, Refining]
+  core_skills_reference: SR3 p81
+headline: 'FASA7907 Magic in the Shadows: Awakened Skills (SR3, FASA Corporation, printed p30/PDF31)'
+summary: Fictional tabletop game skill eligibility, rating limits, defaulting, specializations and Power Focus restrictions.
