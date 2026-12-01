@@ -1,56 +1,27 @@
-{
-  "id": "entity.magic.ritual-sorcery-materials",
-  "record_type": "entity",
-  "name": "Ritual Sorcery Materials",
-  "domain": "magic",
-  "status": "ingested",
-  "intrinsic": {
-    "categories": {
-      "combat": {
-        "availability": "3/24 hrs",
-        "cost": "Force x 1,000 nuyen",
-        "street_index": 1,
-        "legality_code": "8P-T"
-      },
-      "detection": {
-        "availability": "3/24 hrs",
-        "cost": "Force x 100 nuyen",
-        "street_index": 1
-      },
-      "healing": {
-        "availability": "3/24 hrs",
-        "cost": "Force x 500 nuyen",
-        "street_index": 1
-      },
-      "illusion": {
-        "availability": "3/24 hrs",
-        "cost": "Force x 100 nuyen",
-        "street_index": 1
-      },
-      "manipulation": {
-        "availability": "3/24 hrs",
-        "cost": "Force x 1,000 nuyen",
-        "street_index": 1
-      }
-    }
-  },
-  "links": {
-    "uses": [
-      "procedure.magic.ritual-sorcery"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 170,
-      "relation": "defines",
-      "note": "Fictional tabletop ritual-sorcery materials table"
-    }
-  ],
-  "notes": [
-    "This preserves Shadowrun game-economy data only."
-  ]
-}
+id: entity.magic.ritual-sorcery-materials
+record_type: entity
+name: "Ritual Sorcery Materials"
+domain: magic
+status: ingested
+intrinsic:
+  categories:
+    combat: {availability: "3/24 hrs", cost: "Force x 1,000 nuyen", street_index: 1, legality_code: "8P-T"}
+    detection: {availability: "3/24 hrs", cost: "Force x 100 nuyen", street_index: 1}
+    healing: {availability: "3/24 hrs", cost: "Force x 500 nuyen", street_index: 1}
+    illusion: {availability: "3/24 hrs", cost: "Force x 100 nuyen", street_index: 1}
+    manipulation: {availability: "3/24 hrs", cost: "Force x 1,000 nuyen", street_index: 1}
+links: {uses: [procedure.magic.ritual-sorcery], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 170, relation: defines, note: "Fictional tabletop ritual-sorcery materials table"}
+notes: ["This preserves Shadowrun game-economy data only."]
+source: source.mits
+printed_pages: '170'
+pdf_pages: '171'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: 'Ritual Sorcery Materials (FASA7907, Magic in the Shadows, FASA Corporation, SR3, p170/PDF171)'
+summary: 'Fictional tabletop RPG equipment purchase data with typed availability and category-specific Force-based cost coefficients; existing legality and Street Index retained.'
+data:
+  shared_availability: {target_number: 3, hours: 24}
+  cost_nuyen_per_force_by_category: {combat: 1000, detection: 100, healing: 500, illusion: 100, manipulation: 1000}
