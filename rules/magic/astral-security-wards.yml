@@ -1,16 +1,64 @@
 id: rule.magic.astral-security-wards
 record_type: rule
-name: "Expanded Wards"
+name: Expanded Wards
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 89, basis: extends}
-scope: {applies_to: ["wards used for astral security"]}
+scope: {applies_to: [wards used for astral security]}
 resolution:
-  summary: "Magic in the Shadows adds ward variants and spirit-created wards to the standard SR3 ward system. Spirits can create wards using Force in place of Magic; alarm wards emphasize intrusion detection, polarized wards restrict astral visibility asymmetrically, and masking wards conceal magical activity behind the barrier."
-  inputs: ["ward type", "ward Force", "creator", "intruder"]
-  outputs: ["barrier, alarm, visibility, or masking effect"]
+  summary: Spirits may construct wards; alarm, polarized and masking wards modify standard astral-security rules.
+  inputs: [ward type, ward Force, creator, intruder]
+  outputs: [barrier, alarm, visibility, or masking effect]
   steps: []
-links: {uses: [rule.magic.astral-barriers], affects: [subsystem.magic.astral-security], modified_by: [], interacts_with: [option.magic.metamagic-masking]}
+links: {uses: [rule.magic.astral-barriers, rule.magic.mits-astral-ward-options-original], affects: [subsystem.magic.astral-security], modified_by: [], interacts_with: [option.magic.metamagic-masking]}
 sources:
   - {source: source.mits, page: 89, relation: extends, note: "Wards / Spirits and Wards / Alarm, Polarized, and Masking Wards"}
 notes: []
+source: source.mits
+printed_pages: '89'
+pdf_pages: '90'
+edition_scope: SR3
+content_class: [rule_procedure]
+framing: reference_exact
+data:
+  standard_ward:
+    core_reference: SR3 p174
+    creator_notified_on_astral_attack: true
+  spirit_creation:
+    service_or_favor_for_summoner: true
+    creation_test_substitution: Force instead of Magic
+    masking_ward_requires: Aura Masking power
+  alarm_ward:
+    detection_test: Astral Perception
+    detector_state: [astrally projecting, astrally perceiving]
+    detection_tn_modifier: ward Force
+    creator_alert: Unauthorized astral entity crosses boundary.
+    aura_synchronization_can_deceive: true
+    creation_method: standard ward
+    creation_time_multiplier: 0.5
+  polarized_ward:
+    visibility: opaque from one side, effectively invisible from the other
+    clear_side_view: surroundings on opaque side
+    detection_test: Astral Perception
+    detector_state: [astrally projecting, astrally perceiving]
+    clear_side_detection_tn: 8
+    blocks_astral_movement_both_directions: true
+    creation_method: standard ward
+  masking_ward:
+    creator_eligibility: [initiate with Masking, spirit with Aura Masking]
+    standard_ward_properties: true
+    maximum_masked_effect_force: ward Force
+    eligible_viewers: [initiate, spirit with Aura Masking]
+    penetration_test: Magic
+    penetration_tn: ward Force
+    penetration_minimum_successes: difference in creator and viewer initiation grades
+    failed_penetration: Unseen ward still blocks movement; contact permits normal astral combat.
+    targeting_or_aura_deception_requires_visibility: true
+    successful_penetration: Viewer sees ward and masked magic beyond it.
+    masks_external_view_only: true
+    breach_reveals_masked_effects: true
+    nested_opaque_barrier_remains_visible: true
+    creation_method: standard ward
+    cooperative_creator_grade: lowest participating initiate grade
+headline: 'FASA7907 Magic in the Shadows: expanded ward mechanics (SR3, FASA Corporation, printed p89/PDF90)'
+summary: Fictional tabletop mechanics for ward construction, alarm detection, polarized barriers and masking penetration.
