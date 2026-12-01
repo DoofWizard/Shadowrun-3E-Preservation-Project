@@ -1,44 +1,32 @@
-{
-  "id": "option.magic.totem-elk",
-  "record_type": "option",
-  "name": "Totem: Elk",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 154,
-    "basis": "defines"
-  },
-  "option_for": [
-    "rule.magic.shamanic-tradition"
-  ],
-  "selection": {
-    "timing": "totem selection",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Environment: Plains, forests and tundra",
-    "Advantage: +1 die for health spells",
-    "Advantage: +1 die for spell defense",
-    "Advantage: +2 dice for spirits of the land",
-    "Disadvantage: -2 dice for combat spells."
-  ],
-  "links": {
-    "modifies": [
-      "rule.magic.shamanic-tradition"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 154,
-      "relation": "defines",
-      "note": "Elk totem"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.totem-elk
+record_type: option
+name: 'Totem: Elk'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 154, basis: defines}
+option_for: [rule.magic.shamanic-tradition]
+selection: {timing: totem selection, prerequisites: [], incompatible_with: []}
+effects:
+  - 'Environment: Plains, forests and tundra'
+  - 'Advantage: +1 die for health spells'
+  - 'Advantage: +1 die for spell defense'
+  - 'Advantage: +2 dice for spirits of the land'
+  - 'Disadvantage: -2 dice for combat spells.'
+links: {modifies: [rule.magic.shamanic-tradition], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 154, relation: defines, note: Elk totem}
+notes: []
+source: source.mits
+printed_pages: '154'
+pdf_pages: '155'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  environment: [plains, forests, tundra]
+  health_spell_dice_modifier: 1
+  spell_defense_dice_modifier: 1
+  land_spirit_dice_modifier: 2
+  combat_spell_dice_modifier: -2
+framing: reference_exact
+headline: 'Elk animal totem (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p154/PDF155)'
+summary: 'Fictional SR3 character option with explicit environment, spell, spell-defense and land-spirit modifiers.'
