@@ -1,16 +1,34 @@
 id: rule.magic.astral-projection-loss
 record_type: rule
-name: "Magic Loss While Astrally Projecting"
+name: Astral Projection Duration and Essence Loss
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 31, basis: extends}
-scope: {applies_to: ["Awakened characters who lose Magic while astrally projecting"]}
+scope: {applies_to: [magicians astrally projecting]}
 resolution:
-  summary: "If Magic loss while projecting reduces a magician's Magic below the threshold required to remain separated from the body, the astral form is immediately pulled back to the physical body. The source also clarifies burnout consequences when Magic reaches zero."
-  inputs: ["current Magic", "Magic loss", "astral projection state"]
-  outputs: ["continued projection, forced return, or burnout"]
-  steps: []
-links: {uses: [rule.magic.magic-loss, rule.magic.astral-projection], affects: [], modified_by: [], interacts_with: []}
+  summary: During astral projection the magician loses one Essence point each hour. At zero Essence the magician dies. With less than one Essence, multiply remaining Essence by sixty minutes to determine safe projection duration.
+  inputs: [remaining Essence, elapsed projection time]
+  outputs: [safe projection duration, Essence depletion, death at zero Essence]
+  steps: [Track Essence loss during projection, Apply fractional-Essence duration when Essence is below one, Apply the zero-Essence consequence if reached]
+links: {uses: [rule.magic.magic-loss, rule.magic.astral-projection, rule.magic.mits-magic-loss-original], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, page: 31, relation: extends, note: "Magic Loss / Astral Projection"}
-notes: []
+  - {source: source.mits, page: 31, relation: extends, note: Magic Loss / Astral Projection}
+notes:
+  - The MitS passage does not prescribe an immediate forced return based on a Magic threshold; the prior active summary attributed such a rule to this passage without support. This correction does not adjudicate separately sourced projection or return rules.
+source: source.mits
+printed_pages: '31'
+pdf_pages: '32'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  essence_loss_per_hour: 1
+  essence_zero_consequence: death
+  fractional_essence_threshold: 1
+  fractional_essence_comparison: less_than
+  fractional_safe_projection_minutes: remaining Essence * 60
+  example: {character: Uncle Joe, essence: 0.035, magic: 3, printed_safe_minutes: 2}
+  core_reference: SR3 p173
+  magic_threshold_forced_return_in_this_passage: not stated
+headline: Astral projection duration and Essence loss (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p31/PDF32)
+summary: "Fictional Shadowrun Third Edition rule: projection duration depends on Essence; the cited passage does not establish a Magic-based automatic return."
+framing: reference_exact
