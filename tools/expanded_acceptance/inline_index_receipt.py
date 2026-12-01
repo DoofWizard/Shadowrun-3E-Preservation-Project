@@ -488,6 +488,13 @@ def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
           (manifest_path == 'sources/manifests/M&M.yml' and 'semantic_live_and_commit_exact' in r)):
         from r3r_mm_index_receipts import adapt
         commit, recorded_blob, path, prior, schema = adapt(r, snapshot_raw, manifest_path, confirm, parent_blob)
+    elif (manifest_path == 'sources/manifests/StateOfTheArt2063.yml' and
+          isinstance(confirm, dict) and confirm.get('path') ==
+          'equipment/sota63-mercenary-field-gear-p73-75.yml'):
+        from sota63_field_gear_index_receipt import adapt
+        from validator import parse
+        commit, recorded_blob, path, prior, schema = adapt(
+            r, snapshot_raw, manifest_path, confirm, parent_blob, parse)
     elif manifest_path == 'sources/manifests/StateOfTheArt2063.yml':
         from sota63_example_index_receipts import adapt
         from validator import parse
