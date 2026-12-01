@@ -1,18 +1,52 @@
 id: entity.spirit.loa
 record_type: entity
-name: "Loa Spirit"
+name: Loa Spirit
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 102, basis: defines}
 intrinsic:
-  tradition: "Voodoo"
-  manifestation: "astral only; can project image onto physical plane"
-  primary_special_service: "Possession"
+  tradition: Voodoo
+  manifestation: astral only; can project image onto physical plane
+  primary_special_service: Possession
 links:
   uses: [subsystem.spirits.mits-expanded]
   requires: []
   component_of: []
   interacts_with: [rule.spirit-powers.possession]
 sources:
-  - {source: source.mits, pages: "102-105", relation: defines, note: "Loa Spirits, conjuring, services, domains and loa spirit types"}
+  - {source: source.mits, pages: '102-105', relation: defines, note: 'Loa Spirits, conjuring, services, domains and loa spirit types'}
 notes: []
+source: source.mits
+printed_pages: '102-103'
+pdf_pages: '103-104'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  attribute_rating_basis: Force for all Attributes
+  materialization_available: false
+  astral_manifestation_reference: SR3 p173
+  summoning:
+    eligible_summoner: houngan only
+    eligible_types: any loa type
+    maximum_bound_nonpatron_loa: 1
+    maximum_bound_patron_loa: 1
+    patron_counts_toward_nonpatron_limit: false
+    patron_summoning_bonus_dice: 2
+    conjuring_test_target_number: Force
+    additional_dice: applicable loa spirit foci
+    services_per_success: 1
+    action: Exclusive Complex
+    service_expiration_hours_from_summoning: 12
+    drain_resistance_attribute: Charisma
+    drain_target_number: Force
+    drain_level_reference: SR3 p187 nature spirit or elemental conjuring
+    drain_modifiers: applicable loa advantages and spirit foci
+    departs_if_summoner_unconscious_from_drain: true
+  available_services: [beneficial astral powers, watcher tasks, Possession]
+  domain_limits_existence: false
+  domain_limits_domain_specific_powers: true
+  service_and_possession_rule: rule.spirits.loa-services
+  detailed_summoning_and_services_rule: rule.magic.mits-loa-conjuring-services-original
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows (SR3, FASA Corporation): Loa spirit entity, pp102-103/PDF103-104'
+summary: Fictional tabletop entity mechanics for Force-based attributes, summoning eligibility, separate patron limits, Drain and domain-specific powers. Existing detailed possession rules remain linked.
