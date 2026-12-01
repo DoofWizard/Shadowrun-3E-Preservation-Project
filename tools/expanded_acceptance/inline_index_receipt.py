@@ -706,6 +706,11 @@ def verify(git, manifest_path, transaction, transition):
                               index_pointer=transition['index_pointer'])
         result['independent_custody_attested_by_adapter'] = False
         return result
+    if manifest_path == 'sources/manifests/StateOfTheArt2064.yml':
+        from sota64_correction_receipts import SCOPES, verify as verify_correction
+        if transaction.get('confirm', {}).get('path') in SCOPES:
+            from validator import parse, ptr
+            return verify_correction(git, r, receipt, snapshot, transaction, transition, parse, ptr)
     if manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and 'exact_connector_readback_equals_submitted_utf8' in r:
         confirm = transaction['confirm']
         require(confirm.get('path') == 'rules/magic/sota64-adept-foci-p68.yml', 'sota64_focus_record_path_mismatch')
