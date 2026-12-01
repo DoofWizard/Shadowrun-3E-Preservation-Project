@@ -1,0 +1,38 @@
+id: option.magic.geas-shaman
+record_type: option
+name: Shaman's Geas
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 32, basis: defines}
+option_for: [subsystem.magic.geasa]
+selection:
+  timing: when accepting a geas
+  prerequisites: [full shaman, totem with a Totem Advantage]
+  incompatible_with: [aspected magician, non-shaman, pantheist, totem without Totem Advantages]
+effects:
+  - The shaman may perform only magic for which their totem provides an advantage; other magical activity breaks this geas.
+  - A Dog shaman, for example, is restricted to detection spells and summoning field or hearth spirits.
+links: {modifies: [subsystem.magic.geasa], requires: [], interacts_with: [procedure.magic.geas-management]}
+sources:
+  - {source: source.mits, page: 32, relation: defines, note: Shaman's Geas}
+notes: []
+source: source.mits
+printed_pages: '32'
+pdf_pages: '33'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  eligibility:
+    full_shaman_required: true
+    totem_advantage_required: true
+    excluded: [aspected magician, non-shaman, pantheist, shaman whose totem offers no Totem Advantage]
+  fulfillment:
+    permitted_magic: magic providing a Totem Advantage
+    other_magic_breaks_geas: true
+  original_example:
+    totem: Dog
+    allowed_spell_category: detection
+    allowed_spirits: [field, hearth]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows: Shaman's Geas (SR3, FASA Corporation, p32/PDF33)"
+summary: Fictional tabletop character option restricted to full shamans and totem-advantaged magic.
