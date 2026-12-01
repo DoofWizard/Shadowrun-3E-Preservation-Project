@@ -174,6 +174,7 @@ def scan(review, bindings, evidence):
     checked_cd_contracts = set()
     checked_cd_equipment = set()
     checked_mits_elements = set()
+    checked_mits_spirits = set()
     for fid in sorted(set(fields) & set(bindings)):
         b = bindings[fid]
         if not isinstance(b, dict):
@@ -297,6 +298,24 @@ def scan(review, bindings, evidence):
                         add('receipt', path, 'cd_contract_artifact_pin_mismatch:' + key)
                 except (ValueError, TypeError):
                     add('receipt', path, 'cd_contract_invalid_artifact_bytes:' + key)
+        elif layout == 'mits-spirit-staged/v1':
+            if path in checked_mits_spirits:
+                continue
+            checked_mits_spirits.add(path)
+            from mits_spirit_staged_receipt import scope
+            if not scope(source, path):
+                add('receipt', path, 'spirit_staged_layout_or_source_mismatch')
+            for key in ('prewrite_archive', 'confirmed_archive', 'independent_attestation'):
+                item = t.get(key)
+                if not isinstance(item, dict) or not all(item.get(k) for k in ('bytes_base64', 'sha256', 'original_locator')):
+                    add('receipt', path, 'spirit_staged_missing_' + key)
+                    continue
+                try:
+                    raw = base64.b64decode(item['bytes_base64'], validate=True)
+                    if hashlib.sha256(raw).hexdigest() != item['sha256']:
+                        add('receipt', path, 'spirit_staged_artifact_pin_mismatch:' + key)
+                except (ValueError, TypeError):
+                    add('receipt', path, 'spirit_staged_invalid_artifact_bytes:' + key)
         elif layout == 'mits-elemental-compact/v1':
             if path in checked_mits_elements:
                 continue
