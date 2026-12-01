@@ -1,42 +1,51 @@
 id: rule.magic.initiation-benefits
 record_type: rule
-name: "Initiation Benefits"
+name: Initiation Benefits
 domain: magic
 status: ingested
-
-effective:
-  status: current
-  source: source.mits
-  page: 58
-  basis: extends
-
+effective: {status: current, source: source.mits, page: 58, basis: extends}
 scope:
-  applies_to:
-    - subsystem.magic.initiation
+  applies_to: [subsystem.magic.initiation]
   excludes: []
-
 resolution:
-  summary: "Each initiation can provide one of three principal benefits: increase Magic and learn a metamagic technique; increase Magic and alter astral signature; or shed a geas. Only one option is chosen per initiation."
-  inputs:
-    - "new initiation grade"
-    - "chosen benefit"
-  outputs:
-    - "Magic/metamagic, Magic/signature alteration, or geas removal"
+  summary: An initiate chooses exactly one benefit per grade. Two choices increase Magic by one point and respectively permit learning a technique or attempting an astral signature change. The third removes one geas from an existing Magic point instead of granting a new point.
+  inputs: [new initiation grade, chosen benefit]
+  outputs: [Magic increase and technique learning, Magic increase and signature alteration attempt, or geas removal]
   steps: []
-
 links:
-  uses: []
-  affects:
-    - subsystem.magic.initiation
+  uses: [procedure.magic.initiation]
+  affects: [subsystem.magic.initiation]
   modified_by: []
-  interacts_with:
-    - option.magic.metamagic
-
+  interacts_with: [option.magic.metamagic]
 sources:
-  - source: source.mits
-    page: 58
-    relation: defines
-    note: "Advantages of Initiation"
-
+  - {source: source.mits, page: 58, relation: defines, note: Advantages of Initiation}
 notes:
-  - "Initiates also gain astral benefits including grade-based Astral Reaction and an Astral Pool as described on the same page."
+  - Full magicians gain metaplane access at their first initiation.
+source: source.mits
+printed_pages: '58'
+pdf_pages: '59'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: FASA7907 Magic in the Shadows (SR3) - Initiation choices and astral benefits
+summary: Original fictional tabletop game mechanics, FASA Corporation, Magic in the Shadows (FASA7907), Shadowrun Third Edition, printed p58/PDF59.
+data:
+  choices_per_grade: 1
+  choices:
+    - {choice: learn_metamagic, magic_gain: 1}
+    - {choice: attempt_signature_change, magic_gain: 1}
+    - {choice: shed_geas, magic_gain: 0, max_geasa_removed: 1}
+  first_grade_full_magician_metaplane_access: true
+  magic_can_exceed_six: true
+  adept_power_points_per_new_magic_point: 1
+  astral_reaction_bonus: initiation grade
+  astral_pool_dice: initiation grade
+  astral_pool_tests: Tests on the astral plane or metaplanes, except Magical Skill Tests; explicitly includes Astral Combat Tests even with Sorcery and Astral Perception Tests.
+  astral_pool_refresh: Standard dice-pool refresh rules.
+  signature_change:
+    test: Magic Test
+    target_number: 6 + new grade + previous failed signature alteration attempts
+    extra_dice: Karma only
+    minimum_successes: 2
+    failure: Retain the existing signature; retry at a subsequent initiation with cumulative +1 target number per failed attempt.
+    success: Observers who recognized the previous signature can no longer identify the character from that signature.
