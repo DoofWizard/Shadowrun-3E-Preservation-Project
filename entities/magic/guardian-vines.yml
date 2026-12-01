@@ -3,18 +3,19 @@ record_type: entity
 name: "Guardian Vines"
 domain: magic
 status: ingested
-intrinsic: {dual_natured: true, cost_nuyen_per_force_square_meter: 100}
+intrinsic: {dual_natured: true, cost_nuyen_per_force_square_meter: 100, availability: "(Force x 2)/1 mo", street_index: 5, legality: "8P-Z"}
 links: {uses: [], requires: [], component_of: [], interacts_with: [subsystem.magic.astral-security]}
 sources:
   - {source: source.mits, pages: "91", relation: defines, note: "Guardian Vines astral-security organism"}
+  - {source: source.mits, page: 170, relation: clarifies, note: "Security Gear table"}
 notes:
   - "Fictional Awakened plant in Shadowrun; astral form remains tethered to its physical form."
 source: source.mits
-printed_pages: '91'
-pdf_pages: '92'
+printed_pages: '91,170'
+pdf_pages: '92,171'
 edition_scope: SR3
 content_class: [rule_exact]
-headline: 'Fictional Shadowrun Third Edition tabletop rules: Guardian Vines, Magic in the Shadows (FASA Corporation, FASA7907), p91/PDF92'
+headline: 'Fictional Shadowrun Third Edition tabletop rules: Guardian Vines and market terms, Magic in the Shadows (FASA Corporation, FASA7907), pp91 and 170/PDF92 and 171'
 framing: reference_exact
 data:
   force_calculation: as for a spirit
@@ -33,3 +34,8 @@ data:
   powers: {possible: Essence Drain, reference: 'Critters p10'}
   cost_qualifier: approximate in p91 prose
   cost_example: {area_square_meters: 100, nuyen: 10000 x Force}
+  market:
+    availability: {target_number_multiplier_of_force: 2, months: 1}
+    cost_nuyen_per_force_square_meter: 100
+    street_index: 5
+    legality: '8P-Z'
