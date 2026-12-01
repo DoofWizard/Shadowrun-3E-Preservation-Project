@@ -45,6 +45,46 @@ def mits_elemental_pointer(binding, field, source, page):
     return pointer in allowed
 
 
+
+def mits_spirit_intrinsic_pointer(binding, field, source, page):
+    """Admit only the original-page Watcher and Ally rule fields stored in intrinsic.
+
+    This is a location check, not value, transaction, or custody acceptance.
+    """
+    identity = {
+        'id': 'source.mits', 'catalog': 'FASA7907', 'publisher': 'FASA Corporation',
+        'edition': 'SR3', 'physical_pages': 178, 'manifest': 'sources/manifests/MitS.yml',
+        'sha256': 'd96829f0393ed61052d7d7b8ab9e355c37156788dd5594ff4bd1e30df6eed427',
+    }
+    if not all(isinstance(x, dict) for x in (binding, field, source, page)):
+        return False
+    if any(type(source.get(k)) is not type(v) or source.get(k) != v for k, v in identity.items()):
+        return False
+    if (field.get('class') != 'rule_exact' or field.get('kind') != 'rule' or
+            binding.get('mode', 'source_local') != 'source_local'):
+        return False
+    printed, pdf = page.get('printed'), page.get('pdf')
+    path, pointer = binding.get('path'), binding.get('pointer')
+    if (type(printed) is not int or type(pdf) is not int or pdf != printed + 1 or
+            not isinstance(path, str) or not isinstance(pointer, str)):
+        return False
+    allowed = {
+        ('entities/spirits/watcher.yml', 100): {'/intrinsic/karma_points_maximum'},
+        ('entities/spirits/watcher.yml', 101): {
+            '/intrinsic/attributes/rating_basis', '/intrinsic/plane',
+            '/intrinsic/materialization', '/intrinsic/metaplanar_travel',
+            '/intrinsic/astral_attack', '/intrinsic/physical_damage',
+        },
+        ('entities/spirits/ally.yml', 110): {
+            '/intrinsic/physical_attributes_at_creation', '/intrinsic/mental_attributes_at_creation',
+        },
+        ('entities/spirits/ally.yml', 111): {
+            '/intrinsic/karma_pool_initial', '/intrinsic/karma_pool_maximum',
+        },
+    }
+    return pointer in allowed.get((path, printed), ())
+
+
 def substantive_pointer(binding, field, source=None, page=None):
     pointer, path = binding.get('pointer'), binding.get('path')
     if not isinstance(pointer, str) or not safe_git_path(path):
@@ -56,6 +96,8 @@ def substantive_pointer(binding, field, source=None, page=None):
     if corporate_download_pointer(binding, field, source, page):
         return True
     if mits_elemental_pointer(binding, field, source, page):
+        return True
+    if mits_spirit_intrinsic_pointer(binding, field, source, page):
         return True
     return (binding.get('mode', 'source_local') == 'source_local' and
             field.get('class') == 'equipment_stat' and path.startswith('entities/') and
