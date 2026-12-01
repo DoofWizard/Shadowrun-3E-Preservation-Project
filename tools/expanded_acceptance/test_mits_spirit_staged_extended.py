@@ -10,6 +10,7 @@ from unittest.mock import patch
 from mits_spirit_staged_receipt import (EXTENDED_SCOPES, IDENTITY, LAYOUT, archive,
     bind, check_archives, scope, sha, verify_history)
 from validator import Git
+from binding_schema import substantive_pointer
 
 D = Path(os.environ.get('SR3_MITS_EXTENDED_ARCHIVE_DIR', '.'))
 R = Path(os.environ.get('SR3_MITS_EXTENDED_HISTORY_REPO', '.'))
@@ -54,6 +55,19 @@ class ScopeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'independent_custody'):
                 bind(None,IDENTITY,p,{'layout':LAYOUT},'Reviewer','Custodian',None)
         self.assertFalse(scope(IDENTITY,'entities/spirits/loa-other.yml'))
+
+    def test_free_spirit_initial_energy_binding(self):
+        b = dict(path=FREE,pointer='/intrinsic/initial_spirit_energy')
+        f = dict(kind='rule',value=1,**{'class':'rule_exact'})
+        page = dict(printed=114,pdf=115)
+        self.assertTrue(substantive_pointer(b,f,IDENTITY,page))
+        for key in IDENTITY:
+            self.assertFalse(substantive_pointer(b,f,dict(IDENTITY,**{key:None}),page))
+        for bad in (dict(printed=113,pdf=114),dict(printed=114,pdf=114),dict(printed='114',pdf=115)):
+            self.assertFalse(substantive_pointer(b,f,IDENTITY,bad))
+        for bad in (dict(b,path=LOA),dict(b,pointer='/intrinsic/initial_spirit_energy/extra'),dict(b,mode='external')):
+            self.assertFalse(substantive_pointer(bad,f,IDENTITY,page))
+        self.assertFalse(substantive_pointer(b,dict(f,kind='summary'),IDENTITY,page))
 
     def test_directory_cannot_be_extra_member(self):
         out = io.BytesIO()
