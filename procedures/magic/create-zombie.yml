@@ -25,19 +25,20 @@ stages:
     test_or_action: Use normal spirit-summoning Drain rules.
     outputs: [Drain resisted or suffered]
 outcomes: [controlled zombie, failed preparation or animation]
-links: {uses: [entity.spirit.zombie], requires: [], produces: [entity.spirit.zombie], modified_by: []}
+links: {uses: [entity.spirit.zombie], requires: [], produces: [entity.spirit.zombie], modified_by: [rule.magic.mits-petro-voodoo-original]}
 sources:
   - {source: source.mits, pages: '104-105', relation: defines, note: Zombies}
+  - {source: source.mits, page: 135, relation: qualifies, note: Petro Voodoo zombie-control exception}
 notes:
-  - A houngan may control no more zombies than twice Charisma.
+  - Standard houngans are limited to twice Charisma; Petro houngans instead use twice the sum of Charisma and Potency.
 source: source.mits
-printed_pages: '104-105'
-pdf_pages: '105-106'
+printed_pages: '104-105, 135'
+pdf_pages: '105-106, 136'
 edition_scope: SR3
 content_class: [rule_procedure]
 framing: reference_exact
-headline: Create Zombie - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp104-105/PDF105-106
-summary: Fictional tabletop mechanics from Magic in the Shadows, FASA Corporation, SR3.
+headline: Create Zombie - FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp104-105 and 135/PDF105-106 and 136
+summary: Fictional SR3 tabletop procedure from FASA Corporation, FASA7907 Magic in the Shadows; general and Petro-specific control limits.
 data:
   preparation:
     facility_minimum_rating: desired Force
@@ -57,6 +58,9 @@ data:
     drain: Normal spirit-summoning Drain (SR3 p187).
   control:
     maximum_controlled: 2 * Charisma
+    maximum_controlled_scope: Standard houngan; use the Petro exception instead for a Petro houngan.
+    petro_maximum_controlled: (Charisma + Potency) * 2
+    petro_exception_reference: rule.magic.mits-petro-voodoo-original
     replacement_at_limit: Creator may release an existing zombie to inanimate status before animating another.
     loss_trigger: Houngan becomes unconscious or dies, including from Drain.
     test_dice: Force of each controlled zombie
