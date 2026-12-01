@@ -706,6 +706,11 @@ def verify(git, manifest_path, transaction, transition):
                               index_pointer=transition['index_pointer'])
         result['independent_custody_attested_by_adapter'] = False
         return result
+    if manifest_path == 'sources/manifests/StateOfTheArt2063.yml':
+        from sota63_replacement_readbacks import applies, verify as verify_replacement
+        if applies(manifest_path, r, transaction.get('confirm')):
+            from validator import parse, ptr
+            return verify_replacement(git, r, receipt, snapshot, transaction, transition, parse, ptr)
     if manifest_path == 'sources/manifests/StateOfTheArt2064.yml':
         from sota64_communications_receipt import PATH as communications_path, verify as verify_communications
         if transaction.get('confirm', {}).get('path') == communications_path:
