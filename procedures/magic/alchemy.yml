@@ -1,24 +1,69 @@
 id: procedure.magic.alchemy
 record_type: procedure
-name: "Alchemy and Making Radicals"
+name: Alchemy and Making Radicals
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 42, basis: defines}
-purpose: "Transform refined magical materials into radicals used in enchanting."
-prerequisites: ["enchanting shop", "Alchemy specialization or appropriate Enchanting skill"]
-inputs: ["refined material units", "Enchanting skill", "28-day circulation period"]
+purpose: Produce radicals from refined magical materials for fictional tabletop enchanting.
+prerequisites: [enchanting shop, Enchanting skill or its Alchemy specialization, applicable magical tradition facility]
+inputs: [refined material units, Enchanting skill, Magic Attribute, 28-day circulation period]
 stages:
   - id: circulate
-    name: "Circulation"
-    test_or_action: "Maintain the alchemical process for the required lunar-month base time."
-    outputs: ["completed circulation"]
+    name: Circulation
+    test_or_action: Maintain circulation for 28 days, which cannot be shortened; apply the unattended-process test or qualified substitute rule when interrupted.
+    outputs: [completed circulation]
   - id: test
-    name: "Enchanting Test"
-    test_or_action: "Test against the number of refined units being processed; successes multiply the radical yield."
-    outputs: ["radical material units"]
-outcomes: ["radicals produced", "continued circulation after failure", "materials destroyed on catastrophic failure"]
-links: {uses: [subsystem.magic.enchanting], requires: [], produces: [], modified_by: []}
+    name: Enchanting Test
+    test_or_action: Test at the end of circulation against the number of refined units; multiply the original units by successes. On failure repeat a 28-day circulation; all ones destroy materials.
+    outputs: [radical material units]
+  - id: orichalcum
+    name: Special Orichalcum Circulation
+    test_or_action: Combine one radical unit each of copper, gold, silver and mercury; normal circulation followed by Enchanting against 10 minus Magic; one orichalcum unit per success.
+    outputs: [orichalcum units]
+outcomes: [radicals produced, orichalcum produced through special circulation, further circulation after zero successes, materials destroyed on all ones, interrupted process may abort]
+links: {uses: [subsystem.magic.enchanting, rule.magic.mits-alchemy], requires: [], produces: [], modified_by: []}
 sources:
-  - {source: source.mits, page: 42, relation: defines, note: "Alchemy / Making Radicals / Orichalcum"}
+  - {source: source.mits, page: 42, relation: defines, note: Alchemy, Making Radicals and Orichalcum}
+  - {source: source.mits, page: 40, relation: qualifies, note: Enchanting Gear and tradition facility requirements}
 notes:
-  - "Orichalcum uses a special alchemical circulation defined separately by the source."
+  - The stated duration cannot be reduced by successes. Ordinary circulation uses the number of refined input units as its target, while the special circulation uses the distinct Magic-based target.
+  - The material transformation is a fictional tabletop mechanic, not a real-world chemical process.
+source: source.mits
+printed_pages: '40,42'
+pdf_pages: '41,43'
+edition_scope: SR3
+content_class: [rule_procedure]
+data:
+  skill: Enchanting
+  specialization: Alchemy
+  required_tool: enchanting shop
+  tradition_facility: {shaman: shamanic lodge, mage: Enchanting library, minimum_rating: rating at least equal to the operation}
+  circulation:
+    base_days: 28
+    time_reducible: false
+    attention: continuous tending, ordinary tasks only; no study or other magical work
+    radical_unit_grams: {herbal: 50, mineral: 100, metal: 100}
+    mass_fraction_of_raw: 0.01
+    test_timing: end of circulation
+    target_number: number of refined input units
+    radical_yield_units: refined input units multiplied by successes
+    zero_successes: continue another 28 days and retest
+    all_ones: destroys materials
+    interruption:
+      trigger: extended absence during circulation
+      skill: Enchanting
+      target_number: hours left unattended
+      failure: abort process and start over
+      substitute_minimum_enchanting: at least original alchemist Enchanting skill
+    example: {character: Peter Puffer, refined_iron_units: 3, enchanting_dice: 5, target_number: 3, rolls: [1, 3, 3, 4, 5], successes: 4, radical_iron_units: 12}
+  orichalcum:
+    unit_grams: 10
+    input_radical_units: {copper: 1, gold: 1, silver: 1, mercury: 1}
+    circulation_days: 28
+    target_number: 10 minus alchemist Magic Attribute
+    yield_units_per_success: 1
+    zero_successes: continue another 28 days and retest
+    all_ones: destroys materials
+headline: Alchemy and orichalcum (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp40,42/PDF41,43)
+summary: Fictional Shadowrun Third Edition procedure with fixed circulation time, separate interruption and special circulation tests, exact yields and failure outcomes.
+framing: reference_exact
