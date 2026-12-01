@@ -1,14 +1,54 @@
 id: entity.spirit.insect-queen-mother
 record_type: entity
-name: "Insect Queen/Mother Spirit"
+name: Insect Queen/Mother Spirit
 domain: spirits
 status: ingested
 effective: {status: current, source: source.mits, page: 130, basis: defines}
 intrinsic:
-  role: "hive or solitary reproductive leader"
-  spirit_energy: "tracked like a free spirit but Queen/Mother is not automatically free"
-  key_functions: ["command subordinate spirits","invest Spirit Energy in offspring","summon/procreate insect spirits","maintain or grow hive/nest"]
+  role: hive or solitary reproductive leader
+  spirit_energy: tracked like a free spirit but Queen/Mother is not automatically free
+  key_functions: [command subordinate spirits, contribute Force and Spirit Energy to summoning capacity, invest Force in offspring under Mother rules, maintain or grow hive/nest]
 links: {uses: [rule.spirits.insect-hive], requires: [], component_of: [], interacts_with: [rule.spirits.free-insect-spirits]}
 sources:
-  - {source: source.mits, pages: "130-132", relation: defines, note: "Queen Spirits / solitary Mothers / Building the Nest"}
+  - {source: source.mits, pages: '130-132', relation: defines, note: 'Queen Spirits / solitary Mothers / Building the Nest'}
 notes: []
+source: source.mits
+printed_pages: '130-132'
+pdf_pages: '131-133'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  queen:
+    npc: true
+    maximum_per_shaman: 1
+    command_precedence: Queen may countermand shaman orders to hive spirits.
+    spirit_energy_allocation: Queen may allocate some or all of her Spirit Energy to shaman Potency and vary it at will.
+    allocated_energy_bolsters_own_force: false
+    joint_daily_summoning_budget: Queen Force + Queen Spirit Energy + shaman Magic + shaman Potency
+    soldier_cost_per_force: 2
+    worker_cost_per_force: 1
+    maximum_true_form_soldier_count: Queen Force * shaman Charisma
+    maximum_true_form_worker_count: Queen Force * shaman Willpower * 10
+    potency_exchange_cost: 2
+    potency_exchange_force_or_energy_gain: 1
+    control_and_status_outcomes: rule.spirits.insect-queen-control
+  mother:
+    summoning_investiture_days: 10
+    drain_effective_force: ceil(1.5 * Mother Force)
+    normal_form: true-form
+    additional_free_spirit_abilities_before_freedom: false
+    offspring_daily_total_force_max: Mother Force + Mother Spirit Energy
+    offspring_individual_force_max: Mother Force
+    another_mother_production_days: 2 * producing Mother Force
+    another_mother_force: producing Mother Force
+    another_mother_permission: producing Mother is free or shaman permits
+    other_offspring_during_mother_production: false
+    mother_produced_by_free_mother_is_free: true
+    mantid_exception: Use distinct Mantid Spirits rules on p131, not the general Building the Nest procedure.
+    mantid_rule: rule.magic.mits-solitary-insects-original
+  source_specific_hive_rule: rule.magic.mits-hive-queen-original
+  source_specific_solitary_rule: rule.magic.mits-solitary-insects-original
+  free_insect_propagation_qualification: rule.magic.mits-free-insects-original
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows (SR3, FASA Corporation): Insect Queen/Mother entity rules, pp130-132/PDF131-133'
+summary: Fictional tabletop entity mechanics distinguishing Queen summoning budgets and Mother Force investment, including original ceilings, timing and the separate mantid procedure.
