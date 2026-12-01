@@ -1,45 +1,39 @@
-{
-  "id": "option.magic.idol-seductress",
-  "record_type": "option",
-  "name": "Idol: Seductress",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 162,
-    "basis": "defines"
-  },
-  "option_for": [
-    "rule.magic.shamanic-tradition"
-  ],
-  "selection": {
-    "timing": "idol selection",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Totem class: idol",
-    "Environment: Urban",
-    "Advantage: +2 dice for illusion and control manipulation spells",
-    "Advantage: +2 dice for spirits of man",
-    "Disadvantage: Minimum Charisma 6",
-    "Disadvantage: Must make Willpower (6) to avoid indulging when a vice or corruption is available."
-  ],
-  "links": {
-    "modifies": [
-      "rule.magic.shamanic-tradition"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 162,
-      "relation": "defines",
-      "note": "Seductress idol"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.idol-seductress
+record_type: option
+name: 'Idol: Seductress'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 162, basis: defines}
+option_for: [rule.magic.shamanic-tradition]
+selection: {timing: idol selection, prerequisites: [], incompatible_with: []}
+effects:
+  - 'Totem class: idol'
+  - 'Environment: Urban'
+  - 'Advantage: +2 dice for illusion and control manipulation spells'
+  - 'Advantage: +2 dice for spirits of man'
+  - 'Disadvantage: Minimum Charisma 6'
+  - 'Disadvantage: When vice or corruption is available, avoiding indulgence requires a successful Willpower (6) Test.'
+links: {modifies: [rule.magic.shamanic-tradition], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 162, relation: defines, note: Seductress idol}
+notes: []
+source: source.mits
+printed_pages: '162'
+pdf_pages: '163'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  environment: urban
+  illusion_spell_dice_modifier: 2
+  control_manipulation_spell_dice_modifier: 2
+  spirits_of_man_dice_modifier: 2
+  minimum_charisma: 6
+  temptation_test:
+    trigger: vice or corruption is available
+    examples: [drugs, BTLs, sex]
+    attribute: Willpower
+    target_number: 6
+    successful_test_required: true
+headline: 'Seductress idol option (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p162/PDF163)'
+summary: 'Original fictional tabletop RPG character option: magical dice bonuses, Charisma prerequisite and conditional successful Willpower Test.'
+framing: reference_exact
