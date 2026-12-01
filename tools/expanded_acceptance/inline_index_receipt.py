@@ -707,6 +707,10 @@ def verify(git, manifest_path, transaction, transition):
         result['independent_custody_attested_by_adapter'] = False
         return result
     if manifest_path == 'sources/manifests/StateOfTheArt2064.yml':
+        from sota64_communications_receipt import PATH as communications_path, verify as verify_communications
+        if transaction.get('confirm', {}).get('path') == communications_path:
+            from validator import parse, ptr
+            return verify_communications(git, r, receipt, snapshot, transaction, transition, parse, ptr)
         from sota64_correction_receipts import SCOPES, verify as verify_correction
         if transaction.get('confirm', {}).get('path') in SCOPES:
             from validator import parse, ptr
