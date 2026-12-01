@@ -1,60 +1,82 @@
 id: procedure.magic.spell-design
 record_type: procedure
-name: "Spell Design"
+name: Spell Design
 domain: magic
 status: ingested
-
 effective:
   status: current
   source: source.mits
   page: 47
   basis: extends
-
-purpose: "Design a new spell formula within the limits of SR3 sorcery."
-
+purpose: Design a new spell and its formula within the stated SR3 limits of sorcery.
 prerequisites:
-  - "appropriate magical knowledge and inspiration"
-
+  - Inspiration for the desired effect and Spell Design Knowledge Skill or an allowed default.
 inputs:
-  - "desired spell effect"
-  - "spell category"
-  - "range/target/duration parameters"
-  - "Drain modifiers"
-  - "tradition-specific formula representation"
-
+  - Desired effect and category
+  - Type, range, target number, duration, Force and resistance Attribute
+  - Area and elemental effects when applicable
+  - Drain Code and appropriate magical tradition
 stages:
   - id: concept
-    name: "Define Effect"
-    test_or_action: "Choose an effect that obeys the setting's stated limits of sorcery."
-    outputs: ["spell concept"]
-  - id: formula
-    name: "Create Formula"
-    test_or_action: "Create the symbolic formula appropriate to the designer's magical tradition."
-    outputs: ["spell formula"]
+    name: Define Effect
+    test_or_action: Choose a concept consistent with the sorcery limits.
+    outputs: [spell concept]
   - id: design
-    name: "Resolve Design"
-    test_or_action: "Apply spell-design rules to derive the final spell characteristics and Drain."
-    outputs: ["new spell design"]
-
-outcomes:
-  - "usable spell formula"
-
+    name: Resolve Design
+    test_or_action: Choose parameters in the original order and calculate Drain before formula creation.
+    outputs: [new spell design]
+  - id: formula
+    name: Create Formula
+    test_or_action: For a player-designed spell, the character creates a tradition-appropriate formula using the Design Test; a GM-designed spell may instead be made available for normal learning.
+    outputs: [spell formula]
+outcomes: [usable spell formula]
 links:
   uses:
     - rules.magic.spell-characteristics
+    - rule.magic.mits-spell-formulas
+    - rule.magic.mits-spell-design-parameters
+    - rule.magic.mits-spell-design-drain-code
+    - rule.magic.mits-spell-design-drain-modifiers
   requires: []
   produces: []
   modified_by: []
-
 sources:
-  - source: source.mits
-    page: 47
-    relation: extends
-    note: "Spell Design / Limits of Sorcery / Spell Formulas"
-  - source: source.mits
-    pages: "48-56"
-    relation: extends
-    note: "Designing new spells"
-
+  - {source: source.mits, page: 47, relation: extends, note: Spell design and formula principles}
+  - {source: source.mits, pages: '48-56', relation: extends, note: Formula design and spell-design parameters}
 notes:
-  - "The source states explicit setting limits: sorcery requires a magical link, cannot directly alter space/time, cannot predict the future with certainty, cannot summon/banish spirits, and magic is not intelligent."
+  - Sorcery needs a magical link, cannot directly alter time or space, cannot predict the future with certainty, cannot summon or banish spirits, and magical effects do not make independent decisions.
+source: source.mits
+printed_pages: '47-49'
+pdf_pages: '48-50'
+edition_scope: SR3
+content_class: [rule_procedure]
+data:
+  design_order: [effect and category, type, range, target number, duration, Force, resistance Attribute, area effect, elemental effects if applicable, Drain Code]
+  player_design_formula_required: true
+  gm_design_may_be_made_available_without_character_formula_design: true
+  formula_test:
+    eligible_designers: [Awakened, mundane]
+    skill: Spell Design Knowledge Skill
+    default_skills: [Sorcery, Magic Background]
+    default_target_number_modifier: 2
+    mundane_can_personally_test_magic: false
+    shamanic_facility: shamanic lodge
+    hermetic_facility: Sorcery library
+    effective_skill_rating: minimum of applicable skill rating and facility rating
+    maximum_formula_force: minimum of applicable skill rating and facility rating
+    base_target_number: 2 times spell Force plus Drain target-number modifiers minus designer Magic Attribute
+    base_time_days_by_drain: {L: 6, M: 18, S: 36, D: 60}
+    variable_drain_uses_highest_applicable_level: true
+    success_time: base time divided by successes
+    failure_time: half base time, then abandon failed design
+    interruption_penalty: false
+    extra_facility_dice: one die per two full facility rating points above skill rating
+    aligned_elemental_aid_study_dice: elemental Force
+    shaman_totem_modifiers_apply: true
+    translation_target_number_modifier: 2
+    formula_force_upgrade_target_number_modifier: -2
+    formula_force_upgrade_base_time_multiplier: 0.5
+    learning_force_ceiling: formula Force
+framing: reference_exact
+headline: 'Spell Design procedure: FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp47-49/PDF48-50'
+summary: 'Fictional tabletop RPG procedure: resolves spell parameters before character formula design, with the original Design Test, facilities, time, modifiers and Force limits.'
