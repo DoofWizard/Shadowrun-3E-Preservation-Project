@@ -1367,3 +1367,10 @@ acceptance, new canonical mechanics or global page credit. The current
 source-owner equipment successor chain is a distinct obligation and remains
 unsupported by this single-new-record adapter. No source or protected gate
 changes are authorized by this backend.
+
+
+### 2026-12-01 — SOTA2063 retained example and Dowsing index receipts
+
+The original seven-key `index-readback.json` format for the three November 28 FanPro10664 (SR3) corrections was rejected by the prior inline index verifier as `inline_index_unsupported_receipt_schema`. `sota63_example_index_receipts.py` now recognizes only Absorption (p52/PDF53), Filtering (record pp52–53/PDF53–54; correction p53/PDF54), and Dowsing (p53/PDF54). It checks both original exact-readback flags, source/edition and confirmation pins, the unique nested verified registration, correction-specific folios and digests, explicit zero page credit, original snapshot blob, and any retained parent pin against the actual index parent. The outer production verifier still requires actual Git transition and exact archived snapshot bytes. The receipt itself does not state a parent blob, so no receipt parent pin is invented.
+
+Local real-archive diagnostics returned `consistent_original_index_artifacts` for the original index commits `95722ef423f33445390aa787cf669ec490ff1f6c`, `3a745ec9ca6d785895af5b41da06710cf632eea2`, and `166d3f6c13a048d26156f7eb6cb9af76d8c8847a`. The archive pairs, actual gate rechecks and original page comparisons were separately reconciled. Twenty targeted local regression methods passed, including all three supported record shapes and adversarial receipt/registration/edition tests. Tested source blob `c9993a172403a0dc429fe104ada7ea6a299b7b23`; router blob `6b529a6bd3696aab07b3e998ef75dd4750a91fd2`; new test blob `5072f88805fe963f11b00e12eb27e9634b7f4f8f`. These diagnostics remove a receipt-format blocker only. Independent historical editorial/custody attestations and exhaustive original-derived inventories remain required; no source acceptance or global page advancement follows.
