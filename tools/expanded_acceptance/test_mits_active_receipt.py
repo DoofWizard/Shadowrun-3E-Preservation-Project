@@ -82,3 +82,48 @@ class ActiveMitSReceiptTests(unittest.TestCase):
             m=yaml.safe_dump(doc).encode(); r.update(blob=blob(m),bytes=len(m),sha256=digest(m))
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.run_check(r,m,c,s)
+
+
+class MitSP162IdolReceiptTests(unittest.TestCase):
+    def fixture(self, name):
+        path = 'options/magic/idol-' + name + '.yml'
+        rid = 'option.magic.idol-' + name
+        semantic = yaml.safe_dump({'id': rid, 'source': 'source.mits', 'printed_pages': '162', 'pdf_pages': '163', 'edition_scope': 'SR3', 'content_class': ['character_option']}).encode()
+        sb = blob(semantic)
+        confirm = {'path': path, 'record_id': rid, 'protocol': 'sr3-gate/v1', 'status': 'verified', 'source': 'source.mits', 'pdf_sha256': SHA, 'printed_pages': '162', 'pdf_pages': '163', 'commit_sha': SC, 'expected_blob_sha': sb, 'readback_blob_sha': sb, 'candidate_sha256': digest(semantic), 'immutable_sha256': 'd' * 64}
+        row = {'record_id': rid, 'path': path, 'commit': SC, 'blob': sb, 'gate': 'verified', 'range_printed': [162, 162], 'range_pdf': [163, 163], 'source_sha256': SHA, 'candidate_sha256': confirm['candidate_sha256'], 'immutable_sha256': confirm['immutable_sha256'], 'original_image_review': 'complete_for_record', 'global_page_credit': 0}
+        snapshot = yaml.safe_dump({'id': 'source.mits', 'catalog_number': 'FASA7907', 'publisher': 'FASA Corporation', 'edition': 'SR3', 'source_pdf_sha256': SHA, 'verified_source_specific_rule_sections': [row]}).encode()
+        return {'commit': IC, 'blob': blob(snapshot), 'bytes': len(snapshot), 'exact_text_match': True, 'exact_git_blob_match': True}, snapshot, confirm, semantic
+
+    def check(self, r, m, c, s, pointer='/verified_source_specific_rule_sections/0'):
+        return verify_bytes(json.dumps(r).encode(), m, MP, IC, blob(m), confirm=c, semantic_raw=s, index_pointer=pointer)
+
+    def test_three_idol_receipts_do_not_invent_parent_proof(self):
+        for name in ('sky-father', 'wild-huntsman', 'trickster'):
+            result = self.check(*self.fixture(name))
+            self.assertFalse(result['receipt_prior_blob_checked'])
+            self.assertIsNone(result['receipt_prior_blob'])
+            self.assertFalse(result['formal_acceptance'])
+
+    def test_reject_non_scoped_record_and_bad_flags(self):
+        with self.assertRaises(ValueError):
+            self.check(*self.fixture('other'))
+        for k, v in [('exact_text_match', 1), ('exact_git_blob_match', False), ('bytes', 0), ('prior_blob', PRIOR)]:
+            r,m,c,s = self.fixture('trickster'); r[k] = v
+            with self.subTest(key=k), self.assertRaises(ValueError):
+                self.check(r,m,c,s)
+
+    def test_reject_semantic_or_registration_changes(self):
+        r,m,c,s = self.fixture('sky-father')
+        with self.assertRaises(ValueError):
+            self.check(r,m,c,s+b'\n')
+        for change in ('duplicate','wrong_page','global_credit','bad_source','wrong_gate'):
+            r,m,c,s = self.fixture('sky-father'); doc=yaml.safe_load(m); rows=doc['verified_source_specific_rule_sections']
+            if change == 'duplicate': rows.append(copy.deepcopy(rows[0]))
+            elif change == 'wrong_page': rows[0]['range_pdf']=[162,162]
+            elif change == 'global_credit': rows[0]['global_page_credit']=1
+            elif change == 'bad_source': rows[0]['source_sha256']='0'*64
+            else: rows[0]['gate']='preflighted'
+            m=yaml.safe_dump(doc).encode(); r.update(blob=blob(m),bytes=len(m))
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.check(r,m,c,s)
