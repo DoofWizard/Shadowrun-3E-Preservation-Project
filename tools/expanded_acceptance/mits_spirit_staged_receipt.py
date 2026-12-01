@@ -22,6 +22,14 @@ SCOPES = {
     'entities/spirits/ally.yml': ('entity.spirit.ally', 'dbc421924b6b04f513287e30822cbaa59b7e9ba2', 'cc414c3e9adf0163ea4ab8c912b85cd10a1aa5ea', '453db813bfa4e1c1128b2e9584965ef478869642', '107-111', '108-112', [107,110,111]),
     'entities/spirits/great-form.yml': ('entity.spirit.great-form', '5e338d2eb1d9f4ba485039891a4ea5e234e9f185', 'dbda70f3cd039e7f1be6ee13a05a7d62c306adc9', 'a8999c937da1bd41caf650e79aa72b188b43372b', '107', '108', [107]),
 }
+LAYOUT = 'mits-spirit-staged/v1'
+
+
+def scope(source, path):
+    return (isinstance(source, dict) and isinstance(path, str) and path in SCOPES and
+            all(k in source and exact(source[k],v) for k,v in IDENTITY.items()))
+
+
 PRE = {'stage.json', 'baseline.yml', 'candidate.yml', 'preflight.json', 'review.json', 'journal/baseline.yml', 'journal/candidate.yml', 'journal/plan.json'}
 POST = PRE | {'confirm.json', 'index-addition.yml', 'source-verify-after.json', 'index.json', 'manifest-candidate.yml'}
 
@@ -73,7 +81,7 @@ def check_archives(pre, post, pre_sha, post_sha, path):
 
 
 def verify_history(git, source, path, pre, post, pre_sha, post_sha):
-    need(path in SCOPES and all(exact(source.get(k),v) for k,v in IDENTITY.items()), 'spirit_staged_scope_mismatch')
+    need(scope(source,path), 'spirit_staged_scope_mismatch')
     rid, prior, sem, idx, _, _, _ = SCOPES[path]
     a,b,record,row,plan,confirm,rev = check_archives(pre,post,pre_sha,post_sha,path)
     need(git.run('rev-parse','--is-shallow-repository').strip()==b'false', 'spirit_staged_full_history_required')
@@ -83,6 +91,8 @@ def verify_history(git, source, path, pre, post, pre_sha, post_sha):
     need(parent(git,idx)==sem, 'spirit_staged_index_parent')
     prior_raw = git.read(path,parent(git,sem))
     need(prior_raw==git.read(path,prior) and blob(prior_raw)==rev['prior_blob'], 'spirit_staged_predecessor_mismatch')
+    predecessor_record = parse(prior_raw)
+    need(predecessor_record.get('id')==rid and predecessor_record.get('effective',{}).get('source')==SOURCE and all(x.get('source')==SOURCE for x in predecessor_record.get('sources',[])) and bool(predecessor_record.get('sources')), 'spirit_staged_predecessor_source_mismatch')
     need(a['candidate.yml']==git.read(path,sem)==git.read(path), 'spirit_staged_semantic_readback')
     need(b['manifest-candidate.yml']==git.read(MANIFEST,idx), 'spirit_staged_manifest_readback')
     old,new,live = map(parse,(git.read(MANIFEST,sem),git.read(MANIFEST,idx),git.read(MANIFEST)))
@@ -106,3 +116,38 @@ def verify_history(git, source, path, pre, post, pre_sha, post_sha):
         need(exact(gate('confirm',q/'plan.json',q/'candidate.yml',sem,identity[3]),confirm),'spirit_staged_confirm_recheck')
     history={'path':path,'record_id':rid,'predecessor_commit':prior,'predecessor_blob':blob(prior_raw),'semantic_commit':sem,'semantic_blob':identity[3],'index_commit':idx,'index_blob':blob(b['manifest-candidate.yml']),'parent_manifest_blob':blob(git.read(MANIFEST,sem)),'index_pointer':key,'baseline_sha256':sha(a['baseline.yml']),'candidate_sha256':sha(a['candidate.yml']),'review_sha256':sha(a['review.json']),'prewrite_sha256':pre_sha,'confirmed_sha256':post_sha}
     return {'status':'BLOCKED','reason':'independent_custody_and_original_inventory_required','history':history,'transition':t,'present_day_prepare_rechecked':True,'present_day_confirm_rechecked':True,'legacy_predecessor_accepted':False,'formal_acceptance':False,'global_pages_advanced':0}
+
+
+def verify_attestation(att, history, inventory_reviewer, custodian):
+    # A real independent witness must attest to the original chronology and
+    # source-local revision, not merely approve a currently matching scalar.
+    expected = {'protocol': 'sr3-mits-spirit-staged-review/v1', 'source': SOURCE,
+                'source_sha256': SOURCE_SHA, 'edition': 'SR3', 'catalog': 'FASA7907',
+                'publisher': 'FASA Corporation', 'history': history,
+                'baseline_reviewed_independently': True, 'candidate_reviewed_independently': True,
+                'nested_text_reviewed': True, 'all_changed_fields_reviewed': True,
+                'historical_custody_and_chronology_reviewed': True,
+                'legacy_predecessor_scope_reviewed': True, 'legacy_predecessor_not_certified': True,
+                'same_edition_confirmed': True, 'current_controls': True}
+    need(isinstance(att, dict) and all(k in att and exact(att[k],v) for k,v in expected.items()) and
+         isinstance(inventory_reviewer,str) and inventory_reviewer.strip() and
+         isinstance(custodian,str) and custodian.strip() and
+         inventory_reviewer.strip().casefold()!=custodian.strip().casefold() and
+         isinstance(att.get('reviewer'),str) and att['reviewer'].strip() and
+         att['reviewer'].strip().casefold() not in (inventory_reviewer.strip().casefold(),custodian.strip().casefold()) and
+         isinstance(att.get('original_review_locator'),str) and att['original_review_locator'].strip(),
+         'spirit_staged_independent_custody_and_predecessor_review_required')
+
+
+def bind(git, source, path, transaction, inventory_reviewer, custodian, artifact):
+    need(scope(source,path) and transaction.get('layout')==LAYOUT,'spirit_staged_layout_or_source_mismatch')
+    need('independent_attestation' in transaction,'spirit_staged_independent_custody_and_predecessor_review_required')
+    att = load(artifact(transaction['independent_attestation']))
+    pre,post = transaction['prewrite_archive'],transaction['confirmed_archive']
+    d = verify_history(git,source,path,artifact(pre),artifact(post),pre['sha256'],post['sha256'])
+    verify_attestation(att,d['history'],inventory_reviewer,custodian)
+    record = parse(git.read(path))
+    d['status']='consistent_independently_bound_spirit_history'
+    d['layout']=LAYOUT
+    d.pop('reason',None)
+    return record,d
