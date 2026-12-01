@@ -162,5 +162,78 @@ class Sota64IndexTests(unittest.TestCase):
                 adapt(rr,new,MANIFEST,c,parse=json.loads)
 
 
+    def armor_fixture(self):
+        from inline_index_receipt import blob, digest
+        c, doc = self.fixture(SENSORS)
+        semantic = b'synthetic candidate bytes\n'
+        c.update(expected_blob_sha=blob(semantic), readback_blob_sha=blob(semantic),
+                 candidate_sha256=digest(semantic))
+        doc['verified_semantic_records'][0]['blob'] = blob(semantic)
+        _, raw = self.pack(doc)
+        r = dict(semantic_commit=c['commit_sha'], semantic_blob=blob(semantic),
+                 semantic_readback_bytes=len(semantic), semantic_commit_and_main_exact=True,
+                 index_commit='e'*40, index_blob=blob(raw), index_readback_bytes=len(raw),
+                 index_commit_and_main_exact=True, registration_index_zero_based=0, global_pages=0)
+        return c, doc, r, raw, semantic
+
+    def test_armor_production_route_and_required_bytes(self):
+        from inline_index_receipt import verify, verify_bytes, blob, digest
+        import base64
+        c, _, r, raw, semantic = self.armor_fixture()
+        class Git:
+            def read(self, path, ref):
+                return {(MANIFEST, r['index_commit']): raw, (SENSORS, c['commit_sha']): semantic}[path, ref]
+        def art(b):
+            return dict(original_locator='synthetic', bytes_base64=base64.b64encode(b).decode(), sha256=digest(b))
+        receipt = json.dumps(r).encode()
+        tx = dict(confirm=c, index_commit=r['index_commit'], historical_index_receipt_artifact=art(receipt),
+                  historical_index_snapshot_artifact=art(raw))
+        tr = dict(status='new_or_changed_verified_registration', index_commit=r['index_commit'],
+                  index_pointer='/verified_semantic_records/0')
+        result = verify(Git(), MANIFEST, tx, tr)
+        self.assertEqual(result['schema'], 'sota64-armor-hit-index-receipt/v1')
+        self.assertFalse(result['formal_acceptance'])
+        with self.assertRaises(ValueError):
+            verify_bytes(receipt, raw, MANIFEST, r['index_commit'], blob(raw), confirm=c)
+        with self.assertRaises(ValueError):
+            verify(Git(), MANIFEST, tx, dict(tr, index_pointer='/verified_semantic_records/1'))
+
+    def test_armor_rejects_untrusted_receipt_variants(self):
+        c, _, r, raw, semantic = self.armor_fixture()
+        for changes in ({'semantic_readback_bytes': True}, {'semantic_readback_bytes': len(semantic)+1},
+                        {'index_readback_bytes': len(raw)+1}, {'index_readback_bytes': True},
+                        {'global_pages': False}, {'global_pages': 1}, {'semantic_commit_and_main_exact': 1},
+                        {'index_commit_and_main_exact': False}, {'registration_index_zero_based': False},
+                        {'registration_index_zero_based': -1}, {'semantic_blob': '0'*40},
+                        {'semantic_commit': '0'*40}, {'index_blob': '0'*40}, {'extra': True}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                adapt(dict(r, **changes), raw, MANIFEST, c, parse=json.loads,
+                      semantic_raw=semantic, index_pointer='/verified_semantic_records/0')
+        for c2, b in ((dict(c, path=WORD), semantic), (dict(c, candidate_sha256='0'*64), semantic),
+                      (c, semantic+b'x')):
+            with self.assertRaises(ValueError):
+                adapt(r, raw, MANIFEST, c2, parse=json.loads, semantic_raw=b,
+                      index_pointer='/verified_semantic_records/0')
+
+    def test_armor_rejects_wrong_registration_pointer_and_duplicates(self):
+        from inline_index_receipt import blob
+        c, doc, r, raw, semantic = self.armor_fixture()
+        doc['verified_semantic_records'].insert(0, {'id':'other'})
+        _, raw = self.pack(doc)
+        r.update(index_blob=blob(raw), index_readback_bytes=len(raw))
+        with self.assertRaises(ValueError):
+            adapt(r, raw, MANIFEST, c, parse=json.loads, semantic_raw=semantic,
+                  index_pointer='/verified_semantic_records/0')
+        r['registration_index_zero_based'] = 1
+        self.assertEqual(adapt(r, raw, MANIFEST, c, parse=json.loads, semantic_raw=semantic,
+                         index_pointer='/verified_semantic_records/1')[-1], 'sota64-armor-hit-index-receipt/v1')
+        doc['verified_semantic_records'].append(doc['verified_semantic_records'][1])
+        _, raw = self.pack(doc)
+        r.update(index_blob=blob(raw), index_readback_bytes=len(raw))
+        with self.assertRaises(ValueError):
+            adapt(r, raw, MANIFEST, c, parse=json.loads, semantic_raw=semantic,
+                  index_pointer='/verified_semantic_records/1')
+
+
 if __name__ == '__main__':
     unittest.main()
