@@ -1,7 +1,7 @@
 import io,os,zipfile,unittest,json
 from pathlib import Path
 from unittest.mock import patch
-from mits_spirit_staged_receipt import check_archives,archive,PRE,POST,sha,SCOPES,verify_history,IDENTITY
+from mits_spirit_staged_receipt import check_archives,archive,PRE,POST,sha,SCOPES,verify_history,IDENTITY,scope,verify_attestation,bind,LAYOUT,SOURCE,SOURCE_SHA
 from validator import Git
 D=Path(os.environ.get('SR3_MITS_ARCHIVE_DIR','.')); R=Path(os.environ.get('SR3_MITS_HISTORY_REPO','.')); head=os.environ.get('SR3_MITS_HISTORY_HEAD','')
 P='entities/spirits/watcher.yml'
@@ -70,5 +70,54 @@ class SyntheticArchiveSafety(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unsafe_member'): archive(raw,sha(raw),{'../escape'})
     def test_wrong_scope(self):
         with self.assertRaisesRegex(ValueError,'scope_mismatch'): verify_history(None,dict(IDENTITY,edition='SR2'),P,b'',b'','','')
+
+class AttestationTests(unittest.TestCase):
+    def setUp(self):
+        self.history={'path':P,'semantic_commit':'a'*40}
+        self.att=dict(protocol='sr3-mits-spirit-staged-review/v1',source=SOURCE,
+            source_sha256=SOURCE_SHA,edition='SR3',catalog='FASA7907',publisher='FASA Corporation',
+            history=self.history,baseline_reviewed_independently=True,candidate_reviewed_independently=True,
+            nested_text_reviewed=True,all_changed_fields_reviewed=True,
+            historical_custody_and_chronology_reviewed=True,legacy_predecessor_scope_reviewed=True,
+            legacy_predecessor_not_certified=True,same_edition_confirmed=True,current_controls=True,
+            reviewer='Witness',original_review_locator='synthetic fixture only')
+    def test_exact_scope(self):
+        for path in SCOPES: self.assertTrue(scope(IDENTITY,path))
+        for k in IDENTITY: self.assertFalse(scope(dict(IDENTITY,**{k:None}),P))
+        self.assertFalse(scope(IDENTITY,'entities/spirits/unrelated.yml'))
+    def test_exact_attestation(self):
+        verify_attestation(self.att,self.history,'Inventory','Custodian')
+        for k in self.att:
+            bad=dict(self.att); del bad[k]
+            with self.subTest(key=k), self.assertRaises(ValueError):
+                verify_attestation(bad,self.history,'Inventory','Custodian')
+        for who in (' Inventory ','custodian',''):
+            with self.assertRaises(ValueError):
+                verify_attestation(dict(self.att,reviewer=who),self.history,'Inventory','Custodian')
+        for bad in (dict(self.att,all_changed_fields_reviewed=1),dict(self.att,history={'path':P})):
+            with self.assertRaises(ValueError): verify_attestation(bad,self.history,'Inventory','Custodian')
+        with self.assertRaises(ValueError): verify_attestation(self.att,self.history,'Same','same')
+    def test_missing_independent_attestation_blocks_before_git(self):
+        with self.assertRaisesRegex(ValueError,'independent_custody'):
+            bind(None,IDENTITY,P,{'layout':LAYOUT},'Inventory','Custodian',None)
+    def test_wrong_layout_cannot_bind(self):
+        with self.assertRaisesRegex(ValueError,'layout_or_source_mismatch'):
+            bind(None,IDENTITY,P,{'layout':'mits-elemental-compact/v1'},'Inventory','Custodian',None)
+    def test_malformed_attestation_never_promotes(self):
+        tx={'layout':LAYOUT,'prewrite_archive':{'sha256':'p'},'confirmed_archive':{'sha256':'c'},'independent_attestation':{}}
+        diag={'status':'BLOCKED','history':self.history,'formal_acceptance':False,'legacy_predecessor_accepted':False}
+        with patch('mits_spirit_staged_receipt.verify_history',return_value=diag):
+            with self.assertRaisesRegex(ValueError,'independent_custody'):
+                bind(None,IDENTITY,P,tx,'Inventory','Custodian',lambda _:b'{}')
+            self.assertEqual(diag['status'],'BLOCKED')
+    def test_binding_success_fixture_is_not_formal_acceptance(self):
+        from unittest.mock import Mock
+        tx={'layout':LAYOUT,'prewrite_archive':{'sha256':'p'},'confirmed_archive':{'sha256':'c'},'independent_attestation':{}}
+        diag={'status':'BLOCKED','reason':'custody','history':self.history,'formal_acceptance':False,'legacy_predecessor_accepted':False}
+        git=Mock();git.read.return_value=b'id: synthetic-fixture'
+        with patch('mits_spirit_staged_receipt.verify_history',return_value=diag):
+            _,d=bind(git,IDENTITY,P,tx,'Inventory','Custodian',lambda _:json.dumps(self.att).encode())
+        self.assertEqual(d['status'],'consistent_independently_bound_spirit_history')
+        self.assertFalse(d['formal_acceptance']);self.assertFalse(d['legacy_predecessor_accepted'])
 
 if __name__=='__main__': unittest.main(verbosity=2)
