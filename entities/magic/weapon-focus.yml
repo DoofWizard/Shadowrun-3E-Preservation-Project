@@ -1,30 +1,29 @@
-{
-  "id": "entity.magic.weapon-focus",
-  "record_type": "entity",
-  "name": "Weapon Focus",
-  "domain": "magic",
-  "status": "ingested",
-  "intrinsic": {
-    "availability": "8/72 hrs",
-    "cost": "[(Reach + 1) x 100,000] + [Force x 90,000] nuyen",
-    "street_index": 2,
-    "bond_karma": "(3 + Reach) x Force"
-  },
-  "links": {
-    "uses": [
-      "rule.magic.weapon-foci"
-    ],
-    "requires": [],
-    "component_of": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 169,
-      "relation": "defines",
-      "note": "Magical Gear Table"
-    }
-  ],
-  "notes": []
-}
+id: entity.magic.weapon-focus
+record_type: entity
+name: "Weapon Focus"
+domain: magic
+status: ingested
+intrinsic:
+  availability: "8/72 hrs"
+  cost: "[(Reach + 1) x 100,000] + [Force x 90,000] nuyen"
+  street_index: 2
+  bond_karma: "(3 + Reach) x Force"
+links: {uses: [rule.magic.weapon-foci], requires: [], component_of: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 169, relation: defines, note: "Magical Gear Table"}
+notes: []
+source: source.mits
+printed_pages: '169'
+pdf_pages: '170'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: 'Weapon Focus (FASA7907, Magic in the Shadows, FASA Corporation, SR3, p169/PDF170)'
+summary: 'Fictional tabletop RPG gear with typed availability and explicit arithmetic terms for purchase and bonding.'
+data:
+  availability: {target_number: 8, hours: 72}
+  cost_nuyen:
+    reach_term: {add_to_reach: 1, multiply_by: 100000}
+    force_term: {multiply_force_by: 90000}
+    combine_terms: add
+  bond_karma: {add_to_reach: 3, multiply_by_force: true}
