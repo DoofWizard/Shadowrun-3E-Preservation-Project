@@ -5,10 +5,27 @@ domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 32, basis: defines}
 option_for: [subsystem.magic.geasa, subsystem.magic.adepts]
-selection: {timing: "when attaching a geas to an adept power", prerequisites: [], incompatible_with: []}
+selection:
+  timing: when attaching a geas to an adept power
+  prerequisites: [adept]
+  incompatible_with: []
 effects:
-  - "Limits a chosen adept power so the offset Power Point is usable only when the geas condition is fulfilled."
+  - An adept cannot use a power limited by this geas while undertaking any other magical activity, including using another adept power.
+  - While the exclusive power is in use, other adept powers cannot be used.
 links: {modifies: [subsystem.magic.geasa, subsystem.magic.adepts], requires: [], interacts_with: []}
 sources:
   - {source: source.mits, page: 32, relation: defines, note: "Exclusive Geas (Adept only)"}
 notes: []
+source: source.mits
+printed_pages: '32'
+pdf_pages: '33'
+edition_scope: SR3
+content_class: [character_option]
+framing: reference_exact
+data:
+  eligibility: adept_only
+  excludes_simultaneous_other_magical_activity: true
+  other_active_power_blocks_exclusive_power: true
+  exclusive_power_blocks_other_adept_powers: true
+headline: 'FASA7907 Magic in the Shadows: Exclusive Geas (SR3, FASA Corporation, printed p32/PDF33)'
+summary: Fictional tabletop adept option restricting concurrent magical activity.
