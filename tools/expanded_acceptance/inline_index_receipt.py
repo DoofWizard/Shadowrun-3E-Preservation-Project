@@ -98,7 +98,8 @@ def optempo_receipt(r, snapshot_raw, confirm, parent_blob, semantic_commit, sema
 
 def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
                  historical_blob, parent_blob=None, *,
-                 semantic_commit=None, semantic_blob=None, confirm=None):
+                 semantic_commit=None, semantic_blob=None, confirm=None,
+                 semantic_raw=None, index_pointer=None):
     """Check exact archived bytes against independently obtained Git blob pins.
 
     This lower-level diagnostic does not establish Git ancestry or custody.
@@ -502,11 +503,12 @@ def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
             r, snapshot_raw, manifest_path, confirm, parent_blob, parse)
     elif manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and (
             'live_and_committed_readbacks_equal' in r or 'index_commit_sha' in r or
-            'committed_readback_exact' in r):
+            'committed_readback_exact' in r or 'registration_index_zero_based' in r):
         from sota64_index_receipts import adapt
         from validator import parse
         commit, recorded_blob, path, prior, schema = adapt(
-            r, snapshot_raw, manifest_path, confirm, parse=parse)
+            r, snapshot_raw, manifest_path, confirm, parse=parse,
+            semantic_raw=semantic_raw, index_pointer=index_pointer)
     elif manifest_path in ('sources/manifests/M&M.yml', 'sources/manifests/CannonCompanion.yml'):
         from source_index_receipts import adapt
         commit, recorded_blob, path, prior, schema = adapt(
@@ -561,6 +563,13 @@ def verify(git, manifest_path, transaction, transition):
             return verify_artifact_bundle(r, receipt, snapshot, manifest_path, transaction, transition,
                                           git.read(manifest_path, transition['index_parent']),
                                           parse=parse, artifact=artifact)
+    if manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and 'registration_index_zero_based' in r:
+        from sota64_index_receipts import SENSORS
+        confirm = transaction['confirm']
+        require(confirm.get('path') == SENSORS, 'sota64_armor_record_path_mismatch')
+        return verify_bytes(receipt, snapshot, manifest_path, commit, blob(actual),
+                            confirm=confirm, semantic_raw=git.read(SENSORS, confirm['commit_sha']),
+                            index_pointer=transition['index_pointer'])
     prior = None
     if ('prior_blob_sha' in r or 'exact_commit_and_branch_readback' in r or
             (manifest_path == 'sources/manifests/CannonCompanion.yml' and 'prior_blob' in r) or
