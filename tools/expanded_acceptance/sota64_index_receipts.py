@@ -14,6 +14,9 @@ RECORDS = {
     'rules/magic/sota64-traditional-witches-charms-p125.yml': ('rule.magic.sota64-traditional-witches-charms-p125', [125, 125], [126, 126]),
 }
 
+NORSE = 'rules/magic/sota64-norse-runes-berserkers-p126-127.yml'
+NORSE_RECORDS = {NORSE: ('rule.magic.sota64-norse-runes-berserkers-p126-127', [126, 127], [127, 128])}
+
 POWERS = "rules/magic/sota64-adept-powers-p64-68.yml"
 METAMAGIC = "rules/magic/sota64-adept-metamagic-p61-64.yml"
 ADEPT_RECORDS = {
@@ -53,9 +56,24 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
             confirm.get('status') == 'verified' and confirm.get('source') == SOURCE and
             confirm.get('pdf_sha256') == PDF_SHA, 'sota64_index_verified_source_required')
     path = confirm.get('path')
-    require(isinstance(path, str) and path in (RECORDS | ADEPT_RECORDS | GAMES_RECORDS),
+    require(isinstance(path, str) and path in (RECORDS | ADEPT_RECORDS | GAMES_RECORDS | NORSE_RECORDS),
             'sota64_index_record_path_unsupported')
-    if path == METAMAGIC:
+    if path == NORSE:
+        required = {'commit_sha', 'blob_sha', 'manifest_sha256', 'semantic_commit',
+                    'semantic_blob', 'committed_readback_exact', 'live_readback_exact',
+                    'contiguous_advance'}
+        require(set(receipt) == required, 'sota64_index_receipt_schema_mismatch')
+        require(receipt['committed_readback_exact'] is True and
+                receipt['live_readback_exact'] is True and
+                receipt['contiguous_advance'] is False, 'sota64_index_original_readback_missing')
+        require((receipt['semantic_commit'], receipt['semantic_blob']) ==
+                (confirm.get('commit_sha'), confirm.get('readback_blob_sha')),
+                'sota64_index_semantic_identity_mismatch')
+        require(receipt['manifest_sha256'] == hashlib.sha256(snapshot).hexdigest(),
+                'sota64_index_snapshot_digest_mismatch')
+        commit, blob = receipt['commit_sha'], receipt['blob_sha']
+        schema = 'sota64-norse-index-receipt/v1'
+    elif path == METAMAGIC:
         required = {'status', 'index_commit_sha', 'index_blob_sha', 'index_sha256',
                     'semantic_commit_sha', 'semantic_blob_sha', 'record_id', 'source',
                     'exact_bytes_match', 'global_contiguous_pages'}
@@ -95,7 +113,7 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
     require(pin(commit) and pin(blob), 'sota64_index_pin_or_alias_mismatch')
     require(hashlib.sha1(f'blob {len(snapshot)}\0'.encode() + snapshot).hexdigest() == blob,
             'sota64_index_snapshot_blob_mismatch')
-    rid, printed, pdf = (RECORDS | ADEPT_RECORDS | GAMES_RECORDS)[path]
+    rid, printed, pdf = (RECORDS | ADEPT_RECORDS | GAMES_RECORDS | NORSE_RECORDS)[path]
     require(confirm.get('record_id') == rid and confirm.get('printed_pages') == folios(printed) and
             confirm.get('pdf_pages') == folios(pdf), 'sota64_index_record_scope_mismatch')
     require(all(pin(confirm.get(k)) for k in ('commit_sha', 'readback_blob_sha', 'expected_blob_sha')) and
