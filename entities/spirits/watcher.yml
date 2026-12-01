@@ -1,38 +1,52 @@
 id: entity.spirit.watcher
 record_type: entity
-name: "Watcher Spirit"
+name: Watcher Spirit
 domain: spirits
 status: ingested
-
-effective:
-  status: current
-  source: source.mits
-  page: 98
-  basis: defines
-
+effective: {status: current, source: source.mits, page: 100, basis: defines}
 intrinsic:
-  type: "temporary spirit"
-  purpose:
-    - "astral observation"
-    - "astral tracking"
-    - "simple assigned tasks"
-
-links:
-  uses:
-    - subsystem.spirits.mits-expanded
-  requires: []
-  component_of: []
-  interacts_with:
-    - subsystem.magic.astral
-
+  type: temporary spirit
+  purpose: [astral observation, astral tracking, simple assigned tasks]
+  attributes: {rating_basis: Force}
+  plane: astral
+  karma_points_maximum: 1
+  materialization: false
+  metaplanar_travel: false
+  astral_attack: (Force)L Stun
+  physical_damage: false
+links: {uses: [subsystem.spirits.mits-expanded, rule.spirits.watcher-characteristics, rule.spirits.watcher-tracking, rule.spirits.watcher-tasks], requires: [], component_of: [], interacts_with: [subsystem.magic.astral, procedure.magic.summon-watcher]}
 sources:
-  - source: source.mits
-    page: 98
-    relation: defines
-    note: "Watcher Spirits"
-  - source: source.mits
-    pages: "101-102"
-    relation: extends
-    note: "Watcher characteristics, astral tracking and tasks"
-
+  - {source: source.mits, page: 100, relation: defines, note: Watcher Spirits}
+  - {source: source.mits, page: 98, relation: extends, note: Watcher exception to disruption}
+  - {source: source.mits, pages: '101-102', relation: extends, note: Characteristics, astral tracking and tasks}
 notes: []
+source: source.mits
+printed_pages: '98-102'
+pdf_pages: '99-103'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  original_pages_for_fields: [98, 100, 101, 102]
+  existence:
+    astral_only: true
+    physical_sight_and_hearing: true
+    visible_and_audible_manifestation: true
+    touch_material_things: false
+    directly_affect_physical_plane: false
+  lifecycle:
+    dissolution_on_expiry: true
+    disruption: false
+    knockout_permanently_destroys: true
+    ordinary_banishing: true
+    another_magician_can_take_control: false
+  combat:
+    ordinary_astral_combat: true
+    power_rating_basis: Force
+    damage_level: L
+    damage_track: Stun
+    cannot_damage_astral_forms_requiring_physical_damage: true
+    examples_of_immune_forms: [barriers, foci]
+  procedure_references: [procedure.magic.summon-watcher, rule.spirits.watcher-characteristics, rule.spirits.watcher-tracking, rule.spirits.watcher-tasks]
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows (SR3, FASA Corporation): Watcher Spirit entity profile, pp98-102/PDF99-103'
+summary: Fictional tabletop spirit entity with source-defined attribute, plane, control, damage and disruption restrictions; detailed summoning and task rules remain linked.
