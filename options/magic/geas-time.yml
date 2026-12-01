@@ -1,0 +1,39 @@
+id: option.magic.geas-time
+record_type: option
+name: Time Geas
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 32, basis: defines}
+option_for: [subsystem.magic.geasa]
+selection:
+  timing: when accepting or creating a geas
+  prerequisites: []
+  incompatible_with: [shaman whose Totem Advantages or Disadvantages relate to time]
+effects:
+  - Select daytime, nighttime or one season as the allowed time for magic. Using magic at another time breaks this geas.
+  - Shamans with time-related Totem Advantages or Disadvantages cannot take this geas; Owl is the original example.
+  - An adept power with a Time Geas functions only when its condition is fulfilled. The original nighttime astral perception example is unavailable during daylight and works after sunset.
+links: {modifies: [subsystem.magic.geasa], requires: [], interacts_with: [procedure.magic.geas-management]}
+sources:
+  - {source: source.mits, page: 32, relation: defines, note: Time Geas}
+  - {source: source.mits, page: 33, relation: extends, note: Adepts and Geasa}
+notes: []
+source: source.mits
+printed_pages: '32-33'
+pdf_pages: '33-34'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  allowed_period_types: [day, night, single season]
+  failure:
+    magic_used_outside_selected_period_breaks_geas: true
+    seasonal_restriction_broken_rest_of_year: true
+  eligibility:
+    excluded_shaman_totem_modifiers: [time-related Totem Advantages, time-related Totem Disadvantages]
+    original_excluded_totem_example: Owl
+  adept_power:
+    usable_only_while_condition_fulfilled: true
+    original_example: nighttime astral perception unavailable during day and available after sunset
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows: Time Geas (SR3, FASA Corporation, pp32-33/PDF33-34)'
+summary: Fictional tabletop character option with allowed periods, totem restrictions and adept power conditions.
