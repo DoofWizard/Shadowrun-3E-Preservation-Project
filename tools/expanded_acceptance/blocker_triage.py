@@ -327,10 +327,11 @@ def scan(review, bindings, evidence):
             # prewrite ZIP; separate journal members cannot replace it.
             from r3r_recent_index_receipts import MANIFEST as r3r_manifest, RECORDS, CATALOG_RECORDS, LATEST, CATALOG_AUTO
             from sota64_correction_receipts import MANIFEST as sota_manifest, SCOPES
+            from sota64_communications_receipt import PATH as communications_path
             r3r_scope = (RECORDS | CATALOG_RECORDS).get(path)
             needs_zip = (source.get('manifest') == r3r_manifest and r3r_scope is not None
                          and r3r_scope[0] in (LATEST, CATALOG_AUTO)) or (
-                         source.get('manifest') == sota_manifest and path in SCOPES)
+                         source.get('manifest') == sota_manifest and (path in SCOPES or path == communications_path))
             if needs_zip:
                 z = t.get('historical_prewrite_zip_artifact')
                 if not isinstance(z, dict) or not all(z.get(k) for k in ('bytes_base64','sha256','original_locator')):
