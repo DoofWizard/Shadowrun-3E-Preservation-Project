@@ -1,0 +1,34 @@
+id: option.magic.geas-incantation
+record_type: option
+name: Incantation Geas
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 32, basis: defines}
+option_for: [subsystem.magic.geasa]
+selection: {timing: when accepting or creating a geas, prerequisites: [], incompatible_with: []}
+effects:
+  - Magical activity requires loud speech, chanting or singing; inability to vocalize clearly and audibly breaks this geas.
+  - The incantation normally forms part of the Magical Skill Test action, with extra time possible at the gamemaster's discretion.
+links: {modifies: [subsystem.magic.geasa], requires: [], interacts_with: [procedure.magic.geas-management]}
+sources:
+  - {source: source.mits, page: 32, relation: defines, note: Incantation Geas}
+  - {source: source.mits, page: 33, relation: extends, note: Fulfilling a Geas}
+notes: []
+source: source.mits
+printed_pages: '32-33'
+pdf_pages: '33-34'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  fulfillment:
+    vocalization_choices: [speech, chanting, singing]
+    loud_voice_required: true
+    clear_audible_vocalization_required: true
+    broken_if_required_vocalization_impossible: true
+  action_economy:
+    separate_action_required_by_default: false
+    part_of: Magical Skill Test action
+    additional_time_at_gamemaster_discretion: true
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows: Incantation Geas (SR3, FASA Corporation, pp32-33/PDF33-34)'
+summary: Fictional tabletop character option for audible vocalization and action timing.
