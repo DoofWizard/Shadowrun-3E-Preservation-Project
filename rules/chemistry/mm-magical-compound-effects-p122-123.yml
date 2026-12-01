@@ -56,7 +56,7 @@ data:
   little_smoke:
     entity: entity.chemistry.little-smoke
     powers: {names: [Concealment, Confusion], reference: SR3 pp262-263}
-    drawback: {starts: effect_expiry, duration: equal_to_effect, Perception: 1, Willpower: 1}
+    drawback: {starts: effect_expiry, duration: equal_to_effect, value_operation: set, Perception: 1, Willpower: 1}
   rock_lizard_blood:
     entity: entity.chemistry.rock-lizard-blood
     power: {name: Immunity, types: [pathogens, poisons], reference: SR3 p264}
@@ -71,7 +71,7 @@ data:
       - {name: Movement, target: self_only, reference: SR3 p265}
       - {name: Enhanced Reactions, reference: Critters p9}
       - {name: Enhanced Sense, count: 1, selected_by: gamemaster, reference: SR3 p263}
-    drawback: {starts: effect_expiry, duration: equal_to_effect, natural_Body: 1, natural_Quickness: 1, natural_Strength: 1, natural_Reaction: '1 + 1D6'}
+    drawback: {starts: effect_expiry, duration: equal_to_effect, value_operation: set, natural_Body: 1, natural_Quickness: 1, natural_Strength: 1, natural_Reaction: '1 + 1D6'}
   witchs_moss:
     entity: entity.chemistry.witchs-moss
     power: {name: Paralyzing Touch, reference: Critters p13}
