@@ -323,6 +323,25 @@ def scan(review, bindings, evidence):
             for k in ('baseline','candidate','plan'):
                 if not isinstance(journal, dict) or not journal.get(k):
                     add('receipt', path, 'missing_original_prewrite_' + k)
+            # These observed production adapters also need the intact original
+            # prewrite ZIP; separate journal members cannot replace it.
+            from r3r_recent_index_receipts import MANIFEST as r3r_manifest, RECORDS, CATALOG_RECORDS, LATEST, CATALOG_AUTO
+            from sota64_correction_receipts import MANIFEST as sota_manifest, SCOPES
+            r3r_scope = (RECORDS | CATALOG_RECORDS).get(path)
+            needs_zip = (source.get('manifest') == r3r_manifest and r3r_scope is not None
+                         and r3r_scope[0] in (LATEST, CATALOG_AUTO)) or (
+                         source.get('manifest') == sota_manifest and path in SCOPES)
+            if needs_zip:
+                z = t.get('historical_prewrite_zip_artifact')
+                if not isinstance(z, dict) or not all(z.get(k) for k in ('bytes_base64','sha256','original_locator')):
+                    add('receipt', path, 'missing_historical_prewrite_zip_artifact')
+                else:
+                    try:
+                        raw = base64.b64decode(z['bytes_base64'], validate=True)
+                        if not isinstance(z['sha256'], str) or hashlib.sha256(raw).hexdigest() != z['sha256']:
+                            add('receipt', path, 'historical_prewrite_zip_artifact_pin_mismatch')
+                    except (ValueError, TypeError):
+                        add('receipt', path, 'historical_prewrite_zip_artifact_invalid_bytes')
         else:
             add('receipt', path, 'unsupported_historical_archive_layout')
     for path in sorted(set(transactions) - {b.get('path') for b in bindings.values() if isinstance(b, dict)}):
