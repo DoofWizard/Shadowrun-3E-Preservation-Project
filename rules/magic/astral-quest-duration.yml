@@ -1,16 +1,44 @@
 id: rule.magic.astral-quest-duration
 record_type: rule
-name: "Astral Quest Duration"
+name: Astral Quest Duration
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 95, basis: defines}
-scope: {applies_to: ["astral quests"]}
+scope: {applies_to: [astral quests]}
 resolution:
-  summary: "Except for Initiation and True Aura quests, physical-world quest duration is normally Quest Rating x D6 hours. Initiation quests last Quest Rating days. Metaplanar subjective duration can vary greatly. Because the traveler's Essence remains in the body, astral questing does not cause Essence loss from prolonged projection."
-  inputs: ["quest type", "Quest Rating"]
-  outputs: ["physical-world duration"]
+  summary: The general quest duration is the sum of Quest Rating six-sided dice in physical hours, except Initiation and True Aura. The specific Learn Metamagic entry instead states Quest Rating days; both original statements are retained without an invented precedence rule.
+  inputs: [quest type, Quest Rating]
+  outputs: [physical-world duration]
   steps: []
-links: {uses: [procedure.magic.astral-quest], affects: [], modified_by: [], interacts_with: []}
+links: {uses: [procedure.magic.astral-quest, rule.magic.mits-quest-types-duration-original], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, page: 95, relation: defines, note: "Quest Duration"}
+  - {source: source.mits, pages: '94-95', relation: defines, note: Initiation / Learn Metamagic / True Aura / Quest Duration}
 notes: []
+source: source.mits
+printed_pages: '94-95'
+pdf_pages: '95-96'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+data:
+  general_duration:
+    physical_time_unit: hours
+    dice_count: Quest Rating
+    dice_sides: 6
+    aggregation: sum of dice
+    printed_exceptions: [Initiation, True Aura]
+  initiation:
+    physical_time_unit: days
+    duration: Quest Rating
+    body_state: deep trance
+  learn_metamagic:
+    physical_time_unit: days
+    duration: Quest Rating
+    conflict_with_general_rule: true
+  true_aura:
+    physical_time_elapsed: 0
+  subjective_duration: Gamemaster determines perceived time spent on the metaplanes independently of physical duration.
+  essence_loss_during_quest: 0
+  source_discrepancy: The general printed rule on p95 names only Initiation and True Aura as exceptions; the Learn Metamagic entry on p94 specifies days. Both are preserved and no official resolution is asserted.
+headline: 'FASA7907 Magic in the Shadows: Astral Quest Duration (SR3, FASA Corporation, printed pp94-95/PDF95-96)'
+summary: Fictional tabletop physical and subjective quest time, no Essence loss, and explicitly preserved duration conflict.
