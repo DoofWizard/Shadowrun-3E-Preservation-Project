@@ -15,3 +15,20 @@ sources:
   - {source: source.mits, page: 170, relation: defines, note: "Enchanting Service Costs table"}
 notes:
   - "Gathering: Skill x 50 nuyen/day; Refining: Skill x 50/unit; Making Radicals: Skill x 80/unit; Focus Formula Design: Skill x 200/day; Enchanting: Skill x 250/day plus 5,000 per Karma Point spent."
+source: source.mits
+printed_pages: '170'
+pdf_pages: '171'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "Enchanting Service Costs (FASA7907, Magic in the Shadows, FASA Corporation, SR3, p170/PDF171)"
+summary: "Fictional tabletop RPG market rates with typed skill multipliers, billing units, Karma surcharge, initiation adjustment and situational pricing qualification."
+data:
+  effective_skill: {base: provider_skill, add_initiation_grade_if_initiate: true}
+  rates:
+    gathering: {nuyen_per_skill: 50, period: day}
+    refining: {nuyen_per_skill: 50, period: unit}
+    making_radicals: {nuyen_per_skill: 80, period: unit}
+    focus_formula_design: {nuyen_per_skill: 200, period: day}
+    enchanting: {nuyen_per_skill: 250, period: day, additional_nuyen_per_karma_spent: 5000}
+  pricing_qualifier: general_figure_adjust_by_situation_and_game_style
