@@ -47,7 +47,7 @@ def mits_elemental_pointer(binding, field, source, page):
 
 
 def mits_spirit_intrinsic_pointer(binding, field, source, page):
-    """Admit only the original-page Watcher and Ally rule fields stored in intrinsic.
+    """Admit only the original-page Watcher, Ally and Free Spirit rule fields stored in intrinsic.
 
     This is a location check, not value, transaction, or custody acceptance.
     """
@@ -81,6 +81,7 @@ def mits_spirit_intrinsic_pointer(binding, field, source, page):
         ('entities/spirits/ally.yml', 111): {
             '/intrinsic/karma_pool_initial', '/intrinsic/karma_pool_maximum',
         },
+        ('entities/spirits/free-spirit.yml', 114): {'/intrinsic/initial_spirit_energy'},
     }
     return pointer in allowed.get((path, printed), ())
 
