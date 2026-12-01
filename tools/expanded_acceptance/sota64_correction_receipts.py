@@ -1,8 +1,9 @@
-"""Read-only validation of two retained SOTA2064 replacement index receipts.
+"""Read-only validation of retained SOTA2064 replacement index receipts.
 
 A verified replacement does not attest the predecessor's original journal or
 independent custody. Original inventory and editorial acceptance stay separate.
 """
+import copy
 import io
 import json
 import zipfile
@@ -12,6 +13,9 @@ from r3r_recent_index_receipts import typed
 
 ORZET = 'rules/language/sota64-orzet-learning-pronunciation-p167-168.yml'
 PRISON = 'references/sota64/running-in-the-joint-p97.yml'
+MOTION = 'rules/magic/sota64-adept-powers-p64-68.yml'
+SNITCH = 'rules/matrix/sota64-snitch-psychotropic-black-ic-p98.yml'
+DECEMBER_SCOPES = {MOTION: ([67, 67], [68, 68]), SNITCH: ([98, 98], [99, 99])}
 SCOPES = {
     ORZET: ('rule.language.sota64-orzet-learning-pronunciation-p167-168', [167, 168], [168, 169],
             'rule_exact', 'orzet_training_purpose_reconciliation_2026_11_30', '', 'prior.yml',
@@ -19,11 +23,21 @@ SCOPES = {
     PRISON: ('guidance.sota64-running-in-the-joint-p97', [97, 97], [98, 98],
              'campaign_guidance', 'prison_magic_guidance_correction_2026_11_30', 'prison-journal/', 'prison-prior.yml',
              'previous_semantic_commit', 'previous_semantic_blob', '/data/magic'),
+    MOTION: ('rule.magic.sota64-adept-powers-p64-68', [64, 68], [65, 69], 'rule_exact',
+             'motion_sense_background_count_reconciliation_2026_12_01', 'motion-journal/',
+             'motion-journal/prior-live.yml', 'prior_semantic_commit', 'prior_semantic_blob', '/data/powers/motion_sense/test'),
+    SNITCH: ('rule.matrix.sota64-snitch-psychotropic-black-ic-p98', [98, 98], [99, 99], 'rule_exact',
+             'snitch_secret_test_actor_reconciliation_2026_12_01', 'snitch-secrecy-journal/',
+             'snitch-secrecy-journal/prior-live.yml', 'prior_semantic_commit', 'prior_semantic_blob', '/data/game_test/secrecy'),
 }
 ORZET_KEYS = {'commit', 'blob', 'bytes', 'sha256', 'readback', 'semantic_commit', 'semantic_blob'}
 PRISON_KEYS = {'semantic_commit', 'semantic_blob', 'semantic_readback', 'index_commit', 'index_blob',
                'index_readback', 'prewrite_archive_sha256', 'new_mechanical_fields',
                'corrected_campaign_guidance_fields', 'indexed_records', 'global_page_credit', 'independent_book_acceptance'}
+
+DECEMBER_KEYS = {'semantic_commit','semantic_blob','semantic_bytes','semantic_commit_and_main_exact_blob_recomputed',
+                 'index_commit','index_blob','index_bytes','index_commit_and_main_exact_blob_recomputed',
+                 'unrelated_registrations_preserved','prewrite_archive_sha256','global_page_credit'}
 
 
 def verify(git, receipt, receipt_raw, snapshot, transaction, transition, parse, ptr):
@@ -48,6 +62,14 @@ def verify(git, receipt, receipt_raw, snapshot, transaction, transition, parse, 
         require(type(receipt['bytes']) is int and receipt['bytes'] == len(snapshot) and
                 receipt['sha256'] == digest(snapshot), 'sota64_orzet_snapshot_digest')
         index, ib = receipt['commit'], receipt['blob']
+    elif path in DECEMBER_SCOPES:
+        require(set(receipt) == DECEMBER_KEYS and
+                receipt['semantic_commit_and_main_exact_blob_recomputed'] is True and
+                receipt['index_commit_and_main_exact_blob_recomputed'] is True, 'sota64_december_receipt_shape_or_claim')
+        require(type(receipt['index_bytes']) is int and receipt['index_bytes'] == len(snapshot) and
+                type(receipt['semantic_bytes']) is int and receipt['semantic_bytes'] == len(git.read(path,sc)) and
+                typed(receipt['global_page_credit'],0), 'sota64_december_receipt_sizes_or_credit')
+        index, ib = receipt['index_commit'], receipt['index_blob']
     else:
         require(set(receipt) == PRISON_KEYS and receipt['semantic_readback'] ==
                 'matching live and pinned commit blob and connector text; expected staged blob matches' and
@@ -63,7 +85,7 @@ def verify(git, receipt, receipt_raw, snapshot, transaction, transition, parse, 
             type(transition.get('prior_same_record_registrations')) is int and
             transition['prior_same_record_registrations'] == 1, 'sota64_correction_actual_transition')
     parent = transition['index_parent']; pointer = transition['index_pointer']
-    require(pin(parent) and (path != ORZET or parent == sc), 'sota64_correction_index_parent')
+    require(pin(parent) and (path not in (ORZET, MOTION, SNITCH) or parent == sc), 'sota64_correction_index_parent')
     parent_raw = git.read(MANIFEST,parent); before, after = parse(parent_raw), parse(snapshot)
     identity = {'id':SOURCE,'source_pdf_sha256':PDF_SHA,'catalog_number':'FanPro25004',
                 'publisher':'FanPro','edition':'SR3','physical_pdf_pages':170}
@@ -81,12 +103,18 @@ def verify(git, receipt, receipt_raw, snapshot, transaction, transition, parse, 
             note_key not in before and typed({k:v for k,v in before.items() if k!=regs},{k:v for k,v in after.items() if k not in (regs,note_key)}),
             'sota64_correction_unrelated_change')
     note = after[note_key]
+    correction_printed, correction_pdf = DECEMBER_SCOPES.get(path, (printed,pdf))
     require(all(typed(note.get(k),v) for k,v in {'source_pdf_sha256':PDF_SHA,'exact_verified_input_manifest_blob':blob(parent_raw),
-            'record':rid,'original_printed':printed,'physical_pdf':pdf,pc:old['commit'],pb:old['blob'],
+            'record':rid,'original_printed':correction_printed,'physical_pdf':correction_pdf,pc:old['commit'],pb:old['blob'],
             'semantic_commit':sc,'semantic_blob':sb,'candidate_sha256':confirm['candidate_sha256'],
             'immutable_sha256':confirm['immutable_sha256'],'confirmation':'verified','corrected_fields':[field],
             'new_global_contiguous_pages':0}.items()), 'sota64_correction_manifest_note')
     expected_zip = note.get('prewrite_archive_sha256') if path==ORZET else receipt['prewrite_archive_sha256']
+    if path in DECEMBER_SCOPES:
+        require(typed(receipt['unrelated_registrations_preserved'],len(before[regs])-1) and
+                typed(note.get('prewrite_archive_sha256'),expected_zip) and
+                typed(note.get('source'),SOURCE) and typed(note.get('actual_source_verification'),'source_pdf_hash_verified') and
+                typed(note.get('newly_confirmed_mechanical_fields'),1), 'sota64_december_note_or_count')
     raw = artifact(transaction['historical_prewrite_zip_artifact'])
     require(pin(expected_zip,64) and digest(raw)==expected_zip, 'sota64_correction_prewrite_zip_digest')
     j = transaction['prewrite_journal_artifact']; journal = {k:artifact(j[k]) for k in ('baseline','candidate','plan')}
@@ -97,6 +125,10 @@ def verify(git, receipt, receipt_raw, snapshot, transaction, transition, parse, 
         require(all(z.read(prefix+f)==journal[k] for k,f in [('baseline','baseline.yml'),('candidate','candidate.yml'),('plan','plan.json')]),
                 'sota64_correction_prewrite_zip_members')
         prior=z.read(prior_name)
+        if path in DECEMBER_SCOPES:
+            require(z.read(prefix+'input-manifest.yml') == parent_raw and
+                    bool(z.read(prefix+'source-review.txt').strip()) and
+                    digest(journal['baseline']) == note.get('baseline_sha256'), 'sota64_december_original_inputs')
     require(blob(prior)==old['blob'] and prior==git.read(path,old['commit']), 'sota64_correction_predecessor_bytes')
     git.ancestor(old['commit'],sc)
     plan=json.loads(journal['plan'],object_pairs_hook=pairs)
@@ -104,7 +136,21 @@ def verify(git, receipt, receipt_raw, snapshot, transaction, transition, parse, 
             'sota64_correction_plan_confirm')
     require(journal['candidate']==git.read(path,sc)==git.read(path) and blob(journal['candidate'])==sb and
             digest(journal['candidate'])==confirm['candidate_sha256'], 'sota64_correction_candidate_bytes')
-    return {'status':'consistent_original_index_artifacts','schema':('sota64-orzet-replacement-receipt/v1' if path==ORZET else 'sota64-prison-guidance-replacement-receipt/v1'),
+    if path in DECEMBER_SCOPES:
+        # A narrow one-field replacement, not permission to change adjacent rules.
+        prior_doc, candidate_doc = parse(prior), parse(journal['candidate'])
+        old_value, new_value = ptr(prior_doc,field), ptr(candidate_doc,field)
+        require(not typed(old_value,new_value) and type(old_value) is str and type(new_value) is str,
+                'sota64_december_field_not_changed')
+        adjusted = copy.deepcopy(prior_doc)
+        node = adjusted
+        segments = field.strip('/').split('/')
+        for segment in segments[:-1]: node = node[segment]
+        node[segments[-1]] = new_value
+        require(typed(adjusted,candidate_doc), 'sota64_december_unrelated_record_change')
+    schema = ('sota64-december-one-field-replacement/v1' if path in DECEMBER_SCOPES else
+              'sota64-orzet-replacement-receipt/v1' if path==ORZET else 'sota64-prison-guidance-replacement-receipt/v1')
+    return {'status':'consistent_original_index_artifacts','schema':schema,
             'index_commit':index,'index_blob':ib,'receipt_sha256':digest(receipt_raw),'snapshot_sha256':digest(snapshot),
             'receipt_prior_blob':None,'receipt_prior_blob_checked':False,'historical_index_parent_blob':blob(parent_raw),
             'predecessor_semantic_commit':old['commit'],'predecessor_semantic_blob':old['blob'],
