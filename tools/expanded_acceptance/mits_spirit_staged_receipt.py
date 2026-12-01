@@ -1,0 +1,108 @@
+"""Read-only verifier for the three observed 2026-12-01 MitS spirit staged archives.
+
+This verifies actual history, not independent review/custody or book acceptance.
+The earlier ungated entity imports are not certified. A separate attestation
+and complete original inventory are still required before any acceptance.
+"""
+import io
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path, PurePosixPath
+
+from mits_compact_receipt import SOURCE, SOURCE_SHA, MANIFEST, blob, sha, exact, load, parse, need
+from mits_elemental_acceptance import IDENTITY, LIST, append_only, parent, pointer
+from index_transition import verify as transition, _registrations
+
+SCOPES = {
+    'entities/spirits/watcher.yml': ('entity.spirit.watcher', '7031ffc5a43709ac9b1c25d4bdfb0f93e13afd5e', '13b86fe91c84cac64eb587a6f790934f3b1a3ef1', 'a68e0a415e4ad7d38b171b3a5a0c37bb37f2f479', '98-102', '99-103', [98,100,101,102]),
+    'entities/spirits/ally.yml': ('entity.spirit.ally', 'dbc421924b6b04f513287e30822cbaa59b7e9ba2', 'cc414c3e9adf0163ea4ab8c912b85cd10a1aa5ea', '453db813bfa4e1c1128b2e9584965ef478869642', '107-111', '108-112', [107,110,111]),
+    'entities/spirits/great-form.yml': ('entity.spirit.great-form', '5e338d2eb1d9f4ba485039891a4ea5e234e9f185', 'dbda70f3cd039e7f1be6ee13a05a7d62c306adc9', 'a8999c937da1bd41caf650e79aa72b188b43372b', '107', '108', [107]),
+}
+PRE = {'stage.json', 'baseline.yml', 'candidate.yml', 'preflight.json', 'review.json', 'journal/baseline.yml', 'journal/candidate.yml', 'journal/plan.json'}
+POST = PRE | {'confirm.json', 'index-addition.yml', 'source-verify-after.json', 'index.json', 'manifest-candidate.yml'}
+
+
+def archive(raw, digest, members):
+    need(sha(raw) == digest, 'spirit_staged_archive_pin_mismatch')
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos = z.infolist()
+        names = [x.filename for x in infos]
+        need(len(names) == len(set(names)) and set(names) == members, 'spirit_staged_members_mismatch')
+        need(sum(i.file_size for i in infos) <= 32*1024*1024, 'spirit_staged_archive_size')
+        need(all(not PurePosixPath(i.filename).is_absolute() and '..' not in PurePosixPath(i.filename).parts and not i.is_dir() and stat.S_IFMT(i.external_attr >> 16) in (0,stat.S_IFREG) for i in infos), 'spirit_staged_unsafe_member')
+        return {n:z.read(n) for n in names}
+
+
+def check_archives(pre, post, pre_sha, post_sha, path):
+    need(path in SCOPES, 'spirit_staged_unsupported_path')
+    rid, _, sem, idx, pp, pdf, reviewed = SCOPES[path]
+    a,b = archive(pre,pre_sha,PRE),archive(post,post_sha,POST)
+    need(all(a[n] == b[n] for n in PRE), 'spirit_staged_prewrite_changed')
+    for n in ('baseline.yml','candidate.yml'):
+        need(a[n] == a['journal/'+n], 'spirit_staged_duplicate_member_mismatch')
+    base, raw = a['baseline.yml'],a['candidate.yml']
+    r = parse(raw)
+    need(all(exact(r.get(k),v) for k,v in {'id':rid,'source':SOURCE,'printed_pages':pp,'pdf_pages':pdf,'edition_scope':'SR3','content_class':['rule_exact']}.items()), 'spirit_staged_source_identity')
+    plan, confirm = load(a['journal/plan.json']),load(b['confirm.json'])
+    expected = {'protocol':'sr3-gate/v1','status':'preflighted','source':SOURCE,'pdf_sha256':SOURCE_SHA,'path':path,'record_id':rid,'printed_pages':pp,'pdf_pages':pdf,'candidate_sha256':sha(raw),'expected_blob_sha':blob(raw)}
+    need(all(exact(plan.get(k),v) for k,v in expected.items()), 'spirit_staged_plan_mismatch')
+    need(exact(confirm,{**plan,'status':'verified','commit_sha':sem,'readback_blob_sha':blob(raw)}), 'spirit_staged_confirm_mismatch')
+    stage, preflight = load(a['stage.json']),load(a['preflight.json'])
+    need(stage.get('status')=='staged' and stage.get('baseline_sha256')==sha(base) and exact(stage.get('plan'),plan), 'spirit_staged_stage_mismatch')
+    need(all(exact(preflight.get(k),v) for k,v in {'status':'pass','baseline_file_sha256':sha(base),'candidate_file_sha256':sha(raw),'immutable_sha256':plan['immutable_sha256'],'record_id':rid,'content_class':'rule_exact'}.items()), 'spirit_staged_preflight_mismatch')
+    rev = load(a['review.json'])
+    need(rev.get('source')=='FASA7907 Magic in the Shadows, SR3, FASA Corporation' and exact(rev.get('reviewed_printed_pages'),reviewed) and exact(rev.get('reviewed_pdf_pages'),[p+1 for p in reviewed]) and bool(rev.get('review')), 'spirit_staged_review_scope')
+    need('source_sha256' not in rev or rev['source_sha256']==SOURCE_SHA, 'spirit_staged_review_source_hash')
+    verify = load(b['source-verify-after.json'])
+    need(verify.get('status')=='source_pdf_hash_verified' and verify.get('sha256')==SOURCE_SHA and verify.get('source')==SOURCE, 'spirit_staged_source_verify_receipt')
+    snapshot = b['manifest-candidate.yml']
+    receipt = load(b['index.json'])
+    need(exact(receipt,{'semantic_commit':sem,'semantic_blob':blob(raw),'exact_semantic_readback':True,'index_commit':idx,'manifest_blob':blob(snapshot),'exact_manifest_readback':True,'manifest_bytes':len(snapshot)}), 'spirit_staged_index_receipt_mismatch')
+    add = parse(b['index-addition.yml'])
+    need(isinstance(add,list) and len(add)==1, 'spirit_staged_index_addition_mismatch')
+    row = add[0]
+    def span(v):
+        x=[int(t) for t in v.split('-')]; return [x[0],x[-1]]
+    expected_row = {'record_id':rid,'path':path,'commit':sem,'blob':blob(raw),'gate':'verified','source_sha256':SOURCE_SHA,'candidate_sha256':sha(raw),'immutable_sha256':plan['immutable_sha256'],'range_printed':span(pp),'range_pdf':span(pdf),'global_page_credit':0,'prior_blob':rev['prior_blob'],'original_image_review':'complete_for_record'}
+    need(all(exact(row.get(k),v) for k,v in expected_row.items()), 'spirit_staged_registration_mismatch')
+    return a,b,r,row,plan,confirm,rev
+
+
+def verify_history(git, source, path, pre, post, pre_sha, post_sha):
+    need(path in SCOPES and all(exact(source.get(k),v) for k,v in IDENTITY.items()), 'spirit_staged_scope_mismatch')
+    rid, prior, sem, idx, _, _, _ = SCOPES[path]
+    a,b,record,row,plan,confirm,rev = check_archives(pre,post,pre_sha,post_sha,path)
+    need(git.run('rev-parse','--is-shallow-repository').strip()==b'false', 'spirit_staged_full_history_required')
+    for p,c in ((path,prior),(path,sem),(MANIFEST,idx)): git.changed(p,c)
+    git.ancestor(prior,sem); git.ancestor(sem,idx); git.ancestor(idx,git.head)
+    need(git.run('rev-list','--full-history',git.head,'--',path).decode().split()==[sem,prior], 'spirit_staged_unreviewed_revision')
+    need(parent(git,idx)==sem, 'spirit_staged_index_parent')
+    prior_raw = git.read(path,parent(git,sem))
+    need(prior_raw==git.read(path,prior) and blob(prior_raw)==rev['prior_blob'], 'spirit_staged_predecessor_mismatch')
+    need(a['candidate.yml']==git.read(path,sem)==git.read(path), 'spirit_staged_semantic_readback')
+    need(b['manifest-candidate.yml']==git.read(MANIFEST,idx), 'spirit_staged_manifest_readback')
+    old,new,live = map(parse,(git.read(MANIFEST,sem),git.read(MANIFEST,idx),git.read(MANIFEST)))
+    for m in (old,new,live):
+        need(all(exact(m.get(k),v) for k,v in {'id':SOURCE,'source_pdf_sha256':SOURCE_SHA,'catalog_number':'FASA7907','edition':'SR3','publisher':'FASA Corporation'}.items()), 'spirit_staged_manifest_source_identity')
+    key='/'+LIST+'/'+str(len(old[LIST])); append_only(old,new,key)
+    need(exact(pointer(new,key),row) and exact(pointer(live,key),row), 'spirit_staged_registered_row_changed')
+    identity=(rid,path,sem,blob(a['candidate.yml']))
+    t=transition(git,MANIFEST,idx,key,identity,parse,pointer,blob)
+    need(t['prior_same_record_registrations']==0 and list(_registrations(live,identity))==[(identity,'verified')], 'spirit_staged_prior_or_duplicate_registration')
+    prior_mentions = git.run('log','--full-history','--format=%H','-G',re.escape(path)+'|'+re.escape(rid),parent(git,sem),'--',MANIFEST).decode().split()
+    need(not prior_mentions, 'spirit_staged_prior_manifest_history_requires_review')
+    # The actual original importer was ungated. Do not treat it as a historical
+    # accepted version or assume the archive establishes independent chronology.
+    with tempfile.TemporaryDirectory() as d:
+        q=Path(d)
+        for n in ('ingestion_gate.py','connector_preflight.py'): (q/n).write_bytes(git.read('tools/ingestion/'+n))
+        for n in ('baseline.yml','candidate.yml','plan.json'): (q/n).write_bytes(a['journal/'+n])
+        def gate(*args): return load(subprocess.check_output([sys.executable,str(q/'ingestion_gate.py'),*map(str,args)]))
+        need(exact(gate('prepare',q/'baseline.yml',q/'candidate.yml',path,SOURCE,SOURCE_SHA),plan),'spirit_staged_prepare_recheck')
+        need(exact(gate('confirm',q/'plan.json',q/'candidate.yml',sem,identity[3]),confirm),'spirit_staged_confirm_recheck')
+    history={'path':path,'record_id':rid,'predecessor_commit':prior,'predecessor_blob':blob(prior_raw),'semantic_commit':sem,'semantic_blob':identity[3],'index_commit':idx,'index_blob':blob(b['manifest-candidate.yml']),'parent_manifest_blob':blob(git.read(MANIFEST,sem)),'index_pointer':key,'baseline_sha256':sha(a['baseline.yml']),'candidate_sha256':sha(a['candidate.yml']),'review_sha256':sha(a['review.json']),'prewrite_sha256':pre_sha,'confirmed_sha256':post_sha}
+    return {'status':'BLOCKED','reason':'independent_custody_and_original_inventory_required','history':history,'transition':t,'present_day_prepare_rechecked':True,'present_day_confirm_rechecked':True,'legacy_predecessor_accepted':False,'formal_acceptance':False,'global_pages_advanced':0}
