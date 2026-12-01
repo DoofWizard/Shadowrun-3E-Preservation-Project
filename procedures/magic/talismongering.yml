@@ -1,27 +1,83 @@
 id: procedure.magic.talismongering
 record_type: procedure
-name: "Talismongering"
+name: Talismongering
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 40, basis: defines}
-purpose: "Locate, collect, refine, and prepare raw magical materials for use in enchanting."
-prerequisites: ["Talismongering/Enchanting knowledge appropriate to the task"]
-inputs: ["material class", "collection site", "tools", "time"]
+purpose: Gather and refine materials, then prepare fetishes and ritual materials for fictional tabletop magic.
+prerequisites: [Talismongering Knowledge Skill, appropriate enchanting equipment]
+inputs: [material class, collection site, tools, time, Intelligence, relevant Knowledge Skills]
 stages:
   - id: collect
-    name: "Collect Raw Materials"
-    test_or_action: "Use the appropriate Talismongering/Gathering test over the source's base time."
-    outputs: ["raw herbal, mineral, or metal materials"]
+    name: Collect Raw Materials
+    test_or_action: Talismongering (4), Gathering specialization permitted; base 10 days per unit divided by successes.
+    outputs: [raw herbal materials, raw mineral materials, raw metal materials]
   - id: refine
-    name: "Refine Materials"
-    test_or_action: "Process raw materials with an enchanting kit or shop into refined materials suitable for magical use."
-    outputs: ["refined materials"]
+    name: Refine Materials
+    test_or_action: Talismongering (4); base 10 days divided by successes; kit or shop according to material and intended use; simultaneous raw units limited by Intelligence.
+    outputs: [refined materials]
   - id: ritual
-    name: "Make Ritual Materials"
-    test_or_action: "Use refined materials to create ritual materials, fetishes, lodges/circles or other required magical supplies."
-    outputs: ["ritual materials"]
-outcomes: ["usable enchanting/ritual materials", "ruined material on critical failure"]
-links: {uses: [subsystem.magic.enchanting], requires: [], produces: [], modified_by: []}
+    name: Make Fetishes or Ritual Materials
+    test_or_action: Talismongering (4); base 24 hours divided by successes; ritual materials can be made with an enchanting kit.
+    outputs: [fetishes, ritual materials]
+outcomes: [usable materials or supplies, wasted base time on failure, material ruined on all ones in refining or manufacture]
+links: {uses: [subsystem.magic.enchanting, rule.magic.mits-talismongering], requires: [], produces: [], modified_by: []}
 sources:
-  - {source: source.mits, pages: "40-42", relation: defines, note: "Talismongering, materials, collecting/refining and ritual materials"}
-notes: []
+  - {source: source.mits, pages: '40-42', relation: defines, note: Talismongering and material preparation}
+notes:
+  - The original permits mundane as well as Awakened characters and distinguishes the Knowledge Skill from the Active Magical Skill Enchanting.
+  - The equipment and time requirements are specific to each stage; the procedure produces ritual materials, not a completed lodge or circle.
+source: source.mits
+printed_pages: '40-42'
+pdf_pages: '41-43'
+edition_scope: SR3
+content_class: [rule_procedure]
+data:
+  eligible_character_types: [Awakened, mundane]
+  skill_type: Knowledge Skill
+  inherently_magical_output: false
+  material_unit_kg:
+    raw: {herbal: 5, mineral: 10, metal: 10}
+    refined: {herbal: 2.5, mineral: 5, metal: 5}
+  gathering:
+    target_number: 4
+    gathering_specialization_permitted: true
+    base_days_per_unit: 10
+    duration_days: base days divided by successes
+    zero_successes: wastes 10 days and yields nothing
+    suitable_site: determined by gamemaster
+    equipment: enchanting kit; gamemaster may require ordinary hand tools
+    unsuitable_methods: heavy mining equipment, power tools or polluting collection ruin suitability for magic
+    complementary_knowledge_skill_successes_per_bonus_success: 2
+    shaman_suitable_totem_domain_bonus_dice: 2
+    suitable_spirit_bonus_dice: spirit Force
+    spirit_service_cost: 1
+    suitable_spirit_types: [appropriate elemental, appropriate spirit of the elements, nature spirit of appropriate domain]
+    commercially_produced_materials: usable for foci but no virgin-material bonus
+  refining:
+    target_number: 4
+    base_days: 10
+    duration_days: base days divided by successes
+    maximum_raw_units_per_batch: Intelligence
+    complementary_knowledge_skill_successes_per_bonus_success: 2
+    minimum_equipment: {herbal: kit, mineral_for_fetish: kit, mineral_for_focus: shop, metal: shop}
+    shop_can_substitute_for_kit: true
+    zero_successes: wastes 10 days
+    all_ones: raw materials ruined
+    successful_yield_refined_units_per_raw_unit: 1
+    output_mass_fraction: 0.5
+    refined_material_uses: [fetishes, virgin foci, alchemy input]
+  manufacture:
+    target_number: 4
+    base_hours: 24
+    duration_hours: base hours divided by successes
+    material_input: refined materials prepared personally or purchased from a trusted dealer
+    failed_test: wastes 24 hours
+    all_ones: refined materials ruined
+    fetish_value_nuyen_per_refined_unit: 100
+    ritual_material_value_nuyen_per_refined_unit: 500
+    ritual_material_minimum_equipment: kit
+    ritual_material_uses: [ritual sorcery, conjuring, shamanic lodge construction, hermetic circle preparation]
+headline: Talismongering (FASA Corporation, Magic in the Shadows, FASA7907, SR3, pp40-42/PDF41-43)
+summary: Fictional Shadowrun Third Edition procedure with material-specific equipment, batch limits, tests, duration and separate manufacture yields.
+framing: reference_exact
