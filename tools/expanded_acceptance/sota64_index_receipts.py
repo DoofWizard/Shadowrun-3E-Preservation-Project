@@ -49,7 +49,7 @@ def folios(span):
     return str(span[0]) if span[0] == span[1] else f'{span[0]}-{span[1]}'
 
 
-def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
+def adapt(receipt, snapshot, manifest_path, confirm, *, parse, semantic_raw=None, index_pointer=None):
     require(manifest_path == MANIFEST and isinstance(receipt, dict),
             'sota64_index_receipt_schema_mismatch')
     require(isinstance(confirm, dict) and confirm.get('protocol') == 'sr3-gate/v1' and
@@ -58,7 +58,35 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
     path = confirm.get('path')
     require(isinstance(path, str) and path in (RECORDS | ADEPT_RECORDS | GAMES_RECORDS | NORSE_RECORDS),
             'sota64_index_record_path_unsupported')
-    if path == NORSE:
+    armor = 'registration_index_zero_based' in receipt
+    if armor:
+        required = {'semantic_commit', 'semantic_blob', 'semantic_readback_bytes',
+                    'semantic_commit_and_main_exact', 'index_commit', 'index_blob',
+                    'index_readback_bytes', 'index_commit_and_main_exact',
+                    'registration_index_zero_based', 'global_pages'}
+        require(path == SENSORS and set(receipt) == required,
+                'sota64_armor_receipt_schema_mismatch')
+        require(receipt['semantic_commit_and_main_exact'] is True and
+                receipt['index_commit_and_main_exact'] is True and
+                type(receipt['global_pages']) is int and receipt['global_pages'] == 0,
+                'sota64_armor_readback_missing')
+        require((receipt['semantic_commit'], receipt['semantic_blob']) ==
+                (confirm.get('commit_sha'), confirm.get('readback_blob_sha')),
+                'sota64_armor_semantic_identity_mismatch')
+        require(isinstance(semantic_raw, bytes) and
+                type(receipt['semantic_readback_bytes']) is int and
+                receipt['semantic_readback_bytes'] == len(semantic_raw) and
+                hashlib.sha1(f'blob {len(semantic_raw)}\0'.encode() + semantic_raw).hexdigest() == receipt['semantic_blob'] and
+                hashlib.sha256(semantic_raw).hexdigest() == confirm.get('candidate_sha256'),
+                'sota64_armor_semantic_bytes_mismatch')
+        require(type(receipt['index_readback_bytes']) is int and
+                receipt['index_readback_bytes'] == len(snapshot), 'sota64_armor_index_bytes_mismatch')
+        n = receipt['registration_index_zero_based']
+        require(type(n) is int and n >= 0 and index_pointer == f'/verified_semantic_records/{n}',
+                'sota64_armor_registration_pointer_mismatch')
+        commit, blob = receipt['index_commit'], receipt['index_blob']
+        schema = 'sota64-armor-hit-index-receipt/v1'
+    elif path == NORSE:
         required = {'commit_sha', 'blob_sha', 'manifest_sha256', 'semantic_commit',
                     'semantic_blob', 'committed_readback_exact', 'live_readback_exact',
                     'contiguous_advance'}
@@ -132,6 +160,8 @@ def adapt(receipt, snapshot, manifest_path, confirm, *, parse):
                 'content_class': GAMES_CLASSES.get(path, 'rule_exact'), 'commit': confirm['commit_sha'],
                 'blob': confirm['readback_blob_sha'], 'gate': 'verified', 'contiguous_advance': False}
     entry = matches[0]
+    if armor:
+        require(n < len(regs) and regs[n] is entry, 'sota64_armor_registration_pointer_mismatch')
     require(set(entry) == set(expected) and all(type(entry[k]) is type(v) and entry[k] == v
             for k, v in expected.items()) and all(type(n) is int for n in entry['range_printed'] + entry['range_pdf']),
             'sota64_index_registration_mismatch')
