@@ -150,6 +150,44 @@ def sota64_focus_candidate_receipt(r, snapshot_raw, confirm, semantic_raw, index
     return r['commit'], r['blob'], 'sources/manifests/StateOfTheArt2064.yml', None, 'sota64-focus-candidate-receipt/v1'
 
 
+def mits_active_procedure_receipt(r, snapshot_raw, confirm, semantic_raw, index_pointer, parent_blob):
+    """Bind the three December 1 active-procedure receipts; not custody proof."""
+    from validator import parse, ptr, encoded
+    from index_transition import _registrations
+    source, source_sha = 'source.mits', 'd96829f0393ed61052d7d7b8ab9e355c37156788dd5594ff4bd1e30df6eed427'
+    scopes = {
+        'rules/magic/astral-projection-loss.yml': ('rule.magic.astral-projection-loss', '31', '32', [31, 31], [32, 32], 'rule_exact'),
+        'procedures/magic/talismongering.yml': ('procedure.magic.talismongering', '40-42', '41-43', [40, 42], [41, 43], 'rule_procedure'),
+        'procedures/magic/alchemy.yml': ('procedure.magic.alchemy', '40,42', '41,43', [40, 42], [41, 43], 'rule_procedure'),
+    }
+    require(isinstance(confirm, dict) and confirm.get('path') in scopes, 'mits_active_confirm_scope')
+    path = confirm['path']
+    rid, printed, pdf, pr, ph, cls = scopes[path]
+    extra = 'main_readback_matches' if cls == 'rule_exact' else 'semantic_readback'
+    require(set(r) == {'commit', 'blob', 'bytes', 'sha256', 'exact_readback', 'prior_blob', 'global_page_credit', extra}, 'mits_active_receipt_fields')
+    require(r['exact_readback'] is True and type(r['global_page_credit']) is int and r['global_page_credit'] == 0, 'mits_active_receipt_status')
+    require(isinstance(parent_blob, str) and re.fullmatch(r'[0-9a-f]{40}', parent_blob) and r['prior_blob'] == parent_blob, 'mits_active_parent_pin')
+    require(type(r['bytes']) is int and r['bytes'] == len(snapshot_raw) and r['sha256'] == digest(snapshot_raw) and r['blob'] == blob(snapshot_raw), 'mits_active_snapshot')
+    require(isinstance(semantic_raw, bytes), 'mits_active_semantic_bytes_required')
+    sb = blob(semantic_raw)
+    sc = confirm.get('commit_sha')
+    require(isinstance(sc, str) and re.fullmatch(r'[0-9a-f]{40}', sc) and all(confirm.get(k) == v for k, v in {'protocol': 'sr3-gate/v1', 'status': 'verified', 'source': source, 'pdf_sha256': source_sha, 'record_id': rid, 'printed_pages': printed, 'pdf_pages': pdf, 'candidate_sha256': digest(semantic_raw), 'expected_blob_sha': sb, 'readback_blob_sha': sb}.items()), 'mits_active_confirm_identity')
+    require(isinstance(confirm.get('immutable_sha256'), str) and re.fullmatch(r'[0-9a-f]{64}', confirm['immutable_sha256']), 'mits_active_immutable_digest')
+    if cls == 'rule_exact':
+        require(r[extra] is True, 'mits_active_semantic_readback')
+    else:
+        require(encoded(r[extra]) == encoded({'commit': sc, 'blob': sb, 'bytes': len(semantic_raw), 'exact_readback': True}), 'mits_active_semantic_readback')
+    rec = parse(semantic_raw)
+    require(all(rec.get(k) == v for k, v in {'id': rid, 'source': source, 'printed_pages': printed, 'pdf_pages': pdf, 'edition_scope': 'SR3', 'content_class': [cls]}.items()), 'mits_active_record_identity')
+    m = parse(snapshot_raw)
+    require(all(m.get(k) == v for k, v in {'id': source, 'catalog_number': 'FASA7907', 'publisher': 'FASA Corporation', 'edition': 'SR3', 'source_pdf_sha256': source_sha}.items()), 'mits_active_manifest_identity')
+    require(isinstance(index_pointer, str) and re.fullmatch(r'/verified_source_specific_rule_sections/(0|[1-9][0-9]*)', index_pointer), 'mits_active_index_pointer')
+    entry = ptr(m, index_pointer)
+    expected = {'record_id': rid, 'path': path, 'commit': sc, 'blob': sb, 'gate': 'verified', 'range_printed': pr, 'range_pdf': ph, 'source_sha256': source_sha, 'candidate_sha256': confirm['candidate_sha256'], 'immutable_sha256': confirm['immutable_sha256'], 'original_image_review': 'complete_for_record', 'global_page_credit': 0}
+    require(isinstance(entry, dict) and all(k in entry and encoded(entry[k]) == encoded(v) for k, v in expected.items()) and list(_registrations(m, (rid, path, sc, sb))).count(((rid, path, sc, sb), 'verified')) == 1, 'mits_active_registration')
+    return r['commit'], r['blob'], 'sources/manifests/MitS.yml', r['prior_blob'], 'mits-active-procedure-index-receipt/v1'
+
+
 def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
                  historical_blob, parent_blob=None, *,
                  semantic_commit=None, semantic_blob=None, confirm=None,
@@ -555,6 +593,9 @@ def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
         from validator import parse
         commit, recorded_blob, path, prior, schema = adapt(
             r, snapshot_raw, manifest_path, confirm, parent_blob, parse)
+    elif manifest_path == 'sources/manifests/MitS.yml' and 'exact_readback' in r:
+        commit, recorded_blob, path, prior, schema = mits_active_procedure_receipt(
+            r, snapshot_raw, confirm, semantic_raw, index_pointer, parent_blob)
     elif manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and 'exact_connector_readback_equals_submitted_utf8' in r:
         commit, recorded_blob, path, prior, schema = sota64_focus_candidate_receipt(
             r, snapshot_raw, confirm, semantic_raw, index_pointer)
@@ -620,6 +661,15 @@ def verify(git, manifest_path, transaction, transition):
             return verify_artifact_bundle(r, receipt, snapshot, manifest_path, transaction, transition,
                                           git.read(manifest_path, transition['index_parent']),
                                           parse=parse, artifact=artifact)
+    if manifest_path == 'sources/manifests/MitS.yml' and 'exact_readback' in r:
+        confirm = transaction['confirm']
+        require(confirm.get('path') in ('rules/magic/astral-projection-loss.yml', 'procedures/magic/talismongering.yml', 'procedures/magic/alchemy.yml'), 'mits_active_confirm_scope')
+        result = verify_bytes(receipt, snapshot, manifest_path, commit, blob(actual),
+                              blob(git.read(manifest_path, transition['index_parent'])),
+                              confirm=confirm, semantic_raw=git.read(confirm['path'], confirm['commit_sha']),
+                              index_pointer=transition['index_pointer'])
+        result['independent_custody_attested_by_adapter'] = False
+        return result
     if manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and 'exact_connector_readback_equals_submitted_utf8' in r:
         confirm = transaction['confirm']
         require(confirm.get('path') == 'rules/magic/sota64-adept-foci-p68.yml', 'sota64_focus_record_path_mismatch')
