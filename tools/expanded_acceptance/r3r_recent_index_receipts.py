@@ -1,4 +1,4 @@
-"""Read-only adapter for four observed FanPro10662 original receipt layouts.
+"""Read-only adapter for observed FanPro10662 original receipt layouts.
 
 This validates retained transaction/index evidence, not the accuracy of an
 original-page transcription. The existing production Git transition, review,
@@ -26,6 +26,13 @@ LATEST = frozenset(('semantic_commit', 'semantic_blob',
                    'index_commit', 'index_blob', 'index_exact_historical_and_live_readback',
                    'registrations_before', 'registrations_after', 'global_page_credit',
                    'prewrite_archive_sha256'))
+CATALOG_ENTRY = frozenset(('index_commit', 'manifest_blob', 'prior_blob',
+                           'historical_exact', 'live_exact', 'registration', 'global_page_credit'))
+CATALOG_AUTO = frozenset(('semantic_commit', 'semantic_blob', 'semantic_historical_live_base64_equal',
+                          'index_commit', 'index_blob', 'index_direct_manifest_only_successor',
+                          'index_exact_historical_live_readback', 'local_index_snapshot_git_blob_verified',
+                          'prior_manifest_blob', 'prewrite_archive_sha256',
+                          'prewrite_archive_byte_identical_readback', 'registration_count', 'global_pages_advanced'))
 ENTRY_KEYS = frozenset(('id', 'path', 'range_printed', 'range_pdf', 'content_class',
                        'commit', 'blob', 'baseline_sha256', 'candidate_sha256',
                        'immutable_sha256', 'original_source_sha256', 'gate',
@@ -69,6 +76,21 @@ RECORDS = {
 }
 
 
+# Observed catalog append receipts; no blanket permission for vehicle paths.
+CATALOG_RECORDS = {
+    'equipment/vehicles/r3-revised-medical-aircraft-catalog-qualifications-p185-186.yml':
+        (CATALOG_ENTRY, 'equipment.vehicles.r3-revised-medical-aircraft-catalog-qualifications-p185-186', (185, 186), (187, 188), 'equipment_stat'),
+    'equipment/vehicles/r3-revised-princess-victoria-minimum-crew-p188.yml':
+        (CATALOG_ENTRY, 'equipment.vehicles.r3-revised-princess-victoria-minimum-crew-p188', (188, 188), (190, 190), 'equipment_stat'),
+    'equipment/vehicles/r3-revised-submersible-operating-qualifications-p189-190.yml':
+        (CATALOG_ENTRY, 'equipment.vehicles.r3-revised-submersible-operating-qualifications-p189-190', (189, 190), (191, 192), 'equipment_stat'),
+    'equipment/vehicles/r3-revised-eagle-market-economy-p191.yml':
+        (CATALOG_ENTRY, 'equipment.vehicles.r3-revised-eagle-market-economy-p191', (191, 191), (193, 193), 'equipment_stat'),
+    'equipment/vehicles/r3-revised-autogyro-catalog-load-p184.yml':
+        (CATALOG_AUTO, 'equipment.vehicles.r3-revised-autogyro-catalog-load-p184', (184, 184), (186, 186), 'equipment_stat'),
+}
+
+
 def require(ok, code):
     if not ok:
         raise ValueError('r3r_recent_' + code)
@@ -106,7 +128,7 @@ def pairs(items):
 
 
 def is_recent(receipt):
-    return isinstance(receipt, dict) and frozenset(receipt) in (GRIDLINK, COMPACT, INTERMEDIATE, LATEST)
+    return isinstance(receipt, dict) and frozenset(receipt) in (GRIDLINK, COMPACT, INTERMEDIATE, LATEST, CATALOG_ENTRY, CATALOG_AUTO)
 
 
 def folios(span):
@@ -141,8 +163,9 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
             and confirm.get('status') == 'verified' and confirm.get('source') == SOURCE
             and confirm.get('pdf_sha256') == SOURCE_SHA, 'verified_source_confirm_required')
     path = confirm.get('path')
-    require(isinstance(path, str) and path in RECORDS, 'record_path')
-    shape, record_id, printed, pdf, cls = RECORDS[path]
+    records = {**RECORDS, **CATALOG_RECORDS}
+    require(isinstance(path, str) and path in records, 'record_path')
+    shape, record_id, printed, pdf, cls = records[path]
     require(keys == shape, 'record_receipt_shape')
     require((confirm.get('record_id'), confirm.get('printed_pages'), confirm.get('pdf_pages')) ==
             (record_id, folios(printed), folios(pdf)), 'record_scope')
@@ -151,7 +174,7 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
             and pin(confirm.get('candidate_sha256'), 64) and pin(confirm.get('immutable_sha256'), 64),
             'semantic_pins')
     index_commit = receipt['commit_sha'] if keys == COMPACT else receipt['index_commit']
-    index_blob = receipt['blob_sha'] if keys == COMPACT else receipt['index_blob']
+    index_blob = receipt['blob_sha' if keys == COMPACT else 'manifest_blob' if keys == CATALOG_ENTRY else 'index_blob']
     require(pin(index_commit) and pin(index_blob), 'index_pins')
     if keys == GRIDLINK:
         prior, schema = receipt['previous_manifest_blob'], 'r3r-gridlink-append-index-receipt/v1'
@@ -163,13 +186,26 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
         prior, schema = receipt['prior_blob'], 'r3r-intermediate-append-index-receipt/v1'
         require(receipt['exact_historical_readback'] is True and receipt['exact_live_readback'] is True,
                 'readback_flags')
+    elif keys == CATALOG_ENTRY:
+        prior, schema = receipt['prior_blob'], 'r3r-catalog-entry-append-index-receipt/v1'
+        require(receipt['historical_exact'] is True and receipt['live_exact'] is True, 'readback_flags')
+        require(type(receipt['global_page_credit']) is int and receipt['global_page_credit'] == 0,
+                'global_page_credit')
+    elif keys == CATALOG_AUTO:
+        prior, schema = receipt['prior_manifest_blob'], 'r3r-catalog-archive-append-index-receipt/v1'
+        require(all(receipt[k] is True for k in ('semantic_historical_live_base64_equal',
+                    'index_direct_manifest_only_successor', 'index_exact_historical_live_readback',
+                    'local_index_snapshot_git_blob_verified', 'prewrite_archive_byte_identical_readback')),
+                'readback_flags')
+        require(type(receipt['global_pages_advanced']) is int and receipt['global_pages_advanced'] == 0,
+                'global_page_credit')
     else:
         prior, schema = receipt['manifest_before'], 'r3r-archive-pinned-append-index-receipt/v1'
         require(receipt['semantic_exact_historical_and_live_readback'] is True and
                 receipt['index_exact_historical_and_live_readback'] is True, 'readback_flags')
         require(type(receipt['global_page_credit']) is int and receipt['global_page_credit'] == 0,
                 'global_page_credit')
-    if keys in (INTERMEDIATE, LATEST):
+    if keys in (INTERMEDIATE, LATEST, CATALOG_AUTO):
         require((receipt['semantic_commit'], receipt['semantic_blob']) == (sc, sb), 'semantic_identity')
     require(pin(prior) and pin(parent_blob) and prior == parent_blob
             and isinstance(parent_snapshot, bytes) and blob(parent_snapshot) == prior, 'parent_snapshot_pin')
@@ -188,6 +224,10 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
         require(type(receipt['registrations']) is int and receipt['registrations'] == len(new), 'registration_count')
     elif keys == COMPACT:
         require(type(receipt['verified_semantic_records']) is int and receipt['verified_semantic_records'] == len(new), 'registration_count')
+    elif keys == CATALOG_ENTRY:
+        require(typed(receipt['registration'], new[-1]), 'receipt_registration_identity')
+    elif keys == CATALOG_AUTO:
+        require(type(receipt['registration_count']) is int and receipt['registration_count'] == len(new), 'registration_count')
     else:
         a, b = ('registered_before', 'registered_after') if keys == INTERMEDIATE else ('registrations_before', 'registrations_after')
         require(type(receipt[a]) is int and type(receipt[b]) is int
@@ -209,7 +249,7 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob, *,
                 'candidate_sha256': confirm['candidate_sha256'], 'immutable_sha256': confirm['immutable_sha256'],
                 'original_source_sha256': SOURCE_SHA, 'gate': 'verified', 'contiguous_advance': False}
     require(typed(entry, expected), 'registration_identity_or_digest')
-    if keys == LATEST:
+    if keys in (LATEST, CATALOG_AUTO):
         original_zip(prewrite_zip, receipt['prewrite_archive_sha256'], journal)
     return index_commit, index_blob, manifest_path, prior, schema
 
@@ -225,9 +265,13 @@ def verify_artifact_bundle(receipt, receipt_raw, snapshot, manifest_path, transa
     require(all(k in j for k in ('baseline', 'candidate', 'plan')), 'original_journal_required')
     journal = {k: artifact(j[k]) for k in ('baseline', 'candidate', 'plan')}
     archive = None
-    if frozenset(receipt) == LATEST:
+    if frozenset(receipt) in (LATEST, CATALOG_AUTO):
         require('historical_prewrite_zip_artifact' in transaction, 'original_prewrite_zip_required')
         archive = artifact(transaction['historical_prewrite_zip_artifact'])
+    if frozenset(receipt) in (CATALOG_ENTRY, CATALOG_AUTO):
+        require(isinstance(transaction.get('confirm'), dict) and
+                transition.get('index_parent') == transaction['confirm'].get('commit_sha'),
+                'direct_semantic_index_successor')
     index_commit, index_blob, path, prior, schema = adapt(
         receipt, snapshot, manifest_path, transaction.get('confirm'), blob(parent_snapshot),
         parent_snapshot=parent_snapshot, journal=journal, parse=parse, prewrite_zip=archive)
