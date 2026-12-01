@@ -96,6 +96,60 @@ def optempo_receipt(r, snapshot_raw, confirm, parent_blob, semantic_commit, sema
     return r['commit'], r['blob'], r['path'], r['prior_blob'], 'r3r-optempo-physical-index-receipt/v1'
 
 
+def sota64_focus_candidate_receipt(r, snapshot_raw, confirm, semantic_raw, index_pointer):
+    """Validate the retained p68 index candidate and contemporaneous equality receipt.
+
+    The receipt explicitly does not retain a separate raw connector capture.
+    This is byte/registration corroboration, not independent archive custody.
+    """
+    from validator import parse, ptr
+    from index_transition import _registrations
+    source = 'source.fanpro-25004'
+    source_sha = 'b74cb698dd52ae232883b7fab8b66f4986b6bb996f5982b370aee3a445d86758'
+    path = 'rules/magic/sota64-adept-foci-p68.yml'
+    record_id = 'rule.magic.sota64-adept-foci-p68'
+    note = ('Archived indexed-manifest.yml is exact locally authored index candidate '
+            'whose Git blob matches remote readback; no claim of separate raw connector manifest capture.')
+    flags = ('exact_connector_readback_equals_submitted_utf8',
+             'live_readback_equals_submitted_utf8', 'independent_local_candidate_blob_matches')
+    require(set(r) == {'commit', 'blob', 'bytes', 'sha256', 'note', *flags},
+            'sota64_focus_index_receipt_fields')
+    require(all(r[k] is True for k in flags) and r['note'] == note,
+            'sota64_focus_original_readback_claim_or_limit_mismatch')
+    require(type(r['bytes']) is int and r['bytes'] == len(snapshot_raw) and
+            r['sha256'] == digest(snapshot_raw) and r['blob'] == blob(snapshot_raw),
+            'sota64_focus_index_snapshot_mismatch')
+    require(isinstance(confirm, dict) and all(confirm.get(k) == v for k, v in {
+        'protocol': 'sr3-gate/v1', 'status': 'verified', 'source': source,
+        'pdf_sha256': source_sha, 'path': path, 'record_id': record_id,
+        'printed_pages': '68', 'pdf_pages': '69'}.items()),
+        'sota64_focus_confirm_identity')
+    require(isinstance(semantic_raw, bytes) and
+            isinstance(confirm.get('commit_sha'), str) and re.fullmatch(r'[0-9a-f]{40}', confirm['commit_sha']) and
+            confirm.get('expected_blob_sha') == confirm.get('readback_blob_sha') == blob(semantic_raw) and
+            confirm.get('candidate_sha256') == digest(semantic_raw), 'sota64_focus_semantic_bytes_mismatch')
+    rec = parse(semantic_raw)
+    require(all(rec.get(k) == v for k, v in {'id': record_id, 'source': source,
+            'printed_pages': '68', 'pdf_pages': '69', 'content_class': ['rule_exact']}.items()),
+            'sota64_focus_semantic_scope_mismatch')
+    m = parse(snapshot_raw)
+    require(all(m.get(k) == v for k, v in {'id': source, 'source_pdf_sha256': source_sha,
+            'catalog_number': 'FanPro25004', 'publisher': 'FanPro', 'edition': 'SR3'}.items()),
+            'sota64_focus_manifest_identity')
+    require(isinstance(index_pointer, str) and re.fullmatch(r'/verified_semantic_records/(0|[1-9][0-9]*)', index_pointer),
+            'sota64_focus_index_pointer')
+    entry = ptr(m, index_pointer)
+    identity = (record_id, path, confirm['commit_sha'], blob(semantic_raw))
+    require(isinstance(entry, dict) and all(entry.get(k) == v for k, v in {
+        'id': record_id, 'path': path, 'commit': identity[2], 'blob': identity[3],
+        'gate': 'verified', 'content_class': 'rule_exact', 'range_printed': [68, 68],
+        'range_pdf': [69, 69]}.items()) and entry.get('contiguous_advance') is False and
+        all(type(n) is int for n in entry['range_printed'] + entry['range_pdf']) and
+        list(_registrations(m, identity)).count((identity, 'verified')) == 1,
+        'sota64_focus_index_registration_mismatch')
+    return r['commit'], r['blob'], 'sources/manifests/StateOfTheArt2064.yml', None, 'sota64-focus-candidate-receipt/v1'
+
+
 def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
                  historical_blob, parent_blob=None, *,
                  semantic_commit=None, semantic_blob=None, confirm=None,
@@ -501,6 +555,9 @@ def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
         from validator import parse
         commit, recorded_blob, path, prior, schema = adapt(
             r, snapshot_raw, manifest_path, confirm, parent_blob, parse)
+    elif manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and 'exact_connector_readback_equals_submitted_utf8' in r:
+        commit, recorded_blob, path, prior, schema = sota64_focus_candidate_receipt(
+            r, snapshot_raw, confirm, semantic_raw, index_pointer)
     elif manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and (
             'live_and_committed_readbacks_equal' in r or 'index_commit_sha' in r or
             'committed_readback_exact' in r or 'registration_index_zero_based' in r):
@@ -563,6 +620,15 @@ def verify(git, manifest_path, transaction, transition):
             return verify_artifact_bundle(r, receipt, snapshot, manifest_path, transaction, transition,
                                           git.read(manifest_path, transition['index_parent']),
                                           parse=parse, artifact=artifact)
+    if manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and 'exact_connector_readback_equals_submitted_utf8' in r:
+        confirm = transaction['confirm']
+        require(confirm.get('path') == 'rules/magic/sota64-adept-foci-p68.yml', 'sota64_focus_record_path_mismatch')
+        result = verify_bytes(receipt, snapshot, manifest_path, commit, blob(actual),
+                              confirm=confirm, semantic_raw=git.read(confirm['path'], confirm['commit_sha']),
+                              index_pointer=transition['index_pointer'])
+        result['separate_raw_connector_manifest_capture_archived'] = False
+        result['independent_custody_attested_by_adapter'] = False
+        return result
     if manifest_path == 'sources/manifests/StateOfTheArt2064.yml' and 'registration_index_zero_based' in r:
         from sota64_index_receipts import SENSORS
         confirm = transaction['confirm']
