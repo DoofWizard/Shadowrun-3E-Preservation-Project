@@ -188,6 +188,31 @@ def mits_active_procedure_receipt(r, snapshot_raw, confirm, semantic_raw, index_
     return r['commit'], r['blob'], 'sources/manifests/MitS.yml', r['prior_blob'], 'mits-active-procedure-index-receipt/v1'
 
 
+def mits_p162_idol_receipt(r, snapshot_raw, confirm, semantic_raw, index_pointer):
+    """Exact p162 Idol receipt; absent parent digest is not original custody."""
+    from validator import parse, ptr, encoded
+    from index_transition import _registrations
+    source, source_sha = 'source.mits', 'd96829f0393ed61052d7d7b8ab9e355c37156788dd5594ff4bd1e30df6eed427'
+    scopes = {f'options/magic/idol-{n}.yml': f'option.magic.idol-{n}' for n in ('sky-father', 'wild-huntsman', 'trickster')}
+    require(isinstance(confirm, dict) and confirm.get('path') in scopes, 'mits_idol_confirm_scope')
+    path, rid = confirm['path'], scopes[confirm['path']]
+    require(set(r) == {'commit', 'blob', 'bytes', 'exact_text_match', 'exact_git_blob_match'}, 'mits_idol_receipt_fields')
+    require(r['exact_text_match'] is True and r['exact_git_blob_match'] is True, 'mits_idol_readback_flags')
+    require(type(r['bytes']) is int and r['bytes'] == len(snapshot_raw) and r['blob'] == blob(snapshot_raw), 'mits_idol_snapshot')
+    require(isinstance(semantic_raw, bytes), 'mits_idol_semantic_bytes_required')
+    sb, sc = blob(semantic_raw), confirm.get('commit_sha')
+    require(isinstance(sc, str) and re.fullmatch(r'[0-9a-f]{40}', sc) and all(confirm.get(k) == v for k, v in {'protocol': 'sr3-gate/v1', 'status': 'verified', 'source': source, 'pdf_sha256': source_sha, 'record_id': rid, 'printed_pages': '162', 'pdf_pages': '163', 'candidate_sha256': digest(semantic_raw), 'expected_blob_sha': sb, 'readback_blob_sha': sb}.items()), 'mits_idol_confirm_identity')
+    require(isinstance(confirm.get('immutable_sha256'), str) and re.fullmatch(r'[0-9a-f]{64}', confirm['immutable_sha256']), 'mits_idol_immutable_digest')
+    rec, m = parse(semantic_raw), parse(snapshot_raw)
+    require(all(rec.get(k) == v for k, v in {'id': rid, 'source': source, 'printed_pages': '162', 'pdf_pages': '163', 'edition_scope': 'SR3', 'content_class': ['character_option']}.items()), 'mits_idol_record_identity')
+    require(all(m.get(k) == v for k, v in {'id': source, 'catalog_number': 'FASA7907', 'publisher': 'FASA Corporation', 'edition': 'SR3', 'source_pdf_sha256': source_sha}.items()), 'mits_idol_manifest_identity')
+    require(isinstance(index_pointer, str) and re.fullmatch(r'/verified_source_specific_rule_sections/(0|[1-9][0-9]*)', index_pointer), 'mits_idol_index_pointer')
+    entry = ptr(m, index_pointer)
+    expected = {'record_id': rid, 'path': path, 'commit': sc, 'blob': sb, 'gate': 'verified', 'range_printed': [162, 162], 'range_pdf': [163, 163], 'source_sha256': source_sha, 'candidate_sha256': confirm['candidate_sha256'], 'immutable_sha256': confirm['immutable_sha256'], 'original_image_review': 'complete_for_record', 'global_page_credit': 0}
+    require(isinstance(entry, dict) and all(k in entry and encoded(entry[k]) == encoded(v) for k, v in expected.items()) and list(_registrations(m, (rid, path, sc, sb))).count(((rid, path, sc, sb), 'verified')) == 1, 'mits_idol_registration')
+    return r['commit'], r['blob'], 'sources/manifests/MitS.yml', None, 'mits-p162-idol-index-receipt/v1'
+
+
 def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
                  historical_blob, parent_blob=None, *,
                  semantic_commit=None, semantic_blob=None, confirm=None,
@@ -593,6 +618,9 @@ def verify_bytes(receipt_raw, snapshot_raw, manifest_path, index_commit,
         from validator import parse
         commit, recorded_blob, path, prior, schema = adapt(
             r, snapshot_raw, manifest_path, confirm, parent_blob, parse)
+    elif manifest_path == 'sources/manifests/MitS.yml' and 'exact_text_match' in r:
+        commit, recorded_blob, path, prior, schema = mits_p162_idol_receipt(
+            r, snapshot_raw, confirm, semantic_raw, index_pointer)
     elif manifest_path == 'sources/manifests/MitS.yml' and 'exact_readback' in r:
         commit, recorded_blob, path, prior, schema = mits_active_procedure_receipt(
             r, snapshot_raw, confirm, semantic_raw, index_pointer, parent_blob)
@@ -661,6 +689,14 @@ def verify(git, manifest_path, transaction, transition):
             return verify_artifact_bundle(r, receipt, snapshot, manifest_path, transaction, transition,
                                           git.read(manifest_path, transition['index_parent']),
                                           parse=parse, artifact=artifact)
+    if manifest_path == 'sources/manifests/MitS.yml' and 'exact_text_match' in r:
+        confirm = transaction['confirm']
+        require(confirm.get('path') in ('options/magic/idol-sky-father.yml', 'options/magic/idol-wild-huntsman.yml', 'options/magic/idol-trickster.yml'), 'mits_idol_confirm_scope')
+        result = verify_bytes(receipt, snapshot, manifest_path, commit, blob(actual),
+                              confirm=confirm, semantic_raw=git.read(confirm['path'], confirm['commit_sha']),
+                              index_pointer=transition['index_pointer'])
+        result['independent_custody_attested_by_adapter'] = False
+        return result
     if manifest_path == 'sources/manifests/MitS.yml' and 'exact_readback' in r:
         confirm = transaction['confirm']
         require(confirm.get('path') in ('rules/magic/astral-projection-loss.yml', 'procedures/magic/talismongering.yml', 'procedures/magic/alchemy.yml'), 'mits_active_confirm_scope')
