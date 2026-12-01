@@ -1,39 +1,54 @@
 id: entity.spirit.ally
 record_type: entity
-name: "Ally Spirit"
+name: Ally Spirit
 domain: spirits
 status: ingested
-
-effective:
-  status: current
-  source: source.mits
-  page: 107
-  basis: defines
-
+effective: {status: current, source: source.mits, page: 107, basis: defines}
 intrinsic:
-  type: "custom conjured spirit companion"
-  creation: "Designed through an Ally Formula and ritual; the summoner invests Magic/Karma to determine the ally's capabilities."
-  role:
-    - "servant"
-    - "companion"
-    - "physical and magical support"
-
+  type: custom conjured spirit companion
+  creation: Specific ally formula and Conjuring ritual; creator invests a Magic Attribute point and Karma to design capabilities.
+  role: [servant, companion, physical and magical support]
+  physical_attributes_at_creation: ally Force at creation
+  mental_attributes_at_creation: creator mental Attribute ratings at creation
+  karma_pool_initial: 1
+  karma_pool_maximum: 2 * ally Force
 links:
-  uses:
-    - subsystem.spirits.mits-expanded
-  requires:
-    - subsystem.magic.conjuring
+  uses: [subsystem.spirits.mits-expanded, rule.spirits.ally-framework, rule.spirits.designing-ally]
+  requires: [subsystem.magic.conjuring]
   component_of: []
   interacts_with: []
-
 sources:
-  - source: source.mits
-    page: 107
-    relation: defines
-    note: "Ally Spirits"
-  - source: source.mits
-    pages: "109-113"
-    relation: extends
-    note: "Designing, formula, summoning, ritual of change, losing/banishing ally"
-
+  - {source: source.mits, page: 107, relation: defines, note: Ally Spirits}
+  - {source: source.mits, pages: '109-113', relation: extends, note: Designing, formula, summoning, ritual of change, losing and banishing ally}
 notes: []
+source: source.mits
+printed_pages: '107-111'
+pdf_pages: '108-112'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  original_pages_for_fields: [107, 110, 111]
+  force:
+    first_point_creator_magic_attribute_cost: 1
+    additional_point_karma_cost: 5 * current ally Force
+  attributes:
+    form_changes_ratings: false
+    later_force_increases_raise_physical_attributes: false
+    physical_attribute_increase_karma_per_point: current attribute rating
+    mental_attribute_changes_allowed: false
+    later_creator_mental_attribute_changes_affect_ally: false
+  skill_constraints:
+    initial_sorcery: creator Sorcery rating at conjuring
+    skill_must_be_possessed_by_creator: true
+    maximum_rating: creator corresponding skill rating
+    conjuring_allowed: false
+    enchanting_allowed: true
+  karma_pool:
+    initial_cost_karma: 0
+    additional_point_cost_from_creator_karma_pool: 1
+    post_creation_transfer_requires_ritual_of_change: true
+    use: ordinary character Karma Pool rules
+  design_cost_and_conflict_reference: rule.spirits.designing-ally
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows (SR3, FASA Corporation): Ally Spirit entity profile, pp107,110-111/PDF108,111-112'
+summary: Fictional tabletop spirit entity with creation-time attributes, Force cost, skill limits and Karma Pool constraints; detailed design and original skill-cost discrepancy remain linked.
