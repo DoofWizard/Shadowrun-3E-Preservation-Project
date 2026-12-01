@@ -1,44 +1,32 @@
-{
-  "id": "option.magic.idol-adversary",
-  "record_type": "option",
-  "name": "Idol: Adversary",
-  "domain": "magic",
-  "status": "ingested",
-  "effective": {
-    "status": "current",
-    "source": "source.mits",
-    "page": 160,
-    "basis": "defines"
-  },
-  "option_for": [
-    "rule.magic.shamanic-tradition"
-  ],
-  "selection": {
-    "timing": "idol selection",
-    "prerequisites": [],
-    "incompatible_with": []
-  },
-  "effects": [
-    "Totem class: idol",
-    "Environment: Everywhere",
-    "Advantage: +2 dice for combat and manipulation spells",
-    "Disadvantage: If wounded, goes berserk like Bear shamans",
-    "Disadvantage: Must make Willpower (8) to be friendly and civil to authority figures."
-  ],
-  "links": {
-    "modifies": [
-      "rule.magic.shamanic-tradition"
-    ],
-    "requires": [],
-    "interacts_with": []
-  },
-  "sources": [
-    {
-      "source": "source.mits",
-      "page": 160,
-      "relation": "defines",
-      "note": "Adversary idol"
-    }
-  ],
-  "notes": []
-}
+id: option.magic.idol-adversary
+record_type: option
+name: 'Idol: Adversary'
+domain: magic
+status: ingested
+effective: {status: current, source: source.mits, page: 160, basis: defines}
+option_for: [rule.magic.shamanic-tradition]
+selection: {timing: idol selection, prerequisites: [], incompatible_with: []}
+effects:
+  - 'Totem class: idol'
+  - 'Environment: Everywhere'
+  - 'Advantage: +2 dice for combat and manipulation spells'
+  - 'Disadvantage: When wounded, goes berserk as Bear shamans (SR3 p163).'
+  - 'Disadvantage: A successful Willpower (8) Test is required to be friendly and civil to authority figures.'
+links: {modifies: [rule.magic.shamanic-tradition], requires: [], interacts_with: []}
+sources:
+  - {source: source.mits, page: 160, relation: defines, note: Adversary idol}
+notes: []
+source: source.mits
+printed_pages: '160'
+pdf_pages: '161'
+edition_scope: SR3
+content_class: [character_option]
+data:
+  environment: everywhere
+  combat_spell_dice_modifier: 2
+  manipulation_spell_dice_modifier: 2
+  wounded_berserk: {trigger: wounded, reference: Bear shaman, core_printed_page: 163}
+  civil_to_authority_test: {attribute: Willpower, target_number: 8, successful_test_required: true}
+headline: 'Adversary idol option (FASA Corporation, Magic in the Shadows, FASA7907, SR3, p160/PDF161)'
+summary: 'Original fictional tabletop RPG character option: spell dice bonuses, wounded berserk reference and conditional successful Willpower Test.'
+framing: reference_exact
