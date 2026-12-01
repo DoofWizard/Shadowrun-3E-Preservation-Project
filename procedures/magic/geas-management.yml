@@ -1,31 +1,83 @@
 id: procedure.magic.geas-management
 record_type: procedure
-name: "Accepting, Fulfilling, and Removing a Geas"
+name: Accepting, Fulfilling, and Removing a Geas
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 32, basis: defines}
-purpose: "Manage a geas that offsets Magic loss or limits an adept power."
+purpose: Manage a geas that offsets Magic loss or restricts an adept power.
 prerequisites: []
-inputs: ["lost Magic Point or adept Power Point", "geas type", "fulfilled/broken state", "initiation state"]
+inputs: [Magic loss or adept power purchase, geas type, fulfilled or broken state, initiation state]
 stages:
   - id: accept
-    name: "Accept Geas"
-    test_or_action: "Choose an eligible geas when the source permits one to offset a Magic or Power Point loss."
-    outputs: ["active geas"]
+    name: Accept Geas
+    test_or_action: Decide at the loss of a Magic Point whether to offset it; for adept powers apply the separate involuntary or voluntary rules.
+    outputs: [active geas]
   - id: fulfill
-    name: "Fulfill Geas"
-    test_or_action: "Satisfy the geas's condition; a fulfilled geas allows use of the linked magical capability."
-    outputs: ["fulfilled state"]
+    name: Fulfill Geas
+    test_or_action: A magician must fulfill every geas to use any offset Magic; an adept must fulfill the geas attached to the power being used.
+    outputs: [fulfilled state]
   - id: break
-    name: "Break Geas"
-    test_or_action: "Violating the geas removes access to the offset capability until the condition is fulfilled again."
-    outputs: ["broken state"]
+    name: Break Geas
+    test_or_action: For a magician, breaking even one geas disables every offset and adds a Magical Skill Test target-number penalty per geas possessed. For an adept, disable all powers sharing the broken restriction, not all geasa automatically.
+    outputs: [broken state, revised effective Magic or power availability]
   - id: remove
-    name: "Remove Geas"
-    test_or_action: "Use initiation where permitted to permanently remove a geas and replace the offset Magic loss according to the source."
-    outputs: ["removed geas or replacement Magic Point"]
-outcomes: ["active fulfilled geas", "broken geas", "removed geas"]
-links: {uses: [rule.magic.magic-loss, procedure.magic.initiation], requires: [], produces: [], modified_by: []}
+    name: Remove Geas
+    test_or_action: Use initiation to remove an eligible geas, or permanently abandon involuntary restrictions under the applicable rules. Voluntary adept geasa cannot be removed.
+    outputs: [removed geas or permanent loss]
+outcomes: [active fulfilled geas, broken geas, removed geas]
+links: {uses: [rule.magic.magic-loss, procedure.magic.initiation, rule.magic.mits-geasa-management, rule.magic.mits-adepts-geasa], requires: [], produces: [], modified_by: []}
 sources:
-  - {source: source.mits, pages: "32-33", relation: defines, note: "Accepting, Fulfilling and Removing Geasa / Adepts and Geasa"}
+  - {source: source.mits, pages: '31-33', relation: defines, note: Geasa / Accepting, Fulfilling and Removing Geasa / Adepts and Geasa}
 notes: []
+source: source.mits
+printed_pages: '31-33'
+pdf_pages: '32-34'
+edition_scope: SR3
+content_class: [rule_procedure]
+data:
+  magician_acceptance:
+    offset_per_geas_magic_points: 1
+    actual_magic_point_restored: false
+    may_increase_magic_above_pre_loss_rating: false
+    decision_timing: At each Magic Point loss; a previously declined loss cannot be offset later.
+    maximum_geasa: unaugmented Willpower
+    actual_magic_zero_or_less: Character immediately becomes mundane regardless of geasa.
+  magician_fulfillment:
+    all_geasa_required: true
+    any_broken_disables_all_offsets: true
+    effective_magic_when_any_broken: Magic rating with offsets minus the number of geasa possessed
+    magical_skill_test_tn_penalty_per_geas_possessed: 1
+    penalty_duration: While any geas remains broken.
+    exempt_tests: [astral combat, assensing, similar actions]
+    astral_projection: Restrictions that cannot be fulfilled while projecting may limit Magical Skills there.
+    gestures_and_incantation: Part of the Magical Skill Test rather than separate actions; GM may require extra time depending on the restriction.
+    group_stricture: A broken geas also breaks a group stricture only if they are the same restriction.
+  magician_removal:
+    initiation: Drop a geas and replace its offset loss with the new Magic Point instead of keeping the offset.
+    deliberate_abandonment: Give up all geasa together; all offset Magic remains lost.
+    after_abandonment: No further geasa or initiation.
+  adept_involuntary:
+    trigger: Magic loss; GM may apply a geas to one Power Point worth of powers.
+    power_points_covered_per_loss: 1
+    use_while_fulfilled: true
+    removal_by_initiation: allowed
+    abandonment: Associated powers and offset Magic are lost; no further geasa or initiation.
+  adept_voluntary:
+    timing: When purchasing the power.
+    maximum_geasa_per_power: 1
+    one_geas_may_cover_multiple_powers: true
+    cost_multiplier: 0.75
+    rounding_increment_power_points: 0.25
+    rounding_direction: up
+    minimum_cost_power_points: 0.25
+    leveled_power_cost: Apply the multiplier to the total cost of the purchased levels before rounding.
+    gm_discretion: May reject a restriction that does not sufficiently limit the power.
+    removable: false
+  adept_fulfillment:
+    power_available_while_fulfilled: true
+    broken_geas_disables_other_geasa: false
+    broken_shared_geas_disables_all_associated_powers: true
+    nongeased_power_level_limit: Reduced Magic may also make an unaffected power unavailable at a level above Magic Rating.
+framing: reference_exact
+headline: FASA7907 Magic in the Shadows (SR3), geas management, printed pp31-33/PDF32-34
+summary: FASA Corporation, Magic in the Shadows; fictional Shadowrun Third Edition procedure distinguishing magician all-offset failure from adept power-specific failure and voluntary cost rules.
