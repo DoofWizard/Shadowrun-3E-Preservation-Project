@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import Mock
 
-from sota63_nov30_readbacks import MANIFEST, SAMPLES, REVERSE, BINDER, SCOPES, applies, same, verify
+from sota63_nov30_readbacks import MANIFEST, SAMPLES, REVERSE, BINDER, SCOPES, ROUNDING_SCOPE, applies, same, verify
 
 
 class Nov30ReceiptTests(unittest.TestCase):
@@ -34,6 +34,13 @@ class Nov30ReceiptTests(unittest.TestCase):
         self.assertFalse(applies(MANIFEST, {'semantic':{'commit':new}}, confirm))
         self.assertTrue(applies(MANIFEST, {'semantic_commit':old}, confirm))
         self.assertTrue(applies(MANIFEST, {}, {'path':BINDER,'commit_sha':old}))
+
+    def test_rounding_receipt_is_not_current_or_binder_revision(self):
+        old = ROUNDING_SCOPE[3]
+        binder = SCOPES[BINDER][3]
+        self.assertTrue(applies(MANIFEST, {}, {'path':BINDER,'commit_sha':old}))
+        self.assertTrue(applies(MANIFEST, {'registered_semantic_commit':old}, {'path':BINDER,'commit_sha':binder}))
+        self.assertFalse(applies(MANIFEST, {'registered_semantic_commit':old}, {'path':SAMPLES,'commit_sha':'0'*40}))
 
     def test_typed_values(self):
         for a,b in ((True,1),(False,0),(1,1.0),([25,25],[25,25.0]),({'x':True},{'x':1})):
