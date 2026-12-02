@@ -26,6 +26,81 @@ RIGGER_CATALOG_RECORDS = {
 }
 
 
+# Exact existing numbered-page registrations with alternate editorial labels.
+# These bindings resolve edition identity only, not source or receipt acceptance.
+RIGGER_NUMBERED_RECORDS = {
+    'equipment.gear.r3-revised-new-toys-p90-lower-table-dashes':
+        ('FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG',
+         '90', '92', 'equipment_stat', False),
+    'equipment.gear.r3-revised-new-toys-p90-market-dashes':
+        ('FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG',
+         '90', '92', 'equipment_stat', False),
+    'rule.drones.r3-revised-autonomous-matrix-limits-p44':
+        ('FanPro Rigger 3 Revised, Shadowrun Third Edition, FanPro10662, fictional tabletop RPG, printed p44/PDF46.',
+         '44', '46', 'rule_exact', True),
+    'rule.drones.r3-revised-multiple-rigger-qualifications-p42-43':
+        ('FanPro Rigger 3 Revised, Shadowrun Third Edition, FanPro10662, original fictional tabletop RPG, printed pp42-43/PDF44-45.',
+         '42-43', '44-45', 'rule_exact', True),
+    'rule.drones.r3-revised-robot-pool-qualifications-p44':
+        ('FanPro Rigger 3 Revised, Shadowrun Third Edition, FanPro10662, fictional tabletop RPG, original printed p44/PDF46.',
+         '44', '46', 'rule_exact', True),
+    'rule.drones.r3-revised-subscriber-configuration-qualifications-p42':
+        ('FanPro Rigger 3 Revised, Shadowrun Third Edition, FanPro10662, original fictional tabletop RPG, printed p42/PDF44.',
+         '42', '44', 'rule_exact', True),
+    'rule.rigging.r3-revised-footprint-scope-example-p83':
+        ('FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG',
+         '83', '85', 'rule_exact', False),
+    'rule.security.r3-revised-ccss-access-game-timing-p49-50':
+        ('FanPro Rigger 3 Revised, Shadowrun Third Edition, FanPro10662, fictional tabletop RPG, printed pp49-50/PDF51-52.',
+         '49-50', '51-52', 'rule_exact', True),
+    'rule.security.r3-revised-ccss-decker-qualifications-p50':
+        ('FanPro Rigger 3 Revised, Shadowrun Third Edition, FanPro10662, fictional tabletop RPG, printed p50/PDF52.',
+         '50', '52', 'rule_exact', True),
+    'rule.security.r3-revised-ccss-perception-test-qualifications-p48':
+        ('FanPro Rigger 3 Revised, Shadowrun Third Edition, FanPro10662, fictional tabletop RPG, printed p48/PDF50.',
+         '48', '50', 'rule_exact', True),
+    'rule.security.r3-revised-ccss-rating-component-qualifications-p46':
+        ('FanPro Rigger 3 Revised, Shadowrun Third Edition, FanPro10662, fictional tabletop RPG, printed p46/PDF48.',
+         '46', '48', 'rule_exact', True),
+    'rule.security.r3-revised-ccss-rigger-combat-qualifications-p50':
+        ('FanPro Rigger 3 Revised, Shadowrun Third Edition, FanPro10662, fictional tabletop RPG, printed p50/PDF52.',
+         '50', '52', 'rule_exact', True),
+    'rule.vehicles.r3-revised-extended-range-game-resolution-p56-57':
+        ('FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG',
+         '56-57', '58-59', 'rule_exact', False),
+    'rule.vehicles.r3-revised-fictional-host-classifications-p17':
+        ('FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG',
+         '17', '19', 'rule_exact', False),
+    'rule.vehicles.r3-revised-intermediate-design-examples-p111':
+        ('FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG',
+         '111', '113', 'rule_exact', False),
+    'rule.vehicles.r3-revised-registration-insurance-p9':
+        ('FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG',
+         '9', '11', 'rule_exact', False),
+}
+
+
+def _numbered_edition_matches(source, record):
+    if (source.get('edition') != 'SR3' or source.get('sha256') != RIGGER_CATALOG_SHA or
+            type(source.get('physical_pages')) is not int or source['physical_pages'] != 210 or
+            record.get('source') != source['id'] or not isinstance(record.get('id'), str)):
+        return False
+    entry = RIGGER_NUMBERED_RECORDS.get(record['id'])
+    if entry is None:
+        return False
+    scope, printed, pdf, content_class, has_source_id = entry
+    if (record.get('edition_scope'), record.get('printed_pages'), record.get('pdf_pages'),
+            record.get('content_class')) != (scope, printed, pdf, [content_class]):
+        return False
+    expected = {'title': 'Rigger 3 Revised', 'publisher': 'FanPro',
+                'catalog_number': 'FanPro10662', 'edition': RIGGER_LABEL,
+                'source_pdf_sha256': RIGGER_CATALOG_SHA}
+    if has_source_id:
+        expected['source_id'] = source['id']
+    data = record.get('data')
+    return isinstance(data, dict) and data.get('publication') == expected
+
+
 def _catalog_edition_matches(source, record):
     if (source.get('edition') != 'SR3' or source.get('sha256') != RIGGER_CATALOG_SHA or
             type(source.get('physical_pages')) is not int or source['physical_pages'] != 210 or
@@ -61,6 +136,8 @@ def record_edition_matches(source, record):
     if _identity(source) != RIGGER_REVISED:
         return True  # Other sources retain existing editorial scope gates.
     scope = record.get('edition_scope')
+    if isinstance(record.get('id'), str) and record['id'] in RIGGER_NUMBERED_RECORDS:
+        return _numbered_edition_matches(source, record)
     if scope == RIGGER_CATALOG_SCOPE:
         return _catalog_edition_matches(source, record)
     if (source.get('edition') != 'SR3' or record.get('source') != source.get('id') or
