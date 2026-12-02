@@ -15,6 +15,31 @@ RIGGER_ADDITIONAL_SCOPES = (
 )
 
 
+# Original-source-pinned catalog qualification records, printed pp185-190.
+# This label and publication schema bind edition only, never receipt custody.
+RIGGER_CATALOG_SCOPE = 'Shadowrun Third Edition, FanPro Rigger 3 Revised (FanPro10662)'
+RIGGER_CATALOG_SHA = '88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909'
+RIGGER_CATALOG_RECORDS = {
+    'equipment.vehicles.r3-revised-medical-aircraft-catalog-qualifications-p185-186': ('185-186', '187-188'),
+    'equipment.vehicles.r3-revised-princess-victoria-minimum-crew-p188': ('188', '190'),
+    'equipment.vehicles.r3-revised-submersible-operating-qualifications-p189-190': ('189-190', '191-192'),
+}
+
+
+def _catalog_edition_matches(source, record):
+    if (source.get('edition') != 'SR3' or source.get('sha256') != RIGGER_CATALOG_SHA or
+            type(source.get('physical_pages')) is not int or source['physical_pages'] != 210 or
+            record.get('source') != source['id'] or record.get('content_class') != ['equipment_stat'] or
+            not isinstance(record.get('id'), str) or record['id'] not in RIGGER_CATALOG_RECORDS or
+            (record.get('printed_pages'), record.get('pdf_pages')) != RIGGER_CATALOG_RECORDS[record['id']]):
+        return False
+    data = record.get('data')
+    return isinstance(data, dict) and data.get('publication') == {
+        'title': 'Rigger 3 Revised', 'publisher': 'FanPro', 'catalog': 'FanPro10662',
+        'edition': RIGGER_LABEL, 'sha256': RIGGER_CATALOG_SHA,
+    }
+
+
 def _identity(source):
     return tuple(source.get(k) for k in ('id', 'catalog', 'publisher', 'manifest'))
 
@@ -36,6 +61,8 @@ def record_edition_matches(source, record):
     if _identity(source) != RIGGER_REVISED:
         return True  # Other sources retain existing editorial scope gates.
     scope = record.get('edition_scope')
+    if scope == RIGGER_CATALOG_SCOPE:
+        return _catalog_edition_matches(source, record)
     if (source.get('edition') != 'SR3' or record.get('source') != source.get('id') or
             scope not in (RIGGER_SCOPE, *RIGGER_ADDITIONAL_SCOPES)):
         return False
