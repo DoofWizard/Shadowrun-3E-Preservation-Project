@@ -220,6 +220,9 @@ def scan(review, bindings, evidence):
         if (vehicle_threshold_binding(source, field_pages[fid], fields[fid], b) or worksheet_literal_binding(source, field_pages[fid], fields[fid], b)) and not t.get('historical_prewrite_archive_artifact'):
             add('receipt', path, 'missing_historical_prewrite_archive_artifact')
         layout = t.get('layout')
+        from r3r_chassis_chain import scope as chassis_chain_scope
+        if chassis_chain_scope(source,path) and layout != 'r3r-chassis-chain/v1':
+            add('receipt',path,'chassis_two_original_revisions_required')
         if layout == SPLIT:
             for k in ('pre_base64','post_base64','pre_sha256','post_sha256','attestation_base64','attestation_sha256'):
                 if not t.get(k):
@@ -288,6 +291,27 @@ def scan(review, bindings, evidence):
                         for member in ('prewrite_archive', 'confirmed_archive'):
                             check_equipment_artifact(rev.get(member), 'cd_equipment_missing_' + member + ':' + key)
             check_equipment_artifact(t.get('independent_attestation'), 'cd_equipment_independent_custody_required')
+        elif layout == 'r3r-chassis-chain/v1':
+            from r3r_chassis_chain import PINS, SNAPSHOT_BLOB, scope
+            if not scope(source,path):
+                add('receipt',path,'chassis_layout_or_source_mismatch')
+            def check_chassis_artifact(item, label, pin=None, snapshot=False):
+                if not isinstance(item,dict) or not all(item.get(k) for k in ('bytes_base64','sha256','original_locator')):
+                    add('receipt',path,label); return
+                try:
+                    raw=base64.b64decode(item['bytes_base64'],validate=True)
+                    if hashlib.sha256(raw).hexdigest()!=item['sha256'] or (pin is not None and item['sha256']!=pin) or (snapshot and hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()!=SNAPSHOT_BLOB):
+                        add('receipt',path,'chassis_artifact_pin_mismatch:'+label)
+                except (ValueError,TypeError):
+                    add('receipt',path,'chassis_invalid_artifact:'+label)
+            items=t.get('original_archives')
+            if not isinstance(items,list) or len(items)!=4:
+                add('receipt',path,'chassis_four_original_archives_required')
+            else:
+                for i,(item,pin) in enumerate(zip(items,PINS)):
+                    check_chassis_artifact(item,'chassis_original_archive_'+str(i),pin)
+            check_chassis_artifact(t.get('original_successor_index_snapshot'),'chassis_original_successor_index_snapshot_required',snapshot=True)
+            check_chassis_artifact(t.get('independent_attestation'),'chassis_independent_review_required')
         elif layout == 'cd-ratings-chain/v1':
             if path in checked_cd_ratings:
                 continue
