@@ -21,6 +21,7 @@ from r3r_vehicle_sheet import inventory as vehicle_sheet_inventory, core_binding
 from r3r_vehicle_threshold_receipt import binding_matches as vehicle_threshold_binding
 from r3r_worksheet_literal_receipt import binding_matches as worksheet_literal_binding
 from validator import r3r_sheet_location, r3r_sheet_review, R3R_SHEET_PATH
+from mits_magical_power_reference import comparison_matches as mits_power_reference
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
 HEX64 = re.compile(r'[a-f0-9]{64}\Z')
@@ -202,6 +203,11 @@ def scan(review, bindings, evidence):
         if mode != 'source_local':
             add('equivalence', fid, 'external_equivalence_requires_own_reviewed_lineage_and_accepted_target_proof')
             continue
+        if 'same_source_reference' in b:
+            comparisons = evidence.get('same_source_reference_comparisons', {})
+            paired_fields = {k: (v, field_pages[k]) for k, v in fields.items()}
+            if not isinstance(comparisons, dict) or not mits_power_reference(source, fid, paired_fields, bindings, comparisons.get(fid), review.get('reviewer'), evidence.get('custodian')):
+                add('equivalence', fid, 'same_source_reference_proof_required')
         if remote_sheet_monitor_binding(source, field_pages[fid], fields[fid], b):
             comparisons = evidence.get('worksheet_cross_page_comparisons', {})
             if not isinstance(comparisons, dict) or not remote_sheet_monitor_comparison(source, fields[fid], comparisons.get(fid), review.get('reviewer'), evidence.get('custodian')):
