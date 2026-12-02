@@ -136,7 +136,7 @@ def _catalog_edition_matches(source, record):
     }
 
 
-# Three exact original-registered catalog identities use distinct historical
+# Six exact original-registered catalog identities use distinct historical
 # provenance layouts. These prove edition identity only: the validator still
 # requires original field review, transaction receipts and index evidence.
 RIGGER_ALT_CATALOG_RECORDS = {
@@ -146,6 +146,12 @@ RIGGER_ALT_CATALOG_RECORDS = {
         (RIGGER_LABEL, '175', '177', 'publication_and_hash'),
     'equipment.vehicles.r3-revised-autogyro-catalog-load-p184':
         (RIGGER_CATALOG_SCOPE, '184', '186', 'provenance'),
+    'equipment.vehicles.r3-revised-uav-walker-table-qualifications-p177-178':
+        (RIGGER_CATALOG_SCOPE, '177-178', '179-180', 'provenance'),
+    'equipment.vehicles.r3-revised-hsct-efa-field-qualifications-p179-180':
+        (RIGGER_CATALOG_SCOPE, '179-180', '181-182', 'provenance'),
+    'equipment.vehicles.r3-revised-rotorcraft-market-qualifications-p183-184':
+        (RIGGER_CATALOG_SCOPE, '183-184', '185-186', 'provenance'),
 }
 
 
