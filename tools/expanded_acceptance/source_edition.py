@@ -23,6 +23,7 @@ RIGGER_CATALOG_RECORDS = {
     'equipment.vehicles.r3-revised-medical-aircraft-catalog-qualifications-p185-186': ('185-186', '187-188'),
     'equipment.vehicles.r3-revised-princess-victoria-minimum-crew-p188': ('188', '190'),
     'equipment.vehicles.r3-revised-submersible-operating-qualifications-p189-190': ('189-190', '191-192'),
+    'equipment.vehicles.r3-revised-eagle-market-economy-p191': ('191', '193'),
 }
 
 
@@ -101,6 +102,26 @@ def _numbered_edition_matches(source, record):
     return isinstance(data, dict) and data.get('publication') == expected
 
 
+# Exact legal-publisher label confirmed on original printed p5/PDF7.
+RIGGER_ECONOMY_ID = 'rule.vehicles.r3-revised-economy-table-source-conflict-p72-74'
+RIGGER_ECONOMY_SCOPE = 'FanPro LLC, Rigger 3 Revised (FanPro10662), 2003, fictional Shadowrun Third Edition tabletop RPG'
+
+
+def _economy_edition_matches(source, record):
+    if (source.get('edition') != 'SR3' or source.get('sha256') != RIGGER_CATALOG_SHA or
+            type(source.get('physical_pages')) is not int or source['physical_pages'] != 210 or
+            record.get('source') != source['id'] or record.get('id') != RIGGER_ECONOMY_ID or
+            (record.get('edition_scope'), record.get('printed_pages'), record.get('pdf_pages'),
+             record.get('content_class')) != (RIGGER_ECONOMY_SCOPE, '72,74', '74,76', ['rule_exact'])):
+        return False
+    data = record.get('data')
+    return isinstance(data, dict) and data.get('publication') == {
+        'title': 'Rigger 3 Revised', 'publisher': 'FanPro LLC', 'catalog_number': 'FanPro10662',
+        'edition': 'Shadowrun Third Edition, revised first printing 2003',
+        'original_pdf_sha256': RIGGER_CATALOG_SHA,
+    }
+
+
 def _catalog_edition_matches(source, record):
     if (source.get('edition') != 'SR3' or source.get('sha256') != RIGGER_CATALOG_SHA or
             type(source.get('physical_pages')) is not int or source['physical_pages'] != 210 or
@@ -138,6 +159,8 @@ def record_edition_matches(source, record):
     scope = record.get('edition_scope')
     if isinstance(record.get('id'), str) and record['id'] in RIGGER_NUMBERED_RECORDS:
         return _numbered_edition_matches(source, record)
+    if record.get('id') == RIGGER_ECONOMY_ID:
+        return _economy_edition_matches(source, record)
     if scope == RIGGER_CATALOG_SCOPE:
         return _catalog_edition_matches(source, record)
     if (source.get('edition') != 'SR3' or record.get('source') != source.get('id') or
