@@ -136,6 +136,53 @@ def _catalog_edition_matches(source, record):
     }
 
 
+# Three exact original-registered catalog identities use distinct historical
+# provenance layouts. These prove edition identity only: the validator still
+# requires original field review, transaction receipts and index evidence.
+RIGGER_ALT_CATALOG_RECORDS = {
+    'equipment.vehicles.r3-revised-crawler-qualifications-p172-175':
+        (RIGGER_LABEL, '172-175', '174-177', 'publication_and_hash'),
+    'equipment.vehicles.r3-revised-blimp-skimmer-trailer-qualifications-p175':
+        (RIGGER_LABEL, '175', '177', 'publication_and_hash'),
+    'equipment.vehicles.r3-revised-autogyro-catalog-load-p184':
+        (RIGGER_CATALOG_SCOPE, '184', '186', 'provenance'),
+}
+
+
+def _alternate_catalog_edition_matches(source, record):
+    if (_identity(source) != RIGGER_REVISED or source.get('edition') != 'SR3' or
+            source.get('sha256') != RIGGER_CATALOG_SHA or
+            type(source.get('physical_pages')) is not int or source['physical_pages'] != 210 or
+            record.get('source') != source['id'] or record.get('content_class') != ['equipment_stat'] or
+            not isinstance(record.get('id'), str)):
+        return False
+    entry = RIGGER_ALT_CATALOG_RECORDS.get(record['id'])
+    if entry is None:
+        return False
+    scope, printed, pdf, layout = entry
+    if (record.get('edition_scope'), record.get('printed_pages'), record.get('pdf_pages')) != (scope, printed, pdf):
+        return False
+    data = record.get('data')
+    if not isinstance(data, dict):
+        return False
+    # Reject mixed/contradictory aliases rather than accepting the first one.
+    identity_keys = {'publication', 'provenance', 'source_sha256',
+                     'source_pdf_sha256', 'original_pdf_sha256',
+                     'original_file_sha256', 'sha256', 'source_id',
+                     'catalog', 'catalog_number', 'publisher', 'edition', 'title'}
+    expected_publication = {'title': 'Rigger 3 Revised', 'publisher': 'FanPro',
+                            'catalog': 'FanPro10662', 'edition': RIGGER_LABEL}
+    if layout == 'publication_and_hash':
+        return (identity_keys.intersection(data) == {'publication', 'source_sha256'} and
+                data['publication'] == expected_publication and
+                data['source_sha256'] == RIGGER_CATALOG_SHA)
+    expected_provenance = {'publication': 'Rigger 3 Revised', 'publisher': 'FanPro',
+                           'catalog': 'FanPro10662', 'edition': RIGGER_LABEL,
+                           'source_pdf_sha256': RIGGER_CATALOG_SHA}
+    return (identity_keys.intersection(data) == {'provenance'} and
+            data['provenance'] == expected_provenance)
+
+
 def _identity(source):
     return tuple(source.get(k) for k in ('id', 'catalog', 'publisher', 'manifest'))
 
@@ -157,6 +204,8 @@ def record_edition_matches(source, record):
     if _identity(source) != RIGGER_REVISED:
         return True  # Other sources retain existing editorial scope gates.
     scope = record.get('edition_scope')
+    if isinstance(record.get('id'), str) and record['id'] in RIGGER_ALT_CATALOG_RECORDS:
+        return _alternate_catalog_edition_matches(source, record)
     if isinstance(record.get('id'), str) and record['id'] in RIGGER_NUMBERED_RECORDS:
         return _numbered_edition_matches(source, record)
     if record.get('id') == RIGGER_ECONOMY_ID:
