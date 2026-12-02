@@ -5,7 +5,7 @@ historical editorial/custody attestations or whole-book acceptance.
 """
 import copy
 import json
-from inline_index_receipt import blob, digest, pairs, require
+from inline_index_receipt import artifact, blob, digest, pairs, require
 from index_transition import verify as verify_transition, _identity, _gate, _registrations
 
 MANIFEST = 'sources/manifests/StateOfTheArt2063.yml'
@@ -13,10 +13,19 @@ SOURCE = 'source.fanpro-10664'
 PDF_SHA = 'a49f6c0030ed18e8541a7d45ca2a263ada608e6a22689287a4d234caa471265a'
 SAMPLES = 'rules/genetech/general-and-compatibility.yml'
 REVERSE = 'procedures/magic/ritual-sorcery-reverse-link.yml'
+BINDER = 'rules/genetech/immunization-and-protective-agents.yml'
+BINDER_ZIP_SHA = 'c168affb96204be35c20790a2648dd629fefa2221f2996de7f1ef35ddb589892'
 # Exact historical identities, independently reconciled with original archive bytes.
 # page, class, row, semantic, blob, index, index blob, old semantic, old blob,
 # archived receipt SHA256, archived snapshot SHA256, parent manifest blob
 SCOPES = {
+    BINDER: ((29,30), 'rule_exact', 108,
+        'e9836a11c10be5b8d92ae9d133452c811ccd7aac', 'd93ffec7495ff0495399c694161a767ccccc9bd7',
+        '6f49b0a2e6b2361adf469c8dbcb57cfff5e849c2', '13fe99e8c0ec2a2847eff9d7a21dd4bcfc795469',
+        'eccd5f55cc625ccfa9db242a2063cb431ffdeeac', 'ca86fbb2bb3dfce1039bf49e50d17533d9de902c',
+        '29019d695ebe3a00fa499a43f3d571a95aa1d43e4af3501342d98b3d74a67459',
+        '246cddb3d1e31366d1aa3168f2664d26378983346b59736ae6d396729483968c',
+        '3b18d6a0cbe6062724f9c8aaae3056aaf283a0d7'),
     SAMPLES: (25, 'rule_exact', 113,
         '07a097ac68ba1d67e030919030ac6ffcb06ffc52', 'c32b41bc83132ad93683f01c4c59e72b2a5d47c8',
         'cd9bc2e4850d5c4ef40eef4f888e6e5d3a342b5d', '877af7db698750fd073e549ec2996764c602fb52',
@@ -42,6 +51,8 @@ def applies(manifest, receipt, confirm):
     if manifest != MANIFEST or not isinstance(confirm, dict) or not isinstance(receipt, dict):
         return False
     scope = SCOPES.get(confirm.get('path'))
+    if confirm.get('path') == BINDER:
+        return confirm.get('commit_sha') == scope[3] or receipt.get('semantic_commit') == scope[3]
     return scope is not None and (confirm.get('commit_sha') == scope[3] or
         'exact_commit_and_live_readback_equals_deterministic_utf8_candidate' in receipt or
         'semantic_exact_commit_and_live_readback' in receipt)
@@ -52,25 +63,31 @@ def verify(git, receipt, raw, snapshot, transaction, transition, parse, ptr):
     require(applies(MANIFEST, receipt, c), 'sota63_nov30_scope')
     path = c['path']
     page, cls, row, sem, sb, idx, ib, old, ob, rh, sh, pb = SCOPES[path]
-    rid = ('rule.genetech.general-and-compatibility' if path == SAMPLES else
-           'procedure.magic.ritual-sorcery-reverse-link')
+    rid = {SAMPLES:'rule.genetech.general-and-compatibility', REVERSE:'procedure.magic.ritual-sorcery-reverse-link',
+           BINDER:'rule.genetech.immunization-and-protective-agents'}[path]
+    lo, hi = page if isinstance(page, tuple) else (page,page)
+    printed, pdf = [lo,hi], [lo+1,hi+1]
+    folio = lambda span: str(span[0]) if span[0] == span[1] else f'{span[0]}-{span[1]}'
+    iparent = '17381d6cb69994d830c900c29deb8f6c08ce2aba' if path == BINDER else sem
     pointer = f'/postscan_verified_mechanics_recovery/verified_semantic_records/{row}'
     require(digest(raw) == rh and same(json.loads(raw, object_pairs_hook=pairs), receipt), 'sota63_nov30_original_receipt_pin')
     require(digest(snapshot) == sh and blob(snapshot) == ib, 'sota63_nov30_original_snapshot_pin')
     expected = {'protocol':'sr3-gate/v1','status':'verified','source':SOURCE,'pdf_sha256':PDF_SHA,
-        'path':path,'record_id':rid,'printed_pages':str(page),'pdf_pages':str(page+1),
+        'path':path,'record_id':rid,'printed_pages':folio(printed),'pdf_pages':folio(pdf),
         'commit_sha':sem,'expected_blob_sha':sb,'readback_blob_sha':sb}
     require(all(same(c.get(k),v) for k,v in expected.items()) and transaction.get('index_commit') == idx,
             'sota63_nov30_confirm_identity')
     actual = verify_transition(git, MANIFEST, idx, pointer, (rid,path,sem,sb), parse, ptr, blob)
-    require(same(transition,actual) and actual['index_parent'] == sem and actual['prior_same_record_registrations'] == 1,
+    require(same(transition,actual) and actual['index_parent'] == iparent and actual['prior_same_record_registrations'] == 1,
             'sota63_nov30_transition')
     semantic = git.read(path,sem)
     require(blob(semantic) == sb and digest(semantic) == c.get('candidate_sha256') and
-            git.read(path,idx) == semantic and git.read(MANIFEST,idx) == snapshot,
+            git.read(path,iparent) == git.read(path,idx) == semantic and git.read(MANIFEST,idx) == snapshot,
             'sota63_nov30_actual_bytes')
-    require(all(same(receipt.get(k),v) for k,v in {'semantic_commit':sem,'semantic_blob':sb,
-        'index_commit':idx,'index_blob':ib,'index_bytes':len(snapshot)}.items()), 'sota63_nov30_readback_identity')
+    identity = {'semantic_commit':sem,'semantic_blob':sb,'index_commit':idx,'index_blob':ib}
+    if path != BINDER:
+        identity['index_bytes'] = len(snapshot)
+    require(all(same(receipt.get(k),v) for k,v in identity.items()), 'sota63_nov30_readback_identity')
     if path == SAMPLES:
         require(all(same(receipt.get(k),v) for k,v in {
             'candidate_bytes':len(semantic),'candidate_sha256':digest(semantic),
@@ -79,16 +96,23 @@ def verify(git, receipt, raw, snapshot, transaction, transition, parse, ptr):
             'index_exact_commit_and_live_readback_equals_submitted_utf8':True,
             'index_local_candidate_blob_matches_remote':True,'source_verify_after_index':'source_pdf_hash_verified'}.items()),
             'sota63_nov30_samples_readback')
+    elif path == BINDER:
+        require(all(same(receipt.get(k),v) for k,v in {'prewrite_archive_sha256':BINDER_ZIP_SHA,
+            'new_mechanical_fields':1,'indexed_records':1,'global_page_credit':0,'independent_book_acceptance':False}.items()),
+            'sota63_nov30_binder_readback')
+        require('historical_prewrite_zip_artifact' in transaction and
+            digest(artifact(transaction['historical_prewrite_zip_artifact'])) == BINDER_ZIP_SHA,
+            'sota63_nov30_binder_prewrite_zip_pin')
     else:
         require(all(same(receipt.get(k),v) for k,v in {'semantic_readback_bytes':len(semantic),
             'semantic_exact_commit_and_live_readback':True,'index_exact_commit_and_live_readback':True,
             'fresh_visual_review':[39,40,50],'global_page_credit':0}.items()), 'sota63_nov30_reverse_readback')
-    before_raw = git.read(MANIFEST,sem)
+    before_raw = git.read(MANIFEST,iparent)
     require(blob(before_raw) == pb, 'sota63_nov30_parent_manifest_pin')
     before, after = parse(before_raw),parse(snapshot)
     source = {'id':SOURCE,'source_pdf_sha256':PDF_SHA,'catalog_number':'FanPro10664','publisher':'FanPro','edition':'SR3'}
     require(all(all(same(doc.get(k),v) for k,v in source.items()) for doc in (before,after)), 'sota63_nov30_manifest_source')
-    entry = {'id':rid,'path':path,'range_printed':[page,page],'range_pdf':[page+1,page+1],
+    entry = {'id':rid,'path':path,'range_printed':printed,'range_pdf':pdf,
         'content_class':cls,'commit':sem,'blob':sb,'gate':'verified','contiguous_advance':False}
     previous = dict(entry,commit=old,blob=ob)
     require(same(ptr(before,pointer),previous) and same(ptr(after,pointer),entry), 'sota63_nov30_registration_scope')
@@ -96,15 +120,17 @@ def verify(git, receipt, raw, snapshot, transaction, transition, parse, ptr):
         require(list(_registrations(doc,_identity(e))) == [(_identity(e),_gate(e))], 'sota63_nov30_duplicate_registration')
     reverted = copy.deepcopy(after)
     ptr(reverted,pointer).update(commit=old,blob=ob)
-    if path == SAMPLES:
+    if path in (SAMPLES,BINDER):
         # The original index commit also appends exactly one pinned source-local
         # reconciliation note. No other metadata or registration change is allowed.
-        key = 'genetech_ritual_samples_validity_reconciliation_2026_11_30'
+        key, audit_pin = (('genetech_ritual_samples_validity_reconciliation_2026_11_30',
+            'd46b429094d8a1ea06dc2cdab473b0467b2a83567eb45043296bb87b71a938e6') if path == SAMPLES else
+            ('genetech_binder_applicability_correction_2026_11_30',
+            '43216af5bbbab85c5b932b442a0a09c8e255b564f37ec3f959777c9ec3adcfdc'))
         require(key not in before and key in reverted, 'sota63_nov30_samples_audit_missing')
         audit = reverted.pop(key)
         require(digest(json.dumps(audit,sort_keys=True,allow_nan=False).encode()) ==
-                'd46b429094d8a1ea06dc2cdab473b0467b2a83567eb45043296bb87b71a938e6',
-                'sota63_nov30_samples_audit_pin')
+                audit_pin, 'sota63_nov30_audit_pin')
     require(same(reverted,before), 'sota63_nov30_unrelated_index_change')
     parent = git.run('rev-list','--parents','-n','1',sem).decode().split()
     require(len(parent)==2 and parent[0]==sem, 'sota63_nov30_semantic_parent')
