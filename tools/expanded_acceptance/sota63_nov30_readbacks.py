@@ -1,4 +1,4 @@
-"""Read-only, exact historical SOTA63 replacement receipts, November 30, 2026.
+"""Read-only, exact historical SOTA63 replacement receipts, November 28-30, 2026.
 
 The retained readback summaries and frozen index snapshots are not independent
 historical editorial/custody attestations or whole-book acceptance.
@@ -43,6 +43,23 @@ SCOPES = {
 }
 
 
+# The earlier rounding revision shares BINDER's record path. It must be selected
+# by exact historical commit, never by the current record's path alone.
+ROUNDING_SCOPE = ((29,30), 'rule_exact', 107,
+    'eccd5f55cc625ccfa9db242a2063cb431ffdeeac', 'ca86fbb2bb3dfce1039bf49e50d17533d9de902c',
+    '1b0f10a721773ed54a2562f4f8158daae6879def', 'b7bbff3d1b8266b1730b0010b99046e6f6b51321',
+    '0358fda612d3a94faff4198504cefe74f36ae803', 'a3e92e53661c72fd98ac6a4c9ce9cf3ae5743cee',
+    '437819df52b69c718df809029b9c71c74d32692e7396dcfce2a47b75608c83d0',
+    '053fbe623b532095c5433b0b38237ea4e1ff0ed2c12f64e5f28e6f3b41f61021',
+    '42b16b9a0873cec99d1102978b610726377ed900')
+ROUNDING_SEMANTIC_READBACK_SHA = '8f92be13e293f2e50da9719e92f138ea17aba56c556b20b60524dbfe4461a6c5'
+
+
+def is_rounding(receipt, confirm):
+    return confirm.get('path') == BINDER and (confirm.get('commit_sha') == ROUNDING_SCOPE[3] or
+        receipt.get('registered_semantic_commit') == ROUNDING_SCOPE[3])
+
+
 def same(a, b):
     return json.dumps(a, sort_keys=True, allow_nan=False) == json.dumps(b, sort_keys=True, allow_nan=False)
 
@@ -50,6 +67,8 @@ def same(a, b):
 def applies(manifest, receipt, confirm):
     if manifest != MANIFEST or not isinstance(confirm, dict) or not isinstance(receipt, dict):
         return False
+    if is_rounding(receipt,confirm):
+        return True
     scope = SCOPES.get(confirm.get('path'))
     if confirm.get('path') == BINDER:
         return confirm.get('commit_sha') == scope[3] or receipt.get('semantic_commit') == scope[3]
@@ -62,13 +81,15 @@ def verify(git, receipt, raw, snapshot, transaction, transition, parse, ptr):
     c = transaction.get('confirm', {})
     require(applies(MANIFEST, receipt, c), 'sota63_nov30_scope')
     path = c['path']
-    page, cls, row, sem, sb, idx, ib, old, ob, rh, sh, pb = SCOPES[path]
+    rounding = is_rounding(receipt,c)
+    page, cls, row, sem, sb, idx, ib, old, ob, rh, sh, pb = ROUNDING_SCOPE if rounding else SCOPES[path]
     rid = {SAMPLES:'rule.genetech.general-and-compatibility', REVERSE:'procedure.magic.ritual-sorcery-reverse-link',
            BINDER:'rule.genetech.immunization-and-protective-agents'}[path]
     lo, hi = page if isinstance(page, tuple) else (page,page)
     printed, pdf = [lo,hi], [lo+1,hi+1]
     folio = lambda span: str(span[0]) if span[0] == span[1] else f'{span[0]}-{span[1]}'
-    iparent = '17381d6cb69994d830c900c29deb8f6c08ce2aba' if path == BINDER else sem
+    iparent = ('5ed0afee064ceed319bd0dfd4084305cdcafcfae' if rounding else
+        '17381d6cb69994d830c900c29deb8f6c08ce2aba' if path == BINDER else sem)
     pointer = f'/postscan_verified_mechanics_recovery/verified_semantic_records/{row}'
     require(digest(raw) == rh and same(json.loads(raw, object_pairs_hook=pairs), receipt), 'sota63_nov30_original_receipt_pin')
     require(digest(snapshot) == sh and blob(snapshot) == ib, 'sota63_nov30_original_snapshot_pin')
@@ -85,10 +106,23 @@ def verify(git, receipt, raw, snapshot, transaction, transition, parse, ptr):
             git.read(path,iparent) == git.read(path,idx) == semantic and git.read(MANIFEST,idx) == snapshot,
             'sota63_nov30_actual_bytes')
     identity = {'semantic_commit':sem,'semantic_blob':sb,'index_commit':idx,'index_blob':ib}
-    if path != BINDER:
+    if rounding:
+        identity = {'registered_semantic_commit':sem,'registered_semantic_blob':sb,'index_commit':idx,'manifest_blob':ib}
+    elif path != BINDER:
         identity['index_bytes'] = len(snapshot)
     require(all(same(receipt.get(k),v) for k,v in identity.items()), 'sota63_nov30_readback_identity')
-    if path == SAMPLES:
+    if rounding:
+        require(all(same(receipt.get(k),v) for k,v in {'status':'indexed','path':MANIFEST,
+            'manifest_sha256':sh,'live_reported_blob':ib,'at_commit_reported_blob':ib,'local_expected_git_blob':ib,
+            'exact_live_equals_commit':True,'unchanged_prefix_except_registered_row':True,
+            'appended_evidence_exact':True,'byte_count':len(snapshot)}.items()), 'sota63_rounding_index_readback')
+        require('historical_semantic_readback_artifact' in transaction, 'sota63_rounding_semantic_readback_required')
+        sr_raw = artifact(transaction['historical_semantic_readback_artifact'])
+        require(digest(sr_raw) == ROUNDING_SEMANTIC_READBACK_SHA, 'sota63_rounding_semantic_readback_pin')
+        sr = json.loads(sr_raw, object_pairs_hook=pairs)
+        require(same(sr,{'commit':sem,'commit_blob':sb,'live_blob':sb,'prior_blob':ob,
+            'exact_candidate_equals_commit':True,'exact_candidate_equals_live':True}), 'sota63_rounding_semantic_readback')
+    elif path == SAMPLES:
         require(all(same(receipt.get(k),v) for k,v in {
             'candidate_bytes':len(semantic),'candidate_sha256':digest(semantic),
             'exact_commit_and_live_readback_equals_deterministic_utf8_candidate':True,
@@ -127,6 +161,9 @@ def verify(git, receipt, raw, snapshot, transaction, transition, parse, ptr):
             'd46b429094d8a1ea06dc2cdab473b0467b2a83567eb45043296bb87b71a938e6') if path == SAMPLES else
             ('genetech_binder_applicability_correction_2026_11_30',
             '43216af5bbbab85c5b932b442a0a09c8e255b564f37ec3f959777c9ec3adcfdc'))
+        if rounding:
+            key, audit_pin = ('genetech_protective_rounding_correction_2026_11_28',
+                '3da012b68605d43ea082fb0479216045bb1c76ca572076e7beb469c551a76733')
         require(key not in before and key in reverted, 'sota63_nov30_samples_audit_missing')
         audit = reverted.pop(key)
         require(digest(json.dumps(audit,sort_keys=True,allow_nan=False).encode()) ==
@@ -136,9 +173,9 @@ def verify(git, receipt, raw, snapshot, transaction, transition, parse, ptr):
     require(len(parent)==2 and parent[0]==sem, 'sota63_nov30_semantic_parent')
     git.ancestor(old,parent[1]); prior=git.read(path,old)
     require(blob(prior)==ob and git.read(path,parent[1])==prior, 'sota63_nov30_predecessor_bytes')
-    return {'status':'consistent_original_index_artifacts','schema':'sota63-nov30-exact-readback/v1',
+    return {'status':'consistent_original_index_artifacts','schema':'sota63-nov28-rounding-readback/v1' if rounding else 'sota63-nov30-exact-readback/v1',
         'index_commit':idx,'index_blob':ib,'index_pointer':pointer,'receipt_sha256':rh,'snapshot_sha256':sh,
         'semantic_commit':sem,'semantic_blob':sb,'predecessor_commit':old,'predecessor_blob':ob,
-        'actual_predecessor_bytes_checked':True,'receipt_prior_blob_checked':False,
+        'actual_predecessor_bytes_checked':True,'receipt_prior_blob_checked':rounding,
         'predecessor_original_custody_verified':False,'independent_custody_attested_by_adapter':False,
         'formal_acceptance':False,'global_pages_advanced':0}
