@@ -40,6 +40,53 @@ R3R_SHEET_SCOPE = ('FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Editi
                    'unnumbered original record sheet PDF208, compared with printed p75/PDF77.')
 
 
+# Original PDF33 is unnumbered artwork between printed pp30 and 32. The
+# surrounding record's historic range is not proof that folio 31 has rules.
+R3R_SENSOR_PATH = 'rules/rigging/r3-revised-special-sensor-qualifications-p30-32.yml'
+R3R_SENSOR_ID = 'rule.rigging.r3-revised-special-sensor-qualifications-p30-32'
+R3R_SENSOR_SCOPE = 'FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG'
+
+
+def r3r_sensor_source(source):
+    return all(type(source.get(k)) is type(v) and source.get(k) == v
+               for k, v in R3R_SHEET_SOURCE.items())
+
+
+def r3r_sensor_folio_valid(source, page):
+    if not r3r_sensor_source(source):
+        return True
+    physical = page.get('pdf')
+    printed = page.get('printed')
+    if physical == 32:
+        return type(physical) is int and type(printed) is int and printed == 30
+    if physical == 33:
+        return (type(physical) is int and 'printed' in page and printed is None and
+                page.get('disposition') == 'zero_rules' and page.get('fields') == [] and
+                bool(page.get('reason')) and bool(page.get('image_review')))
+    if physical == 34:
+        return type(physical) is int and type(printed) is int and printed == 32
+    return printed != 31
+
+
+def r3r_sensor_record(source, path, record):
+    if (not r3r_sensor_source(source) or path != R3R_SENSOR_PATH or
+            (record.get('id'), record.get('source'), record.get('edition_scope'),
+             record.get('printed_pages'), record.get('pdf_pages'), record.get('content_class')) !=
+            (R3R_SENSOR_ID, source['id'], R3R_SENSOR_SCOPE, '30-32', '32-34', ['rule_exact'])):
+        return False
+    data = record.get('data')
+    if not isinstance(data, dict):
+        return False
+    identity_keys = {'publication', 'provenance', 'source_sha256',
+                     'source_pdf_sha256', 'original_pdf_sha256', 'original_file_sha256',
+                     'sha256', 'source_id', 'catalog', 'catalog_number', 'publisher', 'edition', 'title'}
+    return identity_keys.intersection(data) == {'provenance'} and data['provenance'] == {
+        'publication': 'Rigger 3 Revised', 'publisher': 'FanPro',
+        'catalog_number': 'FanPro10662', 'edition': 'Shadowrun Third Edition',
+        'source_pdf_sha256': source['sha256'],
+    }
+
+
 def r3r_sheet_location(source, page):
     return (all(type(source.get(k)) is type(v) and source.get(k) == v
                 for k, v in R3R_SHEET_SOURCE.items()) and
@@ -266,6 +313,7 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
         need(n is None or (type(n) is int and n > 0 and n not in printed), 'invalid_printed_mapping')
         if n is not None:
             printed.add(n)
+        need(r3r_sensor_folio_valid(s, p), 'r3r_special_sensor_folio_mapping_mismatch')
         fs = p['fields']
         need(isinstance(fs, list), 'field_inventory_required')
         if r3r_sheet_location(s, p):
@@ -396,7 +444,7 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
                         mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, ip)
                         if historical_ip != ip:
                             mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, historical_ip)
-            need(record_edition_matches(s, r) or r3r_sheet_record(s, path, r) or remote_sheet_monitor_record(s, path, r) or vehicle_threshold_record(s, path, r) or worksheet_literal_record(s, path, r), 'record_source_or_edition_mismatch:' + path)
+            need(record_edition_matches(s, r) or r3r_sensor_record(s, path, r) or r3r_sheet_record(s, path, r) or remote_sheet_monitor_record(s, path, r) or vehicle_threshold_record(s, path, r) or worksheet_literal_record(s, path, r), 'record_source_or_edition_mismatch:' + path)
             cache[path] = r
         r = cache[path]
         need(r['content_class'] == [f['class']], 'bound_class_mismatch:' + fid)
