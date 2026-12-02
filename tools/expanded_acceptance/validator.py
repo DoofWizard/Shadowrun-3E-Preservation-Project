@@ -22,6 +22,7 @@ from r3r_vehicle_sheet import inventory as vehicle_sheet_inventory, core_binding
 from r3r_vehicle_threshold_receipt import record_matches as vehicle_threshold_record, binding_matches as vehicle_threshold_binding
 from r3r_worksheet_literal_receipt import record_matches as worksheet_literal_record, binding_matches as worksheet_literal_binding
 from corporate_duplicate_folios import applies as cd_duplicate_applies, render_pins as cd_render_pins, validate as cd_validate_duplicates
+from mits_magical_power_reference import comparison_matches as mits_power_reference, record_matches as mits_power_record
 
 PROTOCOL = 'sr3-expanded-acceptance/v1'
 CLASSES = {'rule_exact', 'rule_procedure', 'equipment_stat', 'character_option', 'campaign_guidance'}
@@ -405,6 +406,9 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
             continue
         if p['printed'] is None:
             need(r3r_sheet_binding(s, p, b, f, r) or (vehicle_threshold_binding(s, p, f, b) and vehicle_threshold_record(s, b['path'], r)) or (worksheet_literal_binding(s, p, f, b) and worksheet_literal_record(s, b['path'], r)), 'bound_unnumbered_page_mismatch:' + fid)
+        elif 'same_source_reference' in b:
+            comparisons = evidence.get('same_source_reference_comparisons', {})
+            need(isinstance(comparisons, dict) and mits_power_reference(s, fid, fields, bindings, comparisons.get(fid), review['reviewer'], evidence['custodian']) and mits_power_record(r, blob(git.read(path))), 'same_source_reference_proof_required:' + fid)
         elif r3r_optempo_printed_binding(s, p, b, f, r):
             need(r3r_optempo_variant_pair(s, fields, bindings, conflicts, fid),
                  'r3r_optempo_exact_variant_pair_required:' + fid)
