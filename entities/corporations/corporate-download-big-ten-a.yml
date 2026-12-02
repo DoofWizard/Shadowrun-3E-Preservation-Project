@@ -6,7 +6,8 @@ status: ingested
 source_period: "2061"
 source: source.fasa-7125
 printed_pages: "32-74"
-pdf_provenance: "Sequential scan; PDF range contains unnumbered full-page inserts, so printed page is the stable citation key."
+pdf_pages: "36-80"
+pdf_provenance: "Physical span includes repeated printed folios and unnumbered illustrations; consult the source manifest for exact folio mapping."
 
 entities:
   - id: corporation.ares-macrotechnology
@@ -99,4 +100,20 @@ entities:
       - "Psychotropic/Matrix-security themes appear in some operations and later Game Information."
 
 sources:
-  - {source: source.fasa-7125, printed_pages: "32-74", relation: defines_world_state}
+  - {source: source.fasa-7125, printed_pages: "32-74", pdf_pages: "36-80", relation: defines_world_state}
+
+edition_scope: 'Shadowrun Third Edition, FASA Corporation, Corporate Download (FASA7125, 1999), fictional tabletop RPG.'
+content_class: [narrative_context]
+data:
+  profile_folios:
+    ares: {printed: '32-40', pdf: '36-45'}
+    aztechnology: {printed: '41-50', pdf: '46-56'}
+    cross: {printed: '51-57', pdf: '57-63'}
+    mitsuhama: {printed: '58-65', pdf: '64-71'}
+    novatech: {printed: '66-74', pdf: '72-80'}
+  duplicate_folios: {'39': [43, 44], '41': [46, 47]}
+  unnumbered_illustrations_pdf: [37, 49, 59, 65, 73]
+  interpretation: 'Existing profile summaries describe the fictional source-period world and include in-world narrator accounts and attributed allegations, not universal game procedures or independently established real-world facts.'
+headline: 'Corporate Download (FASA7125, FASA Corporation, 1999, fictional Shadowrun Third Edition tabletop RPG): corporate profiles I, printed pp32-74 / PDF36-80'
+summary: 'Physical folio correction for the five existing fictional corporate profiles; source-period narrative context, not new game mechanics.'
+framing: newsroom_neutral
