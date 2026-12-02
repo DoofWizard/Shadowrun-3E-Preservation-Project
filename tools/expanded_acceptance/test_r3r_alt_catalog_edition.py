@@ -28,7 +28,17 @@ class AlternateCatalogEditionTests(unittest.TestCase):
                     printed_pages=printed, pdf_pages=pdf, content_class=['equipment_stat'],
                     data=data)
 
-    def test_three_exact_layouts(self):
+    def test_exact_supported_record_inventory(self):
+        self.assertEqual(set(RIGGER_ALT_CATALOG_RECORDS), {
+            'equipment.vehicles.r3-revised-crawler-qualifications-p172-175',
+            'equipment.vehicles.r3-revised-blimp-skimmer-trailer-qualifications-p175',
+            'equipment.vehicles.r3-revised-autogyro-catalog-load-p184',
+            'equipment.vehicles.r3-revised-uav-walker-table-qualifications-p177-178',
+            'equipment.vehicles.r3-revised-hsct-efa-field-qualifications-p179-180',
+            'equipment.vehicles.r3-revised-rotorcraft-market-qualifications-p183-184',
+        })
+
+    def test_exact_catalog_layouts(self):
         for ident in RIGGER_ALT_CATALOG_RECORDS:
             with self.subTest(ident=ident):
                 self.assertTrue(record_edition_matches(self.source, self.record(ident)))
