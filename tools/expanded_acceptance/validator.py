@@ -14,6 +14,7 @@ from pathlib import Path
 import yaml
 
 from source_edition import manifest_edition_matches, record_edition_matches
+from r3r_legacy_registered_edition import matches as r3r_registered_edition_matches
 from binding_schema import safe_git_path, substantive_pointer, mm_registration, wastelands_registration
 from r3r_remote_sheet import (location as remote_sheet_location, inventory as remote_sheet_inventory,
     core_binding as remote_sheet_core_binding, monitor_binding as remote_sheet_monitor_binding,
@@ -444,7 +445,7 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
                         mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, ip)
                         if historical_ip != ip:
                             mm_registration(s, r, plan, receipt, e['baseline_sha256'], entry, historical_ip)
-            need(record_edition_matches(s, r) or r3r_sensor_record(s, path, r) or r3r_sheet_record(s, path, r) or remote_sheet_monitor_record(s, path, r) or vehicle_threshold_record(s, path, r) or worksheet_literal_record(s, path, r), 'record_source_or_edition_mismatch:' + path)
+            need(record_edition_matches(s, r) or r3r_registered_edition_matches(git, s, path, r, parse, ptr, blob, encoded) or r3r_sensor_record(s, path, r) or r3r_sheet_record(s, path, r) or remote_sheet_monitor_record(s, path, r) or vehicle_threshold_record(s, path, r) or worksheet_literal_record(s, path, r), 'record_source_or_edition_mismatch:' + path)
             cache[path] = r
         r = cache[path]
         need(r['content_class'] == [f['class']], 'bound_class_mismatch:' + fid)
