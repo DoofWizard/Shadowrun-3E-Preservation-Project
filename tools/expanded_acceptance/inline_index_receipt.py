@@ -689,6 +689,10 @@ def verify(git, manifest_path, transaction, transition):
             return verify_artifact_bundle(r, receipt, snapshot, manifest_path, transaction, transition,
                                           git.read(manifest_path, transition['index_parent']),
                                           parse=parse, artifact=artifact)
+    if manifest_path == 'sources/manifests/MitS.yml':
+        from mits_magician_continuation_receipt import applies as magician_applies, verify as verify_magician
+        if magician_applies(manifest_path, r, transaction.get('confirm')):
+            return verify_magician(git, r, snapshot, transaction, transition)
     if manifest_path == 'sources/manifests/MitS.yml' and 'exact_text_match' in r:
         confirm = transaction['confirm']
         require(confirm.get('path') in ('options/magic/idol-sky-father.yml', 'options/magic/idol-wild-huntsman.yml', 'options/magic/idol-trickster.yml'), 'mits_idol_confirm_scope')
