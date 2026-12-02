@@ -61,6 +61,14 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob):
         require((receipt['manifest_commit'], receipt['manifest_blob']) == (commit, blob) and (receipt['commit_sha'], receipt['blob_sha']) == (commit, blob) and receipt['commit_readback_blob'] == receipt['live_readback_blob'] == blob, 'source_index_conflicting_aliases')
         prior, schema = receipt['prior_blob'], 'cc-index-receipt/v1'
         require(pin(parent_blob) and prior == parent_blob, 'source_index_cc_parent_blob_mismatch')
+    elif manifest_path == CC and keys == {'blob_sha', 'commit_readback_blob', 'commit_sha', 'exact_committed_and_live_bytes_match', 'live_readback_blob', 'manifest_blob', 'manifest_commit', 'manifest_path', 'path', 'prior_blob', 'readback', 'record_id', 'semantic_blob', 'semantic_commit', 'status'}:
+        require(receipt['manifest_path'] == receipt['path'] == manifest_path and receipt['record_id'] == confirm['record_id'], 'source_index_cc_record_identity_mismatch')
+        require((receipt['semantic_commit'], receipt['semantic_blob']) == (confirm['commit_sha'], confirm['readback_blob_sha']), 'source_index_semantic_identity_mismatch')
+        require(receipt['exact_committed_and_live_bytes_match'] is True and receipt['readback'] == 'exact', 'source_index_cc_original_readback_missing')
+        commit, blob = receipt['manifest_commit'], receipt['manifest_blob']
+        require((receipt['commit_sha'], receipt['blob_sha']) == (commit, blob) and receipt['commit_readback_blob'] == receipt['live_readback_blob'] == blob, 'source_index_conflicting_aliases')
+        prior, schema = receipt['prior_blob'], 'cc-maneuver-index-receipt/v1'
+        require(pin(parent_blob) and prior == parent_blob, 'source_index_cc_parent_blob_mismatch')
     else:
         raise ValueError('source_index_unsupported_receipt_schema')
     require(pin(commit) and pin(blob), 'source_index_index_pin_required')
