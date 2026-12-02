@@ -716,6 +716,10 @@ def verify(git, manifest_path, transaction, transition):
         if transaction.get('confirm', {}).get('path') == communications_path:
             from validator import parse, ptr
             return verify_communications(git, r, receipt, snapshot, transaction, transition, parse, ptr)
+        from sota64_legacy_index_receipts import applies as legacy_applies, verify as verify_legacy
+        if legacy_applies(transaction.get('confirm')):
+            from validator import parse, ptr
+            return verify_legacy(git, receipt, snapshot, transaction, transition, parse, ptr)
         from sota64_correction_receipts import SCOPES, verify as verify_correction
         if transaction.get('confirm', {}).get('path') in SCOPES:
             from validator import parse, ptr
