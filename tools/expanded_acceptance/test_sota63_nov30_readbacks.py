@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import Mock
 
-from sota63_nov30_readbacks import MANIFEST, SAMPLES, REVERSE, SCOPES, applies, same, verify
+from sota63_nov30_readbacks import MANIFEST, SAMPLES, REVERSE, BINDER, SCOPES, applies, same, verify
 
 
 class Nov30ReceiptTests(unittest.TestCase):
@@ -26,6 +26,14 @@ class Nov30ReceiptTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'sota63_nov30_original_receipt_pin'):
                 verify(g, {}, b'{}', b'{}', {'confirm':{'path':path,'commit_sha':scope[3]}}, {}, None, None)
             self.assertEqual(g.mock_calls, [])
+
+    def test_binder_old_receipt_cannot_certify_current_revision(self):
+        old = SCOPES[BINDER][3]
+        new = 'cdbfe9c39e30781ade394ca7658d07e3bc476ea0'
+        confirm = {'path':BINDER,'commit_sha':new}
+        self.assertFalse(applies(MANIFEST, {'semantic':{'commit':new}}, confirm))
+        self.assertTrue(applies(MANIFEST, {'semantic_commit':old}, confirm))
+        self.assertTrue(applies(MANIFEST, {}, {'path':BINDER,'commit_sha':old}))
 
     def test_typed_values(self):
         for a,b in ((True,1),(False,0),(1,1.0),([25,25],[25,25.0]),({'x':True},{'x':1})):
