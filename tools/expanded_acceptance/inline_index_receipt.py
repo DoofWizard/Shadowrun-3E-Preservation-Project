@@ -711,6 +711,10 @@ def verify(git, manifest_path, transaction, transition):
         result['independent_custody_attested_by_adapter'] = False
         return result
     if manifest_path == 'sources/manifests/StateOfTheArt2063.yml':
+        from sota63_nov30_readbacks import applies as nov30_applies, verify as verify_nov30
+        if nov30_applies(manifest_path, r, transaction.get('confirm')):
+            from validator import parse, ptr
+            return verify_nov30(git, r, receipt, snapshot, transaction, transition, parse, ptr)
         from sota63_replacement_readbacks import applies, verify as verify_replacement
         if applies(manifest_path, r, transaction.get('confirm')):
             from validator import parse, ptr
