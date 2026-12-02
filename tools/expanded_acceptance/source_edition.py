@@ -239,6 +239,58 @@ def _rule_provenance_edition_matches(source, record):
             })
 
 
+# Older source-local records declare SR3 in the exact root scope and use the
+# original PDF digest under a legacy provenance key. These eleven identities
+# were checked against the original revised-edition title/credits and folios.
+# This adapter does not prove original mechanics, receipt custody, or closure.
+RIGGER_LEGACY_HASH_RECORDS = {
+    'rule.vehicles.r3-revised-protective-system-qualifications-p131-134': ('131-134', '133-136', 'rule_exact', 'provenance'),
+    'rule.vehicles.r3-revised-signature-qualifications-p134-135': ('134-135', '136-137', 'rule_exact', 'historical_provenance'),
+    'rule.vehicles.r3-revised-ammunition-bin-game-qualifications-p135-136': ('135-136', '137-138', 'rule_exact', 'provenance'),
+    'rule.vehicles.r3-revised-mount-table-cost-qualifications-p136-139': ('136-139', '138-141', 'rule_exact', 'provenance'),
+    'rule.vehicles.r3-revised-turret-table-and-qualifications-p140-142': ('140-142', '142-144', 'rule_exact', 'provenance'),
+    'rule.vehicles.r3-revised-drone-software-qualifications-p142-143': ('142-143', '144-145', 'rule_exact', 'provenance'),
+    'rule.vehicles.r3-revised-electronic-system-qualifications-p143-148': ('142-148', '144-150', 'rule_exact', 'provenance'),
+    'rule.vehicles.r3-revised-electronic-table-qualifications-p144-148': ('144-148', '146-150', 'rule_exact', 'provenance'),
+    'rule.vehicles.r3-revised-common-electronic-cf-p146': ('146', '148', 'rule_exact', 'provenance'),
+    'equipment.vehicles.r3-revised-chopper-market-and-capacity-p158': ('158', '160', 'equipment_stat', 'direct_hash'),
+    'equipment.vehicles.r3-revised-racing-bike-fuel-market-p159': ('159', '161', 'equipment_stat', 'direct_hash'),
+}
+
+
+def _legacy_hash_edition_matches(source, record):
+    if (_identity(source) != RIGGER_REVISED or source.get('edition') != 'SR3' or
+            source.get('sha256') != RIGGER_CATALOG_SHA or
+            type(source.get('physical_pages')) is not int or source['physical_pages'] != 210 or
+            record.get('source') != source['id'] or not isinstance(record.get('id'), str)):
+        return False
+    entry = RIGGER_LEGACY_HASH_RECORDS.get(record['id'])
+    if entry is None:
+        return False
+    printed, pdf, cls, layout = entry
+    if (record.get('edition_scope'), record.get('printed_pages'), record.get('pdf_pages'),
+            record.get('content_class')) != (
+                'FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG',
+                printed, pdf, [cls]):
+        return False
+    data = record.get('data')
+    if not isinstance(data, dict):
+        return False
+    identity_keys = {'publication', 'provenance', 'source_sha256',
+                     'source_pdf_sha256', 'original_pdf_sha256',
+                     'original_file_sha256', 'sha256', 'source_id',
+                     'catalog', 'catalog_number', 'publisher', 'edition', 'title'}
+    if layout == 'direct_hash':
+        return (identity_keys.intersection(data) == {'source_pdf_sha256'} and
+                data['source_pdf_sha256'] == RIGGER_CATALOG_SHA)
+    expected = {'publication': 'Rigger 3 Revised', 'publisher': 'FanPro',
+                'catalog_number': 'FanPro10662', 'source_sha256': RIGGER_CATALOG_SHA}
+    if layout == 'historical_provenance':
+        expected.update(historical_comparison='FASA7910 Rigger 3, printed/PDF134–135',
+                        historical_sha256='0857d118371309c73e5393caa0849a94ec11e1c0009c2eda8fa56169e515e860')
+    return identity_keys.intersection(data) == {'provenance'} and data['provenance'] == expected
+
+
 def _identity(source):
     return tuple(source.get(k) for k in ('id', 'catalog', 'publisher', 'manifest'))
 
@@ -260,6 +312,8 @@ def record_edition_matches(source, record):
     if _identity(source) != RIGGER_REVISED:
         return True  # Other sources retain existing editorial scope gates.
     scope = record.get('edition_scope')
+    if isinstance(record.get('id'), str) and record['id'] in RIGGER_LEGACY_HASH_RECORDS:
+        return _legacy_hash_edition_matches(source, record)
     if isinstance(record.get('id'), str) and record['id'] in RIGGER_ALT_CATALOG_RECORDS:
         return _alternate_catalog_edition_matches(source, record)
     if isinstance(record.get('id'), str) and record['id'] in RIGGER_RULE_PROVENANCE_RECORDS:
