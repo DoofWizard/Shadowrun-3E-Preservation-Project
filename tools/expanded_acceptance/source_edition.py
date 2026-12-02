@@ -189,6 +189,56 @@ def _alternate_catalog_edition_matches(source, record):
             data['provenance'] == expected_provenance)
 
 
+# Exact rule-record provenance layouts. Page/record/class and full nested
+# identity are mandatory; this does not waive any receipt or field binding.
+# The p30-32 special-sensor range includes unnumbered artwork (PDF33) and
+# is deliberately excluded pending explicit page-binding adjudication.
+RIGGER_RULE_PROVENANCE_RECORDS = {
+    'rule.vehicles.r3-revised-accessory-operational-qualifications-p149-152': ('149-152', '151-154', 'rule_exact'),
+    'rule.vehicles.r3-revised-medical-clinic-specifications-p152-153': ('152-153', '154-155', 'rule_exact'),
+    'rule.vehicles.r3-revised-seat-configuration-p153-154': ('153-154', '155-156', 'rule_exact'),
+    'rule.vehicles.r3-revised-sidecar-spotlight-tire-qualifications-p154-155': ('154-155', '156-157', 'rule_exact'),
+    'rule.vehicles.r3-revised-sidecar-medium-cost-p154': ('154', '156', 'rule_exact'),
+    'rule.vehicles.r3-revised-ship-flux-qualifications-p32': ('32', '34', 'rule_exact'),
+    'rule.rigging.r3-revised-ed-ecd-resolution-qualifications-p32-33': ('32-33', '34-35', 'rule_exact'),
+    'rule.rigging.r3-revised-sonar-mode-qualifications-p33-34': ('33-34', '35-36', 'rule_exact'),
+    'rule.rigging.r3-revised-sonar-environment-qualifications-p34-35': ('34-35', '36-37', 'rule_exact'),
+    'rule.rigging.r3-revised-infiltration-game-qualifications-p36-37': ('36-37', '38-39', 'rule_procedure'),
+    'rule.rigging.r3-revised-miji-effect-qualifications-p38-40': ('38-40', '40-42', 'rule_procedure'),
+    'rule.rigging.r3-revised-miji-recovery-qualifications-p40': ('40', '42', 'rule_exact'),
+}
+
+
+def _rule_provenance_edition_matches(source, record):
+    if (_identity(source) != RIGGER_REVISED or source.get('edition') != 'SR3' or
+            source.get('sha256') != RIGGER_CATALOG_SHA or
+            type(source.get('physical_pages')) is not int or source['physical_pages'] != 210 or
+            record.get('source') != source['id'] or not isinstance(record.get('id'), str)):
+        return False
+    entry = RIGGER_RULE_PROVENANCE_RECORDS.get(record['id'])
+    if entry is None:
+        return False
+    printed, pdf, content_class = entry
+    if (record.get('edition_scope'), record.get('printed_pages'), record.get('pdf_pages'),
+            record.get('content_class')) != (
+                'FanPro Rigger 3 Revised (FanPro10662), Shadowrun Third Edition fictional tabletop RPG',
+                printed, pdf, [content_class]):
+        return False
+    data = record.get('data')
+    if not isinstance(data, dict):
+        return False
+    identity_keys = {'publication', 'provenance', 'source_sha256',
+                     'source_pdf_sha256', 'original_pdf_sha256',
+                     'original_file_sha256', 'sha256', 'source_id',
+                     'catalog', 'catalog_number', 'publisher', 'edition', 'title'}
+    return (identity_keys.intersection(data) == {'provenance'} and
+            data['provenance'] == {
+                'publication': 'Rigger 3 Revised', 'publisher': 'FanPro',
+                'catalog_number': 'FanPro10662', 'edition': RIGGER_LABEL,
+                'source_pdf_sha256': RIGGER_CATALOG_SHA,
+            })
+
+
 def _identity(source):
     return tuple(source.get(k) for k in ('id', 'catalog', 'publisher', 'manifest'))
 
@@ -212,6 +262,8 @@ def record_edition_matches(source, record):
     scope = record.get('edition_scope')
     if isinstance(record.get('id'), str) and record['id'] in RIGGER_ALT_CATALOG_RECORDS:
         return _alternate_catalog_edition_matches(source, record)
+    if isinstance(record.get('id'), str) and record['id'] in RIGGER_RULE_PROVENANCE_RECORDS:
+        return _rule_provenance_edition_matches(source, record)
     if isinstance(record.get('id'), str) and record['id'] in RIGGER_NUMBERED_RECORDS:
         return _numbered_edition_matches(source, record)
     if record.get('id') == RIGGER_ECONOMY_ID:
