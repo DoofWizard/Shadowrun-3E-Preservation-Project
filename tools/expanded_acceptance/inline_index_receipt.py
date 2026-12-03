@@ -750,7 +750,9 @@ def verify(git, manifest_path, transaction, transition):
                             index_pointer=transition['index_pointer'])
     prior = None
     if ('prior_blob_sha' in r or 'exact_commit_and_branch_readback' in r or
-            (manifest_path == 'sources/manifests/CannonCompanion.yml' and 'prior_blob' in r) or
+            (manifest_path == 'sources/manifests/CannonCompanion.yml' and
+             ('prior_blob' in r or ('index' in r and transaction.get('confirm', {}).get('path') ==
+                                    'rules/combat/cannon-companion-small-unit-tactics-last-action-p105-106.yml'))) or
             manifest_path == 'sources/manifests/TargetWastelands.yml' or
             manifest_path == 'sources/manifests/StateOfTheArt2063.yml' or
             (manifest_path == 'sources/manifests/Rigger3Revised.yml' and
