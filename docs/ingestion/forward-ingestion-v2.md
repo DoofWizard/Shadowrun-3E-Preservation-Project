@@ -128,14 +128,28 @@ These are provenance anchors, not replacements for the source manifest hashes:
   the effective engine rule/test if claiming playable coverage.
 - Before starting a write, name the authorized publisher, a distinct
   independent reviewer, and the next owner. If publication or enrollment is
-  unconfirmed, keep the candidate read-only and route to Pass B once. For
-  **First Run (FASA7329)**, Pass B owns the enrollment/ownership decision
-  using the existing 66-page dossier; Combat is the proposed executor for
-  the specific reviewed source-local corrections only. No rescan. Before
-  publishing, Pass B must check the live ownership/manifest, record the
-  exact allowed candidate, complete normal enrollment, and name Expanded
-  Rules Acceptance as the distinct reviewer. A conflicting owner or
-  unresolved authorization stays held; this does not itself enroll a source.
+  unconfirmed, keep the candidate read-only and route to Pass B once.
+- **First Run (FASA7329), D20261202-FR-01 — owner decision, 2026-12-03.**
+  The owner explicitly authorized **Pass B as the sole worker for source-local
+  corrections and enrollment for FASA7329 only**, with the usual verification
+  gates intact. This supersedes the earlier proposed Combat executor; Combat
+  stays read-only for this source. Expanded Rules Acceptance remains the
+  distinct independent reviewer, not a publisher.
+  - Start from the existing 66-page dossier: 86 observations deduplicated to
+    79 source/folio/path/field keys; 23 existing record paths already pinned.
+    Do not rescan or count the earlier 19+5 leads again.
+  - The original at the private catalog entry `source.fasa-7329` was acquired
+    and measured: 38,293,961 bytes, 66 physical pages, SHA-256
+    `222cb911ef86b0ddf2a853d622068859fe09a078d23c881a32cee0100eaf0c5e`.
+    This matches the independently recorded intake pin. The live catalog
+    entry remains queued; `sources/manifests/FirstRun.yml` was absent at
+    handoff. The byte check is not the live-manifest `verify-source` gate.
+  - **Next owner/action: Pass B** performs normal catalog/manifest enrollment,
+    verifies the live manifest against the original with the repository tool,
+    then records and processes exact source-local candidates through the existing
+    independent review, staging, prepare, readback, confirm and indexing gates.
+    Recheck the live catalog/manifest before writing. This decision records
+    authority only; it enrolls nothing and grants no acceptance or page credit.
 - Put the exact source or an approved verified page bundle, exact record and
   manifest pins, prewrite/confirm/index receipts, and a short replay command
   in durable **private** storage. Never rely on a chat sandbox path, expiring
