@@ -123,7 +123,15 @@ unknown until independently inventoried. It does not promise full rules in
 8 hours. V1 is a local preparation pipeline, not an independent acceptance
 factory.
 
-Remaining engineering: exact multi-source obligation and receipt inventory,
-automatic read-only receipt triage from pinned existing inputs, independent
+Existing reconciliation audits with original hash matches and referenced live blob checks
+are listed in inventory.json. These are leads, not acceptance. Optional
+-AcceptanceInputs points to a private folder containing inputs.json with a sets
+array: each entry has id, review, review_sha, bindings, bindings_sha, evidence,
+and evidence_sha. Paths are relative to that folder, and the three hashes must
+be independently established. The existing blocker_triage.py runs before
+local inference and reports diagnostics in receipt-triage.json. Do not make
+up pins or reconstruct historical receipts. No acceptance is implied.
+
+Remaining engineering: exact multi-source obligation inventory, independent
 review routing, measured semantic qualification, Docling/visual table
 recovery, scheduled reboot recovery and portable acceptance export.

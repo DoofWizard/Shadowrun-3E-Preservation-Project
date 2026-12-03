@@ -6,11 +6,13 @@ param(
     [string]$ModelFile = "",
     [string]$Endpoint = "",
     [string]$ModelName = "local",
+    [string]$AcceptanceInputs = "",
     [switch]$EnableOCR
 )
 $ErrorActionPreference = "Stop"
 $repo = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..")).Path
 $SourceDir = (Resolve-Path $SourceDir).Path
+if ($AcceptanceInputs) { $AcceptanceInputs = (Resolve-Path $AcceptanceInputs).Path }
 $StateDir = [IO.Path]::GetFullPath($StateDir)
 $repoPrefix = $repo.TrimEnd('\') + '\'
 if ($StateDir.Equals($repo,[StringComparison]::OrdinalIgnoreCase) -or
@@ -37,7 +39,7 @@ $modelIdentity = if ($ModelFile) { (Get-FileHash $ModelFile -Algorithm SHA256).H
 @{
     repo=$repo; source_dir=$SourceDir; state_dir=$StateDir; python=$python;
     llama_server=$LlamaServer; model_file=$ModelFile; model_identity=$modelIdentity;
-    endpoint=$Endpoint; model=$ModelName; ocr=[bool]$EnableOCR; tables=$true;
+    endpoint=$Endpoint; model=$ModelName; acceptance_inputs=$AcceptanceInputs; ocr=[bool]$EnableOCR; tables=$true;
     cpu_workers=3; min_free_gb=5; gpu_layers=99; context_size=16384; max_input_bytes=32000
 } | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $StateDir "config.json")
 Write-Host "Configured: $StateDir"

@@ -56,6 +56,7 @@ try {
                     "--max-input-bytes",$config.max_input_bytes,"--max-jobs",$MaxJobs,
                     "--model",$config.model,"--model-identity",$config.model_identity)
         if ($config.endpoint) { $argsList+=@("--endpoint",$config.endpoint) }
+        if ($config.acceptance_inputs) { $argsList+=@("--acceptance-inputs",$config.acceptance_inputs) }
         if ($config.ocr) { $argsList+="--ocr" }
         if ($config.tables) { $argsList+="--tables" }
         if ($InventoryOnly) { $argsList+="--inventory-only" }

@@ -237,7 +237,7 @@ def index_records(repo, load, sources):
     seen_paths = set()
     for folder in ROOTS:
         for path in (repo / folder).rglob("*.yml"):
-            if path in seen_paths:
+            if path in seen_paths or "audits" in path.relative_to(repo).parts:
                 continue
             seen_paths.add(path)
             try:
@@ -252,6 +252,7 @@ def index_records(repo, load, sources):
                 meta = {"id": r["id"], "path": path.relative_to(repo).as_posix(),
                         "sha256": sha(raw), "data": r.get("data"), "summary": r.get("summary"),
                         "edition_scope": r.get("edition_scope"), "content_class": r.get("content_class")}
+                encode(meta)  # reject unsupported YAML scalars before indexing
                 for n in pages:
                     by_page[(src,n)].append(meta)
             except (OSError, ValueError, TypeError, UnicodeError, RecursionError) as exc:
@@ -259,6 +260,84 @@ def index_records(repo, load, sources):
     for rows in by_page.values():
         rows.sort(key=lambda x: (x["id"], x["path"]))
     return by_page, errors
+
+def audit_leads(repo, load, manifests):
+    """Read existing bounded reviews; check live blob pointers, never certify history."""
+    by_source = {m["id"]:m for _,m,_ in manifests}
+    out=[]
+    def mappings(node):
+        if isinstance(node,dict):
+            yield node
+            for value in node.values(): yield from mappings(value)
+        elif isinstance(node,list):
+            for value in node: yield from mappings(value)
+    for path in sorted((repo/"references/audits").glob("*")):
+        if path.suffix not in (".yml",".json"):
+            continue
+        try:
+            raw=path.read_bytes()
+            item=load(raw.decode("utf-8")) if path.suffix==".yml" else read_json(raw)
+            if not isinstance(item,dict) or not isinstance(item.get("source"),str):continue
+            m=by_source.get(item["source"])
+            if not m:continue
+            verify=item.get("verify_source",{})
+            digest=item.get("source_pdf_sha256") or (verify.get("sha256") if isinstance(verify,dict) else None)
+            if digest!=m["source_pdf_sha256"]:continue
+            if not (item.get("source_local_fields_reconciled") is True or
+                    item.get("status") in ("coverage_only","reconciled","mechanics_reconciled") or
+                    any(k in item for k in ("verified_transaction","historical_receipts","read_only_matching_records"))):
+                continue
+            refs={}
+            for row in mappings(item):
+                name=row.get("path") or row.get("reference_path")
+                expected=row.get("blob") or row.get("semantic_blob") or row.get("reference_blob")
+                if not isinstance(name,str) or not isinstance(expected,str) or not re.fullmatch(r"[a-f0-9]{40}",expected):continue
+                target=(repo/name).resolve()
+                if repo not in target.parents or not target.is_file():
+                    refs[name]="missing_or_unsafe";continue
+                b=target.read_bytes()
+                observed=hashlib.sha1(("blob %d\0"%len(b)).encode()+b).hexdigest()
+                refs[name]="live_blob_match" if observed==expected else "live_blob_changed"
+            out.append({"audit":path.relative_to(repo).as_posix(),"audit_sha256":sha(raw),
+                        "source":item["source"],"catalog":m["catalog_number"],
+                        "physical_page_hint":item.get("physical_pdf_pages_reviewed",item.get("pdf_pages")),
+                        "scope":str(item.get("scope",item.get("original_image_section","")))[:250],
+                        "remaining":str(item.get("remaining",item.get("historical_receipts","")))[:500],
+                        "live_pointer_counts":dict(Counter(refs.values())),
+                        "pointer_status":refs,"next":"Independent historical receipt/coverage review; do not re-transcribe proven fields.",
+                        "formal_acceptance":False})
+        except (OSError,ValueError,TypeError,UnicodeError,RecursionError):
+            continue
+    return out
+
+def triage_inputs(repo,state,folder,deadline):
+    """Run existing read-only triage on independently pinned input sets."""
+    if not folder:return []
+    root=Path(folder).resolve()
+    data=read_json((root/"inputs.json").read_bytes())
+    if not isinstance(data,dict) or not isinstance(data.get("sets"),list):
+        raise ValueError("invalid_acceptance_input_inventory")
+    results=[]
+    for entry in data["sets"]:
+        if time.monotonic()>=deadline:break
+        ident=str(entry.get("id","unknown"))[:120]
+        try:
+            cmd=[sys.executable,str(repo/"tools/expanded_acceptance/blocker_triage.py")]
+            for field in ("review","bindings","evidence"):
+                path=(root/entry[field]).resolve()
+                pin=entry[field+"_sha"]
+                if root not in path.parents or not isinstance(pin,str) or not HEX.fullmatch(pin):
+                    raise ValueError("unsafe_path_or_invalid_independent_pin")
+                if file_sha(path)!=pin:raise ValueError("input_pin_mismatch")
+                cmd.extend(["--"+field,str(path),"--"+field+"-sha",pin])
+            run=subprocess.run(cmd,capture_output=True,text=True,
+                               timeout=max(1,min(180,deadline-time.monotonic())))
+            result=read_json(run.stdout)
+            results.append({"id":ident,"exit_code":run.returncode,"diagnostic":result,"formal_acceptance":False})
+        except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as exc:
+            results.append({"id":ident,"status":"blocked","reason":type(exc).__name__,"formal_acceptance":False})
+        atomic(state/"receipt-triage.json",results)
+    return results
 
 def inventory(repo, source_dir, db, deadline, args):
     import fitz
@@ -305,6 +384,7 @@ def inventory(repo, source_dir, db, deadline, args):
         except (OSError, ValueError) as exc:
             blocked.append({"file": path.name, "reason": type(exc).__name__})
     index, parse_errors = index_records(repo, load, {m["id"] for _,m,_ in manifests})
+    leads = audit_leads(repo,load,manifests)
     known = defaultdict(set)
     try:
         q = read_json((repo/"tools/continuous_sprint/queue.json").read_bytes())
@@ -332,10 +412,13 @@ def inventory(repo, source_dir, db, deadline, args):
         except (OSError, ValueError, RuntimeError) as exc:
             blocked.append({"catalog":cat,"reason":str(exc)[:160]})
             continue
-        verify = subprocess.run([sys.executable,str(repo/"tools/ingestion/preservation_method.py"),
-                                 "verify-source",str(pdf),str(path)],
-                                 capture_output=True,text=True,timeout=max(1,min(120,deadline-time.monotonic())))
-        if verify.returncode or read_json(verify.stdout).get("status") != "source_pdf_hash_verified":
+        try:
+            verify = subprocess.run([sys.executable,str(repo/"tools/ingestion/preservation_method.py"),
+                                     "verify-source",str(pdf),str(path)],
+                                     capture_output=True,text=True,timeout=max(1,min(120,deadline-time.monotonic())))
+            if verify.returncode or read_json(verify.stdout).get("status") != "source_pdf_hash_verified":
+                raise ValueError("existing_source_verifier_failed")
+        except (OSError,ValueError,subprocess.SubprocessError):
             blocked.append({"catalog":cat,"reason":"existing_source_verifier_failed"})
             continue
         source_rows.append({"catalog":cat,"source":sid,"sha256":digest,"physical_pages":total,
@@ -368,7 +451,7 @@ def inventory(repo, source_dir, db, deadline, args):
         blocked.append({"reason":"catalog_parse_failed"})
     return active, {"revision":rev,"authenticated_sources":source_rows,"protected_sources":protected,
                     "source_blockers":blocked,"catalog_without_selected_manifest":catalog_unmatched,
-                    "record_index_errors":parse_errors,"active_jobs":len(active),
+                    "record_index_errors":parse_errors,"existing_review_leads":leads,"active_jobs":len(active),
                     "mechanical_obligation_denominator":"unknown_until_independent_review",
                     "coverage_certified":False}
 
@@ -426,6 +509,16 @@ def extraction_process(row, state, args, deadline):
     atomic(folder/"input.json",payload)
     if time.monotonic() >= deadline:
         return key,"pending","deadline"
+    cache_identity={k:payload["identity"][k] for k in ("version","sha256","pdf","ocr","table_mode")}
+    cache_file=state/"source-cache"/(sha(encode(cache_identity))+".json")
+    try:
+        cached=read_json(cache_file.read_bytes())
+        if cached.get("identity")==cache_identity and cached.get("payload_sha256")==sha(encode(cached["payload"])):
+            check_source(payload)
+            atomic(folder/"evidence.json",dict(cached["payload"],identity=payload["identity"]))
+            return key,"extracted","source_cache_hit"
+    except (OSError,ValueError,KeyError,TypeError):
+        pass
     cmd = [sys.executable,str(Path(__file__).resolve()),"_extract",
            "--input",str(folder/"input.json"),"--output",str(folder/"evidence.json")]
     if args.ocr: cmd.append("--ocr")
@@ -436,6 +529,8 @@ def extraction_process(row, state, args, deadline):
         result = read_json((folder/"evidence.json").read_bytes())
         if result.get("identity") != payload["identity"]:
             raise ValueError("extraction_identity_mismatch")
+        cache_payload={k:v for k,v in result.items() if k!="identity"}
+        atomic(cache_file,{"identity":cache_identity,"payload":cache_payload,"payload_sha256":sha(encode(cache_payload))})
         return key,"extracted",""
     except subprocess.TimeoutExpired:
         return key,("pending" if time.monotonic()>=deadline else "blocked"),"extraction_timeout"
@@ -444,8 +539,7 @@ def extraction_process(row, state, args, deadline):
 
 def rows_for(db, active, status, limit):
     # Scope each run to the current verified snapshot; stale jobs are historical.
-    return [r for r in db.execute("SELECT * FROM jobs WHERE status=? ORDER BY priority,source,pdf,id",(status,))
-            if r["id"] in active][:limit]
+    return list(db.execute("SELECT jobs.* FROM jobs JOIN active_jobs USING(id) WHERE status=? ORDER BY priority,source,pdf,id LIMIT ?",(status,limit)))
 
 def infer(row,state,args,deadline):
     key = row["id"]
@@ -473,7 +567,7 @@ def infer(row,state,args,deadline):
     return status,validated
 
 def report(db,state,active,inventory_data,started,model_status,reason):
-    rows = [dict(r) for r in db.execute("SELECT id,source,pdf,status,reason FROM jobs ORDER BY priority,source,pdf") if r["id"] in active]
+    rows = [dict(r) for r in db.execute("SELECT jobs.id,source,pdf,status,reason FROM jobs JOIN active_jobs USING(id) ORDER BY priority,source,pdf")]
     counts = Counter(r["status"] for r in rows)
     result = {"version":VERSION,"inventory":inventory_data,"job_counts":dict(counts),
               "elapsed_seconds":round(time.monotonic()-started,1),"model_status":model_status,
@@ -487,6 +581,9 @@ def report(db,state,active,inventory_data,started,model_status,reason):
              "Snapshot: "+str(inventory_data.get("revision")),"Model: "+model_status,
              "Stop reason: "+reason,"", "## Current job states"]
     lines.extend("- "+k+": "+str(v) for k,v in sorted(counts.items()))
+    lines += ["","## Existing acceptance/receipt leads: "+str(len(inventory_data.get("existing_review_leads",[])))]
+    for lead in inventory_data.get("existing_review_leads",[])[:25]:
+        lines.append("- "+lead["audit"]+" — "+str(lead["live_pointer_counts"]))
     lines += ["","## Next review tasks",
               "Use the original PDF and the private jobs/<id>/ evidence and proposal files. "
               "A normal ChatGPT specialist can independently inspect a bounded scope; do not share whole sourcebooks publicly. "
@@ -504,6 +601,7 @@ def run(args):
     if not src.is_dir(): raise ValueError("local_source_directory_missing")
     if not (repo/"tools/ingestion/preservation_method.py").is_file(): raise ValueError("preservation_checkout_required")
     if args.endpoint: args.endpoint=local_endpoint(args.endpoint)
+    if args.acceptance_inputs: external(repo,args.acceptance_inputs)
     args.source={s.casefold() for s in args.source}
     args.model_profile=sha(encode({"model":args.model,"model_identity":args.model_identity,
                                    "endpoint":args.endpoint,"max_tokens":args.max_tokens,
@@ -526,7 +624,16 @@ def run(args):
         recover(db)
         active_ids,inv=inventory(repo,src,db,deadline,args)
         active=set(active_ids)
+        db.execute("CREATE TEMP TABLE active_jobs (id TEXT PRIMARY KEY)")
+        db.executemany("INSERT OR IGNORE INTO active_jobs VALUES (?)",((key,) for key in active))
+        db.commit()
         atomic(state/"inventory.json",inv)
+        if args.acceptance_inputs and not args.inventory_only:
+            try:
+                inv["receipt_triage"]=triage_inputs(repo,state,args.acceptance_inputs,deadline)
+            except (OSError,ValueError,TypeError,KeyError) as exc:
+                inv["receipt_triage"]=[{"status":"input_blocked","reason":type(exc).__name__,"formal_acceptance":False}]
+            atomic(state/"inventory.json",inv)
         if args.retry_blocked:
             for key in active:
                 db.execute("UPDATE jobs SET status='pending',reason='manual_retry',attempts=0 WHERE id=? AND status='blocked'",(key,))
@@ -542,6 +649,8 @@ def run(args):
             reason="inventory_only"
             return report(db,state,active,inv,started,model_status,reason)
         count=0
+        last_report=0.0
+        report(db,state,active,inv,started,model_status,"running")
         while time.monotonic()<deadline and (not args.max_jobs or count<args.max_jobs):
             if (state/"STOP").exists(): reason="stop_requested";break
             if shutil.disk_usage(state).free < args.min_free_gb*1024**3:
@@ -580,10 +689,15 @@ def run(args):
                         key,status,why=f.result()
                         set_state(db,key,status,why)
                         count+=1
-            report(db,state,active,inv,started,model_status,"running")
+            if time.monotonic()-last_report>=30:
+                report(db,state,active,inv,started,model_status,"running")
+                last_report=time.monotonic()
         else:
             reason="job_limit" if args.max_jobs and count>=args.max_jobs else "time_budget"
         return report(db,state,active,inv,started,model_status,reason)
+    except Exception as exc:
+        atomic(state/"failure.json",{"error":type(exc).__name__,"message":str(exc)[:400],"formal_acceptance":False})
+        raise
     finally:
         db.close();lock.close()
 
@@ -594,6 +708,7 @@ def main():
     for flag in ("repo","source-dir","state-dir"):a.add_argument("--"+flag,required=True)
     a.add_argument("--hours",type=float,default=8)
     a.add_argument("--source",action="append",default=[])
+    a.add_argument("--acceptance-inputs",default="")
     a.add_argument("--endpoint",default="")
     a.add_argument("--model",default="local")
     a.add_argument("--model-identity",default="unqualified-local-model")

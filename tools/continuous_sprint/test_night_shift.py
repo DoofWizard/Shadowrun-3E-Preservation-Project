@@ -94,5 +94,24 @@ class NightShiftTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ns.call_model("http://127.0.0.1:8080/v1","local",[],[],{},1,1024)
 
+    def test_actual_synthetic_pdf(self):
+        try:
+            import fitz
+        except ImportError:
+            self.skipTest("PyMuPDF installed by MSI setup")
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"synthetic.pdf"
+            doc=fitz.open()
+            page=doc.new_page()
+            page.insert_text((72,72),"Synthetic rule: roll 4 dice. A success needs 5. This is only a test fixture.")
+            doc.save(p);doc.close()
+            st=p.stat()
+            payload={"identity":{"source":"source.synthetic","pdf":1,"sha256":ns.file_sha(p)},
+                     "path":str(p),"total":1,"size":st.st_size,"mtime":st.st_mtime_ns}
+            result=ns.extract(payload,False,False)
+            self.assertTrue(any("roll 4 dice" in x["text"] for x in result["segments"]))
+            self.assertFalse(result["formal_acceptance"])
+            self.assertEqual(result["page_credit"],0)
+
 if __name__=="__main__":
     unittest.main()
