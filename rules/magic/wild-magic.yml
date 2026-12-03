@@ -6,8 +6,8 @@ status: ingested
 effective: {status: current, source: source.mits, page: 87, basis: defines}
 scope: {applies_to: ["areas where magical conditions fluctuate unpredictably"]}
 resolution:
-  summary: "Wild-magic areas experience unpredictable supernatural events driven by unstable local mana. The gamemaster may roll daily on the Wild Magic Table or create an event appropriate to the site's established quirks."
-  inputs: ["wild-magic area", "daily event roll or gamemaster choice"]
+  summary: "Wild-magic areas experience unpredictable supernatural events driven by unstable local mana. For the daily simulation, roll 2D6 at sunset while characters are in a wild area; a total of at least 10 triggers an unusual event. The gamemaster may invent that event or use a locally appropriate random table."
+  inputs: ["wild-magic area", "daily sunset 2D6 roll"]
   outputs: ["temporary mana surge, spirit event, paranormal-creature event, ghost/haunting, or other local anomaly"]
   steps: []
 links: {uses: [rule.magic.mana-surges], affects: [subsystem.magic.astral-terrain], modified_by: [], interacts_with: [subsystem.spirits.mits-expanded]}
@@ -15,3 +15,24 @@ sources:
   - {source: source.mits, pages: "87-88", relation: defines, note: "Wild Magic and Wild Magic Table"}
 notes:
   - "The table is explicitly presented as a template; each wild area may have its own characteristic results."
+source: source.mits
+printed_pages: '87-88'
+pdf_pages: '88-89'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "Wild Magic Areas: FASA7907 Magic in the Shadows, FASA Corporation, SR3, pp87-88/PDF88-89"
+summary: "Fictional tabletop RPG rule: daily event trigger, optional local event selection, and incomplete original table reference."
+data:
+  daily_event:
+    dice: 2D6
+    timing: sunset
+    frequency: each day characters are in a wild area
+    threshold: 10
+    comparison: greater_than_or_equal
+    effect: unusual magical event occurs
+    selection: Gamemaster invents the event or uses an area-specific random table modeled on the published template.
+  original_table:
+    dice: 3D6
+    source_detail: rule.magic.mits-wild-magic-readable-original
+    completeness: incomplete_due_to_source_damage
