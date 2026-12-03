@@ -79,6 +79,113 @@ exclusive write ownership.
    issue automatic source decisions. Existing coordinator-only routing and
    ownership adjudication remain in force.
 
+## Active handoff and cross-source lookup (owner-directed, 2026-12-03)
+
+Applies now to each existing lane's **next open scope**, not to closed books,
+past reports or a second queue. Keep one handoff in the existing owned
+checklist, keyed by stable record ID, exact printing and scope. Reuse it until
+a source, record, approval or receipt actually changes. Select a different
+ready owned scope rather than repeatedly retrying an unchanged hold.
+
+### Publication order and effective rules
+
+- Identify publisher, catalog number, game edition, exact printing/revision,
+  licensed original PDF SHA-256, printed folio and physical PDF folio. Record
+  whether a date is an original release, a corrected printing, an erratum,
+  or just a copyright year. Never infer precise chronology from copyright,
+  catalog number, the upload date or the Git commit date. If only year/month
+  is verified, record only that precision; overlapping date ranges do not
+  establish order.
+- For the same SR3 mechanic under the same conditions, the newer official
+  revision or applicable erratum wins. Tag what happened: replacement,
+  extension, narrower exception, optional alternative, different scope or
+  unresolved. Preserve the older source record and identify the effective
+  record, trigger/conditions, and its predecessor. A setting or adventure
+  exception is not automatically a global override. A later incompatible
+  game edition never overrides SR3; earlier material is only eligible when
+  genuinely unsuperseded under existing edition rules.
+- A disagreement inside the same printing or an unproved release order is
+  not resolved by “newer wins.” Preserve the literal values and route only
+  the disputed field. Test-only values are explicit, opt-in, separate from
+  canonical acceptance, and do not block unrelated readable mechanics.
+
+**Chronology anchors; dates of the claimed printing must still be evidenced.**
+These are provenance anchors, not replacements for the source manifest hashes:
+
+| Catalog | Publication or printing evidence |
+| --- | --- |
+| FASA7001 SR3 core | 1998 copyright in [original publisher credits](https://books.out.csli.me/Tabletop/Shadowrun/Rulebooks/7001%20-%20Shadowrun%20Third.pdf#page=5); base publication, not a precise date or a claim that all surviving scans are identical. |
+| FASA7907 Magic in the Shadows | 1999 FASA copyright, pinned original; later FanPro digital v1.0 January 2005, based on corrected fourth printing (2003), with additional corrections, per [publisher credits](https://echopulse.net/game_related/shadowrun/FnPr-SR_MagicShadows.pdf#page=7). |
+| FASA7908 Cannon Companion | 2000 FASA copyright, pinned original PDF 6; the [FanPro preview credits](https://d1vzi28wh99zvq.cloudfront.net/pdf_previews/3028-sample.pdf#page=6) identify October 2005 digital v1.0 based on the third corrected printing. Preview does not establish any worksheet values. |
+| FASA7909 Matrix | 2000 FASA copyright, pinned original PDF 7. Its year alone does not establish order relative to Cannon Companion or other 2000 printings. |
+
+### Handoff, ownership and evidence
+
+- Record **extracted**, **registered**, **independently accepted**, and
+  **playtested** separately, each with scope and evidence. A legacy manifest
+  label such as `complete` is not one of these proofs. Record one next action,
+  its named owner, and one exact unblock condition. A closed rule must name
+  the effective engine rule/test if claiming playable coverage.
+- Before starting a write, name the authorized publisher, a distinct
+  independent reviewer, and the next owner. If publication or enrollment is
+  unconfirmed, keep the candidate read-only and route to Pass B once. For
+  **First Run (FASA7329)**, Pass B owns the enrollment/ownership decision
+  using the existing 66-page dossier; Combat is the proposed executor for
+  the specific reviewed source-local corrections only. No rescan. Before
+  publishing, Pass B must check the live ownership/manifest, record the
+  exact allowed candidate, complete normal enrollment, and name Expanded
+  Rules Acceptance as the distinct reviewer. A conflicting owner or
+  unresolved authorization stays held; this does not itself enroll a source.
+- Put the exact source or an approved verified page bundle, exact record and
+  manifest pins, prewrite/confirm/index receipts, and a short replay command
+  in durable **private** storage. Never rely on a chat sandbox path, expiring
+  run link alone, or a filename search. Keep exact locators and SHA-256
+  values; the receiver opens the needed bytes in its own workspace, checks
+  identity, then acknowledges the handoff. An inaccessible packet stays
+  blocked at that stage; source coverage is not reset. A pinned repository
+  ref can recover repository files, not recreate missing original journals.
+- Use the read-only [handoff preflight](../../tools/ingestion/handoff_preflight.py)
+  on a local copy of the existing checklist row adapted to its JSON fields:
+  `python tools/ingestion/handoff_preflight.py handoff.json --workspace PRIVATE_WORKSPACE`.
+  Supply `scope_id`, `next_phase` (`extracted`, `registered`, `accepted`,
+  or `playtested`), `next_action`, all four `stages`, `source` with
+  catalog/edition/printing_id/printed_folio/pdf_folio, and `owners` with
+  publisher/reviewer/next_owner. `evidence` maps
+  `source_or_verified_page_bundle` and, for acceptance, `prewrite`,
+  `confirm`, `index`, to relative `path` and `sha256`. Mark
+  `publication_authority: confirmed` only when already established.
+  An optional `precedence` supplies relation and left/right dated source
+  evidence; `precedence_disposition` records the existing scoped decision.
+  This check is a local logistics diagnostic, not an ingestion or acceptance
+  gate, a source authenticator, or permission to write.
+- Treat missing archives, read-access failures and unsupported original
+  receipt formats as different blockers. An unsupported format goes to
+  Expanded Rules Acceptance with one authentic failing receipt and its pins.
+  Test the narrow compatibility repair with that original and a deliberately
+  invalid control, pass CI, then replay the original at the deployed pin
+  with independent evidence. Reuse known-good adapters after exact pin
+  match. Never fabricate, weaken, or generically allow receipts. A missing
+  archive cannot be fixed by relaxing the parser.
+
+### Outside research: fill one named gap, then stop
+
+Use an existing open checklist row. Start with the exact question, edition,
+catalog, printing, page, current record and exact missing field. Search
+official errata, publisher/reprint previews or lawfully accessible original
+pages first. Indexes, fan summaries and community discussion are leads,
+not canonical authority. An older edition or translation can flag a likely
+reading, not fill the original's blank. Compare authenticated source images
+and both editions where relevant, record the exact difference and stop once
+the question is answered or no authorized evidence remains.
+
+First target: Cannon Companion PDF128, verify the disputed level-1 Extreme
+target-number cell in FanPro's corrected printing; the publisher preview
+establishes the printing but does not reach the worksheet. The other
+worksheet values do not need another extraction pass. Keep the distinct
+original-journal custody and validator work with Expanded Rules Acceptance.
+Do not buy sources without authorization, relaunch workers, rescrape books,
+or expand this target into a new queue.
+
 ## One-finishable-slice pilot (owner-directed, 2026-12-02 Central)
 
 For the next three ordinary invocations per worker after this addition, until
