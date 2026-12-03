@@ -1,35 +1,61 @@
 id: procedure.magic.astral-quest
 record_type: procedure
-name: "Astral Quest"
+name: Astral Quest
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 92, basis: defines}
-purpose: "Travel to a metaplane and overcome a sequence of symbolic challenges to reach the Citadel and obtain a magical objective."
+purpose: Travel to a metaplane, resolve its challenges and reach the Citadel for the quest objective.
 prerequisites:
-  - "astral projection or another valid route to the metaplanes"
-inputs:
-  - "Quest Rating"
-  - "target metaplane"
-  - "quest purpose"
-  - "companions if any"
+  - Direct projection to the chosen metaplane by an initiate capable of astral projection, or access via a free spirit's Astral Gateway power.
+inputs: [Quest Rating, target metaplane, quest purpose, companions if any]
 stages:
   - id: threshold
-    name: "Meet the Dweller on the Threshold"
-    test_or_action: "Each traveler faces the Dweller and makes the source-defined personal test against the Quest Rating."
-    outputs: ["admitted to quest or quest failed"]
+    name: Meet the Dweller on the Threshold
+    test_or_action: Each traveler tests a skill or Attribute selected by the gamemaster for the purpose of the quest, against the Quest Rating.
+    outputs: [admitted to quest or quest failed, temporary Karma Pool dice on success]
   - id: places
-    name: "Traverse Metaplanar Places"
-    test_or_action: "Move through Places determined by the metaplane sequence or gamemaster design and resolve each Place's challenge."
-    outputs: ["continued progress or return to body"]
+    name: Traverse Metaplanar Places
+    test_or_action: Resolve each Place's challenge using the metaplane sequence or gamemaster design.
+    outputs: [continued progress or return to body upon failure]
   - id: citadel
-    name: "Reach the Citadel"
-    test_or_action: "Overcome the final Place and reach the Citadel."
-    outputs: ["quest objective achieved"]
+    name: Reach the Citadel
+    test_or_action: Reach the Citadel to fulfill the quest objective.
+    outputs: [quest objective achieved]
 outcomes:
-  - "quest succeeds and the character receives the sought information, insight, spirit result, or initiation benefit"
-  - "quest fails and the traveler returns to the body"
-links: {uses: [subsystem.magic.metaplanes], requires: [], produces: [], modified_by: []}
+  - The successful traveler obtains the quest benefit and returns to the body.
+  - On failure the traveler is ejected through disruption of the astral form and returns to the body.
+links: {uses: [subsystem.magic.metaplanes, rule.magic.mits-astral-quest-entry-original], requires: [], produces: [], modified_by: []}
 sources:
-  - {source: source.mits, pages: "92-95", relation: defines, note: "Astral Quest / Dweller on the Threshold / Metaplaces / Quest Tests / Types of Quest / Quest Duration"}
+  - {source: source.mits, pages: '92-95', relation: defines, note: Astral Quest / Dweller on the Threshold / Metaplaces / Quest Tests / Types of Quest / Quest Duration}
 notes:
-  - "Damage suffered during a quest can affect the physical body; the source distinguishes Stun, Physical, Deadly and Magic-loss consequences."
+  - Quest damage can affect the physical body; the source distinguishes Stun, Physical, Deadly and Magic-loss consequences.
+source: source.mits
+printed_pages: '92-95'
+pdf_pages: '93-96'
+edition_scope: SR3
+content_class: [rule_procedure]
+data:
+  entry:
+    direct_access: Initiate capable of astral projection.
+    other_access: Free spirit Astral Gateway.
+    project_directly_to_metaplane: true
+    choose_destination_before_departure: true
+    transfer_to_another_metaplane: false
+    no_specific_task_quest_rating: 1D6
+    rating_visibility: The character knows a rating they control; the gamemaster alone knows ratings such as a quest for a free spirit's true name.
+  group:
+    same_physical_location_required: false
+    simultaneous_start_with_shared_intent: true
+    join_after_threshold: false
+    rejoin_after_forced_return: false
+  commitment:
+    voluntary_return_before_completion: false
+    return_conditions: [quest success, quest failure with astral disruption]
+  dweller:
+    test: GM-selected skill or Attribute based on quest purpose.
+    target_number: Quest Rating
+    failed_test: Quest fails for that character.
+    success_bonus: One temporary Karma Pool die per two successes, usable only during this quest and lost when it ends.
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows (SR3): Astral Quest entry, commitment and Dweller procedure'
+summary: 'Fictional Shadowrun Third Edition tabletop rules from FASA Corporation, Magic in the Shadows, printed pp92-95/PDF93-96. Explicit entry eligibility, simultaneous party entry, mandatory commitment and temporary quest Karma Pool dice.'
