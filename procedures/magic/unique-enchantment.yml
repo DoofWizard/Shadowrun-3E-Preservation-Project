@@ -1,27 +1,48 @@
 id: procedure.magic.unique-enchantment
 record_type: procedure
-name: "Unique Enchantment"
+name: Unique Enchantment
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 46, basis: defines}
-purpose: "Create a one-off magical item whose effect is defined by an adventure, ritual need, spirit bargain, or other unique magical requirement."
-prerequisites: ["Enchanting skill", "gamemaster-defined formula/material requirements"]
-inputs: ["unique formula", "required materials", "intended magical purpose"]
+purpose: Fulfill a particular adventure requirement through a unique enchantment, which need not have a direct magical effect.
+prerequisites:
+  - Enchanting skill for creation
+inputs:
+  - Adventure-specific requirement
+  - formula or materials only when required by the particular item
 stages:
   - id: design
-    name: "Establish Formula"
-    test_or_action: "Define or obtain the unique formula and its special requirements."
-    outputs: ["unique-enchantment formula"]
+    name: Determine adventure requirement
+    test_or_action: The gamemaster determines the unique item's scenario-specific role; a formula is required only if the particular item calls for one.
+    outputs: [Scenario-specific item requirements]
   - id: prepare
-    name: "Prepare Required Materials"
-    test_or_action: "Gather and refine the special materials called for by the formula."
-    outputs: ["prepared components"]
+    name: Obtain materials if needed
+    test_or_action: Acquire or prepare any materials specified for this particular item; the source does not prescribe a universal preparation stage.
+    outputs: [Components if applicable]
   - id: enchant
-    name: "Enchant Item"
-    test_or_action: "Use Enchanting under the gamemaster-defined process appropriate to the unique item."
-    outputs: ["unique enchantment"]
-outcomes: ["adventure-specific magical item"]
-links: {uses: [subsystem.magic.enchanting], requires: [], produces: [], modified_by: []}
+    name: Create unique enchantment
+    test_or_action: A magician can use Enchanting to create the item; the source gives examples rather than a universal construction test.
+    outputs: [Unique enchantment]
+outcomes: [Adventure-specific item that need not have a direct magical effect or retain reusable powers]
+links: {uses: [subsystem.magic.enchanting, guidance.magic.mits-unique-enchantments], requires: [], produces: [], modified_by: []}
 sources:
-  - {source: source.mits, page: 46, relation: defines, note: "Unique Enchantments"}
-notes: []
+  - {source: source.mits, pages: '46-47', relation: defines, note: Unique Enchantments}
+notes:
+  - These are campaign guidelines, not a mandatory sequence of actions or a general recipe.
+source: source.mits
+printed_pages: '46-47'
+pdf_pages: '47-48'
+edition_scope: SR3
+content_class: [campaign_guidance]
+data:
+  creation_skill: Enchanting
+  example_forms: [focus, alchemical radical, fetish made with particular raw materials]
+  adventure_requirement: true
+  direct_magical_effect_required: false
+  universal_formula_requirement: not_specified
+  universal_material_preparation_requirement: not_specified
+  universal_construction_test_cost_duration: not_specified
+  continued_access_to_exceptional_effect_required: false
+framing: newsroom_neutral
+headline: 'FASA7907 Magic in the Shadows (SR3): Unique Enchantment campaign guidance'
+summary: 'Fictional Shadowrun Third Edition tabletop campaign guidance from FASA Corporation, printed pp46-47/PDF47-48. Scenario-specific enchantment creation and limits on mandatory requirements and reusable effects.'
