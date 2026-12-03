@@ -1,17 +1,49 @@
 id: rule.magic.spirit-pact-threat
 record_type: rule
-name: "Magical-Threat Spirit Pact"
+name: Magical-Threat Spirit Pact
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 124, basis: defines}
-scope: {applies_to: ["magical threats entering a pact with a willing free spirit"]}
+scope: {applies_to: [NPC magical threats and free spirits forming the described magical pact]}
 resolution:
-  summary: "A magical threat can form a symbiotic pact with a willing free spirit. The threat gains a one-time Potency bonus equal to half the spirit's Spirit Energy, rounded up. From then on the threat's Potency and the spirit's Spirit Energy are mystically linked so increases or decreases to one alter the other one-for-one."
-  inputs: ["threat Potency", "free-spirit Spirit Energy", "pact status"]
-  outputs: ["linked Potency/Spirit Energy and pact consequences"]
+  summary: A magical threat can form a pact with a willing free spirit or compel one through its true name under this fictional rule. The pact grants a permanent initial Potency bonus and links the two ratings until either participant dies.
+  inputs: [threat Potency, free-spirit Spirit Energy, pact status]
+  outputs: [linked Potency and Spirit Energy, pact consequences]
   steps: []
-links: {uses: [rule.magic.potency, rule.spirits.spirit-energy], affects: [], modified_by: [], interacts_with: [entity.spirit.free-spirit]}
+links: {uses: [rule.magic.potency, rule.spirits.spirit-energy, rule.magic.mits-potency-original], affects: [], modified_by: [], interacts_with: [entity.spirit.free-spirit]}
 sources:
-  - {source: source.mits, page: 124, relation: defines, note: "Spirit Pact"}
-notes:
-  - "Breaking the pact can produce permanent gains or losses depending on which partner survives and dominates the break."
+  - {source: source.mits, page: 124, relation: defines, note: Spirit Pact}
+notes: []
+source: source.mits
+printed_pages: '124'
+pdf_pages: '125'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): NPC Spirit Pact eligibility, rating linkage and termination"
+summary: Fictional tabletop NPC rules from FASA Corporation, printed p124/PDF125.
+data:
+  eligibility:
+    threat: Magical threat; spirits that are threats do not receive Potency.
+    willing_partner: Free spirit; usually only a shadow free spirit considers this pact.
+    compelled_partner: A threat may force a free spirit into this pact by obtaining its true name; a spirit bound unwillingly seeks to break the bond.
+    maximum_simultaneous_pacts_per_spirit: 1
+  initial_potency_bonus:
+    formula: ceil(Spirit Energy / 2)
+    permanent: true
+    one_time: true
+  ongoing_link:
+    potency_to_spirit_energy_ratio: '1:1'
+    applies_to_increases_and_decreases: true
+  termination: Death of either participant is the only stated way to break the described pact.
+  possible_spirit_offers: [use of Wealth, use of Astral Gateway, teaching spells, teaching metamagic under MitS p69]
+  survivor:
+    depends_on_dominance: may
+    possible_outcomes: [no further effect beyond release from bond, permanent bonus to Potency or Spirit Energy, rating loss proportional to fallen partner power]
+    possible_total_loss_of_magic_for_threat: true
+    universal_bonus_or_loss_formula: not specified
+    threat_surviving_spirit:
+      mental_flaws: In almost all cases.
+      points: Spirit Energy of the fallen partner
+      reference: SRComp p22
+  other_pacts: The source does not provide procedures for other kinds of pacts.
