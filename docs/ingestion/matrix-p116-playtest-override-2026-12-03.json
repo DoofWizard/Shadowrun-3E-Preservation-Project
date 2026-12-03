@@ -1,0 +1,58 @@
+{
+  "kind": "sr3_playtest_override",
+  "status": "provisional_not_canon",
+  "enabled_by_default": false,
+  "scope": {
+    "game": "Shadowrun Third Edition tabletop RPG",
+    "source": "FASA7909 Matrix",
+    "printed_page": 116,
+    "pdf_physical_page": 117,
+    "table": "IC Rating Table",
+    "table_dice": "2D6",
+    "system_security_value_max": 4
+  },
+  "canonical": {
+    "path": "rules/matrix/matrix-random-ic-options-p116.yml",
+    "git_blob": "0e5ee491489047be4e7a215ad5edb4a90d29d6c7",
+    "unchanged": true,
+    "policy": "Apply only to the three listed null cells; ignore this sidecar in archival exports and in strict SR3 mode. If the baseline changes or a target cell becomes non-null, stop and review rather than override."
+  },
+  "overrides": [
+    {
+      "roll_min": 2,
+      "roll_max": 5,
+      "ic_rating": 4,
+      "evidence_status": "SR2_predecessor_candidate"
+    },
+    {
+      "roll_min": 6,
+      "roll_max": 8,
+      "ic_rating": 5,
+      "evidence_status": "SR2_predecessor_candidate_and_partial_SR3_glyph"
+    },
+    {
+      "roll_min": 12,
+      "roll_max": 12,
+      "ic_rating": 7,
+      "evidence_status": "SR2_predecessor_candidate"
+    }
+  ],
+  "confirmed_unchanged": [
+    {
+      "roll_min": 9,
+      "roll_max": 11,
+      "ic_rating": 6
+    }
+  ],
+  "evidence": {
+    "alternate_sr3_scan": "https://books.out.csli.me/Tabletop/Shadowrun/Rulebooks/7909%20-%20Matrix.pdf#page=117",
+    "alternate_sr3_scan_sha256": "52b9ebface07eca4f37b43abeadab903fc8f23b73a294b564b86e3113b663ab4",
+    "sr2_predecessor": "Virtual Realities 2.0 (FASA7904), printed page 64 / PDF physical 72; worker comparison corroborates all 13 readable SR3 rating cells.",
+    "lineage_report": "https://chatgpt.com/c/6b0e78c4-cc1c-83e9-8438-dcf9f85ce42d?messageId=18c7285f-18a7-4209-900e-8d6878589942",
+    "owner_review": "Owner agreed with the working 4/5/6 reading of the first three rows; 7 is retained only as a historical candidate for optional playtests."
+  },
+  "limitations": [
+    "Does not resolve the printed p112 prose (1D6) vs p116 table heading (2D6) conflict; apply the displayed p116 bands only in the opted-in playtest.",
+    "Does not patch either game, confirm source canon, or resolve the five satellite fields on p47."
+  ]
+}
