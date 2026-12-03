@@ -1,41 +1,45 @@
 id: rule.magic.potency
 record_type: rule
-name: "Magical Threat Potency"
+name: Magical Threat Potency
 domain: magic
 status: ingested
-
-effective:
-  status: current
-  source: source.mits
-  page: 123
-  basis: defines
-
-scope:
-  applies_to:
-    - "NPC magical threats"
-
+effective: {status: current, source: source.mits, page: 123, basis: defines}
+scope: {applies_to: [Awakened NPC magical threats], excludes: [spirits]}
 resolution:
-  summary: "Potency is a special rating and dice pool representing extra supernatural power available to magical threats. Potency dice may augment magical tests and refresh each Combat Turn; Potency also increases effective Magic for many standard purposes and can provide extra adept Power Points."
-  inputs:
-    - "Potency Rating"
-    - "magical test"
-  outputs:
-    - "extra dice/effective magical power"
-
+  summary: Potency supplies an additional dice pool and increases effective Magic for standard uses other than calculating Spell Pool. A threat gains or loses one Potency when a goal is achieved or thwarted.
+  inputs: [Potency Rating, Magic Attribute, magical test, goal outcome]
+  outputs: [bonus dice, effective Magic, adept Power Points, adjusted Potency]
 links:
-  uses:
-    - rule.dice-pools.general
-  affects:
-    - rule.magic.magic-attribute
+  uses: [rule.dice-pools.general, rule.magic.mits-potency-original]
+  affects: [rule.magic.magic-attribute]
   modified_by: []
-  interacts_with:
-    - subsystem.magic.magical-threats
-
+  interacts_with: [subsystem.magic.magical-threats]
 sources:
-  - source: source.mits
-    page: 123
-    relation: defines
-    note: "Potency"
-
-notes:
-  - "Potency does not increase Spell Pool and cannot replace lost Potency through a geas."
+  - {source: source.mits, pages: '123-124', relation: defines, note: Deeds / Potency / Spirit Pact boundary}
+notes: []
+source: source.mits
+printed_pages: '123-124'
+pdf_pages: '124-125'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): NPC Potency dice, effective Magic and goal adjustments"
+summary: Fictional tabletop NPC rules from FASA Corporation, printed pp123-124/PDF124-125.
+data:
+  eligible: [toxic shamans, Petro houngans, insect shamans, blood magicians, corrupted magicians, followers of the twisted way]
+  scope: Awakened NPC magical threats; the list is illustrative, not exclusive.
+  spirit_eligibility: false
+  pool:
+    applies_to: any magical test
+    rules: Standard SR3 dice pool rules (SR3 p43).
+    refresh: Start of every Combat Turn.
+  effective_magic:
+    formula: Magic Attribute + Potency Rating
+    uses: All standard Magic Attribute uses, including whether Drain is Physical.
+    include_in_spell_pool_calculation: false
+  lost_potency_replaceable_by_geas: false
+  adept_additional_power_points: Potency Rating
+  goal_achieved_delta: 1
+  goal_thwarted_delta: -1
+  initiation_deed_ordeal: Destroying a magical threat may qualify as a deed ordeal (MitS p58).
+  pact_extension: rule.magic.spirit-pact-threat
