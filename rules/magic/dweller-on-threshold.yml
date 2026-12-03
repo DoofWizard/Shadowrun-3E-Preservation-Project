@@ -1,16 +1,48 @@
 id: rule.magic.dweller-on-threshold
 record_type: rule
-name: "Dweller on the Threshold"
+name: Dweller on the Threshold
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 92, basis: defines}
-scope: {applies_to: ["travelers beginning an astral quest"]}
+scope: {applies_to: [travelers beginning an astral quest]}
 resolution:
-  summary: "Every astral quest begins with the Dweller on the Threshold. The Dweller confronts each traveler with personally relevant knowledge and requires a test against the Quest Rating. Failure ends the quest for that traveler; successes can add temporary Karma Pool dice usable during the quest."
-  inputs: ["Quest Rating", "gamemaster-chosen skill or Attribute", "traveler"]
-  outputs: ["admitted/failed state", "temporary quest Karma Pool dice"]
+  summary: Every astral quest begins with the Dweller, who confronts each traveler with personal knowledge and requires a test before entry. The test uses a gamemaster-selected skill or Attribute against the Quest Rating. Failure ends the quest for that traveler; a successful traveler adds one temporary Karma Pool die per two successes for this quest only.
+  inputs: [Quest Rating, gamemaster-chosen skill or Attribute, traveler]
+  outputs: [admitted/failed state, temporary quest Karma Pool dice]
   steps: []
-links: {uses: [procedure.magic.astral-quest], affects: [], modified_by: [], interacts_with: []}
+links: {uses: [procedure.magic.astral-quest, rule.magic.mits-astral-quest-entry-original], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, pages: "92-93", relation: defines, note: "The Dweller on the Threshold"}
+  - {source: source.mits, pages: '92-93', relation: defines, note: The Dweller on the Threshold and entry into the first Place}
 notes: []
+source: source.mits
+printed_pages: '92-93'
+pdf_pages: '93-94'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  encounter:
+    test_before_metaplane_entry: true
+    each_group_member_tested: true
+    appearance: Varies with the encounter and may reflect the quest or questor.
+    group_disclosure: The Dweller reveals personal information about each group member.
+  party:
+    same_physical_location_required: false
+    simultaneous_departure_with_shared_intent: true
+    late_join_after_dweller: false
+    rejoin_after_forced_return: false
+  test:
+    actor: Each traveler
+    dice_basis: Skill or Attribute chosen by the gamemaster according to quest purpose.
+    target_number: Quest Rating
+    failure: Quest fails for the traveler.
+  reward:
+    successes_per_extra_die: 2
+    extra_karma_pool_dice_per_group: 1
+    usable_during: Current astral quest only
+    expires: End of quest
+  after_admission:
+    random_movement_first_place_roll: 1D6
+    table: Metaplaces Table
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows (SR3): Dweller on the Threshold test and temporary Karma Pool reward'
+summary: Fictional Shadowrun Third Edition tabletop game rules published by FASA Corporation, printed pp92-93/PDF93-94; exact admission test, group entry qualifications, quest-only reward and initial random Place roll.
