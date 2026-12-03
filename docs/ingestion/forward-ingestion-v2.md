@@ -79,6 +79,58 @@ exclusive write ownership.
    issue automatic source decisions. Existing coordinator-only routing and
    ownership adjudication remain in force.
 
+## One-finishable-slice pilot (owner-directed, 2026-12-02 Central)
+
+For the next three ordinary invocations per worker after this addition, until
+2026-12-03 03:00 America/Chicago at the latest, use the selection rule below.
+This supersedes only stale task selection from the concluded D20261202
+diagnostic campaign. It does not broaden any write, source, scope, or deployment
+authority, replace the owned checklist, alter schedules, or waive a gate.
+
+- Finish an already prepared, authorized transaction first if all remaining
+  inputs are present and the full confirmation/index/receipt path fits. Otherwise
+  select one open unit with a named owner, exact original/record or fixture,
+  available inputs, and a single verifiable result. Make the default one
+  procedure, exception, table subsection, acceptance binding, or dependency
+  decision. The existing 2–4 related-record batching remains available only
+  when completion and readback comfortably fit; the eight-slice ceiling stays.
+- Use at most five minutes or 15% of the actual usable window, whichever comes
+  first, to resolve one prerequisite. If no relevant source, live record,
+  permission or receipt has changed since the last blocked attempt, skip that
+  check entirely. Switch once to the first live, authorized, ready fallback
+  from the existing owned checklist. Prefer current original SR3 over speculative
+  lineage. If no ready unit exists, record the exact required change and owner,
+  preserve any pending material, and stop. No waiting, substitute busywork,
+  duplicate verification, speculative numbers, or unchanged denied retries.
+- Reserve the final quarter of the usable window for gates, exact readback and
+  handoff; never start a semantic write without a safe path to confirmation.
+  If already mid-transaction and interrupted, journal the exact stage using
+  existing recovery rules. Keep existing authenticated source/cache, original
+  pixel review, independent review, ownership, editorial and safety controls.
+- In the existing lane report, record the unit and disposition (published and
+  indexed, independently reviewed, dependency released, or blocked), the exact
+  receipt/pins, actual active and blocked minutes if observable, verified
+  mechanical fields versus evidence-only work, and next ready unit or unblock
+  signal. No quota, page-credit inflation, or invented elapsed time.
+
+Start with the row for your existing lane **only if live state shows it is
+still open and all inputs fit your authority**. Reuse the named handoff; never
+recreate it. If the named example is complete, held, or has no usable inputs,
+select the ready fallback under the same rule. This is not a new queue.
+
+| Existing lane | First finishable outcome or fallback |
+| --- | --- |
+| Pass B coordinator | Make one explicit First Run enrollment/ownership disposition within existing authority using the completed 66-page dossier; if owner approval is required, record the exact decision needed without publishing. Otherwise independently clear one still-open Europe external-reference binding (not the already reconciled 88-record or endmatter checks). |
+| Expanded Rules Acceptance | Adjudicate one of the two unresolved Cannon Companion PDF128 cross-source reference bindings using the existing owner field-pointer handoff and scratch tests. Stop at a bounded verdict if historical custody is absent. Do not repeat the deployed maneuver receipt replay. If blocked, independently exercise the pinned Wastelands integrated candidate on one previously failing authentic receipt; distinguish isolated, integrated, and deployed results. |
+| Combat Expansion | Use the already published physical PDF128 handoff to supply original-source evidence for one Cannon Companion consolidated-table qualification that remains open and is readable now. Do not rescan First Run or publish it while ownership/enrollment is unconfirmed. |
+| Critters & Mixed | Verify one Wastelands successor only: Survival Test or underwater equipment, whichever has an authentic revision chain ready. Use the existing reviews and exact archived locators; don't search again for the 16 recovered originals or retest the old chains. If neither is ready, take one readable, owned, unreconciled native SR3 scope. |
+| Matrix Expansion | Give an evidence-backed disposition on the three p116 IC-rating candidate values as one group using the archived 13/13 SR2 comparison. Leave them unknown in SR3 absent sufficient authorized evidence or adjudication; do not reopen damaged pixels or the four unchanged publication holds. If no evidence has changed, select one readable open Matrix/Target: Matrix exception that is eligible for publication. |
+| Magic Rules | In the existing MitS checklist, take one ready original-backed exception, preferably one unreviewed binding in Awakened Decking/Rigging if the original cross-reference is available. Do not reopen the 457-record sweep or use unverified errata. Publish and index only an independently evidenced change. |
+| Augmentation Rules | Close one readable native SR3 equipment condition from the owned checklist, preferably an unresolved Man & Machine p41/p155 accessory-purchase qualifier if still open. Do not retry Internal GPS without changed custody or revisit the already indexed Hook Hand. |
+| Sourcebook Mechanics | Resolve one still-open source-local Shadows of Europe or Shadows of Asia rule-bearing cross-reference in the owner's existing dossier, leaving independent acceptance to the reviewer. Do not replay the Europe routing/endmatter checks or rescan the whole book. |
+| State of Art Rules | Close one still-open, readable SOTA2064 Game Information qualification within the saved priority ranges, preserving optionality and exact thresholds. Skip indexed Somatic Control single-attribute and SOTA2063 pouch corrections; do not repeatedly inspect unchanged ambiguous glyphs. |
+| ShadowBeat & Legacy | Make one pinned SR2-to-SR3 successor disposition for an open rule-bearing exception. If the seven unreadable ShadowBeat fields or edition-schema blocker have no new evidence, leave them held and select one other eligible scope. Do not import SR2 values as SR3. |
+
 ## Bounded 404 recovery (2026-11-27)
 
 Apply at the first observed 404, not on every successful transaction. Preserve
