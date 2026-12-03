@@ -1,16 +1,75 @@
 id: rule.magic.metaplanar-places
 record_type: rule
-name: "Metaplanar Places"
+name: Metaplanar Places
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 93, basis: defines}
-scope: {applies_to: ["astral quests"]}
+scope: {applies_to: [astral quests]}
 resolution:
-  summary: "Astral quests proceed through symbolic Places: Battle, Charisma, Destiny, Fear, Knowledge, Magic, Spirits, and the Citadel. Each Place presents a challenge appropriate to its theme and normally uses the Quest Rating to set difficulty or damage."
-  inputs: ["current Place", "Quest Rating", "appropriate skill/Attribute or roleplayed challenge"]
-  outputs: ["Place overcome, damage, or failed quest"]
+  summary: The gamemaster can use random movement and damage resistance tests or design encounters and a route; reaching the Citadel fulfills the quest.
+  inputs: [current Place, Quest Rating, visited Places, applicable skill or Attribute]
+  outputs: [Place overcome, damage, quest failure, or quest completion]
   steps: []
-links: {uses: [procedure.magic.astral-quest], affects: [], modified_by: [], interacts_with: []}
+links: {uses: [procedure.magic.astral-quest, rule.magic.mits-metaplaces-quest-tests-original], affects: [], modified_by: [], interacts_with: []}
 sources:
-  - {source: source.mits, pages: "93-94", relation: defines, note: "Metaplaces Table / Quest Tests / Places of Battle, Charisma, Destiny, Fear, Knowledge, Magic, Spirits and Citadel"}
+  - {source: source.mits, pages: '92-94', relation: defines, note: Metaplaces and Quest Tests}
 notes: []
+source: source.mits
+printed_pages: '92-94'
+pdf_pages: '93-95'
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
+headline: "FASA7907 Magic in the Shadows (SR3): Metaplanar movement, Quest Tests and encounters"
+summary: Fictional tabletop quest movement and test rules, FASA Corporation, printed pp92-94/PDF93-95.
+data:
+  places_by_roll:
+    - {roll: 1, place: Battle}
+    - {roll: 2, place: Charisma}
+    - {roll: 3, place: Destiny}
+    - {roll: 4, place: Fear}
+    - {roll: 5, place: Knowledge}
+    - {roll: 6, place: Magic}
+    - {roll: 7, place: Spirits}
+    - {roll: 8, place: Citadel}
+  movement:
+    initial_roll: 1D6
+    subsequent_roll: 2D6
+    count_from_current: Down the table by the roll, wrapping from bottom to top.
+    direct_citadel: Quest success.
+    revisit: If destination was visited, move upward until finding an unvisited Place; wrap past the top to the next unvisited Place before the Citadel.
+    citadel_by_revisit: false
+    all_other_places_visited: Next shift reaches Citadel automatically.
+    custom_route: GM can instead prescribe the route, challenges and required number of Places.
+  quest_tests:
+    method: Damage Resistance Test using designated skill or Attribute instead of Body; Rating is Quest Rating.
+    rows:
+      Battle: {test: Melee Combat Skill, power: Quest Rating, damage_level: S, track: Physical}
+      Charisma: {test: Social Skill, power: Quest Rating, damage_level: M, track: Stun}
+      Destiny: {test: Magic or Essence, power: Quest Rating, damage_level: S, track: Stun}
+      Fear: {test: Willpower, power: Quest Rating, damage_level: D, track: Stun}
+      Knowledge: {test: Knowledge Skill, power: Quest Rating, damage_level: M, track: Physical}
+      Magic: {test: Magical Skill, power: Quest Rating, damage_level: S, track: Stun}
+      Spirits: {test: null, resolution: Resolve the spirit encounter.}
+    initiate_pool: Astral Pool permitted; refreshes on each move to a new Place.
+    other_pool: Only Karma Pool assists the test for non-initiates.
+    roleplayed_alternative: Apply normal Dice Pools and physical-world rules to the encounter; completing one such challenge generally allows direct arrival at the Citadel.
+  damage:
+    physical_and_stun_affect_body: true
+    healing_body_also_heals_astral_form: true
+    quest_test_tn_increment_per_body_healing: 1
+    stun_unconsciousness: Astral disruption returns the traveler to the body and fails the quest.
+    deadly_physical: Traveler returns to the body dying from wounds; check Magic loss normally and fail the quest.
+  encounters:
+    Battle: GM chooses an opponent appropriate to the plane, guided by Quest Rating; astral or physical combat. In physical combat spells, foci and projection work normally. GM chooses equipment but weapon foci retain normal form.
+    Charisma: Resolve a social challenge through Charisma, Social Skills or courageous compassionate choice. Combat does not ordinarily resolve the challenge, even if victorious; GM may make an exception.
+    Destiny: Overcome one's astral double in combat or a suitable contest of expertise, or resolve an alternate historical challenge.
+    Fear: Confront a feared situation or demonstrate courage.
+    Knowledge: Solve a puzzle or use a suitable skill; shamanic planes may use practical skills.
+    Magic: Resolve a magical challenge; normal Drain applies when spells are used.
+    Spirits:
+      method: Overcome a spirit in astral combat or by banishing.
+      force: Quest Rating
+      group_force_increment: 1 per two quest participants
+      mundane_companions: GM may choose physical combat, including modern weapons under ordinary physical combat rules.
+    Citadel: Objective fulfilled; receive reward and return to body.
