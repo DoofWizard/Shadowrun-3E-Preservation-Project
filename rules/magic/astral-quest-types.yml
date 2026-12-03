@@ -1,16 +1,72 @@
 id: rule.magic.astral-quest-types
 record_type: rule
-name: "Astral Quest Types"
+name: Astral Quest Types
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 94, basis: defines}
-scope: {applies_to: ["astral quests with a defined magical objective"]}
+scope: {applies_to: [astral quests with a defined magical objective]}
 resolution:
-  summary: "The source defines common purposes for astral quests: conceal an astral link, complete an initiation ordeal, gain insight into a magical formula, learn metamagic, reduce the cost of learning a spell, retrieve a disrupted spirit, destroy a spirit through a spirit battle, read an initiate's true aura, or learn a free spirit's true name."
-  inputs: ["quest purpose", "subject", "Quest Rating"]
-  outputs: ["purpose-specific benefit"]
+  summary: Quest purpose determines the rating, destination, prerequisites and benefit. The original describes astral concealment, initiation, formula design, metamagic, spell learning, spirit retrieval, spirit battle, true aura and true name quests.
+  inputs: [quest purpose, subject, Quest Rating]
+  outputs: [purpose-specific benefit]
   steps: []
-links: {uses: [procedure.magic.astral-quest], affects: [], modified_by: [], interacts_with: [procedure.magic.initiation, option.magic.metamagic]}
+links: {uses: [procedure.magic.astral-quest, rule.magic.mits-quest-types-duration-original, rule.magic.astral-quest-duration], affects: [], modified_by: [], interacts_with: [procedure.magic.initiation, option.magic.metamagic]}
 sources:
-  - {source: source.mits, pages: "94-95", relation: defines, note: "Types of Quest"}
-notes: []
+  - {source: source.mits, pages: '94-95', relation: defines, note: Types of Quest}
+notes:
+  - Specific duration and the general duration discrepancy remain in the linked Astral Quest Duration rule.
+  - The Spirit Battle and True Name entries retain their source-defined scope; this record does not settle separate spirit-power or binding conflicts.
+source: source.mits
+printed_pages: '94-95'
+pdf_pages: '95-96'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  astral_concealment:
+    prerequisite: Carry an item with a traceable astral link.
+    plane_and_rating: Chosen by questor.
+    benefit: Conceal the link at the Citadel.
+    tracking_requirement: Quest to the same plane at the same rating; identify the plane by the masked-aura penetration test (p76).
+  initiation:
+    benefit: May satisfy an initiation ordeal.
+    physical_body: Deep trance.
+    specific_duration_days: Quest Rating
+  learn_formula:
+    rating: Chosen by magician.
+    design_test_extra_dice: Quest Rating
+    formulas: [spell, ally, focus, other magical formula]
+    shaman_plane: Totem native plane.
+    mage_plane: Element appropriate to the formula; for a spell, the element associated with its purpose, or for an ally, its native plane. GM randomly selects an element when no element fits.
+  learn_metamagic:
+    eligible: Initiate.
+    rating: Number of metamagical techniques currently known.
+    minimum_target_number: 2
+    shaman_plane: Totem home plane.
+    mage_plane: Random hermetic plane.
+    benefit: Learn a technique.
+    specific_duration_days: Quest Rating
+  learn_spell:
+    rating: Chosen by magician.
+    plane: As for Learn Formula.
+    karma_cost_reduction: Quest Rating
+    learning_test_extra_dice: Quest Rating
+  retrieve_disrupted_spirit:
+    prerequisite: Summoner's spirit has been disrupted; also applies to bringing an ally back to inhabit a new body.
+    plane: Spirit's metaplane.
+    rating: Spirit Force
+    benefit: Return spirit to physical world.
+  spirit_battle:
+    prerequisite: Determine native plane of a spirit with a native plane, including the source's reference to hidden life.
+    plane: Spirit native plane.
+    encounter: At the Citadel, the questor engages the spirit in astral combat; victory can destroy the spirit permanently.
+  true_aura:
+    prerequisite: Questor is assensing an initiate's aura and knows it is masked before projecting.
+    rating: Target initiate grade
+    benefit: Accurately read masked aura.
+    physical_time_elapsed: 0
+  true_name:
+    rating: Spirit Force + Spirit Energy
+    benefit: Learn free spirit's true name and gain ability to view its masked aura in this quest.
+framing: reference_exact
+headline: 'FASA7907 Magic in the Shadows (SR3): Astral Quest purposes and benefits'
+summary: 'Fictional Shadowrun Third Edition game rules, FASA Corporation, printed pp94-95/PDF95-96. Purpose-specific quest ratings, prerequisites, destinations, benefits and source-defined duration references.'
