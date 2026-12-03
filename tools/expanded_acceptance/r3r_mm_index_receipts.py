@@ -31,6 +31,8 @@ MM_RECORDS = {
         'confirmed_simrig_simlink_purchase_2026_11_28', '154', '155'),
 }
 R3R_RECORDS = {
+    'rules/drones/r3-revised-ivis-eligibility-allocation-p43.yml':
+        ('rule.drones.r3-revised-ivis-eligibility-allocation-p43', '43', '45', [43, 43], [45, 45]),
     'rules/vehicles/r3-revised-design-modification-cost-basis-p112.yml':
         ('rule.vehicles.r3-revised-design-modification-cost-basis-p112', '112', '114', [112, 112], [114, 114]),
     'rules/vehicles/r3-revised-vehicle-market-class-qualifications-p113.yml':
