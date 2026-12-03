@@ -690,6 +690,9 @@ def verify(git, manifest_path, transaction, transition):
                                           git.read(manifest_path, transition['index_parent']),
                                           parse=parse, artifact=artifact)
     if manifest_path == 'sources/manifests/MitS.yml':
+        from mits_ally_index_receipt import applies as ally_applies, verify as verify_ally
+        if ally_applies(manifest_path, r, transaction.get('confirm')):
+            return verify_ally(git, r, snapshot, transaction, transition)
         from mits_magician_continuation_receipt import applies as magician_applies, verify as verify_magician
         if magician_applies(manifest_path, r, transaction.get('confirm')):
             return verify_magician(git, r, snapshot, transaction, transition)
