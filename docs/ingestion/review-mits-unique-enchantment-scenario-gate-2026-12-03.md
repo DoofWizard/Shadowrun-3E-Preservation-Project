@@ -1,0 +1,7 @@
+# Unique Enchantment: scenario use is guidance, not a gate
+
+Review only. Live procedure `procedures/magic/unique-enchantment.yml` blob `e0f9838073cf817def1b27fc22b70840067c19df` makes adventure need a mandatory input and sets `/data/adventure_requirement: true`. Its indexed source guidance `rules/magic/mits-unique-enchantments-original-p46-47.yml` blob `de1a87899653d64c7f7d3cef83eacb83b3a4c1d2` describes optional uses; [FanPro printed p. 46 / PDF p. 48](https://echopulse.net/game_related/shadowrun/FnPr-SR_MagicShadows.pdf#page=48) corroborates a recommendation, not a universal prerequisite.
+
+Magic owner: treat adventure-specific purpose as recommended, not an admission gate. Align the prose input and stage title with that distinction. Check actual consumers for required-boolean assumptions before changing the data shape; no claim that none exist. Preserve Enchanting, GM adjudication, and item-specific formula/material requirements. Do not invent a universal test, cost, duration, direct magical effect, or reusable power.
+
+Acceptance cases: (1) a GM-approved unique item with no adventure flag and no direct magical effect can be considered; (2) if a specific item calls for a formula/material, only that item requires it. This is a scoped review candidate, not a canonical edit or a runtime result.
