@@ -27,6 +27,51 @@ MM_FULL = {'status', 'source', 'path', 'record_id', 'semantic_commit', 'semantic
 CC_FULL = {'semantic_commit', 'semantic_blob', 'index_commit', 'index_blob', 'exact_live_readback', 'exact_commit_readback', 'path', 'record_id', 'record_path', 'status', 'source', 'manifest_commit', 'manifest_blob', 'source_pdf_sha256', 'commit_sha', 'blob_sha', 'prior_blob', 'exact_committed_and_live_bytes_match', 'commit_readback_blob', 'live_readback_blob'}
 
 
+CC_SUT_PATH = 'rules/combat/cannon-companion-small-unit-tactics-last-action-p105-106.yml'
+CC_SUT_ID = 'rule.combat.cannon-companion-small-unit-tactics-last-action-p105-106'
+CC_SUT_KEYS = {'catalog', 'confirm', 'confirm_exit', 'counts', 'date', 'index', 'mode',
+               'prepare_recheck', 'prior_archive_readback', 'prior_journal_sha256',
+               'prior_original_visual_review_reused', 'recovery_decide', 'semantic_create',
+               'source', 'source_bytes', 'source_sha256', 'source_verify', 'start_head', 'transport'}
+
+
+def cc_sut_receipt(receipt, snapshot, confirm, parent_blob):
+    """Exact original nested SUT transaction receipt, not a new attestation."""
+    require(set(receipt) == CC_SUT_KEYS, 'cc_sut_receipt_fields')
+    require(confirm['path'] == CC_SUT_PATH and confirm['record_id'] == CC_SUT_ID and
+            confirm.get('printed_pages') == '105-106' and confirm.get('pdf_pages') == '106-107',
+            'cc_sut_record_scope')
+    require(receipt['source'] == CC_SOURCE and receipt['catalog'] == 'FASA7908' and
+            receipt['source_sha256'] == CC_SHA and type(receipt['source_bytes']) is int and
+            receipt['source_bytes'] == 80954335, 'cc_sut_source_identity')
+    require(receipt['confirm'] == confirm and type(receipt['confirm_exit']) is int and
+            receipt['confirm_exit'] == 0, 'cc_sut_confirm_mismatch')
+    prep, source, sem, idx = (receipt[k] for k in ('prepare_recheck', 'source_verify', 'semantic_create', 'index'))
+    require(isinstance(prep, dict) and set(prep) == {'exact_plan_fields', 'exit'} and
+            prep['exact_plan_fields'] is True and type(prep['exit']) is int and prep['exit'] == 0,
+            'cc_sut_prepare_missing')
+    require(isinstance(source, dict) and set(source) == {'command', 'exit', 'seconds', 'status'} and
+            type(source['exit']) is int and source['exit'] == 0 and source['status'] == 'source_pdf_hash_verified',
+            'cc_sut_source_verify_missing')
+    require(isinstance(sem, dict) and set(sem) == {'commit', 'exact_readback', 'readback_bytes', 'readback_seconds', 'seconds'} and
+            sem['commit'] == confirm['commit_sha'] and sem['exact_readback'] is True and
+            type(sem['readback_bytes']) is int and sem['readback_bytes'] > 0, 'cc_sut_semantic_readback')
+    require(isinstance(idx, dict) and set(idx) == {'after_blob', 'before_blob', 'commit', 'exact_commit_and_live_readback', 'readback_seconds', 'write_seconds'} and
+            idx['exact_commit_and_live_readback'] is True, 'cc_sut_index_readback')
+    require(pin(parent_blob) and idx['before_blob'] == parent_blob, 'cc_sut_parent_blob_mismatch')
+    require(pin(idx['commit']) and pin(idx['after_blob']) and
+            hashlib.sha1(f'blob {len(snapshot)}\0'.encode() + snapshot).hexdigest() == idx['after_blob'],
+            'cc_sut_snapshot_blob_mismatch')
+    counts = receipt['counts']
+    expected = {'accepted_books': 0, 'confirmed_indexed_transactions': 1, 'global_pages': 0,
+                'independent_acceptance': 0, 'new_unique_mechanical_qualifications_published': 1}
+    require(isinstance(counts, dict) and counts == expected and all(type(v) is int for v in counts.values()),
+            'cc_sut_counts_mismatch')
+    require(receipt['prior_archive_readback'] == 'byte-identical' and pin(receipt['prior_journal_sha256'], 64),
+            'cc_sut_prior_archive_pin')
+    return idx['commit'], idx['after_blob'], CC, idx['before_blob'], 'cc-sut-nested-index-receipt/v1'
+
+
 def adapt(receipt, snapshot, manifest_path, confirm, parent_blob):
     """Normalize a recognized *exact* schema, never synthesize attestations."""
     require(manifest_path in (MM, CC), 'source_index_unsupported_manifest')
@@ -38,6 +83,8 @@ def adapt(receipt, snapshot, manifest_path, confirm, parent_blob):
     require(confirm.get('expected_blob_sha') == confirm['readback_blob_sha'], 'source_index_confirm_blob_mismatch')
     for key in ('path', 'record_id'):
         require(isinstance(confirm.get(key), str) and bool(confirm[key]), 'source_index_record_identity_required:' + key)
+    if manifest_path == CC and confirm['path'] == CC_SUT_PATH and isinstance(receipt, dict) and 'index' in receipt:
+        return cc_sut_receipt(receipt, snapshot, confirm, parent_blob)
     require(isinstance(receipt, dict) and receipt.get('status') == 'indexed', 'source_index_original_status_required')
     keys = set(receipt)
     if manifest_path == MM and keys == MM_SHORT:
