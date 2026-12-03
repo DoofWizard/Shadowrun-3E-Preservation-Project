@@ -1,0 +1,245 @@
+{
+  "schema": "sr3.blocker-review.v1",
+  "disposition": "review_only",
+  "created_utc_date": "2026-12-03",
+  "source": {
+    "id": "source.mits",
+    "printing": "FASA7907 original",
+    "sha256": "d96829f0393ed61052d7d7b8ab9e355c37156788dd5594ff4bd1e30df6eed427",
+    "physical_pages": 178,
+    "bytes": 123917505,
+    "visual_reviewed": [
+      {
+        "printed": 114,
+        "pdf": 115
+      },
+      {
+        "printed": 115,
+        "pdf": 116
+      },
+      {
+        "printed": 56,
+        "pdf": 57
+      }
+    ],
+    "later_corroboration": "https://echopulse.net/game_related/shadowrun/FnPr-SR_MagicShadows.pdf#page=117"
+  },
+  "comparison_pin": "cf9101f76344974afee408e696b7f83d06493c44",
+  "existing": [
+    {
+      "path": "rules/spirits/true-names.yml",
+      "blob": "227e217ddb2d0422d0c7f3d08506031d13da8eb3",
+      "issue": "Awareness lacks location/identity distinction; signature has no rating; immediate appearance conditional phrasing is too weak; permanent destruction needs a mandatory name gate."
+    },
+    {
+      "path": "procedures/magic/learn-free-spirit-true-name.yml",
+      "blob": "13bdc0cf9a61217f10483009bcb7465c569f85cd",
+      "issue": "Current plane stage conflates direct-aura threshold with signature-study branch and omits interruption reset and wrong-plane timing."
+    },
+    {
+      "path": "rules/magic/astral-quest-types.yml",
+      "blob": "8c5be72bfa04050c4e866c76987bef0ea31c9eac",
+      "issue": "Reuse the recorded True Name quest rating and masked-aura benefit. A Spirit Battle victory can destroy a spirit, but the free-spirit exception below must gate permanent destruction."
+    },
+    {
+      "path": "procedures/magic/bind-free-spirit.yml",
+      "blob": "65ed2b1d192f112f56465fad0373c3abaa3274c7",
+      "issue": "Separate binding packet: mundane binders keep the explicit three-dice ritual exception. The name announcement alone does not count as binding."
+    }
+  ],
+  "candidate": [
+    {
+      "id": "true-name.assignment",
+      "source": {
+        "printed": 114,
+        "pdf": 115
+      },
+      "add": {
+        "trigger": "becomes_free",
+        "assign_name": true
+      },
+      "note": "Already captured in summary; retain and do not count as newly recovered."
+    },
+    {
+      "id": "true-name.spoken-awareness",
+      "source": {
+        "printed": 115,
+        "pdf": 116
+      },
+      "add": {
+        "requires": "actual true name spoken aloud",
+        "hears_regardless_of_location": true,
+        "knows_spoken_location": true,
+        "knows_speaker_identity": false,
+        "astral_signature_rating": "spirit Force",
+        "ordinary_confrontation": "usual, not automatic"
+      }
+    },
+    {
+      "id": "true-name.compelled-appearance",
+      "source": {
+        "printed": 115,
+        "pdf": 116
+      },
+      "add": {
+        "consecutive_spoken_utterances": 3,
+        "appearance": "immediately before speaker",
+        "implies_binding": false
+      },
+      "note": "No time window, grouping across speakers, or signature stacking rule supplied."
+    },
+    {
+      "id": "true-name.permanent-destruction",
+      "source": {
+        "printed": 115,
+        "pdf": 116
+      },
+      "add": {
+        "requires_knowledge_of_target_true_name": true,
+        "without_name_maximum": "disruption",
+        "applies_to": [
+          "astral combat",
+          "native-plane combat",
+          "banishing"
+        ],
+        "magician_banishing_or_control_requires_conjuring": true,
+        "tradition_restriction": false
+      },
+      "note": "Knowing the name opens eligibility only; it does not itself destroy the spirit. Keep separate mundane binding ritual exception."
+    },
+    {
+      "id": "true-name.acquisition",
+      "source": {
+        "printed": 115,
+        "pdf": 116
+      },
+      "add": {
+        "routes": [
+          "spirit reveals it",
+          "find an authentic written or recorded name",
+          "initiate determines plane then successfully quests there"
+        ]
+      },
+      "note": "Do not require initiation for a disclosed or recorded name."
+    },
+    {
+      "id": "true-name.native-plane-direct-aura",
+      "source": {
+        "printed": 115,
+        "pdf": 116
+      },
+      "add": {
+        "minimum_assensing_successes": 2,
+        "aura_masking_requires_initiate": true
+      },
+      "note": "Keep obvious/GM-confirmed spirit-form clues available; do not invent a universal test for clues."
+    },
+    {
+      "id": "true-name.native-plane-signature-study",
+      "source": {
+        "printed": 115,
+        "pdf": 116
+      },
+      "add": {
+        "eligible_subject": "place or item carrying this free spirit’s astral signature",
+        "duration": "1D6 continuous hours",
+        "interruption": "restart study from beginning"
+      },
+      "note": "The 2-success threshold is stated for direct aura. Do not assign it to the signature branch or use that branch to bypass masking. The masked-signature interaction is not automated in this slice."
+    },
+    {
+      "id": "true-name.quest-wrong-plane",
+      "source": {
+        "printed": 115,
+        "pdf": 116
+      },
+      "add": {
+        "initiate_required_for_this_route": true,
+        "rating": "Force + Spirit Energy",
+        "wrong_plane_revealed": "only after quest completion",
+        "learns_name_on_wrong_plane": false
+      },
+      "note": "Rating reuses the registered p95 purpose; new data is timing/outcome for wrong-plane choice."
+    }
+  ],
+  "proposed_engine_expectations": [
+    [
+      "name handle only",
+      "no true-name trigger"
+    ],
+    [
+      "true name spoken once; spirit Force 4",
+      "hears; knows location but not speaker; signature rating 4; arrival not forced"
+    ],
+    [
+      "true name spoken twice consecutively",
+      "arrival not forced"
+    ],
+    [
+      "third consecutive utterance",
+      "immediate appearance before speaker, unbound"
+    ],
+    [
+      "no name, victorious in native-plane combat",
+      "cannot permanently destroy free spirit; disruption at most"
+    ],
+    [
+      "name known, ordinary attempt",
+      "name eligibility met, no automatic victory"
+    ],
+    [
+      "direct aura, unmasked, one success",
+      "native plane not learned"
+    ],
+    [
+      "direct aura, unmasked, two successes",
+      "native plane learned"
+    ],
+    [
+      "direct aura, masked, non-initiate, two successes",
+      "native plane not learned via this route"
+    ],
+    [
+      "signature study rolls four hours; interrupted three hours in",
+      "earlier three hours do not count towards a completed study"
+    ],
+    [
+      "non-initiate reads an authentic disclosed name",
+      "knowledge possible without quest initiation"
+    ],
+    [
+      "wrong plane selected for Force 4 and Energy 2",
+      "Rating 6; wrong plane revealed only after completing the quest; no correct name"
+    ]
+  ],
+  "other_blockers": {
+    "first_run": {
+      "status": "verified_bytes_pending_owner_decision",
+      "printing": "FASA7329 original",
+      "sha256": "222cb911ef86b0ddf2a853d622068859fe09a078d23c881a32cee0100eaf0c5e",
+      "bytes": 38293961,
+      "physical_pages": 66,
+      "decision": "Authorize Pass B exclusively for First Run source-local corrections and authorize enrollment of the authenticated original under the existing gates. Keep Combat read-only until recorded. Do not rescan: existing screen documents 79 deduplicated source/folio/path/field keys."
+    },
+    "detection_touch": {
+      "status": "original_conflict_reinspected",
+      "printed": 56,
+      "pdf": 57,
+      "fasa_observation": "Table includes Detection; adjacent prose excludes it along with Health.",
+      "resolution": "Existing review branch has the errata and FanPro correction. Keep the original contradictory reading; no new publication or acceptance claimed."
+    },
+    "black_ledger": {
+      "status": "corrected_native_replay_passed_formal_signoff_open",
+      "native_pass": 25,
+      "native_fail": 0,
+      "node": "24.22.3",
+      "receipt": "https://github.com/DoofWizard/research/blob/7a4816e8cc88e118a8eacb94b8a766e8ab0b8999/research/black-ledger/integration/stationary-target-cloud-native-2026-12-03.txt",
+      "scope": "Exact 32 files; no save/reload proof."
+    },
+    "cannon_companion": {
+      "status": "ordinary_reference_check_reuse",
+      "next": "Full equivalence plus special/parenthesized cells, markers and custody. Do not rerun the passing ordinary guard as if whole-sheet acceptance."
+    }
+  },
+  "carry_forward": "MitS source owner and Expanded Rules Acceptance: compare untouched original and live target pins, check the existing broader p115/p116 packages, and author only the delta under ordinary gates. No API calls, no canonical, worker, or schedule changes."
+}
