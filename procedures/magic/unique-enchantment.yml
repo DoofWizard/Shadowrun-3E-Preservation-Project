@@ -4,16 +4,16 @@ name: Unique Enchantment
 domain: magic
 status: ingested
 effective: {status: current, source: source.mits, page: 46, basis: defines}
-purpose: Fulfill a particular adventure requirement through a unique enchantment, which need not have a direct magical effect.
+purpose: Create a unique enchantment under gamemaster adjudication. Use for a particular adventure need is recommended, not required; the item need not have a direct magical effect.
 prerequisites:
   - Enchanting skill for creation
 inputs:
-  - Adventure-specific requirement
+  - A scenario-specific purpose, if applicable
   - formula or materials only when required by the particular item
 stages:
   - id: design
-    name: Determine adventure requirement
-    test_or_action: The gamemaster determines the unique item's scenario-specific role; a formula is required only if the particular item calls for one.
+    name: Determine the item's intended role
+    test_or_action: The gamemaster determines the unique item's intended role; a formula is required only if the particular item calls for one.
     outputs: [Scenario-specific item requirements]
   - id: prepare
     name: Obtain materials if needed
@@ -23,7 +23,7 @@ stages:
     name: Create unique enchantment
     test_or_action: A magician can use Enchanting to create the item; the source gives examples rather than a universal construction test.
     outputs: [Unique enchantment]
-outcomes: [Adventure-specific item that need not have a direct magical effect or retain reusable powers]
+outcomes: [Unique item that need not have a direct magical effect or retain reusable powers]
 links: {uses: [subsystem.magic.enchanting, guidance.magic.mits-unique-enchantments], requires: [], produces: [], modified_by: []}
 sources:
   - {source: source.mits, pages: '46-47', relation: defines, note: Unique Enchantments}
@@ -37,7 +37,7 @@ content_class: [campaign_guidance]
 data:
   creation_skill: Enchanting
   example_forms: [focus, alchemical radical, fetish made with particular raw materials]
-  adventure_requirement: true
+  adventure_requirement: false
   direct_magical_effect_required: false
   universal_formula_requirement: not_specified
   universal_material_preparation_requirement: not_specified
