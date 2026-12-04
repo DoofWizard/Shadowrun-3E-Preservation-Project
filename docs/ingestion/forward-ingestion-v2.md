@@ -360,3 +360,17 @@ review path immediately and continue.
 - olmOCR batch extraction: https://github.com/allenai/olmocr
 - DevdrawDIY SR3E: https://github.com/devdrawdiy/sr3e (implementation comparison,
   never rule authority or code import).
+
+## Settled-rule adoption handoff (owner-directed, 2026-12-03 Central)
+
+Finish these already-reviewed deltas in the existing owner's next eligible slice; no new queue, reassignment, repeat transcription, or skipped gate. The [review branch comparison](https://github.com/DoofWizard/Shadowrun-3E-Preservation-Project/compare/c75356905fdd88a7c7fc21b6ebc0dddcc5c9c977...1c19e033824de33b3fa48b5533436b7e88d9dc71) contains exact candidate bytes pinned below. Native local structural checks preserved scope and provenance and verified seven Drain cases; no actual game or formal acceptance claimed. Re-read each live path before stage/prepare; if already changed, reconcile rather than duplicate. Do not merge the review branch as a substitute for source-local verification.
+
+**Magic:** start with the already-written Free Spirit Good Karma update: semantic `088f93cb3a07c2a0e94209ba6c29846c20068678`, candidate blob `0c1d056b99ba25c2a63840797684272c50f8806c`, retained original prewrite ZIP SHA-256 `cd11bfcaec3418cbe588db479eb855b7886f32d5f7f191fb28a63c06267a2ffd` (locator and verification in the coordinator ledger's Magnetic System / ShadowBeat reconciliation). Confirm and index the existing record, or record the exact changed prerequisite if no longer eligible. Apply the later same-edition Detection Touch correction without erasing the literal FASA discrepancy, and remove the false mandatory adventure requirement from Unique Enchantment. Check affected consumers; the Boolean shape is retained in the candidate.
+
+**Pass B:** clarify only the First Run p53 delivery trigger (Pentagon's next Seattle visit) using the already-reviewed PDF54. Preserve the other conditions. Expanded Rules Acceptance remains the independent reviewer.
+
+- `procedures/magic/unique-enchantment.yml`: main baseline `e0f9838073cf817def1b27fc22b70840067c19df`; review candidate `d0b6f63214163c6ca8e3e5a4d97bb91fc8aed81e`.
+- `rules/first-run/site-desecration-choice-qualifications-p53.yml`: main baseline `e06a2dd6fbbe8c576f19e329aafbdb06c20ac38e`; review candidate `dea43aef82d6fb83c08945c8bff553d7170de4d8`.
+- `rules/magic/mits-spell-design-drain-modifiers-original-p55-56.yml`: main baseline `21d6ade16d7ea45918e4d7866dc1283573076350`; review candidate `51f5b5334d0e1d499e654e2dcad49f222e1f7832`.
+
+**Black Ledger:** no change to the already-recorded highest-bonus-only reflex bioware rule; W2/W4 still need a real timed effect consumer across equipment, adept and spell sources, respecting explicit implant prohibitions. Use corrected Man & Machine p79 FanPro v2.0 [3] through the existing source intake. Do not mark live play complete from the registry. Do not reopen already verified starting Power Point retention or the scoped adept/bioware creation case.
