@@ -22,8 +22,8 @@ using the applicable SR3 printing and publisher corrections, not DAT alone.
 | 5 | Augments; Essence, Bio Index and derived Magic | Ten bilingual market rows and native grade/Magic cases checked. Alpha-memory minimum defect and Bio Index correction staged. Remaining compatibility catalog and GUI coverage are open. |
 | 6 | Magic traditions, spells and adept purchases | Base selection/spending checked; 94 named NSRCG Core duration rows compared and one native focus defect staged. Adepts and advanced Magic remain open. |
 | 7 | Gear, purchases and encumbrance | Purchase caps, pricing, and GM approval checked natively; 16 bilingual Core market rows checked. Five legal supplemental medkit ratings rejected. Remaining: optional carrying rules and broader catalog, tracked separately. |
-| 8 | Vehicles and decks | **Next runnable cluster:** stock vehicle/deck selection. Compare Core/Rigger 3 and Matrix chronology; carry forward staged German roster deltas. Custom designs and pack/unpack remain separate. |
-| 9 | Edges/flaws and Companion/other optional generation modes | Preserve separately. Point-buy source exists; tested game builder lacks it. Queue after Standard Priority; no merge of costs or presets. |
+| 8 | Vehicles and decks | Eight stock decks and six stock vehicle acquisition paths checked; five effective vehicle market rows staged. Larger fleet, variants, custom designs and deck configuration remain open. |
+| 9 | Edges/flaws and Companion/other optional generation modes | **Next runnable cluster:** verify Edges/Flaws and alternate creation profiles without changing Standard Priority. Point-buy source exists; tested game builder lacks it. No merge of costs or presets. |
 | 10 | Finalize, starting money and Karma, export/reopen | One deterministic native character passed. Legacy app result and see-what-survives-save/export are still pending. |
 | 11 | Existing character and advancement, NoRules, GM overrides | Separate profiles; compare advancement, save/reopen, and bypasses without treating NoRules as canon. |
 | 12 | Actual NSRCG GUI replay | Still unrun. Use a disposable Windows-compatible sandbox and public synthetic fixtures; do not install on the MSI merely for research. |
@@ -197,3 +197,54 @@ rejections). It also reproduced five incorrect rejections separately.
   about the corresponding German printed small-shield timing.
 
 No legacy executable, no production changes, and no Matrix worker changes.
+
+## Stock vehicles and decks: corrected SR3 source versus live-rule candidate
+
+December 4 UTC. Both legacy data ZIPs matched prior hashes and passed CRC.
+Executed 8 stock deck quote probes and 7 full creation probes (6 vehicles
+and the CMT Avatar) against the same hash-verified native revision as the
+previous benchmarks; these are not results from the legacy executable or
+the user's live game.
+
+### Vehicles
+Visually verified the acquisition tables of [FanPro Rigger 3 Revised](https://store.catalystgamelabs.com/products/shadowrun-rigger-3-revised-pdf),
+printed pp165, 168 and 170 (physical PDF pages 167, 170 and 172).
+Source SHA-256 88c3670ad4f39efebb1ee0545c222e4153bc4a5e1114e138e063e4f845a36909.
+The provisional implementation deltas below apply to these stock models,
+not to variants or custom designs. Preserve the older rows as historical
+readings. Availability includes the lead time for post-creation purchases.
+
+| Stock vehicle | Native price / Availability score | Revised price / Availability | Expected creation boundary |
+|---|---:|---:|---|
+| Jackrabbit, electric | 16,300 / 2 | 20,500 / 2 per 24 hours | Eligible at corrected price, subject to budget/GM |
+| Jackrabbit, methane | 18,000 / 2 | 16,500 / 2 per 24 hours | Eligible at corrected price, subject to budget/GM |
+| Ford-Canada Bison | 150,000 / 8 | 145,000 / 8 per 8 days | Eligible at corrected price, subject to budget/GM |
+| Chrysler-Nissan Patrol-1 | 174,000 / 9 | 43,700 / 9 per 9 days | Remains excluded from default starting gear |
+| Ares Citymaster | 582,000 / 30 | 136,300 / 13 per 13 days | Remains excluded from default starting gear |
+| Ares Roadmaster (control) | 45,000 / 3 | 45,000 / 3 per 3 days | Matches on price and score |
+
+English NSRCG agrees with all six revised price/score pairs. German NSRCG
+agrees on five, but lists 15,500 for the electric Jackrabbit and older
+Speed 60 / Acceleration 4 / Load 50, not the verified Revised 80 / 5 /
+100. The [publisher's Rigger 3 errata](https://www.nullsheen.com/posts/erratasr3/)
+specifically corroborate the electric correction. Don't import German
+roster data over the corrected original.
+
+### Stock decks
+All eight ordinary stock models have matching purchase price and
+Availability score between the two NSRCG packs, the pinned native
+catalog, Core p304 and English Matrix p167 (physical PDF page 168,
+SHA-256 b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe).
+Avoid NSRCG's separate zero-price CybDeck rows as purchase data. Native
+returned four accepted and four Availability rejections for those eight
+quotes; accepted quotes have no MPCP metadata. This does not exercise
+actual deck configuration, memory, utilities or post-creation buying.
+
+CMT Avatar is explicitly MPCP 7 in Matrix p167; native starting creation
+accepts it at Availability 6 / 250,000 and loses that rating in the quote.
+Do not automatically reverse that acceptance: [Core's published Combat
+Decker starter, p326](https://echopulse.net/game_related/shadowrun/FnPr-SR_RPG3rdEdition.pdf#page=328)
+also starts with an MPCP-7 Avatar despite the general p60 Rating 6 limit.
+The published example makes a blanket MPCP rule unsafe to infer; preserve
+the observed option while separately reconciling the general cap and
+representing MPCP explicitly. No production changes or worker changes.
