@@ -20,8 +20,8 @@ using the applicable SR3 printing and publisher corrections, not DAT alone.
 | 3 | Skills, specialization, knowledge and language | All 45 numeric-folio Core Active Skill names/links in English DAT normalized against actual native lookup; 60 rating/threshold pairs native checked. Five derived knowledge/language cases passed. Specializations and complete language catalogs remain open. |
 | 4 | Basic data, contacts and lifestyles | Six monthly tiers and all three paid contact levels native checked; both DATs agree on monthly tiers. Legacy contact UI/save plus permanent ownership remain open; biography fields are UI, not SR3 mechanics. |
 | 5 | Augments; Essence, Bio Index and derived Magic | Ten bilingual market rows and native grade/Magic cases checked. Alpha-memory minimum defect and Bio Index correction staged. Remaining compatibility catalog and GUI coverage are open. |
-| 6 | Magic traditions, spells and adept purchases | **Next runnable cluster.** Initial spell budgets matched previously; continue with tradition and spell Force/allocation, then adept restrictions. |
-| 7 | Gear, purchases and encumbrance | Standard setup and stock availability checked only at the configuration/fixture level; audit candidate item aliases, source-specific variants, GM restriction and cap behavior. |
+| 6 | Magic traditions, spells and adept purchases | Base selection/spending checked; 94 named NSRCG Core duration rows compared and one native focus defect staged. Adepts and advanced Magic remain open. |
+| 7 | Gear, purchases and encumbrance | **Next runnable cluster.** Audit candidate item aliases and source-specific variants, GM restriction and cap behavior. |
 | 8 | Vehicles and decks | German roster deltas already staged separately. Running equipment, deck component calculations and NSRCG compatibility checks remain open. |
 | 9 | Edges/flaws and Companion/other optional generation modes | Preserve separately. Point-buy source exists; tested game builder lacks it. Queue after Standard Priority; no merge of costs or presets. |
 | 10 | Finalize, starting money and Karma, export/reopen | One deterministic native character passed. Legacy app result and see-what-survives-save/export are still pending. |
@@ -121,3 +121,36 @@ was not observed.
 The immediate next comparison is starting Magic selection and spending.
 Standalone grade minimum, targeted next cases and optional profiles remain
 visible; this is not blanket augmentation certification.
+
+## Starting Magic selection and spend cluster
+
+- Ran 21 native creation probes on the pinned creator in disposable
+  scratch: 8 accepted/verified cases, 12 expected rejection checks, and
+  1 reproduced unexpected rejection. [Core pp54–55](../../rules/character-creation/sr3-core-starting-full-aspected-adept-magic-p54-55.yml),
+  [p60](../../rules/character-creation/sr3-core-spell-points-foci-restrictions-p60.yml)
+  and [p160](../../options/magic/sr3-core-aspected-conjurer-sorcerer-shamanist-p160.yml)
+  support the checked Force and spend caps, 25,000¥ per additional point,
+  mundane/aspected restrictions, starting spirit cost and Bear shamanist
+  permissions. At 35 starting Spell Points, 15 extras were accepted with
+  sufficient nuyen and 16 correctly rejected; unspent points discarded.
+- Compared all 96 English NSRCG rows marked Core in `SPELLS.DAT` to
+  native sustaining-focus eligibility for an otherwise legal full magician.
+  Matched 94 distinct named spells after normalizing aliases and parameter
+  labels. Two general Detect family labels are headings, not independently
+  buyable selections, and were left unbound. 93 matches and one difference
+  at the duration-screening layer; this is not a full spell or focus audit.
+- **Native defect, staged: Mind Probe.** English NSRCG lists it sustained
+  at SR3 p193, and German NSRCG lists its counterpart Geistessonde as
+  maintained. [FanPro SR3 core, p193](https://echopulse.net/game_related/shadowrun/FnPr-SR_RPG3rdEdition.pdf#page=195)
+  independently marks it sustained; [Core p190](../../rules/magic/sr3-core-sustaining-focus-spell-selection-p190.yml)
+  sets the general bonding/designation rule. A full hermetic magician can
+  buy Mind Probe at Force 2 but native rejects bonding a Force 2
+  sustaining focus to that ordinary spell. Same setup with Mindlink is
+  accepted. The list explicitly excluded Mind Probe; the original rule
+  does not give it a special exclusion. Keep the separate prohibition on
+  Exclusive spells and the Force/target restrictions. No engine patch made.
+
+Legacy NSRCG GUI not run. Next broad cluster: gear purchasing, creation
+Rating/Availability caps, no Street Index and alias-supported prices.
+Adept powers, advanced tradition rules and actual operational spell casting
+remain open, not implicitly closed by these purchase probes.
