@@ -1,0 +1,70 @@
+# NSRCG reconciliation ledger — Priority first
+
+Owner scope: the Dot reconciles NSRCG separately. All fifteen transcription
+workers remain on Matrix. Preserve Companion point-buy as optional; don't make
+it the baseline or interrupt Priority work. Use the same checklist instead of
+resetting or reselecting coverage each pass.
+
+Evidence states: **native checked** = code actually exercised in scratch;
+**data checked** = old tool's shipped data inspected; **app pending** =
+NSRCG's executable was not exercised. A passing native check or DAT match
+doesn't certify the legacy app or the whole feature. Resolve rule conflicts
+using the applicable SR3 printing and publisher corrections, not DAT alone.
+
+## Ordered coverage and resume status
+
+| Sequence | Family | Current evidence / next work |
+|---|---|---|
+| 1 | Generation mode, Priority budgets and eligibility | Standard Priority stock config vs corpus/natively checked: all 15 values and 2,400 race/magic/assignment combinations. High/Low profiles remain separate. |
+| 2 | Race, innate traits and attributes | All five baseline racial attribute vectors and derived Reaction native checked. Both optional META data tables compared, 21 variants. Innate traits, optional limits and advancement not closed. |
+| 3 | Skills, specialization, knowledge and language | All 45 numeric-folio Core Active Skill names/links in English DAT normalized against actual native lookup; 60 rating/threshold pairs native checked. Five derived knowledge/language cases passed. Specializations and complete language catalogs remain open. |
+| 4 | Basic data, contacts and lifestyles | Prior scratch creator fixture covers two free contacts and Low lifestyle. Pending comprehensive cost/timing/profile and save-field comparison; biography fields are UI, not SR3 mechanics. |
+| 5 | Augments; Essence, Bio Index and derived Magic | Ordinary datajack matched at 1,000¥ and 0.20 Essence previously. **Next runnable cluster**: standard/alpha prices and Essence, then a published bioware threshold; distinguish legacy behavior from later errata. |
+| 6 | Magic traditions, spells and adept purchases | Initial spell budgets matched previously. Tradition, spell Force and allocation, adept restrictions and optional rules remain open. |
+| 7 | Gear, purchases and encumbrance | Standard setup and stock availability checked only at the configuration/fixture level; audit candidate item aliases, source-specific variants, GM restriction and cap behavior. |
+| 8 | Vehicles and decks | German roster deltas already staged separately. Running equipment, deck component calculations and NSRCG compatibility checks remain open. |
+| 9 | Edges/flaws and Companion/other optional generation modes | Preserve separately. Point-buy source exists; tested game builder lacks it. Queue after Standard Priority; no merge of costs or presets. |
+| 10 | Finalize, starting money and Karma, export/reopen | One deterministic native character passed. Legacy app result and see-what-survives-save/export are still pending. |
+| 11 | Existing character and advancement, NoRules, GM overrides | Separate profiles; compare advancement, save/reopen, and bypasses without treating NoRules as canon. |
+| 12 | Actual NSRCG GUI replay | Still unrun. Use a disposable Windows-compatible sandbox and public synthetic fixtures; do not install on the MSI merely for research. |
+
+The [NSRCG manual](https://nsrcg.neocities.org/manual) identifies the legacy
+sections and behavior boundaries, not the executable results. [Initial
+benchmark](nsrcg-standard-chargen-benchmark-2026-12-03.md) records the first
+character and the Companion budget distinction.
+
+## Executed results for the next passes
+
+- Native Priority: 120 permutations × 5 core metatypes × 4 Magic choices
+  produced 210 legal accepts and 2,190 correct rejects against Core p54's
+  assignment, race and Magic policy. No change to the game engine.
+- Native foundation: checked 30 base racial attribute outputs, 5
+  Reaction outputs and 5 sets of Knowledge/Language and literacy
+  calculations. These are core cases, not a claim about optional variants.
+- Skill projection: 45/45 referenced base Active Skill links matched the
+  English DAT after five explicit name aliases; 60/60 cost cells (ratings
+  1–6 crossed with linked values 1–10) matched Core's two-step costs.
+- Optional META: all 14 metahuman variants and 7 shapeshifters in both
+  packs compared to the source archive across **175 structured numeric
+  fields per language**. EN and DE agree on those fields. Two rows have
+  differences against the English archive; all others match on the fields
+  tested. Trait descriptions and conditional bonuses were not included in
+  this number.
+
+## Dispositions: two disagreements, not two imports
+
+1. **Hobgoblin Body +2, not −2.** Both packs give +2. The later
+   [FanPro Shadowrun Companion eBook, January 2006, sixth-printing basis,
+   printed p39](https://www.scribd.com/document/773600996/Shadowrun-Third-Edition-Revised-Companion)
+   independently gives +2. The [current variant record](../../options/character-creation/srcomp-metahuman-variants-p37-43.yml)
+   has −2. Stage the effective +2 for the source owner; preserve the
+   historical record unless the enrolled scan is also independently reread.
+   No other Hobgoblin field changes.
+2. **Satyr: don't import NSRCG's +4 Body/+3 Strength.** The same FanPro
+   SR3 primary text at printed p42 corroborates the current +3 Body/+2
+   Strength. The EN/DE DATs agree with one another but not the book.
+   No record update and no second review absent newer applicable evidence.
+
+Resume at contact/lifestyle coverage or the queued augmentation cluster,
+and mark each checked family rather than treating the source corpus,
+native harness and legacy application as interchangeable.
