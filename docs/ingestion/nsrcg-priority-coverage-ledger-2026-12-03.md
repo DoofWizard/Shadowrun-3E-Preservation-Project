@@ -18,7 +18,7 @@ using the applicable SR3 printing and publisher corrections, not DAT alone.
 | 1 | Generation mode, Priority budgets and eligibility | Standard Priority stock config vs corpus/natively checked: all 15 values and 2,400 race/magic/assignment combinations. High/Low profiles remain separate. |
 | 2 | Race, innate traits and attributes | All five baseline racial attribute vectors and derived Reaction native checked. Both optional META data tables compared, 21 variants. Innate traits, optional limits and advancement not closed. |
 | 3 | Skills, specialization, knowledge and language | All 45 numeric-folio Core Active Skill names/links in English DAT normalized against actual native lookup; 60 rating/threshold pairs native checked. Five derived knowledge/language cases passed. Specializations and complete language catalogs remain open. |
-| 4 | Basic data, contacts and lifestyles | Prior scratch creator fixture covers two free contacts and Low lifestyle. Pending comprehensive cost/timing/profile and save-field comparison; biography fields are UI, not SR3 mechanics. |
+| 4 | Basic data, contacts and lifestyles | Six monthly tiers and all three paid contact levels native checked; both DATs agree on monthly tiers. Legacy contact UI/save plus permanent ownership remain open; biography fields are UI, not SR3 mechanics. |
 | 5 | Augments; Essence, Bio Index and derived Magic | Ordinary datajack matched at 1,000¥ and 0.20 Essence previously. **Next runnable cluster**: standard/alpha prices and Essence, then a published bioware threshold; distinguish legacy behavior from later errata. |
 | 6 | Magic traditions, spells and adept purchases | Initial spell budgets matched previously. Tradition, spell Force and allocation, adept restrictions and optional rules remain open. |
 | 7 | Gear, purchases and encumbrance | Standard setup and stock availability checked only at the configuration/fixture level; audit candidate item aliases, source-specific variants, GM restriction and cap behavior. |
@@ -65,6 +65,21 @@ character and the Companion budget distinction.
    Strength. The EN/DE DATs agree with one another but not the book.
    No record update and no second review absent newer applicable evidence.
 
-Resume at contact/lifestyle coverage or the queued augmentation cluster,
-and mark each checked family rather than treating the source corpus,
-native harness and legacy application as interchangeable.
+## Contact and lifestyle pricing cluster
+
+- The Core p62 [starting extras table](../../equipment/sr3-core-starting-extras-price-table-p62.yml)
+  and actual native creation quote match the two free Level 1 contacts and
+  additional prices of 5,000¥ / 10,000¥ / 200,000¥. The NSRCG manual
+  corroborates the two free contacts, not each price through the GUI.
+- All six baseline monthly tiers agreed across both pack datasets, Core p62,
+  and native quotes: 0 / 100 / 1,000 / 5,000 / 10,000 / 100,000¥.
+  Four negative native cases passed: too few free contacts, duplicate
+  contact, missing lifestyle, and unsupported permanent ownership input.
+- German DAT exposes explicit permanent lifestyle rows, with the published
+  100× cost. The native Priority builder only accepts monthly prepayments;
+  it is not an ownership model. Keep that as a distinct scope gap, not a
+  claim that a 100-month prepayment equals permanent ownership or that the
+  legacy executable was observed permitting one at creation.
+
+Resume at the augmentation cluster, keeping pending contact/lifestyle GUI,
+save, and permanent-ownership checks visible instead of calling them closed.
