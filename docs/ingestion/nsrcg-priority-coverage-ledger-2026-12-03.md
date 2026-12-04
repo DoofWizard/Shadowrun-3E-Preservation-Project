@@ -15,7 +15,7 @@ using the applicable SR3 printing and publisher corrections, not DAT alone.
 
 | Sequence | Family | Current evidence / next work |
 |---|---|---|
-| 1 | Generation mode, Priority budgets and eligibility | Standard Priority stock config vs corpus/natively checked: all 15 values and 2,400 race/magic/assignment combinations. High/Low profiles remain separate. |
+| 1 | Generation mode, Priority budgets and eligibility | Standard Priority: all 15 values and 2,400 race/magic/assignment combinations checked. Street/High source profiles compared separately in pass 9. |
 | 2 | Race, innate traits and attributes | All five baseline racial attribute vectors and derived Reaction native checked. Both optional META data tables compared, 21 variants. Innate traits, optional limits and advancement not closed. |
 | 3 | Skills, specialization, knowledge and language | All 45 numeric-folio Core Active Skill names/links in English DAT normalized against actual native lookup; 60 rating/threshold pairs native checked. Five derived knowledge/language cases passed. Specializations and complete language catalogs remain open. |
 | 4 | Basic data, contacts and lifestyles | Six monthly tiers and all three paid contact levels native checked; both DATs agree on monthly tiers. Legacy contact UI/save plus permanent ownership remain open; biography fields are UI, not SR3 mechanics. |
@@ -23,8 +23,8 @@ using the applicable SR3 printing and publisher corrections, not DAT alone.
 | 6 | Magic traditions, spells and adept purchases | Base selection/spending checked; 94 named NSRCG Core duration rows compared and one native focus defect staged. Adepts and advanced Magic remain open. |
 | 7 | Gear, purchases and encumbrance | Purchase caps, pricing, and GM approval checked natively; 16 bilingual Core market rows checked. Five legal supplemental medkit ratings rejected. Remaining: optional carrying rules and broader catalog, tracked separately. |
 | 8 | Vehicles and decks | Eight stock decks and six stock vehicle acquisition paths checked; five effective vehicle market rows staged. Larger fleet, variants, custom designs and deck configuration remain open. |
-| 9 | Edges/flaws and Companion/other optional generation modes | **Next runnable cluster:** verify Edges/Flaws and alternate creation profiles without changing Standard Priority. Point-buy source exists; tested game builder lacks it. No merge of costs or presets. |
-| 10 | Finalize, starting money and Karma, export/reopen | One deterministic native character passed. Legacy app result and see-what-survives-save/export are still pending. |
+| 9 | Edges/flaws and Companion/other optional generation modes | GM-gated trait selection and Street/High profile boundaries source-checked; nine native controls/gap probes. Individual trait behavior, optional modes, and legacy GUI still open. Preserve Standard Priority. |
+| 10 | Finalize, starting money and Karma, export/reopen | **Next runnable cluster:** native finalization, persistence and reopen. Standard starting-money control passed; legacy app and compatible export/reopen are still pending. |
 | 11 | Existing character and advancement, NoRules, GM overrides | Separate profiles; compare advancement, save/reopen, and bypasses without treating NoRules as canon. |
 | 12 | Actual NSRCG GUI replay | Still unrun. Use a disposable Windows-compatible sandbox and public synthetic fixtures; do not install on the MSI merely for research. |
 
@@ -248,3 +248,71 @@ also starts with an MPCP-7 Avatar despite the general p60 Rating 6 limit.
 The published example makes a blanket MPCP rule unsafe to infer; preserve
 the observed option while separately reconciling the general cap and
 representing MPCP explicitly. No production changes or worker changes.
+
+
+## Optional Edges/Flaws and generation profiles
+
+December 4 UTC. Checked the owner's FASA 7905A third-edition Companion
+scan (printed pp13 and 16, physical PDF pages 14 and 17; SHA-256
+`8c52409108459a130ff6292722d98dc1f7a65cf870e63e363c34dc1dc299afd5`),
+and later [publisher errata for Companion](https://www.nullsheen.com/posts/erratasr3/#shadowrun-companion).
+Checked the FanPro 25003 [Mr. Johnson’s Little Black Book](https://store.catalystgamelabs.com/products/shadowrun-sourcebook-mr-johnsons-little-black-book-pdf)
+PDF printed pp118–119 (physical pages 119–120; SHA-256
+`2426699e60652473e1d1be3387c6baf45fa950d3b1ae05e8cfd07302bc34cd5d`).
+Both legacy data ZIPs matched the previously pinned hashes and passed CRC.
+No old executable was run.
+
+**Edges/Flaws are an opt-in overlay, not a reason to switch to point-buy.**
+Companion p16 lets a GM enable a zero-net package under Standard Priority,
+with at most five of each kind (maximum ten total). It can also use zero-net
+packages under point-buy, but exchanging points with the build budget
+requires a distinct GM option; the recommended exchange ceiling is six
+build points, not six traits or an unconditional Priority cap. Normal
+starting rating limits apply unless a rule explicitly says otherwise;
+Edge/Flaw-modified target numbers cannot go below 2. Incompatible choices
+such as the two degrees of Pacifism cannot be stacked. Selecting a Flaw
+and implementing its actual in-play effect are different checks.
+
+- Companion p31 errata values for Combat Paralysis (−4) and Bad Karma (−5)
+  agree with both language packs’ trait rows, as does the printed p16
+  example's Color-Blind value (−1). These are data comparisons, not proof
+  of runtime application. NSRCG’s manual confirms the Priority balance
+  check, not its enforcement of the per-kind count. No trait import.
+- In the pinned Black Ledger creator, even a trusted allow-all test policy
+  cannot submit Edges or Flaws: each field produces `Unexpected fields`.
+  This is missing support for a published optional route, not an incorrect
+  rejection of a character when the option is off. Add an explicit
+  server-owned GM flag and test balanced and unbalanced packages, five
+  versus six of each kind, incompatibilities, and rejection while off.
+  Test trait effects and persistence separately.
+- Companion p13 recommends 120 BP for Standard point-buy. The English
+  NSRCG data’s 105 preset is not the rule. FanPro’s later Street (85 BP)
+  and High (140 BP) are explicitly separate campaign profiles; neither
+  replaces Standard Priority or Standard point-buy.
+
+**Street and High profiles are more than different budgets.**
+In English NSRCG configuration, all 30 Street/High Priority attribute,
+skill, and resource cells matched, as did both modes' full/aspected
+Spell Points and Availability caps (six checks). All six printed Street
+point-buy resource choices and seven printed High choices appear in
+the preset. High also has a 10,000¥ data slot that the published High
+table does not offer (its minimum is 50,000¥ at zero BP). Do not import
+the extra slot; its exposure to the legacy GUI was not tested.
+German archive contains no corresponding `nsrcg.dat`; no German
+profile parity claim.
+
+- Street makes Adept a Priority A choice, reduces starting gear Rating and
+  Availability to 5, and uses 1D6 × 100¥ for starting cash.
+- High retains Adept at B, allows gear Rating 8 / Availability 10, allows
+  skill 8 and base attribute 7 before ancestry modifiers, and uses
+  3D6 × 1,000¥ for starting cash. Its optional adept purchase changes
+  are profile-specific: 20 Spell Points buys one extra Power Point,
+  up to two, and adept Spell Points can serve focus bonding.
+- Nine controls/gap probes passed on the hash-verified Black Ledger
+  revision `2d3de36ae9478f75caffc084626f258e02d08774`. The creator
+  rejects trait fields, a campaign profile field, and a point-buy budget
+  field. The underlying Standard path rejects a Street adept at A,
+  allows a Standard adept at B, and gives a B aspected build Standard
+  rather than Street budgets. Standard quote and 3D6 × 100¥ starting-money
+  controls passed. The numeric tests do not prove playable alternate
+  profiles. No production or Matrix worker changes.
