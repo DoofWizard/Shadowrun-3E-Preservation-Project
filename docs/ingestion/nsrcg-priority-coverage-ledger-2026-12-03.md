@@ -21,8 +21,8 @@ using the applicable SR3 printing and publisher corrections, not DAT alone.
 | 4 | Basic data, contacts and lifestyles | Six monthly tiers and all three paid contact levels native checked; both DATs agree on monthly tiers. Legacy contact UI/save plus permanent ownership remain open; biography fields are UI, not SR3 mechanics. |
 | 5 | Augments; Essence, Bio Index and derived Magic | Ten bilingual market rows and native grade/Magic cases checked. Alpha-memory minimum defect and Bio Index correction staged. Remaining compatibility catalog and GUI coverage are open. |
 | 6 | Magic traditions, spells and adept purchases | Base selection/spending checked; 94 named NSRCG Core duration rows compared and one native focus defect staged. Adepts and advanced Magic remain open. |
-| 7 | Gear, purchases and encumbrance | **Next runnable cluster.** Audit candidate item aliases and source-specific variants, GM restriction and cap behavior. |
-| 8 | Vehicles and decks | German roster deltas already staged separately. Running equipment, deck component calculations and NSRCG compatibility checks remain open. |
+| 7 | Gear, purchases and encumbrance | Purchase caps, pricing, and GM approval checked natively; 16 bilingual Core market rows checked. Five legal supplemental medkit ratings rejected. Remaining: optional carrying rules and broader catalog, tracked separately. |
+| 8 | Vehicles and decks | **Next runnable cluster:** stock vehicle/deck selection. Compare Core/Rigger 3 and Matrix chronology; carry forward staged German roster deltas. Custom designs and pack/unpack remain separate. |
 | 9 | Edges/flaws and Companion/other optional generation modes | Preserve separately. Point-buy source exists; tested game builder lacks it. Queue after Standard Priority; no merge of costs or presets. |
 | 10 | Finalize, starting money and Karma, export/reopen | One deterministic native character passed. Legacy app result and see-what-survives-save/export are still pending. |
 | 11 | Existing character and advancement, NoRules, GM overrides | Separate profiles; compare advancement, save/reopen, and bypasses without treating NoRules as canon. |
@@ -154,3 +154,46 @@ Legacy NSRCG GUI not run. Next broad cluster: gear purchasing, creation
 Rating/Availability caps, no Street Index and alias-supported prices.
 Adept powers, advanced tradition rules and actual operational spell casting
 remain open, not implicitly closed by these purchase probes.
+
+## Gear: market projections and Standard Priority purchase boundaries
+
+Dec 4 2026 UTC. Native projection pinned to the same creator revision as the
+initial benchmark; both legacy data ZIP hashes match the bilingual intake.
+The 29 existing creator tests passed; this pass ran 16 additional catalog
+quote cases and 11 additional expected creator outcomes (including
+rejections). It also reproduced five incorrect rejections separately.
+
+- In both legacy data packs, the 16 normalized Core price and numeric
+  Availability pairs match the native catalog and checked source rows:
+  four p284 armor/shield rows; eight p288 tool rows (specialty aliases
+  folded only where price and Availability match); the p290 external
+  simrig; p292 HB500 Portacam; two p304 stabilization units. This is a
+  selected subset, not a complete catalog census.
+- [Core p60](https://echopulse.net/game_related/shadowrun/FnPr-SR_RPG3rdEdition.pdf#page=62):
+  Availability 8 and Rating 6 allowed; above-cap items rejected. Verified
+  the exact-budget edge and rejection when exceeding it by 10¥, refusal
+  on GM denial, full listed price without Street Index, and quantity
+  multiplication. Treat 'Always' as purchasable, not as an actual target
+  number during play. Carrying/encumbrance is a GM-option gameplay rule
+  on p274, not a universal purchase gate; worn armor and encumbrance
+  were not runtime-tested in this pass.
+- **Native market support gap:** Core p304's standard Rating 3 medkit
+  works at 200¥ / 2. The [Man & Machine p138 Medical Tools table](https://tehtable.wordpress.com/wp-content/uploads/2009/12/fasa-7126-man-and-machine.pdf#page=139)
+  adds rated medkits: cost 40¥ × (Rating + 2), Availability (Rating − 1)
+  / 24 hours. English DAT rows 1–10 and German rows 1–6 match the
+  numeric formula. Native creation rejects all five legal alternate
+  ratings (1, 2, 4, 5, 6), even with approval. Expected Rating 6:
+  320¥ and 5/24h; Rating 7 must still fail Core's creation cap.
+  Preserve the existing implicit Rating 3 item and saved identity; test
+  explicit rated choices separately from the Savior model and surgical
+  tools. This is a candidate for implementation, not a canon or game patch.
+- **Legacy discrepancies not adopted:** for camo jacket/full suit, the
+  German DAT transposes Availability 4/5; English DAT and native match
+  the [publisher p284 correction](https://www.nullsheen.com/posts/erratasr3/).
+  Both DATs list the small shield at 8/14 hours; printed English Core
+  p284 has 8/14 days. That timing does not change creation eligibility.
+  The native starting quote only carries the numeric score; do not
+  mistake that for verified street acquisition time. No claim is made
+  about the corresponding German printed small-shield timing.
+
+No legacy executable, no production changes, and no Matrix worker changes.
