@@ -14,6 +14,83 @@ exact readbacks, individual confirmation/indexing and acceptance rules remain
 binding. No change to worker count, schedules, branch, eight-slice limit, or
 exclusive write ownership.
 
+## Active one-book production route: Matrix (owner-directed, 2026-12-03 Central)
+
+This section governs **new work selection** for the existing ten transcription
+lanes and supersedes source-selection examples in the earlier pilot below.
+Current active source: **Matrix (FASA7909)**. This is a routing change, not a
+new queue, new worker, new schedule, broadened write authority, or permission
+to lower acceptance gates. Finish or safely park an in-flight transaction in
+another book before switching; do not start another off-book extraction.
+Existing owners retain exclusive publication and manifest writes; other workers
+assist the active owner with separately claimed source checks, comparisons,
+editorial evidence or fixtures. The independent reviewer does not certify their
+own work. Cross-book reads are limited to dependencies of an active packet.
+
+### First Matrix queue, in the existing closure checklist
+
+Use the [Matrix source manifest](../../sources/manifests/Matrix.yml) and the
+[corpus ledger](../../indexes/ingestion-ledger.md). Reconcile newer exact
+receipts once before opening scopes. Preserve scoped closures (including
+Programming pp. 76–94) unless fresh evidence demonstrates a discrepancy.
+Printed folios below; resolve physical PDF folios in the manifest.
+
+| Order | Bounded packet group | Same-book fallback |
+| --- | --- | --- |
+| 1 | Grids & Hosts pp. 43–51 and RTG reference pp. 160–161: reconcile the readable connection/paydata/table obligations and p. 47 dispositions. Split into distinct 1–3 page or one-table packets. | Pin or compare the companion reference rows; route only distinct missing bindings or the exact approval blocker. |
+| 2 | IC/security pp. 110–116: compare readable rows and footnotes; isolate faded cells and the p. 112/113 dice discrepancy. | Finish unaffected rules first; carry forward the separately labeled, opt-in p. 116 playtest values without calling them original-source verified. |
+| 3 | Information Searches pp. 124–132 and 171: compare procedure and appendix jointly. | Prepare a distinct, source-backed eligible delta or the exact approval request. Never rerun an unchanged denied write. |
+| 4 | Remaining named Matrix closure items: unresolved Otaku or autonomous-program exceptions, appendix consistency, and required acceptance evidence. | Build a representative rule fixture or validate a ready evidence handoff for the book; do not claim engine or source acceptance from fixture results alone. |
+
+### Ready, resumable, and finished
+
+- Before assignment, the coordinator pins source identity, exact folios,
+  manifest blob, existing record IDs and checkpoint location. The claimant,
+  source owner and reviewer must have access to the evidence needed for their
+  handoff. Reuse the existing handoff preflight and centralize any shared
+  transfer failure; don't make every lane diagnose it.
+- Claim one primary packet plus one **unclaimed, ready fallback** in the same
+  book when available. Split before work if a packet cannot finish in its
+  allotted run. Checkpoint after each verified rule group and before timeout:
+  last verified folio/row, exact next unchecked item, candidate path/blob or
+  journal locator, and status (not started / source reviewed / staged /
+  published-indexed / independently verified / blocked). Use the existing
+  coordinator/owner handoff; assistants don't edit another owner's manifest.
+- On interruption, a successor starts from the last evidenced checkpoint.
+  Resolve uncertain writes by read-only commit/blob readback before any retry.
+  Without a checkpoint, verify what's already durable and redo only the smallest
+  unverified part. Never count a draft or unverified write as published.
+- Block the exact field, not the surrounding readable mechanics. Preserve
+  source-verified values, owner-approved provisional playtest values and unknowns
+  as separate classes. Use only the specific newer applicable SR3 rule for
+  a proven same-scope replacement. Record a blocker and its change trigger once,
+  then take the ready fallback. When no lawful active-book work remains,
+  escalate the single decision that unlocks it and skip filler runs.
+- Per invocation report packets newly published/indexed, independent reviews,
+  repeated work, and the exact waiting dependency. Log active time and spend
+  only if measured. Compare the next two ordinary runs with the earlier pilot
+  by closures and handoff waiting, not scanned pages or commit counts.
+
+### Exit and continuation
+
+Before activating the next book, reconcile all current Matrix checklist scopes
+and require independent book-level acceptance or an explicit owner disposition
+for a named, still-open exception. An approved playable fallback or historical
+receipt waiver does not prove recovery of the original. Only the coordinator
+switches the active source. Preserve the distinction between source extraction,
+publication, independent source sign-off and verified engine behavior. Nothing
+here certifies Matrix or any existing packet.
+
+Route at the next book boundary: **Matrix → Magic in the Shadows → First Run
+→ Man & Machine → Cannon Companion → Rigger 3 Revised → Shadowrun Companion
+→ Target: Matrix → State of the Art 2063 → State of the Art 2064**, then one
+book at a time through the remaining rules supplements, mixed books and
+adventures in the [live catalog](../../sources/catalog.yml). Prioritize
+finishable same-book closures over starting new books. Keep accepted core
+closed. Continue until independent corpus coverage review accounts for
+every in-scope source and explicit exception; engine playability is tracked
+separately. No new API spend is authorized by this route.
+
 ## Production work order
 
 1. **Resume, do not rediscover.** Read the worker's live owned manifest and
