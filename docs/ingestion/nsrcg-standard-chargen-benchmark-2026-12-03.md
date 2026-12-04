@@ -66,3 +66,22 @@ thorough. The archive's optical chip examples still quote 5¥/Mp; the
 [English publisher errata p296](https://www.nullsheen.com/posts/erratasr3/)
 corrects the base price to 0.5¥/Mp. This is a known stale data example,
 not a new benchmark discrepancy.
+
+## Companion point-buy cross-check: profile versus erratum
+
+NSRCG's stock 105 BP is a preset, not the Companion recommendation of
+120 BP and not the printed examples' 123 BP. The GM chooses the budget;
+keep it explicit in every comparison. The stock DAT's eight resource
+amounts match the corpus's point-buy Resource table.
+
+[FanPro's German Kompendium v1.1 errata, pp14–15](https://github.com/VanNostrand/Shadowrun-3.01.1D/blob/35c1cc01b45e23f662c778aeef258d1f4431c696/Offizielle_Errata/Kompendium-Errata.pdf)
+corrects Anton's worked example rather than changing the general BP table.
+**123 − 60 Attribute BP − 48 Active Skill BP = 15 remaining BP**, which
+buys **200,000¥**. A comparison fixture reproduced each subtotal (63
+remaining after Attributes, 15 after Skills, 200,000¥ for Resources).
+The [current original-print record](../../options/character-creation/srcomp-point-buy-attributes-skills-p14-15.yml)
+preserves the older 73/25/650,000 example figures, so don't copy those
+into an effective fixture. Keep the historical English figures intact and
+route this later publisher correction as a scoped Companion example delta.
+The German erratum also changes Anton's Italian rating; this check covers
+only budget arithmetic, not the language allocation example.
