@@ -19,8 +19,8 @@ using the applicable SR3 printing and publisher corrections, not DAT alone.
 | 2 | Race, innate traits and attributes | All five baseline racial attribute vectors and derived Reaction native checked. Both optional META data tables compared, 21 variants. Innate traits, optional limits and advancement not closed. |
 | 3 | Skills, specialization, knowledge and language | All 45 numeric-folio Core Active Skill names/links in English DAT normalized against actual native lookup; 60 rating/threshold pairs native checked. Five derived knowledge/language cases passed. Specializations and complete language catalogs remain open. |
 | 4 | Basic data, contacts and lifestyles | Six monthly tiers and all three paid contact levels native checked; both DATs agree on monthly tiers. Legacy contact UI/save plus permanent ownership remain open; biography fields are UI, not SR3 mechanics. |
-| 5 | Augments; Essence, Bio Index and derived Magic | Ordinary datajack matched at 1,000¥ and 0.20 Essence previously. **Next runnable cluster**: standard/alpha prices and Essence, then a published bioware threshold; distinguish legacy behavior from later errata. |
-| 6 | Magic traditions, spells and adept purchases | Initial spell budgets matched previously. Tradition, spell Force and allocation, adept restrictions and optional rules remain open. |
+| 5 | Augments; Essence, Bio Index and derived Magic | Ten bilingual market rows and native grade/Magic cases checked. Alpha-memory minimum defect and Bio Index correction staged. Remaining compatibility catalog and GUI coverage are open. |
+| 6 | Magic traditions, spells and adept purchases | **Next runnable cluster.** Initial spell budgets matched previously; continue with tradition and spell Force/allocation, then adept restrictions. |
 | 7 | Gear, purchases and encumbrance | Standard setup and stock availability checked only at the configuration/fixture level; audit candidate item aliases, source-specific variants, GM restriction and cap behavior. |
 | 8 | Vehicles and decks | German roster deltas already staged separately. Running equipment, deck component calculations and NSRCG compatibility checks remain open. |
 | 9 | Edges/flaws and Companion/other optional generation modes | Preserve separately. Point-buy source exists; tested game builder lacks it. Queue after Standard Priority; no merge of costs or presets. |
@@ -83,3 +83,41 @@ character and the Companion budget distinction.
 
 Resume at the augmentation cluster, keeping pending contact/lifestyle GUI,
 save, and permanent-ownership checks visible instead of calling them closed.
+
+## Augmentation and starting Magic cluster
+
+Native Black Ledger creator checked in disposable scratch with the same 16
+byte-verified source inputs as the first pass. Both NSRCG DAT ZIPs passed CRC
+and their named rows were compared directly. The [NSRCG manual](https://nsrcg.neocities.org/manual)
+documents choosing grade and displaying Essence, but legacy GUI behavior
+was not observed.
+
+- Market comparison: ten exact EN/DE data rows match the native price and
+  index inputs: ordinary datajack and chipjack, plus all four ratings each
+  of Muscle Toner and Muscle Augmentation. Native checked basic/alpha on
+  both jacks, Beta/Delta creation rejection on both, and both muscle-bioware
+  incompatibilities with Muscle Replacement. The [Core p61 worked example](../../rules/character-creation/sr3-core-alpha-cyberware-worked-p61.yml)
+  still matches: 150 Mp in alpha costs 45,000¥ and 0.40 Essence.
+- Starting Magic: tested four mixed alpha-datajack/Toner quotes and seven
+  cumulative Magic boundaries. At Essence 5.80, Bio Index 1.600 gives
+  Magic 5 and 1.601 gives Magic 4. This matches the combined-then-round-down
+  rule in [M&M publisher errata, p78](https://www.nullsheen.com/posts/erratasr3/).
+- **Native defect, staged:** 3 Mp of alpha headware memory costs 900¥ and
+  the creator charged **0.008 Essence**, finalizing at **5.992**. The [M&M
+  grade text, p45](https://www.scribd.com/document/697678733/Fasa-7126-Man-and-Machine)
+  sets **0.01** as the minimum after grade reduction. Expected final
+  Essence is **5.99**. The standalone grade helper already enforces this
+  minimum; the typed memory purchase path does not. Keep the 150 Mp case
+  as a regression control. This reproduces an engine gap without inferring
+  a general rounding policy for unrelated subroutes. No engine patch made.
+- **Source precedence, staged:** the older [Bio Index archive record](../../rules/bioware/bio-index.yml)
+  rounds the ordinary effect up. The later M&M p78 errata counts **full
+  pairs** of Bio Index points for the ordinary resistance Power penalty.
+  Native already matches that correction across eight boundary cases.
+  At Bio Index **1.6**, the ordinary resistance modifier is **0**;
+  the separate healing target-number modifier is still **+1**. Preserve
+  the original reading and add only a narrowly scoped effective correction.
+
+The immediate next comparison is starting Magic selection and spending.
+Standalone grade minimum, targeted next cases and optional profiles remain
+visible; this is not blanket augmentation certification.
