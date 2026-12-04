@@ -1,7 +1,7 @@
 {
   "kind": "sr3_playtest_override",
-  "status": "provisional_not_canon",
-  "enabled_by_default": false,
+  "status": "project_default_not_source_verified",
+  "enabled_by_default": true,
   "scope": {
     "source": "FASA7909 Matrix",
     "printed_page": 47,
@@ -12,41 +12,55 @@
     "path": "rules/matrix/matrix-satellite-rtg-ratings-p47.yml",
     "git_blob": "1a3586423a3bddb1821d12322b37a78afd77a160",
     "unchanged": true,
-    "policy": "Apply only to these five baseline nulls in opted-in playtests. Never override a verified value. Reject a changed baseline until reviewed. Omit from strict mode and archival exports."
+    "policy": "Project profile only. Apply to the named baseline nulls, never to legible original values. Validate the pinned baseline; any newer original evidence goes to targeted review, not an automatic overwrite. Exclude from original-source and strict archival exports."
   },
   "overrides": [
     {
       "constellation": "Ares SkyFire",
       "field": "access",
-      "value": 11
+      "value": 11,
+      "decision_status": "owner_approved_project_value"
     },
     {
       "constellation": "Orbital Dynamix",
       "field": "index",
-      "value": 12
+      "value": 12,
+      "decision_status": "owner_approved_project_value"
     },
     {
       "constellation": "Orbital Dynamix",
       "field": "files",
-      "value": 11
+      "value": 11,
+      "decision_status": "owner_approved_project_value"
     },
     {
       "constellation": "Orbital Dynamix",
       "field": "slave",
-      "value": 9
+      "value": 9,
+      "decision_status": "owner_approved_project_value"
     },
     {
       "constellation": "Renraku GlobalLink",
       "field": "density_modifier",
-      "value": 0
+      "value": 0,
+      "decision_status": "owner_approved_project_value"
     }
   ],
   "evidence": {
     "candidate_source": "Owner-provided reconstruction labeled Restored from damaged scan, reviewed 2026-12-03; it matches all 72 readable entries. It is not independent publication evidence.",
     "original_alternate_scan": "https://books.out.csli.me/Tabletop/Shadowrun/Rulebooks/7909%20-%20Matrix.pdf#page=48",
-    "lowest_confidence": "Renraku GlobalLink density_modifier +0 is a provisional value, not a system-wide null-to-zero default."
+    "lowest_confidence": "Renraku GlobalLink +0 is a project decision for this exact cell, never a generic null-to-zero default."
   },
   "limitations": [
-    "No engine integration or runtime test performed. All five remain null in the canonical original-source record."
-  ]
+    "These are adopted project defaults, not evidence of the original printing. The original-source record retains five nulls. No engine integration is implied."
+  ],
+  "owner_disposition": {
+    "authority": "project_owner",
+    "decision_date": "2026-12-03",
+    "decision_timezone": "America/Chicago",
+    "scope": "Default for project gameplay decisions and fixtures; not original-source transcription.",
+    "print_verification": "optional_follow_up_not_a_blocker",
+    "blocks_worker_progress": false,
+    "blocks_book_handoff": false
+  }
 }

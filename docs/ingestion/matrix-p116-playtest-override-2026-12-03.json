@@ -1,7 +1,7 @@
 {
   "kind": "sr3_playtest_override",
-  "status": "provisional_not_canon",
-  "enabled_by_default": false,
+  "status": "project_default_not_source_verified",
+  "enabled_by_default": true,
   "scope": {
     "game": "Shadowrun Third Edition tabletop RPG",
     "source": "FASA7909 Matrix",
@@ -15,26 +15,29 @@
     "path": "rules/matrix/matrix-random-ic-options-p116.yml",
     "git_blob": "0e5ee491489047be4e7a215ad5edb4a90d29d6c7",
     "unchanged": true,
-    "policy": "Apply only to the three listed null cells; ignore this sidecar in archival exports and in strict SR3 mode. If the baseline changes or a target cell becomes non-null, stop and review rather than override."
+    "policy": "Project profile only. Apply to the named baseline nulls, never to legible original values. Validate the pinned baseline; any newer original evidence goes to targeted review, not an automatic overwrite. Exclude from original-source and strict archival exports."
   },
   "overrides": [
     {
       "roll_min": 2,
       "roll_max": 5,
       "ic_rating": 4,
-      "evidence_status": "SR2_predecessor_candidate"
+      "evidence_status": "SR2_predecessor_candidate",
+      "decision_status": "owner_approved_project_value"
     },
     {
       "roll_min": 6,
       "roll_max": 8,
       "ic_rating": 5,
-      "evidence_status": "SR2_predecessor_candidate_and_partial_SR3_glyph"
+      "evidence_status": "SR2_predecessor_candidate_and_partial_SR3_glyph",
+      "decision_status": "owner_approved_project_value"
     },
     {
       "roll_min": 12,
       "roll_max": 12,
       "ic_rating": 7,
-      "evidence_status": "SR2_predecessor_candidate"
+      "evidence_status": "SR2_predecessor_candidate",
+      "decision_status": "interim_predecessor_project_fallback"
     }
   ],
   "confirmed_unchanged": [
@@ -49,7 +52,7 @@
     "alternate_sr3_scan_sha256": "52b9ebface07eca4f37b43abeadab903fc8f23b73a294b564b86e3113b663ab4",
     "sr2_predecessor": "Virtual Realities 2.0 (FASA7904), printed page 64 / PDF physical 72; worker comparison corroborates all 13 readable SR3 rating cells.",
     "lineage_report": "https://chatgpt.com/c/6b0e78c4-cc1c-83e9-8438-dcf9f85ce42d?messageId=18c7285f-18a7-4209-900e-8d6878589942",
-    "owner_review": "Owner agreed with the working 4/5/6 reading of the first three rows; 7 is retained only as a historical candidate for optional playtests.",
+    "owner_review": "Owner previously agreed with 4/5/6 for the first three rows and directed the project to proceed without a hard-copy check. Double six uses the already documented SR2 predecessor value 7 as an interim project fallback; the owner did not independently confirm that cell.",
     "sr3_worked_example": {
       "printed_page": 113,
       "pdf_physical_page": 114,
@@ -59,11 +62,20 @@
       "roll": 8,
       "system_security_value": 7,
       "ic_rating": 7,
-      "disposition": "Printed worked example and p116 column/row structure agree on 2D6; p112's prose still explicitly says 1D6. Treat 2D6 as strongly supported interpretation, not published errata."
+      "disposition": "Use 2D6 in the project profile because the printed worked example and p116 table agree. Preserve the p112 1D6 wording conflict in the original-source record."
     }
   },
   "limitations": [
-    "Does not resolve the printed p112 prose (1D6) vs p116 table heading (2D6) conflict; apply the displayed p116 bands only in the opted-in playtest.",
-    "Does not patch either game, confirm source canon, or resolve the five satellite fields on p47."
-  ]
+    "The default uses 2D6 in project work; this does not establish published errata or eliminate the original p112/p116 discrepancy.",
+    "The double-six value 7 is a fallback, not an owner-confirmed or source-verified printed value. No engine integration is implied."
+  ],
+  "owner_disposition": {
+    "authority": "project_owner",
+    "decision_date": "2026-12-03",
+    "decision_timezone": "America/Chicago",
+    "scope": "Default for project gameplay decisions and fixtures; not original-source transcription.",
+    "print_verification": "optional_follow_up_not_a_blocker",
+    "blocks_worker_progress": false,
+    "blocks_book_handoff": false
+  }
 }

@@ -27,6 +27,35 @@ assist the active owner with separately claimed source checks, comparisons,
 editorial evidence or fixtures. The independent reviewer does not certify their
 own work. Cross-book reads are limited to dependencies of an active packet.
 
+### Owner disposition: Matrix pp. 47 and 116 (2026-12-03 Central)
+
+**Proceed without waiting for a hard-copy check.** The owner adopted the
+existing answers for project use and will handle any print confirmation.
+These two printed-table exceptions are nonblocking for Matrix work, review,
+and book handoff. Count no original-source recovery or formal acceptance
+from this disposition; the other book gates still apply. Do not reopen
+these cells, repeat scan hunts, or ask the owner again absent specific new
+evidence that changes a value. Respect source and publication ownership.
+
+- [Satellite RTG p. 47](matrix-p47-playtest-override-2026-12-03.json):
+  Ares SkyFire Access **11**; Orbital Dynamix Index **12**, Files **11**,
+  Slave **9**; Renraku GlobalLink Density Modifier **+0**. Apply only to
+  these named fields. Zero is not a general fallback for unreadable data.
+- [IC Rating p. 116](matrix-p116-playtest-override-2026-12-03.json):
+  use **2D6** per the table and p. 113 worked example. At Security Value
+  4 or lower, use **4** for rolls 2–5, **5** for 6–8, and the readable
+  **6** for 9–11. For roll 12, use **7** as the existing SR2-derived interim
+  project fallback, not as a value confirmed by the owner or the SR3 book.
+  Other columns are unchanged. This does not adjudicate the distinct
+  Orange-increment discrepancy.
+
+Use the project defaults for new Matrix work and fixtures. The underlying
+source records retain the scan nulls and dice discrepancy for archival
+fidelity. Older unresolved markers apply to the printing only, not to
+work selection, fixture creation, or the book boundary. Pivot to the next
+distinct eligible Matrix packet; do not implement or deploy engine changes
+under this routing decision.
+
 ### First Matrix queue, in the existing closure checklist
 
 Use the [Matrix source manifest](../../sources/manifests/Matrix.yml) and the
@@ -37,8 +66,8 @@ Printed folios below; resolve physical PDF folios in the manifest.
 
 | Order | Bounded packet group | Same-book fallback |
 | --- | --- | --- |
-| 1 | Grids & Hosts pp. 43–51 and RTG reference pp. 160–161: reconcile the readable connection/paydata/table obligations and p. 47 dispositions. Split into distinct 1–3 page or one-table packets. | Pin or compare the companion reference rows; route only distinct missing bindings or the exact approval blocker. |
-| 2 | IC/security pp. 110–116: compare readable rows and footnotes; isolate faded cells and the p. 112/113 dice discrepancy. | Finish unaffected rules first; carry forward the separately labeled, opt-in p. 116 playtest values without calling them original-source verified. |
+| 1 | Grids & Hosts pp. 43–51 and RTG reference pp. 160–161: reconcile the remaining readable connection/paydata/table obligations; p. 47 project values are settled. Split into distinct 1–3 page or one-table packets. | Pin or compare the companion reference rows; route only distinct missing bindings or the exact approval blocker. |
+| 2 | IC/security pp. 110–116: compare remaining readable rows and footnotes; use the p. 116 project defaults without reopening the faded cells or dice decision. | Finish other distinct security gaps; distinguish project values from source confirmation. |
 | 3 | Information Searches pp. 124–132 and 171: compare procedure and appendix jointly. | Prepare a distinct, source-backed eligible delta or the exact approval request. Never rerun an unchanged denied write. |
 | 4 | Remaining named Matrix closure items: unresolved Otaku or autonomous-program exceptions, appendix consistency, and required acceptance evidence. | Build a representative rule fixture or validate a ready evidence handoff for the book; do not claim engine or source acceptance from fixture results alone. |
 
@@ -61,7 +90,7 @@ Printed folios below; resolve physical PDF folios in the manifest.
   Without a checkpoint, verify what's already durable and redo only the smallest
   unverified part. Never count a draft or unverified write as published.
 - Block the exact field, not the surrounding readable mechanics. Preserve
-  source-verified values, owner-approved provisional playtest values and unknowns
+  source-verified values, owner-approved project defaults, provisional playtest values and unknowns
   as separate classes. Use only the specific newer applicable SR3 rule for
   a proven same-scope replacement. Record a blocker and its change trigger once,
   then take the ready fallback. When no lawful active-book work remains,
