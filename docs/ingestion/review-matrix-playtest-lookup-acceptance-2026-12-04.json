@@ -1,0 +1,122 @@
+{
+  "status": "review_fixture_not_run_in_game",
+  "scope": "Only opt-in playtest lookup; never canonical export",
+  "inputs": {
+    "p47": {
+      "sidecar_blob": "2aef0eec73f26f77fbf454d48277e319d91b9c83",
+      "canonical_blob": "1a3586423a3bddb1821d12322b37a78afd77a160"
+    },
+    "p116": {
+      "sidecar_blob": "52555d29c3d170962f50d05e071c3de1b83ddde5",
+      "canonical_blob": "0e5ee491489047be4e7a215ad5edb4a90d29d6c7"
+    }
+  },
+  "checks": [
+    {
+      "entrypoint": "actual satellite RTG lookup",
+      "strict": "All five scoped values unresolved, including Renraku density; no null-to-zero.",
+      "playtest": "Resolve the five exact p47 sidecar entries; preserve all other 72 values, including symbolic FreeSat +1D6."
+    },
+    {
+      "entrypoint": "actual host or IC generation, not IC settlement or authored sheaf",
+      "setting": "owner_scoped_provisional",
+      "system_security_value": 4,
+      "dice": "2D6",
+      "cases": [
+        {
+          "total": [
+            2,
+            5
+          ],
+          "rating": 4,
+          "pairs": 10,
+          "kind": "provisional"
+        },
+        {
+          "total": [
+            6,
+            8
+          ],
+          "rating": 5,
+          "pairs": 16,
+          "kind": "provisional"
+        },
+        {
+          "total": [
+            9,
+            11
+          ],
+          "rating": 6,
+          "pairs": 9,
+          "kind": "canonical"
+        },
+        {
+          "total": [
+            12,
+            12
+          ],
+          "rating": null,
+          "pairs": 1,
+          "kind": "unresolved"
+        }
+      ]
+    },
+    {
+      "entrypoint": "same IC generation",
+      "setting": "explicit_legacy_completion_in_addition_to_provisional",
+      "system_security_value": 4,
+      "dice_pair": [
+        6,
+        6
+      ],
+      "rating": 7,
+      "kind": "provisional_SR2_derived_not_owner_supplied_or_canon"
+    },
+    {
+      "entrypoint": "same IC generation",
+      "setting": "strict",
+      "system_security_value": 4,
+      "unresolved_total_bands": [
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "canonical_band": {
+        "total": [
+          9,
+          11
+        ],
+        "rating": 6
+      }
+    },
+    {
+      "entrypoint": "same IC generation",
+      "setting": "strict_or_provisional",
+      "system_security_value": 7,
+      "total": 8,
+      "rating": 7,
+      "kind": "canonical_worked_example_p113"
+    },
+    {
+      "entrypoint": "both generation and satellite lookup",
+      "must_reject": [
+        "changed baseline blob",
+        "override targeting a non-null baseline cell"
+      ],
+      "must_preserve": [
+        "strict mode default",
+        "original data unchanged",
+        "no provisional values in archive export"
+      ]
+    }
+  ]
+}
