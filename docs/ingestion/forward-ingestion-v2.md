@@ -1,5 +1,12 @@
 # Forward-only Pass B ingestion v2 — owner-directed, 2026-11-27
 
+
+## Owner-directed review policy, December 5, 2026
+
+This direction applies across the SR3 Preservation Project and supersedes the older passages below only where they require a separate reviewer as a prerequisite. One verifier can perform a deliberate second pass against the original source and current receiving fields. A separate reviewer is optional, not a blocker for registering a rule, merging an eligible packet, or recording project acceptance. Report this path as **owner-authorized source-verified**, not independently accepted. Reserve **independently accepted** for evidence genuinely supplied by a separate reviewer.
+
+The one-verifier path still requires the exact source edition, folio and original hash; a checked field map and explicit exceptions; comparison against the current receiving record; unchanged staging, prepare, publication, readback and confirmation checks; and exact indexing. Keep truly unresolved material provisional or open. Do not waive scope coverage, forge a reviewer identity, change historical evidence, grant source access, or mark runtime behavior tested without a separate runtime test. Where an older validator is designed specifically to certify independent evidence, its output remains independent-only; a documented owner-authorized disposition is a distinct project acceptance path and must not be entered into that validator as independent proof. Do not award unearned global page credit.
+
 ## Authority and scope
 
 Adopt faster extraction for remaining active mechanical work. This is not a
