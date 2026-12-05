@@ -1,0 +1,30 @@
+id: rule.vehicles.target-wastelands-orbital-travel-table
+record_type: rule
+status: ingested
+source: source.fanpro-10653
+printed_pages: '129'
+pdf_pages: '130'
+edition_scope: SR3
+content_class:
+- rule_procedure
+data:
+  long_distance_space_travel_hours:
+    Earth surface -> LEO: 2
+    Earth surface -> GEO: 12
+    LEO -> Earth surface: 1
+    LEO -> LEO: 1D6
+    LEO -> GEO: 8
+    GEO -> Earth surface: 2
+    GEO -> LEO: 2
+    GEO -> GEO: 2D6
+    LEO/GEO -> L1: 12
+    LEO/GEO -> L3/L4/L5: 36
+    LEO/GEO/L4/L5 -> Moon or L2: 72 or 84
+    L1 -> L4/L5: 12
+    L1 -> L3: 36
+    L1 -> Moon or L2: 60 or 72
+    L3 -> L4/L5: 24
+    L3 -> Moon or L2: 84 or 96
+  extends: rule.vehicles.target-wastelands-space-travel
+headline: Orbital travel times, in hours
+framing: reference_exact
