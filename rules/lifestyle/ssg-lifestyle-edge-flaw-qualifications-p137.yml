@@ -1,0 +1,24 @@
+id: rule.lifestyle.ssg-lifestyle-edge-flaw-qualifications-p137
+record_type: rule
+status: source_reviewed
+source: source.fanpro-10667
+printed_pages: '137'
+pdf_pages: '138'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  extends:
+  - rule.lifestyle.ssg-detailed-lifestyle-edges-flaws-p137-144
+  - rule.lifestyle.ssg-detailed-lifestyle-financial-procedures-p133-135
+  section: Detailed Lifestyles — Lifestyle Edges and Flaws
+  edge_and_flaw_limits:
+    gamemaster_may_lower_edge_cap: true
+    gamemaster_may_lower_flaw_cap: true
+  initial_permanent_purchase:
+    calculate_in_order:
+    - select_edges_and_flaws
+    - apply_edges_and_flaws_to_monthly_rent
+    - multiply_adjusted_monthly_rent_by_purchase_multiplier
+    purchase_multiplier: 100
+headline: Detailed Lifestyle caps and initial permanent purchase ordering
+framing: reference_exact
