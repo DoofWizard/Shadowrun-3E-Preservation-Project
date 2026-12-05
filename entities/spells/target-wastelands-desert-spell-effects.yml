@@ -1,0 +1,31 @@
+id: catalog.spells.target-wastelands-desert-spell-effects
+record_type: entity_catalog
+status: ingested
+source: source.fanpro-10653
+printed_pages: '119'
+pdf_pages: '120'
+edition_scope: SR3
+content_class:
+- rule_exact
+data:
+  extends:
+  - catalog.spells.target-wastelands-desert
+  - rule.magic.target-wastelands-desert-magic-qualifications
+  personal_thermostat:
+    derived_from_spell_reference:
+      name: Alter Temperature
+      source: Magic in the Shadows
+      printed_page: 146
+    affects_area: false
+  create_water:
+    produces_water_without_material_input: true
+    maximum_effective_successes: spell_force
+    adult_humans_supported_per_effective_success: 1
+    approximate_liters_per_effective_success: 4
+    container_needed_to_reliably_retain_water: true
+    qualifying_reference:
+      name: Create Food
+      source: Magic in the Shadows
+      printed_page: 147
+headline: Original Desert Magic spell effect qualifications
+framing: reference_exact
