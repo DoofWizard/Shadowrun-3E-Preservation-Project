@@ -1,0 +1,30 @@
+id: rule.campaign.underworld-syndicate-rating-qualifications-p93-95
+record_type: rule
+status: source_reviewed
+source: source.fasa-7123
+printed_pages: '93-95'
+pdf_pages: '95-97'
+edition_scope: SR3
+content_class: [rule_exact]
+data:
+  extends: [rules.source7123.syndicate-ratings]
+  corporate_asset_comparison:
+    direct_system_compatibility: false
+    existing_half_net_rating_formula_scope: rough_cross_system_comparison_only
+  market_losses:
+    gamemaster_dispositions:
+    - assign_lost_points_to_a_rival
+    - hold_lost_points_while_the_market_is_contested
+    - allow_disruption_until_incumbent_recovers_market_share_with_reputation_loss
+    automatic_transfer: false
+    reputation_loss_amount: null
+  optional_player_character_run_accounting:
+    available_at_gamemaster_discretion: true
+    track_effects_from: player_character_team_runs
+    assume_other_shadow_activity_balances_out: true
+  gang_reputation:
+    typical_small_street_gang: use_leader_reputation
+    larger_diversified_gang: group_reputation_can_differ_from_and_surpass_leader
+    transition_size_threshold: null
+headline: Underworld syndicate market options and gang reputation scope
+framing: reference_exact
