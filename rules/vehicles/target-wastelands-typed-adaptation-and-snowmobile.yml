@@ -1,0 +1,30 @@
+id: rule.vehicles.target-wastelands-typed-adaptation-and-snowmobile
+record_type: rule
+status: ingested
+source: source.fanpro-10653
+printed_pages: '132'
+pdf_pages: '133'
+edition_scope: SR3
+content_class:
+- rule_procedure
+data:
+  extends:
+  - rule.vehicles.target-wastelands-hostile-environment-adaptation
+  - rule.vehicles.target-wastelands-adaptation-qualifications
+  quality_factor:
+    new_vehicle_designs_only: true
+    additional_by_environment:
+      arctic: 0.15
+      desert: 0.15
+      space: 0.2
+  adaptation_kit:
+    matching_environment_minimum_weeks_this_month: 1
+    maintenance_cost_multiplier_for_that_month: 2
+  snowmobile_design:
+    uses_motorcycle_design_options: true
+    uses_motorcycle_modifications: true
+    inherits_motorcycle_design_restrictions: true
+    remote_operation:
+      motorbike_gyro_stabilization_required: false
+headline: Hostile adaptation modifiers and Snowmobile design rules
+framing: reference_exact
