@@ -1,0 +1,75 @@
+id: rule.hazards.target-wastelands-survival-typed-procedure-p106
+record_type: rule
+status: ingested
+source: source.fanpro-10653
+printed_pages: '106'
+pdf_pages: '107'
+edition_scope: SR3
+content_class:
+- rule_procedure
+framing: reference_exact
+headline: 'Target: Wastelands wilderness Survival Test procedure, group effects, and
+  conditions (printed p106/PDF107)'
+data:
+  activation:
+    gm_discretion_after_several_consecutive_wilderness_days: true
+    interval_days: 1
+    skill: Wilderness Survival
+  exposure:
+    die_sides: 6
+    normal_die_count: 1
+    extreme_die_count: 2
+    extreme_dice_combination: sum
+    subtract: total Survival Test successes
+    damage_track: Stun
+    damage_unit: boxes
+    recovery_needs_civilization_or_no_longer_relying_on_survival_skills: true
+    recovery_rest_hours: 8
+    deadly_stun_collapses_and_prevents_further_survival_tests: true
+    unassisted_damage_interval_days: 1
+    unassisted_stun_overflow_track: Physical
+  group:
+    individual_tests_allowed: true
+    test_primary_character_count: 1
+    primary_selection_usual_alternatives:
+    - highest Wilderness Survival skill
+    - least wounded
+    complementary_requires_wilderness_survival_skill: true
+    complementary_uses_primary_target_number: true
+    complementary_successes_divisor: 2
+    complementary_rounding: down
+    exposure_bonus_per_member_beyond_first: 1
+    damage_split: as evenly as possible
+    remainder_order: ascending Body
+    tied_body_order: random
+  optional_stress:
+    replaces: Stun damage
+    result_unit: Stress Point
+    recipients: each character individually
+    random_allocation_reference: Man & Machine, Wound Effect Table, p. 127
+    appropriate_stress_test_required_if_stress_incurred: true
+  conditions:
+    camping:
+      climate_appropriate: true
+      minimum_gear:
+      - tent
+      - sleeping bag
+      group_full_gear_minimum_fraction:
+        numerator: 1
+        denominator: 2
+      partial_gear_applies_when_majority_have_partial_set_only: true
+    rations:
+      individual_requires_enough_rations_and_water: true
+      group_minimum_fraction_fed_for_day:
+        numerator: 1
+        denominator: 2
+    no_food_or_water:
+      scope: goes the day without eating or drinking water
+      group_minimum_affected_fraction:
+        numerator: 1
+        denominator: 2
+    climate_control:
+      can_create_source: true
+      mild_or_cold_climates: heating
+      hot_climates: cooling
+      vehicle_control_must_be_functioning: true

@@ -1,0 +1,31 @@
+id: rule.hazards.target-wastelands-navigation-procedure-fields
+record_type: rule
+status: ingested
+source: source.fanpro-10653
+printed_pages: '108'
+pdf_pages: '109'
+edition_scope: SR3
+content_class: [rule_procedure]
+data:
+  extends: rule.hazards.target-wastelands-navigation-test
+  scatter:
+    resolve_initial_scatter_before_success_test: true
+    measurement_origin: intended_destination
+    initial_travel_distance_percent_per_roll_point: 10
+    initial_distance_multiplier_dice: 1D6
+    direction_rule: {edition: SR3, printed_page: 118, heading: Scatter Rules}
+    subtract_travel_distance_percent_per_success: 5
+    maximum_remaining_scatter_for_exact_arrival: 0
+    positive_remaining_scatter_outcome: unintended_location
+  recovery:
+    trigger: travelers_realize_they_are_lost
+    apply_navigation_modifier_table: true
+    minimum_successes_to_establish_location: 1
+    may_plot_new_course_after_establishing_location: true
+    continuing_tests_required_if_remaining_journey_exceeds_days: 1
+    repeat_full_procedure_while_getting_back_on_course: gm_discretion
+  equipment_limit:
+    exclusive_modifier_choices: [gps_present, compass_present, vehicle_autonav]
+    maximum_choices_applied: 1
+headline: Exact wilderness navigation scatter and recovery fields
+framing: reference_exact
