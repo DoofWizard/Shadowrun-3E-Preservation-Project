@@ -3,8 +3,14 @@ record_type: entity
 name: "Navigation"
 domain: skills
 status: ingested
+source: source.fanpro-10653
+printed_pages: "105-106"
+pdf_pages: "106-107"
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
 effective: {status: source_specific, source: source.fanpro-10653, pages: "105-108", pdf_pages: "106-109", basis: defines}
-intrinsic:
+intrinsic: &skill_data
   type: "Knowledge Skill"
   linked_attribute: "Intelligence"
   default:
@@ -25,3 +31,4 @@ sources:
   - {source: source.fanpro-10653, page: 108, pdf_page: 109, relation: clarifies, note: "Navigation Test procedure and modifiers"}
 notes:
   - "No supersession relationship is inferred."
+data: *skill_data

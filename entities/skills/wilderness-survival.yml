@@ -3,8 +3,14 @@ record_type: entity
 name: "Wilderness Survival"
 domain: skills
 status: ingested
+source: source.fanpro-10653
+printed_pages: "105"
+pdf_pages: "106"
+edition_scope: SR3
+content_class: [rule_exact]
+framing: reference_exact
 effective: {status: source_specific, source: source.fanpro-10653, page: 105, pdf_page: 106, basis: defines}
-intrinsic:
+intrinsic: &skill_data
   type: "Active Skill"
   linked_attribute: "Willpower"
   default: "Willpower Attribute"
@@ -25,3 +31,4 @@ sources:
   - {source: source.fanpro-10653, page: 105, pdf_page: 106, relation: defines, note: "Game Information - New Skills"}
 notes:
   - "No supersession relationship is inferred."
+data: *skill_data
