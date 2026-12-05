@@ -16,6 +16,7 @@ import yaml
 from source_edition import manifest_edition_matches, record_edition_matches
 from r3r_legacy_registered_edition import matches as r3r_registered_edition_matches
 from binding_schema import safe_git_path, substantive_pointer, mm_registration, wastelands_registration
+from tw_fresh_two_record import LAYOUT as TW_FRESH_LAYOUT, bind as bind_tw_fresh
 from r3r_remote_sheet import (location as remote_sheet_location, inventory as remote_sheet_inventory,
     core_binding as remote_sheet_core_binding, monitor_binding as remote_sheet_monitor_binding,
     monitor_record as remote_sheet_monitor_record, monitor_value_matches as remote_sheet_monitor_value_matches)
@@ -398,6 +399,10 @@ def assess(git, review, bindings, evidence, pdf_sha, pdf_count, duplicate_pixel_
             elif e.get('layout') == 'mits-elemental-compact/v1':
                 from mits_elemental_acceptance import bind
                 r, archive_diagnostics[path] = bind(git, s, path, e, review['reviewer'], evidence['custodian'], artifact)
+            elif e.get('layout') == TW_FRESH_LAYOUT:
+                r, archive_diagnostics[path] = bind_tw_fresh(
+                    git, s, path, e, review['reviewer'], evidence['custodian'],
+                    parse, ptr, blob, sha, encoded, artifact)
             else:
                 need('layout' not in e, 'unsupported_transaction_layout')
                 rraw = git.read(path)
@@ -556,6 +561,11 @@ def main():
                 need(d['status'] == 'consistent_independently_bound_elemental_history', 'mits_element_independent_binding_required')
                 transitions[path] = d['transition']
                 continue
+            if e.get('layout') == TW_FRESH_LAYOUT:
+                d = result['archive_diagnostics'][path]
+                need(d['status'] == 'consistent_owner_approved_fresh_evidence', 'tw_fresh_binding_required')
+                transitions[path] = d['transition']
+                continue
             if e.get('layout') == 'split_archive/v1':
                 d = result['archive_diagnostics'][path]
                 pointer = '/' + d['registration_key'].replace('~', '~0').replace('/', '~1')
@@ -574,10 +584,12 @@ def main():
         original_index_artifacts = {}
         for path, transition in transitions.items():
             e = evidence['transactions'][path]
-            if e.get('layout') not in ('split_archive/v1', 'cd-framework-chain/v1', 'mits-elemental-compact/v1', 'mits-spirit-staged/v1', 'mits-initiation-staged/v1', 'cd-contract-original/v1', 'cd-equipment-chain/v1', 'cd-ratings-chain/v1', 'r3r-chassis-chain/v1'):
+            if e.get('layout') not in (TW_FRESH_LAYOUT, 'split_archive/v1', 'cd-framework-chain/v1', 'mits-elemental-compact/v1', 'mits-spirit-staged/v1', 'mits-initiation-staged/v1', 'cd-contract-original/v1', 'cd-equipment-chain/v1', 'cd-ratings-chain/v1', 'r3r-chassis-chain/v1'):
                 original_index_artifacts[path] = verify_inline_index_receipt(
                     git, review['source']['manifest'], e, transition)
         result['original_inline_index_artifacts'] = original_index_artifacts
+        result['owner_approved_fresh_records'] = {p: result['archive_diagnostics'][p]
+            for p in transitions if evidence['transactions'][p].get('layout') == TW_FRESH_LAYOUT}
         # A corrected same-ID M&M record retains both original registrations.
         # Never pass the newest receipt alone when the predecessor is present.
         from mm_successor import PATH as mm_successor_path, verify as verify_mm_successor
@@ -595,14 +607,14 @@ def main():
                 (t / name).write_bytes(git.read('tools/ingestion/' + name))
             for path in sorted({b['path'] for b in bindings.values() if b.get('mode', 'source_local') == 'source_local'}):
                 e = evidence['transactions'][path]
-                if e.get('layout') in ('split_archive/v1', 'cd-framework-chain/v1', 'mits-elemental-compact/v1', 'mits-spirit-staged/v1', 'mits-initiation-staged/v1', 'cd-contract-original/v1', 'cd-equipment-chain/v1', 'cd-ratings-chain/v1', 'r3r-chassis-chain/v1'):
-                    continue  # The bound archive backend ran the actual gate rechecks.
+                if e.get('layout') in (TW_FRESH_LAYOUT, 'split_archive/v1', 'cd-framework-chain/v1', 'mits-elemental-compact/v1', 'mits-spirit-staged/v1', 'mits-initiation-staged/v1', 'cd-contract-original/v1', 'cd-equipment-chain/v1', 'cd-ratings-chain/v1', 'r3r-chassis-chain/v1'):
+                    continue  # A bound archive rechecks its originals; fresh evidence asserts no historical replay.
                 j = e['prewrite_journal_artifact']
                 (t / 'baseline.yml').write_bytes(artifact(j['baseline']))
                 (t / 'candidate.yml').write_bytes(artifact(j['candidate']))
                 actual = subprocess.check_output([sys.executable, str(t / 'ingestion_gate.py'), 'prepare', str(t / 'baseline.yml'), str(t / 'candidate.yml'), path, review['source']['id'], pdf_sha])
                 need(json.loads(actual) == e['plan'], 'present_day_prepare_recheck_mismatch:' + path)
-        result['present_day_prepare_rechecked'] = result['records_checked']
+        result['present_day_prepare_rechecked'] = result['records_checked'] - len(result['owner_approved_fresh_records'])
         result.update(source_verification=verification, review_sha256=a.review_sha, bindings_sha256=a.bindings_sha, evidence_sha256=a.evidence_sha, validator_blob=blob(Path(__file__).read_bytes()))
         print(json.dumps(result, sort_keys=True))
         return 0
