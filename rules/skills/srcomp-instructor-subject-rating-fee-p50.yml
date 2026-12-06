@@ -1,0 +1,31 @@
+id: rule.training.srcomp-instructor-subject-rating-fee
+record_type: rule
+status: source_reviewed
+source: source.srcomp
+printed_pages: '50'
+pdf_pages: '51'
+edition_scope: Shadowrun Companion FASA7905a, optional Shadowrun Third Edition instructor fees
+content_class: [rule_exact]
+framing: reference_exact
+headline: Flat daily training fees by the rating taught
+data:
+  supplements: rule.training.srcomp-optional-skill-attribute-training
+  source_scope: Suggested fees under the optional training rules; gamemaster discretion remains.
+  receiving_field: /data/instructor_fees/skill_rating_fee_modifier
+  correction: The printed amounts in these bands are daily nuyen adjustments, not percentages.
+  rating_basis: Use the skill rating being taught, not the instructor's own subject-skill rating.
+  subject_rating_daily_modifier_nuyen:
+    rating_2_or_3: -25
+    rating_4_or_5: 0
+    rating_6_or_7: 25
+    rating_8_plus: 50
+  printed_example:
+    instructor_instruction_rating: 4
+    instructor_subject_skill_rating: 6
+    rating_taught: 4
+    training_days: 14
+    daily_fee_nuyen: 100
+    total_fee_nuyen: 1400
+  limits:
+    - This does not change eligibility to teach or the separate percentage modifiers.
+    - The printed example does not resolve ordering when flat and percentage adjustments both apply.
