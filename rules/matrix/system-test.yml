@@ -8,20 +8,23 @@ scope:
   applies_to: ["decker attempts to perform system operations"]
   excludes: []
 resolution:
-  summary: "A System Test rolls Computer Skill plus eligible Hacking Pool against the target host/grid subsystem rating, modified by the decker's applicable utility and other Matrix modifiers. At the same time the host/grid makes a Security Test; the decker's successes resolve the operation while the system's successes contribute to Security Tally."
+  summary: "A System Test rolls Computer Skill plus eligible Hacking Pool against the target host/grid subsystem rating, modified by the decker's applicable utility and other Matrix modifiers. At the same time the host/grid makes a Security Test; a positive tie goes to the decker, and the system’s gross successes contribute to Security Tally regardless of the outcome."
   inputs: ["Computer Skill","Hacking Pool","target subsystem rating","utility rating","host Security Rating"]
   outputs: ["operation successes","security successes"]
   steps:
     - "Select the System Operation and corresponding subsystem."
     - "Roll the decker's System Test against the subsystem target number with utility modifiers."
     - "Roll the host/grid Security Test."
-    - "Apply decker successes to the operation and security successes to Security Tally."
+    - "Resolve the contest: the decker wins when their positive success count equals or exceeds the host/grid count. The host/grid wins when it has more successes."
+    - "In the printed p. 210 Logon to Host example without Deception, the decker and host both roll zero successes and the attempt fails. Do not treat an empty tie as a success in that example."
+    - "Regardless of outcome, add all host/grid Security Test successes to the prior Security Tally. Do not subtract the decker’s successes."
 links:
   uses: [entity.skill.computer, rule.dice-pools.hacking-pool, rule.matrix.system-ratings]
   affects: [procedure.matrix.system-operation, rule.matrix.security-tally]
   modified_by: []
-  interacts_with: []
+  interacts_with: [rule.matrix.sr3-core-system-tests-action-security-tally-p209-210]
 sources:
   - {source: source.sr3-core, page: 209, relation: defines, note: "System Tests"}
   - {source: source.sr3-core, page: 210, relation: clarifies, note: "System Test example and System Operations on Grids"}
-notes: []
+notes:
+  - "The zero-versus-zero result here is verified for the printed Logon example; it does not set all individual System Operations’ success thresholds."
