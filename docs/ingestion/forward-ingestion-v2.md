@@ -63,6 +63,10 @@ work selection, fixture creation, or the book boundary. Pivot to the next
 distinct eligible Matrix packet; do not implement or deploy engine changes
 under this routing decision.
 
+### Matrix Orange project-profile registration (2026-12-11)
+
+For the settled Orange +2 game-profile decision only, the Matrix publication owner can use the [separate project-profile prepare and readback workflow](matrix-orange-project-profile-registration.md). It validates the exact reviewed candidate, original baseline, private decision evidence and JSON destination. Do not send this profile through the printed-source gate. No source-credit, acceptance, canonical record or worker-schedule change is implied.
+
 ### First Matrix queue, in the existing closure checklist
 
 Use the [Matrix source manifest](../../sources/manifests/Matrix.yml) and the
