@@ -1,0 +1,186 @@
+{
+  "kind": "direct_source_cross_condition_preparation",
+  "packet": "CC-sprint-gel-diving-cross-eligibility",
+  "source": {
+    "id": "source.cc",
+    "catalog": "FASA7908",
+    "edition": "SR3",
+    "publisher": "FASA Corporation",
+    "sha256": "7b979ed358aaa23bbe68eb95a0887b1315f302bedd6bcc04df00d8d68fbd84a4",
+    "bytes": 80954335,
+    "physical_pages": 130,
+    "identity_method": "Fresh authorized original bytes; Python hashlib SHA256, file size and PyMuPDF page count; matched manifest. No formal verify-source command run."
+  },
+  "authority": {
+    "ledger_blob": "d401833c610a53887c34273fac31164979a92c74",
+    "manifest_blob": "e22cb8b77b8d0fa1ee92a4aa5beb7f73a68e69a9",
+    "prior_pr": 57,
+    "prior_audit_blob": "97702a1dc47862af856b1759be505db889e12e9f",
+    "original_field_audit_blob": "fc30d59e529a77d57f64330bf02b4f3c2cd3e078",
+    "owner": "Combat",
+    "publication_authorized": false
+  },
+  "scope": {
+    "physical": [
+      52,
+      53
+    ],
+    "printed": [
+      51,
+      52
+    ],
+    "new_full_folios": 0,
+    "scope_reexamined_folios": 2,
+    "fully_extracted_folios": 0,
+    "partially_reexamined_folios": 2,
+    "reused_prior_specific_folios": [
+      54
+    ],
+    "no_new_page_credit": true
+  },
+  "source_bindings": [
+    {
+      "physical": 52,
+      "printed": 51,
+      "region": "General Armor and Diving Armor paragraphs",
+      "witness_sha256": "649fd67cab5faa8b2c6c9f47bafeb8bdd7c9729a30ebb179a0f2332ce9f041ca",
+      "enlarged_crop_sha256": "ff92663e99f6a2d6136ab5cb45fbf6306adf933223a6f4829acf3605184263c9",
+      "observed": {
+        "general_default_standard_layering_and_pool_loss_unless_exception": true,
+        "diving_coverage": "entire body or diving suit",
+        "contact_vector_power_modifier": -4,
+        "gel_specific_diving_prohibition_present_in_paragraph": false
+      },
+      "receiver": {
+        "path": "rules/armor/cannon-companion-general-armor-qualifiers-p51-52.yml",
+        "blob": "70ecf19bfe0b2e30b20dc517ef4b541ef8b3c527",
+        "pointers": [
+          "/data/general_default",
+          "/data/diving_armor/coverage",
+          "/data/diving_armor/contact_vector_power_modifier"
+        ]
+      }
+    },
+    {
+      "physical": 53,
+      "printed": 52,
+      "region": "Armor Modifications general eligibility paragraph only",
+      "witness_sha256": "baf8a7c6e344ce8de2e617a53c8a7ed36d931e6dd8eaa2bec3b2ab77bab8cb01",
+      "observed": {
+        "diving_armor_in_general_modification_eligibility": true,
+        "explicit_exception_overrides_general_eligibility": true
+      },
+      "receiver": {
+        "path": "rules/armor/cannon-companion-modification-qualifiers-p52-53.yml",
+        "blob": "69b9232d5897a344cf4894e31b0a31bf740c8bfe",
+        "pointers": [
+          "/data/eligibility/allowed_unless_explicitly_excepted"
+        ]
+      }
+    },
+    {
+      "physical": 54,
+      "printed": 53,
+      "method": "reuse PR57 exact source observation; not reread",
+      "prior_audit_blob": "97702a1dc47862af856b1759be505db889e12e9f",
+      "observed": {
+        "explicit_gel_exclusion_classes": [
+          "form-fitting",
+          "hardened"
+        ]
+      },
+      "receiver": {
+        "path": "rules/armor/cannon-companion-modification-qualifiers-p52-53.yml",
+        "blob": "69b9232d5897a344cf4894e31b0a31bf740c8bfe",
+        "pointer": "/data/gel_packs/prohibited_armor",
+        "current": [
+          "form-fitting",
+          "diving",
+          "hardened"
+        ]
+      }
+    }
+  ],
+  "cross_condition": {
+    "current_extra_class": "diving",
+    "separate_explicit_support_in_assigned_scope": false,
+    "disposition": "overbroad normalization candidate for Combat owner; not a confirmed universal absence or permission to remove",
+    "typed_candidate_for_owner_review": {
+      "pointer": "/data/gel_packs/prohibited_armor",
+      "source_literal_classes": [
+        "form-fitting",
+        "hardened"
+      ],
+      "extra_current_class": "diving",
+      "change_applied": false
+    },
+    "reason": "The diving-specific paragraph has no gel exception; the general modification paragraph expressly includes diving armor subject to explicit exceptions; the previously reviewed specific gel exclusion names the other two classes. No separate qualifying rule supporting the third class was found within this bounded source scope.",
+    "preserve": "General eligibility, existing protection value, other gel restrictions, rating ceilings, layering, original record and acceptance state unchanged."
+  },
+  "local_checks": {
+    "method": "Executed JS assertions against fresh readbacks and typed visual observations; no independent semantic gate or executable engine test.",
+    "passed": 13,
+    "checks": [
+      {
+        "name": "fresh coordinator release unchanged",
+        "passed": true
+      },
+      {
+        "name": "live manifest pin",
+        "passed": true
+      },
+      {
+        "name": "original identity matches manifest",
+        "passed": true
+      },
+      {
+        "name": "general armor receiver pin",
+        "passed": true
+      },
+      {
+        "name": "modification receiver pin",
+        "passed": true
+      },
+      {
+        "name": "prior source audit pins",
+        "passed": true
+      },
+      {
+        "name": "prior specific exception evidence",
+        "passed": true
+      },
+      {
+        "name": "general eligibility includes diving",
+        "passed": true
+      },
+      {
+        "name": "live third class present",
+        "passed": true
+      },
+      {
+        "name": "literal two prior exclusions present in live record",
+        "passed": true
+      },
+      {
+        "name": "p51 specific numerical modifier matches",
+        "passed": true
+      },
+      {
+        "name": "p51 coverage matches",
+        "passed": true
+      },
+      {
+        "name": "exact excess class under bounded source candidate",
+        "passed": true
+      }
+    ]
+  },
+  "delta": {
+    "new_mechanical_fields": 0,
+    "new_cross_condition_findings": 1,
+    "new_canonical_records": 0,
+    "formal_acceptance": 0,
+    "global_credit": 0
+  },
+  "next": "Assigned packet exhausted; Combat owner evaluates source-local correction under existing authority. No other Track A rank released. Coordinator may release next distinct packet."
+}
