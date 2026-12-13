@@ -1,0 +1,232 @@
+{
+  "kind": "independent_exact_original_review_reuse_field_map",
+  "date_utc": "2026-12-13",
+  "assignment": "MTX-sprint-PDF49-50-UV-attribute-map",
+  "source": {
+    "catalog": "FASA7909",
+    "title": "Matrix",
+    "edition": "SR3",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "registered_physical_pages": 175,
+    "identity_mode": "reused authenticated original review; not freshly recomputed"
+  },
+  "routing": {
+    "main": "bacdb8b6d7e73791a25d15a21614c437ae260bc8",
+    "ledger_blob": "7c99e047d9e479b6a0d1c26aced6ebd351077a12",
+    "manifest_blob": "a22eb29e601b63022b9114defe6166063f135db4",
+    "sprint_handoff_commit": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210"
+  },
+  "evidence": {
+    "manifest_section": "matrix_ultraviolet_hosts_original_rules_recovery_2026_11_23_2332",
+    "historical_commit": "8a1540e12e749085a957439d8f09aabec6cbe9fb",
+    "historical_blob": "6de7884e8167e81dc51c38ba200c93a9101db107",
+    "original_review_location": [
+      "printed p48/PDF49 right column",
+      "printed p49/PDF50 both columns and six-row conversion table"
+    ],
+    "pr37_commit": "a661e1b30501437967647cea58d2aa82ed87a132",
+    "pr37_blob": "881664049d6ff2530134ee0af28572efc1d04f2f",
+    "method": "Reuse exact original-backed owner-normalized rows and source-location attestation; independent current pointer/value comparison and second comparison of row coverage, types and synthetic game outcomes. No fresh original-page render or independent pixel verification in this run.",
+    "pr37_previously_selected_fields": [
+      {
+        "physical_pdf_page": 49,
+        "field_pointers": [
+          "/data/access/requires",
+          "/data/environment/normal_matrix_rules_apply"
+        ]
+      },
+      {
+        "physical_pdf_page": 50,
+        "field_pointers": [
+          "/data/environment/allowed_pools",
+          "/data/disconnect/jack_out_test",
+          "/data/disconnect/dump_shock",
+          "/data/locate_requires_utility"
+        ]
+      }
+    ]
+  },
+  "receiver": {
+    "id": "rule.matrix.ultraviolet-hosts",
+    "path": "rules/matrix/ultraviolet-hosts.yml",
+    "blob": "6de7884e8167e81dc51c38ba200c93a9101db107"
+  },
+  "folios": [
+    {
+      "physical_pdf_page": 49,
+      "printed_page": 48,
+      "disposition": "context_only_prior_access_review_reused; no new table row claimed"
+    },
+    {
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "disposition": "six distinct attribute bindings; partial folio only; paydata and other mechanics excluded"
+    }
+  ],
+  "bindings": [
+    {
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "heading": "Ultraviolet Hosts",
+      "field_pointer": "/data/environment/attributes/Body",
+      "source_reviewed_value": "Bod rating",
+      "current_value": "Bod rating",
+      "type": "string",
+      "reference_input_selector": "persona.bod",
+      "disposition": "matched_reused_exact_original_review"
+    },
+    {
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "heading": "Ultraviolet Hosts",
+      "field_pointer": "/data/environment/attributes/Quickness",
+      "source_reviewed_value": "Evasion rating",
+      "current_value": "Evasion rating",
+      "type": "string",
+      "reference_input_selector": "persona.evasion",
+      "disposition": "matched_reused_exact_original_review"
+    },
+    {
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "heading": "Ultraviolet Hosts",
+      "field_pointer": "/data/environment/attributes/Strength",
+      "source_reviewed_value": "Bod rating",
+      "current_value": "Bod rating",
+      "type": "string",
+      "reference_input_selector": "persona.bod",
+      "disposition": "matched_reused_exact_original_review"
+    },
+    {
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "heading": "Ultraviolet Hosts",
+      "field_pointer": "/data/environment/attributes/Charisma",
+      "source_reviewed_value": "Charisma",
+      "current_value": "Charisma",
+      "type": "string",
+      "reference_input_selector": "character.charisma",
+      "disposition": "matched_reused_exact_original_review"
+    },
+    {
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "heading": "Ultraviolet Hosts",
+      "field_pointer": "/data/environment/attributes/Intelligence",
+      "source_reviewed_value": "Intelligence",
+      "current_value": "Intelligence",
+      "type": "string",
+      "reference_input_selector": "character.intelligence",
+      "disposition": "matched_reused_exact_original_review"
+    },
+    {
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "heading": "Ultraviolet Hosts",
+      "field_pointer": "/data/environment/attributes/Willpower",
+      "source_reviewed_value": "Willpower",
+      "current_value": "Willpower",
+      "type": "string",
+      "reference_input_selector": "character.willpower",
+      "disposition": "matched_reused_exact_original_review"
+    }
+  ],
+  "regression": {
+    "kind": "reference_mapping_not_production_engine",
+    "vectors": [
+      {
+        "name": "Persona physical ratings override character physical ratings",
+        "input": {
+          "persona": {
+            "bod": 7,
+            "evasion": 4,
+            "masking": 9,
+            "sensor": 8
+          },
+          "character": {
+            "body": 2,
+            "quickness": 3,
+            "strength": 5,
+            "charisma": 6,
+            "intelligence": 8,
+            "willpower": 5
+          }
+        },
+        "expected": {
+          "Body": 7,
+          "Quickness": 4,
+          "Strength": 7,
+          "Charisma": 6,
+          "Intelligence": 8,
+          "Willpower": 5
+        }
+      },
+      {
+        "name": "Changed Bod affects both Body and Strength; Evasion separate",
+        "input": {
+          "persona": {
+            "bod": 3,
+            "evasion": 6,
+            "masking": 8,
+            "sensor": 9
+          },
+          "character": {
+            "body": 8,
+            "quickness": 7,
+            "strength": 4,
+            "charisma": 3,
+            "intelligence": 5,
+            "willpower": 2
+          }
+        },
+        "expected": {
+          "Body": 3,
+          "Quickness": 6,
+          "Strength": 3,
+          "Charisma": 3,
+          "Intelligence": 5,
+          "Willpower": 2
+        }
+      }
+    ],
+    "checks_passed": 28,
+    "checks": [
+      "Historical and current record byte identity",
+      "Original table locator",
+      "Source identity",
+      "Six distinct receiver leaves",
+      "Exact historical and current /data/environment/attributes/Body",
+      "Not already bound by PR37 /data/environment/attributes/Body",
+      "Exact historical and current /data/environment/attributes/Quickness",
+      "Not already bound by PR37 /data/environment/attributes/Quickness",
+      "Exact historical and current /data/environment/attributes/Strength",
+      "Not already bound by PR37 /data/environment/attributes/Strength",
+      "Exact historical and current /data/environment/attributes/Charisma",
+      "Not already bound by PR37 /data/environment/attributes/Charisma",
+      "Exact historical and current /data/environment/attributes/Intelligence",
+      "Not already bound by PR37 /data/environment/attributes/Intelligence",
+      "Exact historical and current /data/environment/attributes/Willpower",
+      "Not already bound by PR37 /data/environment/attributes/Willpower",
+      "Persona physical ratings override character physical ratings / Body",
+      "Persona physical ratings override character physical ratings / Quickness",
+      "Persona physical ratings override character physical ratings / Strength",
+      "Persona physical ratings override character physical ratings / Charisma",
+      "Persona physical ratings override character physical ratings / Intelligence",
+      "Persona physical ratings override character physical ratings / Willpower",
+      "Changed Bod affects both Body and Strength; Evasion separate / Body",
+      "Changed Bod affects both Body and Strength; Evasion separate / Quickness",
+      "Changed Bod affects both Body and Strength; Evasion separate / Strength",
+      "Changed Bod affects both Body and Strength; Evasion separate / Charisma",
+      "Changed Bod affects both Body and Strength; Evasion separate / Intelligence",
+      "Changed Bod affects both Body and Strength; Evasion separate / Willpower"
+    ],
+    "execution": "JavaScript comparisons against fetched historical/current records and synthetic fixtures executed before commit"
+  },
+  "new_canonical_fields": 0,
+  "new_corrections": 0,
+  "new_page_acceptance": 0,
+  "formal_independent_acceptance": 0,
+  "f09": "Existing historical evidence holds unchanged; historical owner record and manifest are not a newly recovered transaction receipt.",
+  "f10": "Not certified",
+  "next": "Primary completed. PDF52 is conditional fallback only and not activated. PDF120 parked. Ready for next distinct coordinator authorization; no off-source reassignment inferred."
+}
