@@ -1,0 +1,21 @@
+// Independent reference checks, not production engine tests.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const audit = JSON.parse(readFileSync(new URL('../audits/matrix-independent-pdf052-archaic-conditions-2026-12-13.json', import.meta.url), 'utf8'));
+const record = JSON.parse(readFileSync(new URL('../../rules/matrix/archaic-systems.yml', import.meta.url), 'utf8'));
+const get = (o,p) => p.split('/').slice(1).reduce((v,k)=>v[k],o);
+let checks = 0;
+const eq = (a,b) => { assert.deepEqual(a,b); checks++; };
+for (const b of audit.bindings) eq(get(record,b.field_pointer),b.source_reviewed_value);
+const d = record.data, l = d.limitations, v = audit.regression.vectors;
+eq(d.selection.random_count,'1D6 divided by 2');
+eq(d.selection.rounding,'Not stated in this passage.');
+eq(v[0].inputs.map(n=>n/2),v[0].expected);
+eq(l.poor_tracking.optional_random_modifier,'1D6');
+eq(v[1].inputs.filter(n=>n>=l.poor_tracking.trace_modifier_range[0]&&n<=l.poor_tracking.trace_modifier_range[1]),v[1].expected);
+eq(v[2].inputs.map(n=>n+l.weak_interface.otaku_action_tn_modifier),v[2].expected);
+eq(!v[3].inputs.includes(l.weak_interface.incompatible_with),v[3].expected);
+eq(l.pre_simsense.otaku_access,v[4].expected);
+eq(l.pre_simsense.tortoise_only,true);
+eq([l.weak_bandwidth.maximum_io_speed,l.weak_bandwidth.base_bandwidth],v[5].expected);
+console.log(checks+' Matrix PDF52 reference checks passed');
