@@ -1,0 +1,209 @@
+{
+  "kind": "independent_original_field_map_addendum",
+  "date": "2026-12-13",
+  "assignment": "MTX-sprint-PDF53-construction-intro-fieldmap",
+  "pinned_main": "d310ad03f14e162535840a848e5c0527733c6e9a",
+  "source": {
+    "id": "source.matrix",
+    "catalog": "FASA7909",
+    "edition": "SR3",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "manifest_blob": "a22eb29e601b63022b9114defe6166063f135db4",
+    "verification": "Fresh original bytes SHA256 and pdfinfo size/count matched; page 53 embedded text inspected; first Poppler full-page 160 dpi render visually inspected, then independent PyMuPDF 2.7x lower-page render visually inspected, including printed folio.",
+    "witnesses": [
+      {
+        "method": "Poppler full page PNG",
+        "sha256": "9d4fbecc3350d96a3efa1c13caf7457522b4c090f8097186358d1a5d89194814"
+      },
+      {
+        "method": "PyMuPDF enlarged text and folio crop PNG",
+        "sha256": "a0ea6616bbeaff26f6187fd84dc3de169c6b66945fe54b02004669cbaeae62b1"
+      }
+    ]
+  },
+  "prior": {
+    "pr37": {
+      "head": "a661e1b30501437967647cea58d2aa82ed87a132",
+      "path": "references/audits/matrix-original-review-pdf031-080-2026-12-13.json",
+      "blob": "881664049d6ff2530134ee0af28572efc1d04f2f",
+      "reuse": "Physical 53 four-stage binding reused, not counted or retested. Its combined pricing observation is split below into the actual receiver."
+    },
+    "pr38": "Gameplay candidate/other page ranges; no PDF53 field reopening.",
+    "pr40": "PDF96-103, no overlap. Its PDF101 correction is not revisited.",
+    "pr54_56": "Detailed construction seam retained, not re-extracted."
+  },
+  "receivers": {
+    "build": {
+      "path": "procedures/matrix/cyberterminal-construction.yml",
+      "blob": "9701fe724d641f2b5d9b53a7594d17079a8a2958"
+    },
+    "component": {
+      "path": "rules/matrix/component-construction-p56-58.yml",
+      "blob": "f55d856bb968bcaf59a8ec238fe70b2d155e1cd3"
+    },
+    "custom": {
+      "path": "rules/matrix/custom-terminal-pricing-p66-67.yml",
+      "blob": "2a6638b69de26aee84811451dac0269122dea886"
+    },
+    "partial": {
+      "path": "rules/matrix/partial-construction-hardwiring-p62.yml",
+      "blob": "7d7516fe92f3807824387fa083f3951932300fa2"
+    },
+    "salvage": {
+      "path": "rules/matrix/salvage-mismatched-components-p64-65.yml",
+      "blob": "004f12496b8e2b0f0f69e0a030ad44c4e9839418"
+    }
+  },
+  "folio": {
+    "physical_pdf": 53,
+    "printed": 52,
+    "headings": [
+      "Cyberterminal Construction",
+      "Components"
+    ],
+    "bindings": [
+      {
+        "id": "applicability",
+        "fact": "Construction and upgrading apply to both ordinary legal terminals and cyberdecks, from scratch or through component upgrades.",
+        "receiver": "build",
+        "pointer": "/purpose",
+        "result": "match"
+      },
+      {
+        "id": "resources",
+        "fact": "Appropriate skills, tools and money enable work; introductory wording supplies no independent threshold.",
+        "receiver": "build",
+        "pointer": "/prerequisites",
+        "result": "skills_and_tools_match; costs delegated to component rules; no independent numeric funding requirement"
+      },
+      {
+        "id": "assembled_purchase",
+        "fact": "Ready-to-use assembled purchases refer to custom pricing, not the scratch-build procedure.",
+        "receiver": "component",
+        "pointer": "/data/requirements/partial_builds",
+        "result": "match"
+      },
+      {
+        "id": "pricing_target",
+        "fact": "Printed p66 is the referred custom-order and pricing section.",
+        "receiver": "custom",
+        "pointer": "/data/order",
+        "result": "match"
+      },
+      {
+        "id": "pricing_installation",
+        "fact": "Purchase routing does not waive ordinary component restrictions; third-party shop installation uses custom pricing, while personal partial work follows p62.",
+        "receiver": "custom",
+        "pointer": "/data/shop_installation",
+        "qualifier_pointer": "/data/order",
+        "result": "match; seam qualification already retained"
+      },
+      {
+        "id": "partial_work",
+        "fact": "Partial or self-performed work remains a distinct route rather than treating all purchased inputs as finished parts.",
+        "receiver": "partial",
+        "pointer": "/data/partial_construction",
+        "result": "match_seam_no_new_price"
+      },
+      {
+        "id": "modular_swap",
+        "fact": "Most ordinary computer components are modular and exchangeable; no universal free or automatic installation rule.",
+        "receiver": "salvage",
+        "pointer": "/data/salvage/modular_removal",
+        "qualifier_pointer": "/data/salvage/modular_reinstallation",
+        "result": "compatible; specific tests and compatibility remain in force"
+      },
+      {
+        "id": "homebuilt_modular_output",
+        "fact": "Ordinary self-built modular component is produced as a custom interchangeable unit.",
+        "receiver": "build",
+        "pointer": "/outcomes",
+        "result": "generic functional output present; explicit ordinary modular output not expressed in that field",
+        "candidate": {
+          "kind": "representation_qualification_only",
+          "suggested_text": "Ordinary modular self-construction produces a custom snap-in component; specific hardwiring and component installation restrictions still apply.",
+          "target": "publisher to choose compatible existing outcome or source-local annotation",
+          "exclude": [
+            "automatic installation success",
+            "all components must be modular",
+            "free swapping",
+            "hardwired component conversion",
+            "new costs or bonuses"
+          ]
+        }
+      }
+    ],
+    "reused": [
+      "/stages four ordered labels"
+    ],
+    "context_only": [
+      "2061 technology competition and repeated upgrades",
+      "commercial modular parts can be sourced through legal or shadow-market contacts, usually at substantial fixed cost; no availability or price number specified",
+      "self-building is described as generally slower and cheaper, not a guaranteed quantified discount or time modifier",
+      "chapter header illustration and printed footer"
+    ],
+    "numeric_inventory": "No new numeric gameplay values, tables, footnotes, example-derived mechanics, rolls, time units or costs. Printed cross-references p56 and p66 are locators, not rule values; year 2061 is setting context."
+  },
+  "executed_checks": [
+    {
+      "name": "pinned_blob_build",
+      "pass": true
+    },
+    {
+      "name": "pinned_blob_component",
+      "pass": true
+    },
+    {
+      "name": "pinned_blob_custom",
+      "pass": true
+    },
+    {
+      "name": "pinned_blob_partial",
+      "pass": true
+    },
+    {
+      "name": "pinned_blob_salvage",
+      "pass": true
+    },
+    {
+      "name": "build_or_upgrade_both_equipment_types",
+      "pass": true
+    },
+    {
+      "name": "fully_assembled_route_p66",
+      "pass": true
+    },
+    {
+      "name": "partial_route_p62",
+      "pass": true
+    },
+    {
+      "name": "shop_pricing_vs_personal_partial",
+      "pass": true
+    },
+    {
+      "name": "custom_purchase_includes_installation",
+      "pass": true
+    },
+    {
+      "name": "custom_normal_restrictions_retained",
+      "pass": true
+    },
+    {
+      "name": "hardwiring_separate_exception",
+      "pass": true
+    },
+    {
+      "name": "modular_removal_not_unconditional",
+      "pass": true
+    },
+    {
+      "name": "modular_reinstallation_compatibility",
+      "pass": true
+    }
+  ],
+  "regression_boundary": "Nine exact receiver text-anchor assertions and five blob checks executed here; no arithmetic or new executable mechanic introduced; no production test claimed. A future publisher normalization should ensure purchased fully assembled components still use custom pricing, partial personal work still uses p62, and modular output does not bypass installation or hardwiring exceptions.",
+  "disposition": "Exact outstanding PDF53 introductory boundary reviewed. One narrow representation candidate only; no demonstrated numeric or procedural defect; no canonical write or formal acceptance. Existing F09 holds unchanged and not searched; PDF120 stays parked. No further independently authorized fallback in coordinator entry; ready for distinct assignment."
+}
