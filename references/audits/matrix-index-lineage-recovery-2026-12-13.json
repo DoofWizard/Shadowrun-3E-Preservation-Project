@@ -1,0 +1,362 @@
+{
+  "kind": "matrix_read_only_git_index_lineage_audit",
+  "date_utc": "2026-12-13",
+  "repository": "DoofWizard/Shadowrun-3E-Preservation-Project",
+  "source": {
+    "title": "Matrix",
+    "catalog": "FASA7909",
+    "publisher": "FASA Corporation",
+    "edition": "Shadowrun Third Edition",
+    "manifest_path": "sources/manifests/Matrix.yml",
+    "manifest_blob": "d10342d0dbd41e5aa75a789c7def7a1706d4b291",
+    "reported_original_sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "physical_pages": 175,
+    "original_reacquired": false
+  },
+  "pinned_main": "b1c740a12a2c4fa47b5dd656b95f8b6c81fb4ecd",
+  "method": [
+    "Enumerate default branch commits filtered to exact manifest path within bounded UTC date windows, using GitHub API.",
+    "Fetch each historical index commit diff and exact manifest blob at that commit; observe addition of specific root registration and only manifest changed.",
+    "Fetch receiving record at registered semantic commit and index commit; match both returned blob identifiers against registered blob.",
+    "Compare historical registration with pinned main registration and read pinned main receiving blob. Later corrections are not treated as original bytes.",
+    "Compare index commit against pinned main; require ahead status, zero behind and merge base equal index commit."
+  ],
+  "scope_note": "Page pairs are registered endpoints. For action variant they are two noncontiguous references, NOT a continuous range. The AI correction spans receiver PDF151-153; coordinator established that the correction does not apply solely due to shared receiver to PDF153. This audit changes no scope decision.",
+  "findings": [
+    {
+      "registration": "matrix_security_sheaf_generation_2026_11_24_0632",
+      "registration_pointer": "/matrix_security_sheaf_generation_2026_11_24_0632/verified_semantic_records/0",
+      "path": "rules/matrix/matrix-security-sheaf-generation-p112-115.yml",
+      "printed": [
+        112,
+        115
+      ],
+      "pdf": [
+        113,
+        116
+      ],
+      "page_reference_kind": "inclusive_range",
+      "semantic_commit": "387d005df8cbaaf220c74c2bad91fe026e559d92",
+      "registered_record_blob": "5aa06f80dc45526188625c9b55ec6d67ec26aa59",
+      "index_commit": "b4178f3e56415c02e7d51ce843d28c99e6ddbf08",
+      "index_manifest_blob": "4b231da68d89cf69a7488d799056175941461cd4",
+      "record_blob_at_semantic": "5aa06f80dc45526188625c9b55ec6d67ec26aa59",
+      "record_blob_at_index": "5aa06f80dc45526188625c9b55ec6d67ec26aa59",
+      "index_added_registration": true,
+      "index_changed_paths": [
+        "sources/manifests/Matrix.yml"
+      ],
+      "registration_at_pinned_head_matches": true,
+      "entire_root_block_at_pinned_head_matches": true,
+      "record_blob_at_pinned_head": "5aa06f80dc45526188625c9b55ec6d67ec26aa59",
+      "receiver_changed_since_index": false,
+      "ancestry": {
+        "status": "ahead",
+        "ahead_by": 5195,
+        "behind_by": 0,
+        "merge_base": "b4178f3e56415c02e7d51ce843d28c99e6ddbf08"
+      },
+      "disposition": "historical_index_git_lineage_verified_only"
+    },
+    {
+      "registration": "matrix_grid_security_response_2026_11_24_0632",
+      "registration_pointer": "/matrix_grid_security_response_2026_11_24_0632/verified_semantic_records/0",
+      "path": "rules/matrix/matrix-grid-security-response-p113-114.yml",
+      "printed": [
+        113,
+        114
+      ],
+      "pdf": [
+        114,
+        115
+      ],
+      "page_reference_kind": "inclusive_range",
+      "semantic_commit": "4ccf1148b2942be6f283c472c5b573e63eaf5058",
+      "registered_record_blob": "61f344b702af4194128976793fc60f8add182aeb",
+      "index_commit": "c43d6222216087584b56403e6e0dc46652aff382",
+      "index_manifest_blob": "123db804df8a3dd8856e0cc632890e770b4faa17",
+      "record_blob_at_semantic": "61f344b702af4194128976793fc60f8add182aeb",
+      "record_blob_at_index": "61f344b702af4194128976793fc60f8add182aeb",
+      "index_added_registration": true,
+      "index_changed_paths": [
+        "sources/manifests/Matrix.yml"
+      ],
+      "registration_at_pinned_head_matches": true,
+      "entire_root_block_at_pinned_head_matches": true,
+      "record_blob_at_pinned_head": "61f344b702af4194128976793fc60f8add182aeb",
+      "receiver_changed_since_index": false,
+      "ancestry": {
+        "status": "ahead",
+        "ahead_by": 5192,
+        "behind_by": 0,
+        "merge_base": "c43d6222216087584b56403e6e0dc46652aff382"
+      },
+      "disposition": "historical_index_git_lineage_verified_only"
+    },
+    {
+      "registration": "matrix_random_ic_options_2026_11_24_0632",
+      "registration_pointer": "/matrix_random_ic_options_2026_11_24_0632/verified_semantic_records/0",
+      "path": "rules/matrix/matrix-random-ic-options-p116.yml",
+      "printed": [
+        116,
+        116
+      ],
+      "pdf": [
+        117,
+        117
+      ],
+      "page_reference_kind": "inclusive_range",
+      "semantic_commit": "783d341b4594280c4f808e5b394f2796c2b66585",
+      "registered_record_blob": "5024b4800bd618a2dd443a6243acf800b726e282",
+      "index_commit": "976093b215b3ffaec6f4224037fff037dcf351ec",
+      "index_manifest_blob": "86bff5911a994cdeefdda7b10fc3bd394e48100d",
+      "record_blob_at_semantic": "5024b4800bd618a2dd443a6243acf800b726e282",
+      "record_blob_at_index": "5024b4800bd618a2dd443a6243acf800b726e282",
+      "index_added_registration": true,
+      "index_changed_paths": [
+        "sources/manifests/Matrix.yml"
+      ],
+      "registration_at_pinned_head_matches": true,
+      "entire_root_block_at_pinned_head_matches": true,
+      "record_blob_at_pinned_head": "0e5ee491489047be4e7a215ad5edb4a90d29d6c7",
+      "receiver_changed_since_index": true,
+      "ancestry": {
+        "status": "ahead",
+        "ahead_by": 5183,
+        "behind_by": 0,
+        "merge_base": "976093b215b3ffaec6f4224037fff037dcf351ec"
+      },
+      "disposition": "historical_index_git_lineage_verified_only"
+    },
+    {
+      "registration": "matrix_otaku_creation_2026_11_24_0932",
+      "registration_pointer": "/matrix_otaku_creation_2026_11_24_0932/verified_semantic_records/0",
+      "path": "rules/matrix/matrix-otaku-character-creation-p136-137.yml",
+      "printed": [
+        136,
+        137
+      ],
+      "pdf": [
+        137,
+        138
+      ],
+      "page_reference_kind": "inclusive_range",
+      "semantic_commit": "21efec53d725b8c9e7dc0ca3613c038f4f47a224",
+      "registered_record_blob": "3be6d02551d904ce7866c62514ef7242dc509c48",
+      "index_commit": "8598c3af8a1f2af066280770c210c4a3761287dc",
+      "index_manifest_blob": "035e4a716f3582172186408d6601584112981ff2",
+      "record_blob_at_semantic": "3be6d02551d904ce7866c62514ef7242dc509c48",
+      "record_blob_at_index": "3be6d02551d904ce7866c62514ef7242dc509c48",
+      "index_added_registration": true,
+      "index_changed_paths": [
+        "sources/manifests/Matrix.yml"
+      ],
+      "registration_at_pinned_head_matches": true,
+      "entire_root_block_at_pinned_head_matches": true,
+      "record_blob_at_pinned_head": "8735cb57bfe5a2d2b36577232753333239f8946a",
+      "receiver_changed_since_index": true,
+      "ancestry": {
+        "status": "ahead",
+        "ahead_by": 4985,
+        "behind_by": 0,
+        "merge_base": "8598c3af8a1f2af066280770c210c4a3761287dc"
+      },
+      "disposition": "historical_index_git_lineage_verified_only"
+    },
+    {
+      "registration": "matrix_otaku_living_persona_2026_11_24_0932",
+      "registration_pointer": "/matrix_otaku_living_persona_2026_11_24_0932/verified_semantic_records/0",
+      "path": "rules/matrix/matrix-otaku-living-persona-p137-139.yml",
+      "printed": [
+        137,
+        139
+      ],
+      "pdf": [
+        138,
+        140
+      ],
+      "page_reference_kind": "inclusive_range",
+      "semantic_commit": "5ad95c60d08ab2efad13524d3c0e300fe691c960",
+      "registered_record_blob": "b17f0d82d77ad125f1653c45e7ecdbd7738707ea",
+      "index_commit": "cad46f58744251a91275ce5188a1e2fd2588df6d",
+      "index_manifest_blob": "551562c684d271dfe6a23b5805fa9eb392830464",
+      "record_blob_at_semantic": "b17f0d82d77ad125f1653c45e7ecdbd7738707ea",
+      "record_blob_at_index": "b17f0d82d77ad125f1653c45e7ecdbd7738707ea",
+      "index_added_registration": true,
+      "index_changed_paths": [
+        "sources/manifests/Matrix.yml"
+      ],
+      "registration_at_pinned_head_matches": true,
+      "entire_root_block_at_pinned_head_matches": true,
+      "record_blob_at_pinned_head": "9c99e0d705e501da6578c57d13edafb0a7cdec24",
+      "receiver_changed_since_index": true,
+      "ancestry": {
+        "status": "ahead",
+        "ahead_by": 4982,
+        "behind_by": 0,
+        "merge_base": "cad46f58744251a91275ce5188a1e2fd2588df6d"
+      },
+      "disposition": "historical_index_git_lineage_verified_only"
+    },
+    {
+      "registration": "matrix_otaku_complex_forms_2026_11_24_0932",
+      "registration_pointer": "/matrix_otaku_complex_forms_2026_11_24_0932/verified_semantic_records/0",
+      "path": "rules/matrix/matrix-otaku-complex-forms-p139-141.yml",
+      "printed": [
+        139,
+        141
+      ],
+      "pdf": [
+        140,
+        142
+      ],
+      "page_reference_kind": "inclusive_range",
+      "semantic_commit": "b1029f00217cc3c8285cdcd41c04beaf73046e96",
+      "registered_record_blob": "524090ccbe33246d342425665829860a8db1824b",
+      "index_commit": "302f24093bbf812a4268fa2c85ab50645859dba7",
+      "index_manifest_blob": "a431e4bcf164a640b37970940f2a168a39b51338",
+      "record_blob_at_semantic": "524090ccbe33246d342425665829860a8db1824b",
+      "record_blob_at_index": "524090ccbe33246d342425665829860a8db1824b",
+      "index_added_registration": true,
+      "index_changed_paths": [
+        "sources/manifests/Matrix.yml"
+      ],
+      "registration_at_pinned_head_matches": true,
+      "entire_root_block_at_pinned_head_matches": true,
+      "record_blob_at_pinned_head": "1a105561ace987f74b6c4982c53149e9d07628d1",
+      "receiver_changed_since_index": true,
+      "ancestry": {
+        "status": "ahead",
+        "ahead_by": 4980,
+        "behind_by": 0,
+        "merge_base": "302f24093bbf812a4268fa2c85ab50645859dba7"
+      },
+      "disposition": "historical_index_git_lineage_verified_only"
+    },
+    {
+      "registration": "matrix_ai_program_qualification_2026_11_25",
+      "registration_pointer": "/matrix_ai_program_qualification_2026_11_25/verified_semantic_records/0",
+      "path": "rules/matrix/matrix-ai-mechanics-p150-152.yml",
+      "printed": [
+        150,
+        152
+      ],
+      "pdf": [
+        151,
+        153
+      ],
+      "page_reference_kind": "inclusive_range",
+      "semantic_commit": "baa841273e92092f23e79ff1b5bd3672df230d88",
+      "registered_record_blob": "a57ee491fe527297e33e30c46a18020fd6f3f5e8",
+      "index_commit": "b759d5ebb5592391ef2aab988c92e8ae91617c5e",
+      "index_manifest_blob": "3ec13ca1000fb4d8565844a11a12ffb030e010ac",
+      "record_blob_at_semantic": "a57ee491fe527297e33e30c46a18020fd6f3f5e8",
+      "record_blob_at_index": "a57ee491fe527297e33e30c46a18020fd6f3f5e8",
+      "index_added_registration": true,
+      "index_changed_paths": [
+        "sources/manifests/Matrix.yml"
+      ],
+      "registration_at_pinned_head_matches": true,
+      "entire_root_block_at_pinned_head_matches": true,
+      "record_blob_at_pinned_head": "a57ee491fe527297e33e30c46a18020fd6f3f5e8",
+      "receiver_changed_since_index": false,
+      "ancestry": {
+        "status": "ahead",
+        "ahead_by": 3922,
+        "behind_by": 0,
+        "merge_base": "b759d5ebb5592391ef2aab988c92e8ae91617c5e"
+      },
+      "disposition": "historical_index_git_lineage_verified_only"
+    },
+    {
+      "registration": "matrix_appendix_operation_action_variant_2026_11_24_2032",
+      "registration_pointer": "/matrix_appendix_operation_action_variant_2026_11_24_2032/verified_semantic_records/0",
+      "path": "rules/matrix/matrix-appendix-system-operation-action-variant-p162.yml",
+      "printed": [
+        96,
+        162
+      ],
+      "pdf": [
+        97,
+        163
+      ],
+      "page_reference_kind": "noncontiguous",
+      "semantic_commit": "d650cc9c4019e96ed8616707cff2a052c41cfa4e",
+      "registered_record_blob": "f110668667b1e63cbe41157450a60604ead5318c",
+      "index_commit": "e521b62d4a0aa0c99f77b1df18fc8f2ed32edeef",
+      "index_manifest_blob": "68631e1fd9af271dd5df959bf7e077096f7bd0f5",
+      "record_blob_at_semantic": "f110668667b1e63cbe41157450a60604ead5318c",
+      "record_blob_at_index": "f110668667b1e63cbe41157450a60604ead5318c",
+      "index_added_registration": true,
+      "index_changed_paths": [
+        "sources/manifests/Matrix.yml"
+      ],
+      "registration_at_pinned_head_matches": true,
+      "entire_root_block_at_pinned_head_matches": true,
+      "record_blob_at_pinned_head": "f110668667b1e63cbe41157450a60604ead5318c",
+      "receiver_changed_since_index": false,
+      "ancestry": {
+        "status": "ahead",
+        "ahead_by": 4495,
+        "behind_by": 0,
+        "merge_base": "e521b62d4a0aa0c99f77b1df18fc8f2ed32edeef"
+      },
+      "disposition": "historical_index_git_lineage_verified_only"
+    },
+    {
+      "registration": "matrix_appendix_operation_reference_qualifications_2026_11_25",
+      "registration_pointer": "/matrix_appendix_operation_reference_qualifications_2026_11_25/verified_semantic_records/0",
+      "path": "rules/matrix/matrix-appendix-operation-reference-qualifications-p162-163.yml",
+      "printed": [
+        162,
+        163
+      ],
+      "pdf": [
+        163,
+        164
+      ],
+      "page_reference_kind": "inclusive_range",
+      "semantic_commit": "e15a26218d817734ccc2f40120d11946a8c4b2e0",
+      "registered_record_blob": "c7bc6859d6a8d071f0f4c5ae25047216f2f97d90",
+      "index_commit": "e281384072d67ab4486ba88a1052e96f94f4aa78",
+      "index_manifest_blob": "97543423191ac4197a3b2bc327644284e6fe03e2",
+      "record_blob_at_semantic": "c7bc6859d6a8d071f0f4c5ae25047216f2f97d90",
+      "record_blob_at_index": "c7bc6859d6a8d071f0f4c5ae25047216f2f97d90",
+      "index_added_registration": true,
+      "index_changed_paths": [
+        "sources/manifests/Matrix.yml"
+      ],
+      "registration_at_pinned_head_matches": true,
+      "entire_root_block_at_pinned_head_matches": false,
+      "record_blob_at_pinned_head": "c7bc6859d6a8d071f0f4c5ae25047216f2f97d90",
+      "receiver_changed_since_index": false,
+      "ancestry": {
+        "status": "ahead",
+        "ahead_by": 4137,
+        "behind_by": 0,
+        "merge_base": "e281384072d67ab4486ba88a1052e96f94f4aa78"
+      },
+      "disposition": "historical_index_git_lineage_verified_only"
+    }
+  ],
+  "interpretation": {
+    "six_earlier_missing_index_commits_recovered": true,
+    "ai_correction_index_commit_recovered": true,
+    "appendix_index_commits_pinned": 2,
+    "original_prewrite_plan_candidate_confirm_artifacts_recovered": 0,
+    "source_visual_review_performed": false,
+    "gate_executed": false,
+    "semantic_records_modified": 0,
+    "formal_folios_accepted": 0,
+    "scoped_project_folios_accepted_by_this_audit": 0,
+    "global_page_credit": 0,
+    "project_manifest_modified": false
+  },
+  "handoff": [
+    "Use recovered index pins in current coordinator evidence only after rechecking against its live head; preserve superseding receiver history.",
+    "F09 original baseline/candidate/prepare/confirm/index receipt custody remains distinct; the discovered Git index commits are not private transaction receipt artifacts.",
+    "F10 whole-source independent acceptance still outstanding. No new source credit, no new policy exception, and no authorization to retry restricted writes.",
+    "For active PDF163, these two source-owned appendix index pins support lineage; source-local same-folio field map, accepted-core reference obligations, deliberate second pass and applicable authentic transaction proof still required. PDF164 is not assigned by this audit.",
+    "No worker cadence, queue, ledger, semantic receiver, source manifest or global checkpoint mutation."
+  ]
+}
