@@ -400,6 +400,81 @@ export const profile = {
         }
       },
       "rationale": "Use appendix formula; listed device values reproduce chapter totals. Additional separately required equipment remains governed by existing component rules."
+    },
+    "frame_design_ceiling": {
+      "printed_pages": [
+        24,
+        89
+      ],
+      "physical_pdf_pages": [
+        25,
+        90
+      ],
+      "source_record": {
+        "path": "rules/matrix/matrix-user-programming-ceilings-p24.yml",
+        "blob": "e1a305009942ba0c2d4bad958f80e37b5685f6a8",
+        "pointer": "/data/canonical_relationship/discrepancy"
+      },
+      "additional_dependency": {
+        "path": "rules/matrix/matrix-frames-agents-design-operation-p88-91.yml",
+        "blob": "0a8c432d887865ff93c2ced25d31a35a8cc457dd"
+      },
+      "choice": {
+        "dumb_frame": 2,
+        "smart_frame": 1.5,
+        "agent": 1,
+        "mpcp": 1.5,
+        "ordinary_utility": 1
+      },
+      "rationale": "Use later explicit type-specific design ceilings; integer maximum at or below multiplier. The generic p24 frame statement remains archival."
+    },
+    "sota_maintenance": {
+      "printed_pages": [
+        29
+      ],
+      "physical_pdf_pages": [
+        30
+      ],
+      "source_record": {
+        "path": "rules/matrix/matrix-sota-advancement-maintenance-p29.yml",
+        "blob": "4c7867cc968dabd690f854292e474c57f10d9136",
+        "pointer": "/data/sota_factor"
+      },
+      "choice": {
+        "source_rating_divisor": 2,
+        "object_only_factor": 1
+      },
+      "rationale": "Use explicit general factor formula, not conflicting illustrative claim that removing eight source-rated points covers a five-point deficit. Caller must deduplicate programs and exclude work in progress before totals."
+    },
+    "logging_scope": {
+      "printed_pages": [
+        20,
+        40
+      ],
+      "physical_pdf_pages": [
+        21,
+        41
+      ],
+      "source_record": {
+        "path": "rules/matrix/matrix-persona-signature-sensor-qualifications-p20-21.yml",
+        "blob": "87811a3e175cb3e736358ca628968b36500e5750",
+        "pointer": "/data/signature/logging_p40_distinction"
+      },
+      "additional_dependency": {
+        "path": "rules/matrix/matrix-passcode-security-game-conditions-p40.yml",
+        "blob": "0ae81ba5000520e4bfb3a8f1621ab0984771b282"
+      },
+      "choice": {
+        "scope": "gm_selected",
+        "default_log_scope": "typical",
+        "typical": [
+          "error messages",
+          "logons",
+          "suspected security breaches"
+        ],
+        "extensive": "all operations and manipulated files"
+      },
+      "rationale": "Specific activity-log procedure on p40 controls GM-selected log detail; retain p20 description as source wording, not mandatory universal logging."
     }
   }
 };
@@ -408,6 +483,7 @@ export function resolveMatrixCandidate(profile, key, params, options) {
   if (!Object.prototype.hasOwnProperty.call(profile.decisions,key)) throw new Error("Unknown decision");
   const entry=profile.decisions[key], c=entry.choice;
   if (options?.liveBlobs?.[entry.source_record.path] !== entry.source_record.blob) throw new Error("Baseline missing or changed; targeted review required");
+  if (entry.additional_dependency && options?.liveBlobs?.[entry.additional_dependency.path] !== entry.additional_dependency.blob) throw new Error("Additional source dependency missing or changed");
   const int=(n,min,max=Number.MAX_SAFE_INTEGER)=>{if(!Number.isSafeInteger(n)||n<min||n>max)throw new Error("Invalid game rating");return n};
   switch(key){
     case "omc_price": return c.nuyen_per_mp*int(params.mp,0);
@@ -427,7 +503,7 @@ export function resolveMatrixCandidate(profile, key, params, options) {
     case "probe_resolution":return {...c};
     case "sparky_damage_track":return c.character_damage_track;
     case "custom_wireless_prices":if(!Object.prototype.hasOwnProperty.call(c.devices,params.type))throw new Error("No candidate price for this device");return c.parts+c.devices[params.type];
-    default:throw new Error("Unhandled decision");
+    default:return resolveFrontCandidate(key,c,params,int);
   }
 }
 export function runMatrixCandidateTests(profile){
@@ -463,5 +539,30 @@ export function runMatrixCandidateTests(profile){
  reject("unknown-rule",()=>resolveMatrixCandidate(profile,"unknown",{},opt));
  reject("pool-over-cap",()=>resolveMatrixCandidate(profile,"sk_utility_pool",{pool:13,mpcp:12},opt));
  reject("tribe-invalid",()=>resolveMatrixCandidate(profile,"tribal_resources",{roll:13},opt));
+ return {passed:cases.length,failed:0,cases};
+}
+
+export function resolveFrontCandidate(key,c,params,int){
+ switch(key){
+  case "frame_design_ceiling":{if(!Object.prototype.hasOwnProperty.call(c,params.type))throw new Error("Unknown program type");return Math.floor(int(params.skill,1)*c[params.type]);}
+  case "sota_maintenance":{if(params.enabled!==true)throw new Error("Optional SOTA rule not enabled");const a=int(params.sourceTotal,0),b=int(params.objectOnlyTotal,0),excludedA=int(params.excludedSource??0,0,a),excludedB=int(params.excludedObject??0,0,b);const initial=Math.floor(a/c.source_rating_divisor)+b*c.object_only_factor;const remaining=Math.floor((a-excludedA)/c.source_rating_divisor)+(b-excludedB)*c.object_only_factor;return {initial_factor:initial,revised_factor:remaining,reduction:initial-remaining};}
+  case "logging_scope":{let mode=params.mode??c.default_log_scope;if(mode==="typical")return {scope:c.scope,events:[...c.typical]};if(mode==="extensive")return {scope:c.scope,events:c.extensive};throw new Error("GM log scope must be selected");}
+  default:throw new Error("Unhandled decision");
+ }
+}
+export function runFrontCandidateTests(profile){
+ const int=(n,min,max=Number.MAX_SAFE_INTEGER)=>{if(!Number.isSafeInteger(n)||n<min||n>max)throw new Error("Invalid game rating");return n};
+ const cases=[];const eq=(id,key,params,expect)=>{const actual=resolveFrontCandidate(key,profile.decisions[key].choice,params,int);if(JSON.stringify(actual)!==JSON.stringify(expect))throw Error(id);cases.push(id)};const reject=(id,key,params)=>{try{resolveFrontCandidate(key,profile.decisions[key].choice,params,int)}catch(e){cases.push(id);return}throw Error(id)};
+ for(const [type,expected] of [["dumb_frame",16],["smart_frame",12],["agent",8],["mpcp",12],["ordinary_utility",8]])eq("ceiling-"+type,"frame_design_ceiling",{type,skill:8},expected);
+ eq("ceiling-odd-smart","frame_design_ceiling",{type:"smart_frame",skill:5},7);
+ eq("sota-original","sota_maintenance",{enabled:true,sourceTotal:49,objectOnlyTotal:37},{initial_factor:61,revised_factor:61,reduction:0});
+ eq("sota-8-not-enough","sota_maintenance",{enabled:true,sourceTotal:49,objectOnlyTotal:37,excludedSource:8},{initial_factor:61,revised_factor:57,reduction:4});
+ eq("sota-10-enough","sota_maintenance",{enabled:true,sourceTotal:49,objectOnlyTotal:37,excludedSource:10},{initial_factor:61,revised_factor:56,reduction:5});
+ eq("sota-object5","sota_maintenance",{enabled:true,sourceTotal:49,objectOnlyTotal:37,excludedObject:5},{initial_factor:61,revised_factor:56,reduction:5});
+ reject("sota-disabled","sota_maintenance",{enabled:false,sourceTotal:49,objectOnlyTotal:37});
+ reject("sota-invalid-exclusion","sota_maintenance",{enabled:true,sourceTotal:1,objectOnlyTotal:0,excludedSource:2});
+ eq("logs-typical","logging_scope",{},{scope:"gm_selected",events:["error messages","logons","suspected security breaches"]});
+ eq("logs-extensive","logging_scope",{mode:"extensive"},{scope:"gm_selected",events:"all operations and manipulated files"});
+ reject("logs-invalid","logging_scope",{mode:"unknown"});
  return {passed:cases.length,failed:0,cases};
 }
