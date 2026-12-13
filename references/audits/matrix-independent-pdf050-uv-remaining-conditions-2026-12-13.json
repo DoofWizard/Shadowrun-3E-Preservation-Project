@@ -1,0 +1,252 @@
+{
+  "kind": "matrix_independent_exact_original_location_field_map",
+  "date_utc": "2026-12-13",
+  "assignment": "MTX-sprint-PDF50-UV-remaining-game-conditions",
+  "coordinator_release": "52d81a629298bd52eec9bd98a16ca52cf53bb17c",
+  "policy": "PR43 routing only, existing owner and acceptance gates unchanged",
+  "source": {
+    "catalog": "FASA7909",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "size_bytes": 90863077,
+    "physical_pages": 175,
+    "physical_pdf_page": 50,
+    "printed_page": 49,
+    "identity_recomputed": true,
+    "manifest_blob": "a22eb29e601b63022b9114defe6166063f135db4",
+    "manifest_section": "matrix_ultraviolet_hosts_original_rules_recovery_2026_11_23_2332"
+  },
+  "witness": {
+    "first_pass": {
+      "method": "Poppler full-page 160 dpi + embedded text",
+      "sha256": "83f255b77fff9e42720c881e6bd6641c83dc6d660b4ac1a777b21050308b1bc2"
+    },
+    "second_pass": {
+      "method": "PyMuPDF 2.5x separate overlapping column renders",
+      "left_sha256": "4ca33ce08bfe63cf5c94a74b882e9e35bca6ea63f6d1464b19494de4925926aa",
+      "right_sha256": "8bb5023928e73f3b15829ec998271f0984938bcabfbf60b18624f936e9045998"
+    },
+    "images_private": true,
+    "printed_page_confirmed": true
+  },
+  "receiver": {
+    "path": "rules/matrix/ultraviolet-hosts.yml",
+    "blob": "6de7884e8167e81dc51c38ba200c93a9101db107",
+    "original_review_commit": "8a1540e12e749085a957439d8f09aabec6cbe9fb",
+    "current_commit": "52d81a629298bd52eec9bd98a16ca52cf53bb17c",
+    "identical_bytes": true
+  },
+  "bindings": [
+    {
+      "pointer": "/data/environment/reaction",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Attributes continuation, top",
+      "source_facts": {
+        "base": "normal",
+        "standard_bonus_sources": [
+          "Response Increase",
+          "pure DNI"
+        ],
+        "bonus_targets": [
+          "Reaction",
+          "Initiative"
+        ],
+        "excluded_bonus": "reality filter"
+      },
+      "current_value": "Calculated normally; standard Response Increase and pure DNI Reaction and Initiative bonuses apply; reality-filter bonus does not.",
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/damage",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Damage",
+      "source_facts": {
+        "types": [
+          "Physical",
+          "Stun"
+        ],
+        "receiver": "character body",
+        "excluded": [
+          "persona",
+          "cyberterminal"
+        ]
+      },
+      "current_value": "Physical and Stun damage applies to the character's actual body, not persona or cyberterminal.",
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/skills/normal",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Skills paragraph 1",
+      "source_facts": {
+        "normal_skills_usable": true
+      },
+      "current_value": true,
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/skills/magical",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Skills paragraph 1",
+      "source_facts": {
+        "magical_skills_usable": false
+      },
+      "current_value": false,
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/skills/missing_skill_substitution",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Skills paragraph 1",
+      "source_facts": {
+        "input": "Computer (Programming)",
+        "numerator": 1,
+        "denominator": 2,
+        "rounding": "floor",
+        "condition": "skill is absent"
+      },
+      "current_value": "Half Computer (Programming), rounded down.",
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/skills/plugged_in_skillsoft",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Skills paragraph 2",
+      "source_facts": {
+        "provided_skill_usable": true,
+        "condition": "skillsoft plugged in"
+      },
+      "current_value": true,
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/skills/hacking_pool_with_skillsoft",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Skills paragraph 2",
+      "source_facts": {
+        "default_allowed": false,
+        "exception": "DIMAP",
+        "cross_reference": {
+          "title": "Cannon Companion",
+          "printed_page": 61
+        }
+      },
+      "current_value": "Only with DIMAP option (Cannon Companion p61).",
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/utilities/active_memory",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Utilities paragraph 1",
+      "source_facts": {
+        "condition": "utility running in active memory",
+        "result": "physical tool or trappings",
+        "appearance_factors": [
+          "program",
+          "ordinary iconography",
+          "host metaphor"
+        ]
+      },
+      "current_value": "Manifest as physical tools appropriate to host metaphor.",
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/utilities/weapon_like_tools",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Utilities paragraph 1",
+      "source_facts": {
+        "statistics": "ordinary equivalent weapon",
+        "skills": "corresponding ordinary skills",
+        "choice": "host metaphor"
+      },
+      "current_value": "Normal game statistics and corresponding skills.",
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/utilities/gm_options",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "left, Utilities paragraphs 2–3",
+      "source_facts": {
+        "discretionary": true,
+        "alternatives": [
+          "skill rating equals utility rating",
+          "target-number modifier",
+          "extra dice",
+          "complementary skill dice"
+        ],
+        "example": {
+          "utility": "Medic",
+          "rating": 6,
+          "skill": "Biotech",
+          "granted_rating": 6
+        },
+        "context": "use and circumstances determine effect"
+      },
+      "current_value": "May grant a skill equal to utility rating, a target number modifier, extra dice or complementary dice.",
+      "status": "source_matches_existing"
+    },
+    {
+      "pointer": "/data/environment/subjective_time",
+      "physical_pdf_page": 50,
+      "printed_page": 49,
+      "location": "right, Subjective Time",
+      "source_facts": {
+        "fixed_conversion_ratio": null,
+        "elapsed_time_authority": "GM",
+        "illustration": "one minute may seem like hours, not a fixed conversion"
+      },
+      "current_value": "GM chooses elapsed time.",
+      "status": "source_matches_existing"
+    }
+  ],
+  "excluded": {
+    "prior_pr37": {
+      "audit_blob": "881664049d6ff2530134ee0af28572efc1d04f2f",
+      "groups": [
+        "access",
+        "normal Matrix rule substitution",
+        "pools",
+        "exit",
+        "paydata"
+      ]
+    },
+    "prior_pr65": "six attribute leaves",
+    "prior_pr38": "remaining ranges and gameplay candidate resolver; no repeat credit",
+    "prior_pr40": "system operations PDF96–103; no repeat credit",
+    "other": "System Operations and Winging It paragraph boundaries visually recognized but not counted outside 11 assigned leaves"
+  },
+  "second_pass_notes": [
+    "The source permits standard Response Increase and pure DNI bonuses together where applicable; no reality-filter bonus.",
+    "Missing skill substitution is floor, not rounding to nearest. No new ruling permitting magic through substitution.",
+    "Skillsoft must be plugged in; DIMAP is an exception to the Hacking Pool prohibition, not a general permission to use all pools.",
+    "Active-memory utility manifestation depends on the program, its normal appearance and host metaphor; no automatic entitlement to a skill grant or modifier.",
+    "The Medic example is conditional GM discretion, not a universal Biotech grant.",
+    "No numerical subjective-time conversion exists; GM decides elapsed time."
+  ],
+  "normalization_candidates": [],
+  "notes": "No genuinely absent mechanical qualifier demonstrated; context factors preserved in audit, no canonical change. The entire folio was visible for location only; other already covered or unassigned fields not remapped.",
+  "checks": {
+    "executed": 41,
+    "passed": 41,
+    "method": "actual parsed current/historical receiver comparisons and synthetic reference assertions in JS; not production engine testing"
+  },
+  "acceptance": {
+    "new_semantic_fields": 0,
+    "new_published_fields": 0,
+    "new_scoped_folios": 0,
+    "cumulative_scoped_folios_ledger": 38,
+    "independent_formal_acceptance": false,
+    "F09": "unchanged precise historical holds",
+    "F10": "outstanding",
+    "next": "ready for next distinct coordinator-authorized packet; no fallback released; PDF120 remains parked"
+  }
+}
