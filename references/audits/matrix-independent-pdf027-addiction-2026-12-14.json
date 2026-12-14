@@ -1,0 +1,172 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-14",
+  "packet": "MTX-sprint-PDF27-addiction-conditional-flaw-binding",
+  "coordinator_commit": "3d11e4bbac2a8d77c1400f30c09f047fdc869edc",
+  "ledger_blob": "2d4126ac462a14737d8af7a7194dda9360ba4b50",
+  "manifest_blob": "53f68c9dedc1d2510eac611ddea76f1cb1bcaaee",
+  "sprint_handoff": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210",
+  "source": {
+    "catalog": "FASA7909",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "verification": "Private original fetched; local SHA256 and PyMuPDF page count checked."
+  },
+  "prior_evidence": {
+    "PR38": {
+      "blob": "3a5f304111eaac7795d4b2430343fa83b6bca1a8",
+      "note": "Selected severity parent and numerical levels; no individual bindings to the two conditions."
+    },
+    "PR40": "Distinct PDF96–103 independent system operations.",
+    "dec11_partial_receipt": {
+      "sha256": "6757b2c82038cde3db739019462355054e9d89cf4bc2aee5ac50c8066b05a25d",
+      "bytes": 32792,
+      "note": "Actual bytes rehashed; candidate conditions named, not separately typed."
+    },
+    "dec11_typed_addendum": {
+      "sha256": "520f727cf067e43f20e54141a114aa3432c8392aaa2f2143253e9b69d8a67fb7",
+      "bytes": 12231,
+      "note": "Actual bytes rehashed; 12 prior addiction leaf checks inspected and excluded; neither assigned pointer present."
+    }
+  },
+  "page": {
+    "physical_pdf_page": 27,
+    "printed_page": 26,
+    "chapter": "The Matrix User",
+    "heading": "Matrix Addiction Table, Moderate row",
+    "receiver": "rules/matrix/matrix-addiction-severity-p26-27.yml",
+    "receiver_blob": "1b2e0a5252de377605f3d48beef13cf183d119dc",
+    "original_semantic_commit": "61456d8ecc7a19d5e64a4ba78e4981690bb3e6bd",
+    "original_blob": "1b2e0a5252de377605f3d48beef13cf183d119dc",
+    "witness_sha256": {
+      "pymupdf_full_1_5x": "e8b2fcf8b3547ca81df9868d903981ea3bd993da54c9e7cefdbb6a2ec7a331f5",
+      "pymupdf_3x_clip_350_555_565_650": "040c537c317470d57750cd394c9a9a8571b25b7cfd125fdc111c095d854c2c28"
+    },
+    "passes": [
+      "Full original folio visually inspected; printed 26 visible; full image digest matches archived witness.",
+      "Second visual pass at 3x, isolated Moderate row; parenthetical and retry wording both readable."
+    ],
+    "bindings": [
+      {
+        "pointer": "/data/severity/1/jack_out_test/exception",
+        "canonical_value": "Not required while under attack by gray or black IC",
+        "source_observation": "Moderate row, parenthetical following the disconnect test: active attack by gray or black IC removes the test requirement.",
+        "qualification": "Exemption requires an active attack, not mere presence of either IC class.",
+        "type": "string",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/severity/1/jack_out_test/failure",
+        "canonical_value": "Remain online at least one additional hour before another Willpower test",
+        "source_observation": "Moderate row, final clause: without a successful disconnect test, the character stays online for at least one further hour, after which the player may attempt another test.",
+        "qualification": "One hour is a minimum retry interval; expiry does not itself imply successful disconnection.",
+        "type": "string",
+        "disposition": "original_matches_existing_value"
+      }
+    ],
+    "status": "assigned_scope_exhausted_not_full_folio_acceptance"
+  },
+  "executed_checks": [
+    {
+      "name": "latest main commit",
+      "passed": true
+    },
+    {
+      "name": "live ledger pin",
+      "passed": true
+    },
+    {
+      "name": "exclusive release",
+      "passed": true
+    },
+    {
+      "name": "manifest pin",
+      "passed": true
+    },
+    {
+      "name": "manifest source identity",
+      "passed": true
+    },
+    {
+      "name": "manifest receiver lineage",
+      "passed": true
+    },
+    {
+      "name": "current receiver pin",
+      "passed": true
+    },
+    {
+      "name": "original receiver pin",
+      "passed": true
+    },
+    {
+      "name": "current original exact content equality",
+      "passed": true
+    },
+    {
+      "name": "PR38 selected severity parent only",
+      "passed": true
+    },
+    {
+      "name": "released /data/severity/1/jack_out_test/exception",
+      "passed": true
+    },
+    {
+      "name": "current typed /data/severity/1/jack_out_test/exception",
+      "passed": true
+    },
+    {
+      "name": "historical exact /data/severity/1/jack_out_test/exception",
+      "passed": true
+    },
+    {
+      "name": "released /data/severity/1/jack_out_test/failure",
+      "passed": true
+    },
+    {
+      "name": "current typed /data/severity/1/jack_out_test/failure",
+      "passed": true
+    },
+    {
+      "name": "historical exact /data/severity/1/jack_out_test/failure",
+      "passed": true
+    }
+  ],
+  "reference_regression_cases": [
+    {
+      "case": "Moderate character currently attacked by gray IC",
+      "expected": "disconnect test not required"
+    },
+    {
+      "case": "Moderate character currently attacked by black IC",
+      "expected": "disconnect test not required"
+    },
+    {
+      "case": "Moderate character merely detects gray IC, not attacked",
+      "expected": "no exception established"
+    },
+    {
+      "case": "Moderate character fails ordinary disconnect test; elapsed 59 minutes",
+      "expected": "retry not yet available"
+    },
+    {
+      "case": "Moderate character fails ordinary disconnect test; elapsed 60 minutes",
+      "expected": "retry permitted, not automatic success"
+    }
+  ],
+  "regression_case_status": "Specified for future engine tests; executed checks above are receiver/reference checks only, not engine execution.",
+  "counts": {
+    "new_distinct_existing_field_bindings": 2,
+    "new_canonical_fields": 0,
+    "new_canonical_corrections": 0,
+    "new_scoped_project_acceptance": 0,
+    "new_formal_independent_acceptance": 0,
+    "new_historical_receipts": 0
+  },
+  "limitations": [
+    "Only the two assigned fictional character-option conditions reviewed for credit; earlier twelve typed checks not counted again.",
+    "No semantic writes, no source-wide acceptance, no F09/F10 waiver, no reset timing choice.",
+    "No fallback released; ready for coordinator-authorized distinct work."
+  ]
+}
