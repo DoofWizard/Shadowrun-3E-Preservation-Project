@@ -1,0 +1,246 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-14",
+  "packet": "MTX-sprint-PDF36-service-allowances-independent-bindings",
+  "coordinator_commit": "74cf9c85a0097ae4dcb3b2501c70455e9a92588e",
+  "ledger_blob": "39c6a378a0b4a3342d3cb27a016adc59d6ef80a9",
+  "manifest_blob": "592fbf0f3adf53707369d385b5d07805a6dc2c97",
+  "sprint_handoff": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210",
+  "source": {
+    "catalog": "FASA7909",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "verification": "Retrieved owner's original; SHA256 and 175 page count computed locally. Full-page 1.5x PNG hash exactly reproduces PR82."
+  },
+  "pages": [
+    {
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "heading": "Basic Matrix Service / beginning of Premium Matrix Service",
+      "witness_sha256": {
+        "full_1_5x": "eed54a2fb09a2a8cf7f3c3b37eb9e500a87b5497241a92759c9c4c6441a22e3a",
+        "clip_3x_310_395_595_790": "0aa8c83c3b0f20193bc808769b66e9f1e589803acf865cfd778b95eb0c0e78ff"
+      }
+    }
+  ],
+  "passes": [
+    "Full-page visual and original text layer: identify printed folio, Basic allowances and incomplete Premium paragraph.",
+    "Enlarged lower-right source visual: confirm one commcode, ordinary 10 nuyen charge, explicit exclusion of premium/sim channels and Premium paragraph ends before detailed allowances."
+  ],
+  "prior_evidence": {
+    "PR37": "Inspected actual PDF36–37 bindings; row observations only base prices/lifestyle, no specific allowances.",
+    "PR38": "Inspected diff for nine exact allowance names; no matches.",
+    "PR40": "Fetched metadata, scope PDF96–103; diff not returned.",
+    "PR82": "Read exact audit; no overlap with three leaves. Coordinator already searched historical fragments; not independently rehashed."
+  },
+  "receiver": {
+    "path": "rules/matrix/matrix-service-pricing-p35-36.yml",
+    "blob": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+    "registered_semantic_commit": "d6474934abce21db2a013f2f4fc1bc77d8970ff8",
+    "registration": "/matrix_service_pricing_recovery_2026_11_23_2232/verified_semantic_records/0",
+    "gate": "verified"
+  },
+  "bindings": [
+    {
+      "pointer": "/data/monthly_prices/0/included_commcodes",
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "expected_type": "number",
+      "source_value": 1,
+      "canonical_value": 1,
+      "registered_value": 1,
+      "source_observation": "Basic includes one commcode.",
+      "disposition": "original_matches_existing_value"
+    },
+    {
+      "pointer": "/data/monthly_prices/0/additional_commcode_typical_price",
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "expected_type": "number",
+      "source_value": 10,
+      "canonical_value": 10,
+      "registered_value": 10,
+      "source_observation": "Extra commcodes ordinarily cost 10 nuyen; not an immutable rate or specified recurring charge.",
+      "disposition": "original_matches_existing_value"
+    },
+    {
+      "pointer": "/data/monthly_prices/0/premium_or_sim_channels",
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "expected_type": "number",
+      "source_value": 0,
+      "canonical_value": 0,
+      "registered_value": 0,
+      "source_observation": "Basic includes neither premium nor sim channels. Zero represents the included allowance, not a claim about all purchasable options.",
+      "disposition": "original_matches_existing_value"
+    }
+  ],
+  "checks": [
+    {
+      "name": "current receiver blob",
+      "actual": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "expected": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "pass": true
+    },
+    {
+      "name": "historical receiver blob",
+      "actual": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "expected": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "pass": true
+    },
+    {
+      "name": "current and registered receiver content equal",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "manifest pin",
+      "actual": "592fbf0f3adf53707369d385b5d07805a6dc2c97",
+      "expected": "592fbf0f3adf53707369d385b5d07805a6dc2c97",
+      "pass": true
+    },
+    {
+      "name": "live coordinator ledger pin",
+      "actual": "39c6a378a0b4a3342d3cb27a016adc59d6ef80a9",
+      "expected": "39c6a378a0b4a3342d3cb27a016adc59d6ef80a9",
+      "pass": true
+    },
+    {
+      "name": "original full PDF sha256",
+      "actual": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+      "expected": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+      "pass": true
+    },
+    {
+      "name": "original full page PNG witness against PR82",
+      "actual": "eed54a2fb09a2a8cf7f3c3b37eb9e500a87b5497241a92759c9c4c6441a22e3a",
+      "expected": "eed54a2fb09a2a8cf7f3c3b37eb9e500a87b5497241a92759c9c4c6441a22e3a",
+      "pass": true
+    },
+    {
+      "name": "included_commcodes live",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "included_commcodes registered",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "included_commcodes absent from PR82",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "additional_commcode_typical_price live",
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "name": "additional_commcode_typical_price registered",
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "name": "additional_commcode_typical_price absent from PR82",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "premium_or_sim_channels live",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "premium_or_sim_channels registered",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "premium_or_sim_channels absent from PR82",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    }
+  ],
+  "regressions": {
+    "model": "Independent illustrative JS reference calculation using live receiver; no production engine execution; no assumption that extra commcode fee recurs.",
+    "cases": [
+      {
+        "name": "one commcode included",
+        "actual": 0,
+        "expected": 0,
+        "pass": true
+      },
+      {
+        "name": "two commcodes at typical extra price",
+        "actual": 10,
+        "expected": 10,
+        "pass": true
+      },
+      {
+        "name": "three commcodes at typical extra price",
+        "actual": 20,
+        "expected": 20,
+        "pass": true
+      },
+      {
+        "name": "GM-adjusted illustrative fee",
+        "actual": 12,
+        "expected": 12,
+        "pass": true
+      },
+      {
+        "name": "no included premium or sim channels",
+        "actual": 0,
+        "expected": 0,
+        "pass": true
+      }
+    ]
+  },
+  "corrections": [],
+  "parked": [
+    {
+      "pointer": "/data/monthly_prices/1/per_lifestyle_level_above_low/pay_channels",
+      "disposition": "wrong_folio_for_current_authority",
+      "observed": "Printed p35 ends in the introductory Premium sentence before these allowances; continuation requires PDF37-specific release. No source value or independent credit claimed."
+    },
+    {
+      "pointer": "/data/monthly_prices/1/per_lifestyle_level_above_low/or_sim_channels",
+      "disposition": "wrong_folio_for_current_authority",
+      "observed": "Printed p35 ends in the introductory Premium sentence before these allowances; continuation requires PDF37-specific release. No source value or independent credit claimed."
+    },
+    {
+      "pointer": "/data/monthly_prices/1/additional_monthly_pay_channel",
+      "disposition": "wrong_folio_for_current_authority",
+      "observed": "Printed p35 ends in the introductory Premium sentence before these allowances; continuation requires PDF37-specific release. No source value or independent credit claimed."
+    },
+    {
+      "pointer": "/data/monthly_prices/1/additional_monthly_sim_channel",
+      "disposition": "wrong_folio_for_current_authority",
+      "observed": "Printed p35 ends in the introductory Premium sentence before these allowances; continuation requires PDF37-specific release. No source value or independent credit claimed."
+    },
+    {
+      "pointer": "/data/monthly_prices/1/included_wireless_devices",
+      "disposition": "wrong_folio_for_current_authority",
+      "observed": "Printed p35 ends in the introductory Premium sentence before these allowances; continuation requires PDF37-specific release. No source value or independent credit claimed."
+    },
+    {
+      "pointer": "/data/monthly_prices/1/additional_wireless_device_typical_price",
+      "disposition": "wrong_folio_for_current_authority",
+      "observed": "Printed p35 ends in the introductory Premium sentence before these allowances; continuation requires PDF37-specific release. No source value or independent credit claimed."
+    }
+  ],
+  "remaining": "Three eligible same-folio leaves exhausted; six requested Premium leaves are absent on physical PDF36. Coordinator must explicitly release the continuation folio before further original review; no fallback released. F09/F10 separate, no new page credit."
+}
