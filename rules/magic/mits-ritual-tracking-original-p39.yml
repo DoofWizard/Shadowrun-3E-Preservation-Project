@@ -5,14 +5,23 @@ source: source.mits
 printed_pages: '39'
 pdf_pages: '40'
 edition_scope: SR3
-content_class: [rule_procedure]
+content_class:
+- rule_procedure
 data:
-  eligibility: Ritual Sorcery requirements apply except no spell is cast, and both a material link and astral spotter are mandatory.
-  procedure: [begin casting preparations, make Targeting Test, make Drain Resistance Test]
-  allocation: More Ritual Pool dice may be allocated to targeting because no spell is cast.
-  successful_link: An astral thread appears and the spotter follows it using SR3 p177 astral tracking rules; Ritual Pool dice may augment the Tracking Test.
-  result: In the game the team may attack an astrally present target after finding it, or the spotter may report its physical location for mundane follow-up.
-  detection_and_reverse_tracking: Use the noticing and tracking procedures for ritual sending on printed p37.
+  eligibility: Ritual Sorcery requirements apply except no spell is cast, and both
+    a material link and astral spotter are mandatory.
+  procedure:
+  - begin casting preparations
+  - make Targeting Test
+  - make Drain Resistance Test
+  allocation: More Ritual Pool dice may be allocated to targeting because no spell
+    is cast.
+  successful_link: An astral thread appears and the spotter follows it using SR3 p177
+    astral tracking rules; Ritual Pool dice may augment the Tracking Test.
+  result: In the game the team may attack an astrally present target after finding
+    it, or the spotter may report its physical location for mundane follow-up.
+  detection_and_reverse_tracking: Use the noticing and tracking procedures for ritual
+    sending on printed p37.
   drain:
     timing: At the end of tracking, every member resists.
     target_number: floor(Targeting Test target number / 2)
@@ -21,7 +30,27 @@ data:
   maintenance:
     duration: Keep the link until the spotter finishes following it.
     action: Exclusive
-    interruption: If withdrawal exhausts the pool, or the ritual is attacked or otherwise interrupted, the astral thread disappears.
+    interruption: If withdrawal exhausts the pool, or the ritual is attacked or otherwise
+      interrupted, the astral thread disappears.
+  linking:
+    base_minutes: 60
+    duration: base_minutes / positive_linking_successes
+    when_no_success: Abort and resolve Drain under the ritual Linking Test procedure;
+      never divide by zero.
+    applies_to: Ritual Tracking Linking Test only; does not change spell-casting rituals
+      or either later tracking stage.
+    provenance:
+    - printing: FanPro 10658 January 2005 corrected digital edition
+      printed: 39
+      physical_pdf: 41
+      url: https://echopulse.net/game_related/shadowrun/FnPr-SR_MagicShadows.pdf#page=41
+      sha256: e5046fabcc7c87138182231759f0c08258bdd4a935220ed58a3d9c296fe11cd4
+    - printing: FanPro 10658 January 2005 corrected digital edition
+      printed: 37
+      physical_pdf: 39
+      url: https://echopulse.net/game_related/shadowrun/FnPr-SR_MagicShadows.pdf#page=39
+      sha256: e5046fabcc7c87138182231759f0c08258bdd4a935220ed58a3d9c296fe11cd4
 framing: reference_exact
-headline: 'Fictional Shadowrun Third Edition: Ritual tracking, FASA7907, printed 39/PDF 40'
-summary: 'FASA Corporation, Magic in the Shadows; original-source tabletop game mechanics.'
+headline: 'Fictional Shadowrun Third Edition: Ritual tracking, FASA7907, printed 39/PDF
+  40'
+summary: FASA Corporation, Magic in the Shadows; original-source tabletop game mechanics.
