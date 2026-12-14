@@ -1,0 +1,1875 @@
+{
+  "kind": "direct_original_source_normalizer_handoff",
+  "status": "selected_partial_extraction_pending_existing_normalizer",
+  "source": {
+    "id": "source.mm",
+    "catalog": "FASA7126",
+    "sha256": "6d4e25208e8ee3b8b8b05a7f9308ccdbf5a73f090f4d0b32a0916457a9dc5ec8",
+    "bytes": 92811837,
+    "physical_pages": 161,
+    "local_recomputed": true
+  },
+  "main_pin": "cf271e9d003933890b02edde8ef39e871198794b",
+  "manifest_blob": "c94191b68e3c628c149800b3684d6a2f3507088c",
+  "preceding_handoff": {
+    "pr": 51,
+    "head": "dbeb4368a3ebb41ab0ed9b648e63cde040fe9ac2",
+    "next_pdf": 106
+  },
+  "scope": {
+    "physical": [
+      106,
+      131
+    ],
+    "printed": [
+      105,
+      130
+    ]
+  },
+  "method": "Each original image individually inspected; zero embedded text in this range. Direct visual reading, not OCR. Selected abstract fictional RPG mechanics only; prior registered fields reused for omitted scopes. No source images, full prose, or real-world chemical manufacture, handling or administration guidance included.",
+  "stats": {
+    "newly_individually_viewed": 26,
+    "fully_extracted": 0,
+    "partial_mechanical": 25,
+    "art_only": 1,
+    "merely_routed_folios": 0,
+    "rule_groups": 65,
+    "canonical_selected_comparisons": 20,
+    "executed_tests": 34
+  },
+  "pages": [
+    {
+      "pdf": 106,
+      "printed": 105,
+      "heading": "Drug rules / game attributes",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "abstract_item_schema",
+          "fields": {
+            "game_attributes": [
+              "Vector",
+              "Damage Code",
+              "Speed",
+              "Effects"
+            ],
+            "damage_code_components": [
+              "Power",
+              "Damage Level"
+            ],
+            "resistance_TN": "Power",
+            "single_application_stage_up": false,
+            "stage_down": true,
+            "effects_not_cancelled_by_damage_resistance_by_default": true,
+            "speed": "interval before character effect"
+          }
+        }
+      ],
+      "routing": "Existing p105-106 exposure table and game-only resolution registered; no real-world chemical administration details reproduced.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 107,
+      "printed": 106,
+      "heading": "Abstract damage resolution",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "resistance",
+          "fields": {
+            "attribute": "Body",
+            "test_timing": "after item Speed",
+            "immediate_speed_resolution": "end of Combat Turn",
+            "separate_damage_tests_if_attack_has_two_damage_components": true,
+            "allocated_Combat_Pool_dice_shared_across_two_tests": true,
+            "allocation_timing": "original attack",
+            "later_Combat_Pool_unavailable": true
+          }
+        },
+        {
+          "id": "worked_game_roll",
+          "fields": {
+            "Body": 3,
+            "allocated_pool": 3,
+            "rolled_dice": 6,
+            "highest_die": 11,
+            "resistance_TN": 10,
+            "successes": 1,
+            "damage_result": "Light Stun"
+          }
+        }
+      ],
+      "routing": "Reuse registered p105-106 exposure modifiers; do not reprint delivery guidance.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 108,
+      "printed": 107,
+      "heading": "Additional game damage and tool abstraction",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "game_damage_bound",
+          "fields": {
+            "repeated_resistance_interval": "Speed",
+            "ordinary_cumulative_damage_cap": "base Damage Level +1",
+            "other_effects_unchanged_unless_specified": true,
+            "GM_exception_for_overdose": true
+          }
+        },
+        {
+          "id": "chemistry_tool_stats",
+          "fields": {
+            "tool_cost_multiplier": 3,
+            "kit_reference_program_rating": 3
+          }
+        }
+      ],
+      "routing": "Prior tool and generic damage rules reused. No substance-production or practical exposure details.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 109,
+      "printed": 108,
+      "heading": "Character dependence system",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "rating_schema",
+          "fields": {
+            "addiction_rating": "game resistance TN",
+            "codes": {
+              "P": "Body",
+              "M": "unaugmented Willpower",
+              "both": "separate tests"
+            },
+            "edge_pre_post": "left/right",
+            "rating_increment": 1,
+            "incremented": [
+              "Addiction",
+              "Tolerance"
+            ],
+            "trigger": "each multiple of selected Edge counter",
+            "fix_factor": "maximum in-game interval"
+          }
+        },
+        {
+          "id": "initial_test",
+          "fields": {
+            "first_use": true,
+            "successes_needed": 1,
+            "dwarf_physical_bonus_dice": 2,
+            "dwarf_mental_bonus_dice": 0,
+            "retest_on_rating_increase": true,
+            "on_failure": "addicted",
+            "new_addicted_rating": "base +1"
+          }
+        },
+        {
+          "id": "fictional_tool_facility",
+          "fields": {
+            "legality": "2P-X",
+            "integrated_detector_rating": 3
+          }
+        }
+      ],
+      "routing": "Existing abstract game task records route p108 manufacturing scope without duplicating dangerous material instructions.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 110,
+      "printed": 109,
+      "heading": "Character dependence and tolerance",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "monthly_character_loss",
+          "fields": {
+            "test_interval": "one month",
+            "test_TN": "current Addiction Rating",
+            "failure_permanent_Body_loss": 1,
+            "at_Body_one": {
+              "further_Body_loss": false,
+              "unless_raised": true,
+              "RML_reduction": 1,
+              "Attribute_Maximum_reduction": 1,
+              "weekly_choice": [
+                "one Physical monitor box",
+                "one Mental monitor box",
+                "0.25 Essence"
+              ]
+            },
+            "awakened_Essence_loss": "Magic Loss check",
+            "monitor_first_box_TN": 1,
+            "ten_physical_boxes": "character death",
+            "ten_stun_boxes": "coma"
+          }
+        },
+        {
+          "id": "tolerance_test",
+          "fields": {
+            "attribute": "Body",
+            "TN": "Tolerance Rating",
+            "triggers": [
+              "first effect expiration",
+              "each rating increase"
+            ],
+            "zero_successes": "tolerance",
+            "optional_GM_other_effect_multiplier": 0.5
+          }
+        },
+        {
+          "id": "voluntary_attempt",
+          "fields": {
+            "attribute": "Willpower",
+            "base_TN": "current Addiction Rating",
+            "modifiers": {
+              "mental": 1,
+              "physical": 3,
+              "both": 4
+            },
+            "GM_approval_required": true
+          }
+        }
+      ],
+      "routing": "Selected character-sheet mechanics; do not treat this RPG as health advice.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 111,
+      "printed": 110,
+      "heading": "Withdrawal and recovery",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "voluntary",
+          "fields": {
+            "decrement": 1,
+            "interval_game_days": 2,
+            "floor": "base rating",
+            "completion_at_floor": true,
+            "general_TN": 2,
+            "concentration_TN": 4,
+            "ongoing_loss": "paused",
+            "relapse_rating_increment": 1
+          }
+        },
+        {
+          "id": "forced",
+          "fields": {
+            "decrement": 1,
+            "interval_game_hours": 24,
+            "floor": "base rating",
+            "ongoing_loss": "continues",
+            "general_TN": 3,
+            "concentration_TN": 6,
+            "persistent_condition": "Moderate mental wound",
+            "source_completion_conflict": true
+          }
+        },
+        {
+          "id": "recovery",
+          "fields": {
+            "rest_length": "Addiction Rating",
+            "unit": "not specified in sentence",
+            "general_TN": 1,
+            "concentration_TN": 2,
+            "monitor_boxes_restored_per_three_days": {
+              "physical": 1,
+              "mental": 1
+            },
+            "permanent_losses": [
+              "Essence",
+              "Racial Maximum"
+            ],
+            "tolerance_decline_interval": "30 - pre-addiction Edge days",
+            "tolerance_floor": "base rating"
+          }
+        },
+        {
+          "id": "printed_example_conflict",
+          "fields": {
+            "current_rating": 13,
+            "base_rating": 4,
+            "printed_voluntary_days": 26,
+            "formula_floor_days": 18,
+            "forced_example_start": 14,
+            "forced_example_days": 10,
+            "adjudication": "none"
+          }
+        }
+      ],
+      "routing": "Existing verified record already flags both discrepancies.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 112,
+      "printed": 111,
+      "heading": "Fictional material upgrade",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "dikote",
+          "fields": {
+            "barrier_bonus": 2,
+            "ballistic_bonus": 1,
+            "impact_bonus": 1,
+            "vehicle_body_bonus": 1,
+            "vehicle_armor_bonus": 1,
+            "vehicle_CF": 0,
+            "fictional_weapon_power_bonus": 1,
+            "edged_damage_stage_bonus": 1,
+            "example_before": "(STR+2)M",
+            "example_after": "(STR+3)S",
+            "barrier_melee_multiplier": 1,
+            "ordinary_melee_multiplier": 2,
+            "fictional_price": {
+              "nuyen": 1000,
+              "per_square_cm": 100,
+              "minimum": 1000
+            },
+            "availability": "6/14 days",
+            "street_index": 2,
+            "legality": "Legal"
+          }
+        }
+      ],
+      "routing": "Other chemistry material paragraphs routed to existing records; no practical chemical handling guidance.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 113,
+      "printed": 112,
+      "heading": "Freeze Foam game effects",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "freeze_foam",
+          "fields": {
+            "character_test": "Quickness",
+            "TN": "4 + attack successes",
+            "timing": "end of Combat Turn",
+            "failure": "immobilized",
+            "barrier_rating": 12,
+            "barrier_loss_per_game_hour": "1D6",
+            "marker_game_days": "1D6",
+            "solvent_effect": "immediate in-game removal"
+          }
+        }
+      ],
+      "routing": "Other material effects omitted from this additive packet; use existing scoped archive, no explosive performance details reproduced.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 114,
+      "printed": 113,
+      "heading": "Plastisteel-7 game material",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "plastisteel7",
+          "fields": {
+            "identification_skills": [
+              "Chemistry",
+              "Engineering"
+            ],
+            "identification_TN": 8,
+            "transition_minutes": 5,
+            "transition_damage_code": "6L",
+            "passable_after_transition": true,
+            "return_to_normal_game_hours": "1D6",
+            "game_purchase": {
+              "availability": "10/48 hrs",
+              "nuyen": 500,
+              "street_index": 1,
+              "legality": "Legal"
+            }
+          }
+        }
+      ],
+      "routing": "Preserve existing duplicate legacy spelling hold. Remaining chemical rules not retranscribed.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 115,
+      "printed": 114,
+      "heading": "Camouflage and fictional terrain",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "ruthenium",
+          "fields": {
+            "full_object_coverage": true,
+            "min_scanners": 4,
+            "base_detection_TN_modifier": 4,
+            "extra_per_scanner": 1,
+            "max_modifier": 12,
+            "observer_half_modifier_round_down": true,
+            "unaffected_systems": [
+              "radar",
+              "thermographic",
+              "ultrasonic"
+            ],
+            "specified_observers": [
+              "dwarf",
+              "troll",
+              "ultrasound user",
+              "vehicle sensor"
+            ],
+            "power_duration_hours": 10,
+            "gel_pack_nuyen": 50,
+            "vehicle_power_allowed": true,
+            "full_effect_max_m_per_turn": 6,
+            "modifier_reduction_per_extra_2m": 1,
+            "exceptionally_fast_modifier": -2,
+            "exceptionally_fast_threshold": "unspecified",
+            "qualifier": "likely",
+            "market": [
+              [
+                "polymer",
+                "5/14 days",
+                10000,
+                2,
+                "Legal"
+              ],
+              [
+                "imaging scanner",
+                "5/14 days",
+                5000,
+                2,
+                "Legal"
+              ]
+            ],
+            "polymer_price_basis": "per square meter"
+          }
+        },
+        {
+          "id": "slip_spray",
+          "fields": {
+            "terrain": "difficult ground",
+            "test": "Quickness(8)",
+            "failure": "prone",
+            "vehicle_test": "Crash Test",
+            "game_item_handling_TN": 8,
+            "duration_game_hours": "1D3"
+          }
+        },
+        {
+          "id": "splat_glue",
+          "fields": {
+            "removal_test": "Strength(6)",
+            "objects_may_need_multiple_successes": true
+          }
+        }
+      ],
+      "routing": "Other material scopes routed without chemical or explosive operational details.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 116,
+      "printed": 115,
+      "heading": "Fictional equipment class bindings",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "skill_and_attachment_classes",
+          "fields": {
+            "SuperSquirt_II": {
+              "skill": "Pistols",
+              "game_class": "light pistol",
+              "drone_mount": true,
+              "top_barrel_underbarrel_accessories": false
+            },
+            "Cascade": {
+              "skill": "Rifle",
+              "drone_mount": true,
+              "top_underbarrel_accessories": true,
+              "barrel_accessories": false
+            },
+            "ELD_AR": {
+              "skill": "Assault Rifle",
+              "drone_mount": true,
+              "top_underbarrel_accessories": true,
+              "barrel_accessories": false
+            }
+          }
+        }
+      ],
+      "routing": "Selected fictional skill compatibility only; remaining gear stats and material rules routed, not counted as extracted.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 117,
+      "printed": 116,
+      "heading": "Protective equipment and fictional restraint",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "protective_gear",
+          "fields": {
+            "hazmat_armor": [
+              1,
+              1
+            ],
+            "XE_armor": [
+              3,
+              2
+            ],
+            "hand_action_TN": 1,
+            "repair_action": "Complex",
+            "game_mask_nonconcealable": true,
+            "game_purchase": [
+              [
+                "mask",
+                "4/12 hrs",
+                1000,
+                1,
+                "Legal"
+              ],
+              [
+                "hazmat",
+                "6/1 wk",
+                5000,
+                1.5,
+                "Legal"
+              ],
+              [
+                "X-E",
+                "8/2 wks",
+                15000,
+                2,
+                "Legal"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "splat_gun_game_test",
+          "fields": {
+            "skill": "Launch Weapons",
+            "game_range_class": "shotgun",
+            "knockdown_test": "Body(8)",
+            "immobilized_release_test": "Strength(6)",
+            "successes_required": "net attack successes"
+          }
+        },
+        {
+          "id": "spray_weapon_skill",
+          "fields": {
+            "skill": "Spray Weapons",
+            "linked_attribute": "Strength",
+            "skill_group": "Heavy Weapons"
+          }
+        }
+      ],
+      "routing": "Other application-equipment fields not duplicated.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 118,
+      "printed": 117,
+      "heading": "Implant interaction and character advancement",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "advancement_scope",
+          "fields": {
+            "Strength_Karma_discount": "half, round up",
+            "Body_Karma_discount": "quarter, round up",
+            "source_role": "fictional advancement option",
+            "existing_rule": "rule.chemistry.mm-advancement-and-implant-interaction-p117-118",
+            "additional_character_condition_effects_GM": true
+          }
+        },
+        {
+          "id": "adrenal_pump",
+          "fields": {
+            "interaction": "triggers fictional implant",
+            "addiction": false,
+            "tolerance": true
+          }
+        }
+      ],
+      "routing": "Existing confirmed advancement and implant interaction record retains exact qualifications; no real-world use instructions.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 119,
+      "printed": 118,
+      "heading": "Character condition table",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "printed_dash_cells",
+          "fields": {
+            "ACTH": {
+              "damage": null,
+              "addiction": null,
+              "fix_factor": null
+            },
+            "Anabolic_steroids": {
+              "speed": null,
+              "damage": null,
+              "tolerance": null
+            },
+            "null_representation": "printed dash, not numeric zero"
+          }
+        }
+      ],
+      "routing": "Existing p118 condition effect records and equipment dash variants registered; selected literal missing values only. Real-world toxicology excluded.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 120,
+      "printed": 119,
+      "heading": "Invented compound character modifiers",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "hyper",
+          "fields": {
+            "initial_TN": 1,
+            "concentration_TN": 4,
+            "game_minutes_per_damage_box": 10,
+            "additional_stun_boxes": "ceil(damage boxes/2)",
+            "example": [
+              6,
+              3
+            ],
+            "stacking": "unspecified"
+          }
+        },
+        {
+          "id": "jazz",
+          "fields": {
+            "Quickness": 2,
+            "initiative_dice": "1D6",
+            "effect_duration_game_minutes": "10*1D6",
+            "expiry_damage": "8L Stun",
+            "expiry_concentration_TN": 1,
+            "expiry_Quickness": -1
+          }
+        },
+        {
+          "id": "kamikaze",
+          "fields": {
+            "Body": 1,
+            "Quickness": 1,
+            "Strength": 2,
+            "Willpower": 1,
+            "initiative_dice": "1D6",
+            "pain_resistance_adept_levels": 4
+          }
+        }
+      ],
+      "routing": "Other game compound entries routed; selected fictional character sheet values only.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 121,
+      "printed": 120,
+      "heading": "Fictional item aftermath and memory effect",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "kamikaze_expiry",
+          "fields": {
+            "Quickness": -1,
+            "Willpower": -1,
+            "expiry_damage": "6M Stun",
+            "automatic_wound_effect_every_game_use_count": 4
+          }
+        },
+        {
+          "id": "laes",
+          "fields": {
+            "game_resistance": "Body(6)",
+            "memory_loss_hours": "12 - successes",
+            "unconscious_minutes": "120 - 10*successes",
+            "complete_resistance_successes": 12,
+            "magic_recovery": false
+          }
+        }
+      ],
+      "routing": "Other game effects routed to p120 existing records, not retranscribed.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 122,
+      "printed": 121,
+      "heading": "Psyche and NPC roleplay",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "psyche",
+          "fields": {
+            "Intelligence": 1,
+            "duration_game_hours": "max(1,12-Body)",
+            "awakened_gain_edge": "Focused Concentration",
+            "sustained_spell_TN_per_spell": 1
+          }
+        },
+        {
+          "id": "NPC_guidance",
+          "fields": {
+            "typical_professional_rating_under_street_drug_effects": 4,
+            "GM_roleplay_encouraged": true
+          }
+        }
+      ],
+      "routing": "Existing entity and compound character records retain selected other game stats; no chemistry instructions.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 123,
+      "printed": 122,
+      "heading": "Street-drug character effects and magical compound common fields",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "fictional_street_drug_modifiers",
+          "fields": {
+            "Bliss": {
+              "Reaction": -1,
+              "TN": 1,
+              "pain_resistance_levels": 3,
+              "duration": "max(1,6-Body) hours"
+            },
+            "Burn": {
+              "effect": "existing Stun damage code"
+            },
+            "Cram": {
+              "Reaction": 1,
+              "initiative": "1D6",
+              "duration": "max(1,12-Body) hours",
+              "crash": "Moderate Stun for equivalent duration"
+            },
+            "Nitro": {
+              "Strength": 2,
+              "Willpower": 2,
+              "pain_resistance_levels": 6,
+              "Perception_modifier_as_printed": 2,
+              "expiry": "8D Stun"
+            },
+            "Novacoke": {
+              "Reaction": 1,
+              "Charisma": 1,
+              "Perception_modifier_as_printed": 1,
+              "pain_resistance_levels": 1,
+              "crash_Charisma": 1,
+              "crash_Willpower": "floor(W/2)"
+            },
+            "Zen": {
+              "Reaction": -2,
+              "physical_TN": 1,
+              "Willpower": 1
+            }
+          }
+        },
+        {
+          "id": "magic_common",
+          "fields": {
+            "eligible": [
+              "Awakened",
+              "mundane"
+            ],
+            "shelf_life_game_weeks": "1D6",
+            "expired_advantages": false,
+            "expired_drawbacks": true,
+            "speed": "Immediate",
+            "duration_game_hours": "min(12, Essence+1D6)"
+          }
+        },
+        {
+          "id": "deepweed_table_missing",
+          "fields": {
+            "p122_vector": "-",
+            "p122_speed": "-",
+            "p122_damage": "-",
+            "variant_retained": true
+          }
+        }
+      ],
+      "routing": "No preparation methods copied.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 124,
+      "printed": 123,
+      "heading": "Seven magical compound effects",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "animal_tongue",
+          "fields": {
+            "power": "Animal Control",
+            "expiry": "Fear from mundane/paranormal animals",
+            "duration": "equal to effect",
+            "spirits_excluded": true
+          }
+        },
+        {
+          "id": "deepweed",
+          "fields": {
+            "Willpower": 1,
+            "magically_active_astral_perception": true,
+            "includes_adept_without_access": true,
+            "expiry_TN": 2,
+            "expiry_duration": "equal to effect"
+          }
+        },
+        {
+          "id": "immortal_flower",
+          "fields": {
+            "power": "Regeneration",
+            "permanent_overflow_loss_per_20_damage_boxes": 1,
+            "after_zero_overflow_Essence_loss_per_box": 0.1,
+            "implant_user_expiry_wound_effects": "2D6"
+          }
+        },
+        {
+          "id": "little_smoke",
+          "fields": {
+            "powers": [
+              "Concealment",
+              "Confusion"
+            ],
+            "expiry_Perception": 1,
+            "expiry_Willpower": 1,
+            "expiry_duration": "equal to effect"
+          }
+        },
+        {
+          "id": "rock_lizard_blood",
+          "fields": {
+            "power": "Immunity (pathogens, poisons)",
+            "expiry_without_existing_damage": "Light Physical",
+            "expiry_with_existing_damage_stage": 1
+          }
+        },
+        {
+          "id": "spirit_strength",
+          "fields": {
+            "powers": [
+              "Enhanced Physical Attributes",
+              "Movement (self only)",
+              "Enhanced Reactions",
+              "Enhanced Sense (one GM selected)"
+            ],
+            "expiry_natural_attributes": {
+              "Body": 1,
+              "Quickness": 1,
+              "Strength": 1,
+              "Reaction": "1+1D6"
+            },
+            "expiry_duration": "equal to effect"
+          }
+        },
+        {
+          "id": "witchs_moss",
+          "fields": {
+            "power": "Paralyzing Touch",
+            "expiry_arm_use_TN": 6,
+            "expiry_duration": "equal to effect"
+          }
+        }
+      ],
+      "routing": "Reuse existing exact game-only rule; cultural lore and plant preparation excluded.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 125,
+      "printed": 124,
+      "heading": "Stress Points",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "initial_stress",
+          "fields": {
+            "new_implant_or_attribute": 0,
+            "used_cyberware_permanent": "1D6/2",
+            "used_bioware_permanent": 1,
+            "wound_effect_stress": "1D6/2",
+            "rule_of_six": false,
+            "cumulative": true,
+            "stress_test_each_gain": true
+          }
+        },
+        {
+          "id": "stress_maintenance",
+          "fields": {
+            "neglected_maintenance_rate": "GM determines",
+            "bioware_degradation": "threshold-based"
+          }
+        }
+      ],
+      "routing": "No unprinted rounding interpretation introduced.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 126,
+      "printed": null,
+      "heading": "Full-page art",
+      "disposition": "art_only",
+      "facts": [],
+      "routing": "Individually viewed; no printed folio or standalone mechanics observed.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 127,
+      "printed": 126,
+      "heading": "Stress test and level tables",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "stress_levels",
+          "fields": {
+            "Light": [
+              1,
+              2
+            ],
+            "Moderate": [
+              3,
+              5
+            ],
+            "Serious": [
+              6,
+              9
+            ],
+            "Deadly": [
+              10,
+              null
+            ],
+            "automatic_failure_at": 10
+          }
+        },
+        {
+          "id": "stress_dice_table",
+          "fields": {
+            "cyberware": {
+              "basic": 1,
+              "alpha": 2,
+              "beta": 3,
+              "delta": 5
+            },
+            "bioware": {
+              "cosmetic": 1,
+              "basic": 2,
+              "cultured": 4
+            },
+            "attribute": "unaugmented Attribute/2",
+            "used_grade": "equivalent",
+            "source_prose": "unaugmented Attribute Value",
+            "worked_example": "half unaugmented Reaction",
+            "precedence": "existing table-based receiver; no new ruling"
+          }
+        },
+        {
+          "id": "stress_TN",
+          "fields": {
+            "base": "current Stress total",
+            "integrity_modifier": "-Integrity Rating",
+            "bioware_attribute_boost_modifier": "+boost",
+            "successes_needed": 1,
+            "zero_successes": "failure",
+            "GM_extreme_condition_test_without_new_stress": true
+          }
+        },
+        {
+          "id": "stress_examples",
+          "fields": {
+            "basic_cyberware": {
+              "stress": 3,
+              "die": 2,
+              "failed": true
+            },
+            "basic_bioware": {
+              "previous": 3,
+              "new": 1,
+              "TN": 4,
+              "rolls": [
+                3,
+                5
+              ],
+              "survives": true
+            }
+          }
+        }
+      ],
+      "routing": "Table and example explicitly support halving Attribute dice; prose distinction documented, not silently normalized.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 128,
+      "printed": 127,
+      "heading": "Wound effects and implant slots",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "wound_count",
+          "fields": {
+            "formula": "max(0,damage boxes - highest resistance die)",
+            "example": {
+              "boxes": 6,
+              "highest_die": 3,
+              "effects": 3
+            },
+            "applies_to": [
+              "Physical",
+              "Stun"
+            ]
+          }
+        },
+        {
+          "id": "wound_table",
+          "fields": {
+            "die": "1D6 per effect",
+            "rows": [
+              [
+                "1-2",
+                "cyberware"
+              ],
+              [
+                "3-4",
+                "bioware"
+              ],
+              [
+                "5-6",
+                "organic Attribute"
+              ]
+            ],
+            "missing_implant": "ignore corresponding effect"
+          }
+        },
+        {
+          "id": "essence_slots",
+          "fields": {
+            "count": 6,
+            "capacity": 1,
+            "fill_order": "ascending, complete each first",
+            "embedded_free_accessory": "parent implant",
+            "separate_Essence_accessory": "separate slot allocation",
+            "cyberzombie_double_up": true,
+            "empty_slot": "ignore",
+            "occupied_slot_choice": [
+              "GM",
+              "random",
+              "1D10 subdivided by Essence"
+            ],
+            "composite_system_scope": "GM choice",
+            "partial_half_slot_no_damage_chance": 0.5
+          }
+        },
+        {
+          "id": "electrical_game_exception",
+          "fields": {
+            "each_wound_effect_cyberware": true,
+            "additional_die": "1D6",
+            "additional_implant_result": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "id": "worked_essence_allocation",
+          "fields": {
+            "VCR": 2.4,
+            "reaction_enhancers_combined": 0.6,
+            "wired_reflexes": 1.6,
+            "cybereyes": 0.2,
+            "datajack": 0.2,
+            "smartlink": 0.5,
+            "slot6_used": 0.5
+          }
+        }
+      ],
+      "routing": "Reuse confirmed existing damage records.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 129,
+      "printed": 128,
+      "heading": "Failure table and bioware",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "cyberware_failure_table",
+          "fields": {
+            "columns": [
+              "roll",
+              "percent rating",
+              "use TN",
+              "all TN"
+            ],
+            "rows": [
+              [
+                1,
+                50,
+                1,
+                0
+              ],
+              [
+                2,
+                50,
+                1,
+                1
+              ],
+              [
+                3,
+                50,
+                2,
+                1
+              ],
+              [
+                4,
+                0,
+                2,
+                1
+              ],
+              [
+                5,
+                0,
+                2,
+                2
+              ],
+              [
+                6,
+                0,
+                3,
+                3
+              ]
+            ],
+            "GM_optional": true,
+            "structural_implant_exception": true,
+            "failed_function_requires_surgery": true
+          }
+        },
+        {
+          "id": "bioware_slots_and_failure",
+          "fields": {
+            "slots": "Bio Index replaces Essence",
+            "count": 6,
+            "double_up_if_excess": true,
+            "stress_threshold_effects_cumulative": true,
+            "failed_test_counts_as_Deadly": true,
+            "example": {
+              "stress": 4,
+              "level": "Moderate",
+              "also_Light_effects": true
+            }
+          }
+        }
+      ],
+      "routing": "No duplicate rule identities.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 130,
+      "printed": 129,
+      "heading": "Attribute wound effects",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "organic_damage",
+          "fields": {
+            "selection": "1D6 organic damage table",
+            "stress": "1D6/2",
+            "stress_test_required": true,
+            "wound_related_attribute_requires_doctor": true
+          }
+        },
+        {
+          "id": "attribute_failure",
+          "fields": {
+            "GM_optional_table": "1D6",
+            "temporary_attribute_or_linked_skill_impairment": true,
+            "reduced_to_zero": "bedridden, attribute and linked skills unavailable",
+            "core_deadly_wound_rules_retained": true
+          }
+        }
+      ],
+      "routing": "Table follows on PDF131.",
+      "visual_review": "individual original page image at 1.8x"
+    },
+    {
+      "pdf": 131,
+      "printed": 130,
+      "heading": "Attribute failure tables and maintenance",
+      "disposition": "selected_partial_original_extraction",
+      "facts": [
+        {
+          "id": "organic_damage_table",
+          "fields": {
+            "rows": [
+              "Body",
+              "Strength",
+              "Quickness",
+              "Intelligence",
+              "Willpower",
+              "Reaction"
+            ],
+            "die": "1D6"
+          }
+        },
+        {
+          "id": "attribute_failure_table",
+          "fields": {
+            "columns": [
+              "roll",
+              "attribute reduction or operation",
+              "TN modifier"
+            ],
+            "rows": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                3,
+                1,
+                2
+              ],
+              [
+                4,
+                2,
+                2
+              ],
+              [
+                5,
+                "floor(value/2)",
+                2
+              ],
+              [
+                6,
+                "floor(value/2)",
+                3
+              ]
+            ],
+            "TN_scope": [
+              "Attribute Success Tests",
+              "linked skills"
+            ]
+          }
+        },
+        {
+          "id": "deadly_wounds",
+          "fields": {
+            "core_test_retained": true,
+            "additional_TN": "highest Attribute Stress total",
+            "example_base": 4,
+            "example_Stress": 3,
+            "example_TN": 7,
+            "alternative_Stress": 5,
+            "alternative_TN": 9
+          }
+        },
+        {
+          "id": "cyberware_maintenance",
+          "fields": {
+            "tool_shop_required": true,
+            "medical_facility_penalty_if_absent": "Expanded Doctoring",
+            "surgery_required_levels": [
+              "Serious",
+              "Deadly"
+            ],
+            "failed_function_not_restored_by_maintenance": true,
+            "skill_choices": [
+              "Biotech (Cybertechnology Implantation)",
+              "Computer (Cybernetics) B/R",
+              "Electronics (Cybertechnology) B/R"
+            ],
+            "TN": "Stress Points + modifiers",
+            "grade_above_basic_TN": 2,
+            "successes_per_point_removed": 2,
+            "failed_repair_permanent_points": 1,
+            "minimum_stress": 1,
+            "parts_nuyen_per_removed": 100,
+            "labor_additional": true,
+            "base_hours": "Essence Cost*5",
+            "success_time_reduction": "SR3 p95"
+          }
+        },
+        {
+          "id": "bioware_repair_start",
+          "fields": {
+            "natural_healing_possible": true,
+            "failed_implant_requires_therapeutic_surgery": true,
+            "first_test": "unaugmented Body",
+            "TN": "Healing Table with Stress Level instead of Damage Level",
+            "continuation_pdf": 132
+          }
+        }
+      ],
+      "routing": "Next page contains rest of healing method; no complete healing procedure claim.",
+      "visual_review": "individual original page image at 1.8x"
+    }
+  ],
+  "receiver_comparisons": [
+    {
+      "path": "rules/chemistry/addiction.yml",
+      "blob": "78ef0d35adc49d5e1d366c230ba9ee6cb422ed44",
+      "pdf": [
+        109,
+        110
+      ],
+      "fields": [
+        "/data/edge",
+        "/data/initial_test",
+        "/data/monthly_effects"
+      ],
+      "result": "Selected counters, dice and monitor effects match."
+    },
+    {
+      "path": "rules/chemistry/tolerance.yml",
+      "blob": "6fbeabebd93a27d8a5f65bb75dcef9285ad321dc",
+      "pdf": [
+        110,
+        111
+      ],
+      "fields": [
+        "/data/test",
+        "/data/decline"
+      ],
+      "result": "Selected test timing and decline match."
+    },
+    {
+      "path": "rules/chemistry/withdrawal.yml",
+      "blob": "f89ed4cc936ef7582dc47b4a3194a45e2bd572de",
+      "pdf": [
+        110,
+        111
+      ],
+      "fields": [
+        "/data/voluntary_attempt",
+        "/data/voluntary_withdrawal",
+        "/data/forced_withdrawal",
+        "/data/recovery",
+        "/data/examples"
+      ],
+      "result": "Existing receiver already preserves 26 vs floor calculation and forced completion tension."
+    },
+    {
+      "path": "entities/chemistry/dikote.yml",
+      "blob": "30013a8444f77f59cae4d2a541d6671b59dc3142",
+      "pdf": [
+        112
+      ],
+      "fields": [
+        "/data/surface_game_modifiers",
+        "/data/vehicle_or_drone_game_modifiers",
+        "/data/weapon_game_modifiers",
+        "/data/pricing"
+      ],
+      "result": "Selected fields match."
+    },
+    {
+      "path": "entities/chemistry/freeze-foam.yml",
+      "blob": "dd441d1ba030cae5121b6fe39d900e44f0770ceb",
+      "pdf": [
+        113
+      ],
+      "fields": [
+        "/data/riot_variant/target_number",
+        "/data/barrier"
+      ],
+      "result": "Selected game target and barrier fields match."
+    },
+    {
+      "path": "entities/chemistry/plastisteel-7-catalyst.yml",
+      "blob": "605d4411ea8ffdecd57a899d7cfdad2539719149",
+      "pdf": [
+        114
+      ],
+      "fields": [
+        "/data/visual_identification",
+        "/data/fictional_material_effect",
+        "/intrinsic"
+      ],
+      "result": "Selected state and market fields match; preserve legacy spelling identity hold."
+    },
+    {
+      "path": "entities/chemistry/ruthenium-polymers.yml",
+      "blob": "030b8870f442232fe95f6dfc2bae5d36ee25960b",
+      "pdf": [
+        115
+      ],
+      "fields": [
+        "/data/cloak_eligibility",
+        "/data/perception_test",
+        "/data/power",
+        "/data/movement",
+        "/intrinsic"
+      ],
+      "result": "Selected detection, speed and market values match; no speed threshold guessed."
+    },
+    {
+      "path": "entities/chemistry/slip-spray.yml",
+      "blob": "e78adc9dac9ce0d68469b916f128fa7c3030a494",
+      "pdf": [
+        115
+      ],
+      "fields": [
+        "/data/terrain",
+        "/data/item_handling",
+        "/data/duration_hours"
+      ],
+      "result": "Selected game movement and handling fields match."
+    },
+    {
+      "path": "entities/chemistry/splat-glue.yml",
+      "blob": "9c1707549c5ec6707adbbf58a476ac9ea380e2f9",
+      "pdf": [
+        115
+      ],
+      "fields": [
+        "/data/removal_test"
+      ],
+      "result": "Selected Strength TN and multi-success qualifier match."
+    },
+    {
+      "path": "rules/chemistry/mm-compound-character-modifiers-p119-121.yml",
+      "blob": "6d6c322e3b21eaa72e2d178379e3a5d7749b6c30",
+      "pdf": [
+        120
+      ],
+      "fields": [
+        "/data/hyper"
+      ],
+      "result": "Selected TN and damage conversion match; stacking not specified."
+    },
+    {
+      "path": "rules/chemistry/mm-street-drug-game-effects-p121-122.yml",
+      "blob": "300b7123572308c4e570ed88e5cf71594152239d",
+      "pdf": [
+        122,
+        123
+      ],
+      "fields": [
+        "/data/gamemaster_character_guidance",
+        "/data/bliss",
+        "/data/burn",
+        "/data/cram",
+        "/data/nitro",
+        "/data/novacoke",
+        "/data/zen"
+      ],
+      "result": "Selected character-sheet modifiers match; literal Perception modifier semantics retained."
+    },
+    {
+      "path": "rules/chemistry/mm-magical-compound-effects-p122-123.yml",
+      "blob": "036e3743e1e28a890a0737583536d22a7e621337",
+      "pdf": [
+        123,
+        124
+      ],
+      "fields": [
+        "/data/common",
+        "/data/animal_tongue",
+        "/data/deepweed",
+        "/data/immortal_flower",
+        "/data/little_smoke",
+        "/data/rock_lizard_blood",
+        "/data/spirit_strength"
+      ],
+      "result": "Selected common and individual fields match. Witch's Moss extracted but exact receiver remainder not compared."
+    },
+    {
+      "path": "rules/damage/stress-points.yml",
+      "blob": "8894ee4553c8a40e0080e47009d06ac56b2579f4",
+      "pdf": [
+        125
+      ],
+      "fields": [
+        "/data/initial_stress",
+        "/data/wound_effect"
+      ],
+      "result": "Selected fields match."
+    },
+    {
+      "path": "rules/damage/stress-test.yml",
+      "blob": "d30012e1641cc271d48afb70e6c7d17a953057a2",
+      "pdf": [
+        127
+      ],
+      "fields": [
+        "/data/stress_levels",
+        "/data/dice",
+        "/data/target_number_modifiers",
+        "/data/automatic_failure"
+      ],
+      "result": "Exact table values match. Record uses half unaugmented Attribute; original table and example support this; prose shorter, preserve distinction."
+    },
+    {
+      "path": "rules/damage/wound-effects.yml",
+      "blob": "b379d721a7ddc40efdb59ef06cd3f9f7670f21a2",
+      "pdf": [
+        127,
+        128
+      ],
+      "fields": [
+        "/resolution/steps",
+        "/data/wound_effect_table",
+        "/data/absent_implant_exception"
+      ],
+      "result": "Count and classification match."
+    },
+    {
+      "path": "rules/damage/cybersystem-wound-effects.yml",
+      "blob": "3f4c2b97478bbf6d7f571c74e28b21f0c13347e4",
+      "pdf": [
+        128,
+        129
+      ],
+      "fields": [
+        "/data/essence_slots",
+        "/data/affected_system",
+        "/data/electrical_wound_effect"
+      ],
+      "result": "Selected slot and exception fields match."
+    },
+    {
+      "path": "rules/damage/bioware-wound-effects.yml",
+      "blob": "ca94299b95396e658de57851e5f4352980b9ad1e",
+      "pdf": [
+        129
+      ],
+      "fields": [
+        "/data/bio_index_slots",
+        "/data/stress_effects",
+        "/data/failed_stress_test"
+      ],
+      "result": "Selected fields match."
+    },
+    {
+      "path": "rules/damage/cyberware-failure.yml",
+      "blob": "858940ccd70794803ff1bf03375f6e81f7d78517",
+      "pdf": [
+        129
+      ],
+      "fields": [
+        "/data/failure_table",
+        "/data/structural_exception"
+      ],
+      "result": "All six game outcome rows match."
+    },
+    {
+      "path": "rules/damage/attribute-damage.yml",
+      "blob": "a7eb15267847ce80031db23c93cc32cfa94e00d2",
+      "pdf": [
+        130,
+        131
+      ],
+      "fields": [
+        "/data/organic_wound_effect",
+        "/data/attribute_failure",
+        "/data/deadly_wounds_and_permanent_damage"
+      ],
+      "result": "Both six-row tables and maximum Stress modifier match."
+    },
+    {
+      "path": "procedures/damage/cyberware-stress-repair.yml",
+      "blob": "597aec66d38c66df15b194f3559181ebf5fb271f",
+      "pdf": [
+        131
+      ],
+      "fields": [
+        "/data/required_surgery",
+        "/data/base_target_number",
+        "/data/target_number_per_grade_above_basic",
+        "/data/successes_per_stress_point_removed",
+        "/data/minimum_stress_after_damage",
+        "/data/replacement_parts_nuyen_per_point_removed",
+        "/data/base_time_hours"
+      ],
+      "result": "Selected repair fields match."
+    }
+  ],
+  "normalization_candidates": [
+    {
+      "issue": "Voluntary withdrawal printed worked example contradicts base-rating floor",
+      "pdf": 111,
+      "existing_receiver": "rules/chemistry/withdrawal.yml",
+      "status": "already recorded; no duplicate rule or new ruling"
+    },
+    {
+      "issue": "Stress Dice Table versus shorter Attribute prose",
+      "pdf": 127,
+      "existing_receiver": "rules/damage/stress-test.yml",
+      "status": "existing half-Attribute receiver supported by table and example; preserve prose distinction; no new adjudication"
+    },
+    {
+      "issue": "Attribute and implant failure",
+      "pdf": [
+        127,
+        131
+      ],
+      "existing_receivers": [
+        "rules/damage/stress-test.yml",
+        "rules/damage/wound-effects.yml",
+        "rules/damage/cybersystem-wound-effects.yml",
+        "rules/damage/bioware-wound-effects.yml",
+        "rules/damage/cyberware-failure.yml",
+        "rules/damage/attribute-damage.yml",
+        "procedures/damage/cyberware-stress-repair.yml"
+      ],
+      "status": "selected exact table fields match; no duplicate publication"
+    },
+    {
+      "issue": "Chemistry residual fields",
+      "pdf": [
+        106,
+        124
+      ],
+      "status": "partial extraction only; reuse existing verified scopes and exact records rather than repeat or change protected material; no claims for omitted fields"
+    }
+  ],
+  "tests": {
+    "passed": 34,
+    "failed": 0,
+    "scope": "Executed arithmetic/structural checks, no runtime or independent acceptance",
+    "cases": [
+      {
+        "id": "contiguous",
+        "actual": [
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131
+        ],
+        "expected": [
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131
+        ]
+      },
+      {
+        "id": "art_count",
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "id": "worked_dice",
+        "actual": 6,
+        "expected": 6
+      },
+      {
+        "id": "withdrawal_printed_days",
+        "actual": 26,
+        "expected": 26
+      },
+      {
+        "id": "withdrawal_floor_days",
+        "actual": 18,
+        "expected": 18
+      },
+      {
+        "id": "forced_example_days",
+        "actual": 10,
+        "expected": 10
+      },
+      {
+        "id": "withdrawal_discrepancy",
+        "actual": 8,
+        "expected": 8
+      },
+      {
+        "id": "dikote_power",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "id": "freeze_foam_TN",
+        "actual": 7,
+        "expected": 7
+      },
+      {
+        "id": "ruthenium_four_scanners",
+        "actual": 4,
+        "expected": 4
+      },
+      {
+        "id": "ruthenium_ten_scanners",
+        "actual": 10,
+        "expected": 10
+      },
+      {
+        "id": "ruthenium_cap",
+        "actual": 12,
+        "expected": 12
+      },
+      {
+        "id": "ruthenium_half",
+        "actual": 4,
+        "expected": 4
+      },
+      {
+        "id": "hyper_extra_stun",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "id": "hyper_odd",
+        "actual": 2,
+        "expected": 2
+      },
+      {
+        "id": "psyche_duration_floor",
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "id": "magic_duration_cap",
+        "actual": 12,
+        "expected": 12
+      },
+      {
+        "id": "immortal_flower_threshold",
+        "actual": 2,
+        "expected": 2
+      },
+      {
+        "id": "attribute_stress_half",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "id": "bioware_example_TN",
+        "actual": 4,
+        "expected": 4
+      },
+      {
+        "id": "wound_count",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "id": "wound_count_zero",
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "id": "essence_slots_example",
+        "actual": 5.5,
+        "expected": 5.5
+      },
+      {
+        "id": "slot6_used",
+        "actual": 0.5,
+        "expected": 0.5
+      },
+      {
+        "id": "organic_damage_table_rows",
+        "actual": 6,
+        "expected": 6
+      },
+      {
+        "id": "failure_table_rows",
+        "actual": 6,
+        "expected": 6
+      },
+      {
+        "id": "attribute_failure_table_rows",
+        "actual": 6,
+        "expected": 6
+      },
+      {
+        "id": "attribute_failure_halved",
+        "actual": 2,
+        "expected": 2
+      },
+      {
+        "id": "deadly_example",
+        "actual": 7,
+        "expected": 7
+      },
+      {
+        "id": "deadly_alt",
+        "actual": 9,
+        "expected": 9
+      },
+      {
+        "id": "repair_grade_beta",
+        "actual": 4,
+        "expected": 4
+      },
+      {
+        "id": "repair_parts_two",
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "id": "repair_time",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "id": "repair_floor",
+        "actual": 1,
+        "expected": 1
+      }
+    ]
+  },
+  "next_cursor": {
+    "pdf": 132,
+    "printed": 131,
+    "first_field": "Bioware Stress Repair continuation, healing test modifiers and timing",
+    "remaining_physical_pages": 30
+  },
+  "limits": [
+    "No exhaustive field completion, canonical changes, formal acceptance, owner transition or main checkpoint changes.",
+    "Existing p46 path restriction, p56 obscured source, p78 deferred example, p153 conflicts and all other registered holds unchanged. No replay of restricted writes.",
+    "No paid API calls."
+  ]
+}
