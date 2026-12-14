@@ -1,0 +1,2352 @@
+{
+  "kind": "direct_original_mechanics_handoff",
+  "status": "final_physical_range_reviewed_partial_extraction_not_acceptance",
+  "source": {
+    "catalog": "FASA7126",
+    "id": "source.mm",
+    "sha256": "6d4e25208e8ee3b8b8b05a7f9308ccdbf5a73f090f4d0b32a0916457a9dc5ec8",
+    "bytes": 92811837,
+    "physical_pages": 161,
+    "local_hash_and_page_count_recomputed": true
+  },
+  "main_pin": "25636ac1a1ec9e7ab776114fa2722e25c538f7bd",
+  "manifest_blob": "c94191b68e3c628c149800b3684d6a2f3507088c",
+  "preceding_handoff": {
+    "pr": 53,
+    "head": "b7ece0e63ea56d38ed6cc7e76535cb66a0dc28e8"
+  },
+  "scope": [
+    132,
+    161
+  ],
+  "method": "Original image-only PDF, individual full-page reading of all 30 folios; enlarged numeric medical tools and vehicle clinic table crops; no OCR. Appendix is visual review and prior exact evidence routing only, not new detailed field coverage.",
+  "stats": {
+    "screened": 30,
+    "fully_extracted": 0,
+    "partially_extracted": 20,
+    "appendix_routed": 7,
+    "art_index": 3,
+    "structured_groups": 60,
+    "receiver_comparisons": 30,
+    "tests_passed": 40
+  },
+  "pages": [
+    {
+      "physical_pdf_page": 132,
+      "printed_page": 131,
+      "nominal_printed_position": 131,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "bioware_repair",
+          "value": {
+            "minimum_stress_after_damage": 1,
+            "natural": "SR3 stages of healing with Stress Level substituted",
+            "medical": "therapeutic surgery",
+            "magic": {
+              "damage_level": "max physical wound or implant stress level",
+              "each_success": "one physical box or one stress point",
+              "cap": "spell Force",
+              "once_per_existing_stress": true,
+              "new_stress_eligible": true
+            }
+          }
+        },
+        {
+          "key": "attribute_repair",
+          "value": {
+            "same_healing_as_bioware": true,
+            "failed_attribute_requires_repair": true,
+            "minimum_stress": 0,
+            "permanent_requires_therapeutic_surgery": true
+          }
+        },
+        {
+          "key": "upkeep",
+          "value": {
+            "typical": "annual",
+            "higher_grades_more_frequent": true,
+            "neglect_example": "1 stress / 3 months",
+            "GM_discretion": true
+          }
+        },
+        {
+          "key": "voluntary_stress",
+          "value": {
+            "cost": "1D6/2 stress",
+            "extra_dice": 1,
+            "maximum_per_test": 1,
+            "applies_to_same_attribute": true,
+            "attribute_or_defaulting": true,
+            "skill_test": false
+          }
+        },
+        {
+          "key": "consciousness",
+          "value": {
+            "trigger_boxes": 10,
+            "test": "Willpower",
+            "TN": "6+injury modifiers+floor(Bio Index)",
+            "successes_needed": 1,
+            "pain_resistance_or_compensators": "10+level/rating",
+            "pain_editor_ignores_injury_TN": true
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 133,
+      "printed_page": 132,
+      "nominal_printed_position": 132,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "revival",
+          "value": {
+            "action": "Complex",
+            "test": "Biotech (First Aid)",
+            "TN": 8,
+            "apply_expanded_first_aid": true,
+            "minutes": "successes",
+            "ends_on_new_damage": true
+          }
+        },
+        {
+          "key": "deadly_conscious_modifiers",
+          "value": {
+            "TN": 4,
+            "initiative": -4,
+            "reduce_Quickness_by_half_round_up": true,
+            "running": false,
+            "additional_damage_retest": true,
+            "cumulative_TN_per_retest": 1
+          }
+        },
+        {
+          "key": "disablement",
+          "value": {
+            "trigger": "Physical Overflow > floor(Body/2)",
+            "incapacitated_even_if_conscious": true,
+            "perception_communication_tests_required": true,
+            "damage_interval_turns": "Body",
+            "boxes_per_interval": 1,
+            "pain_resistance_does_not_prevent": true
+          }
+        },
+        {
+          "key": "scarring",
+          "value": {
+            "trigger": "healed Serious or Deadly Physical",
+            "test": "Body",
+            "TN": "boxes of damage taken",
+            "modifiers": {
+              "hospital_clinic": -4,
+              "bad": 2,
+              "terrible": 4,
+              "magic_half_or_more": -4,
+              "magic_less_than_half": -2,
+              "dermal_plating": 3,
+              "dermal_sheath": 2,
+              "fire_acid": 4
+            },
+            "success_bands": [
+              [
+                0,
+                "grotesque"
+              ],
+              [
+                "1-2",
+                "conspicuous"
+              ],
+              [
+                "3-4",
+                "romantic"
+              ],
+              [
+                "5+",
+                "none"
+              ]
+            ],
+            "cosmetic_removal": {
+              "conspicuous_romantic": "simple",
+              "grotesque": "moderate"
+            }
+          }
+        },
+        {
+          "key": "expanded_first_aid",
+          "value": {
+            "optional": true,
+            "patient": {
+              "awakened": 2,
+              "bioware": "ceil(Bio Index/2)",
+              "cyberzombie": "abs(Essence)",
+              "attribute_failure": "+1 per attribute",
+              "guardian_angel": -2,
+              "savior": -1
+            },
+            "body_bands": [
+              [
+                "1-3",
+                0
+              ],
+              [
+                "4-6",
+                -1
+              ],
+              [
+                "7-9",
+                -2
+              ],
+              [
+                "10+",
+                -3
+              ]
+            ],
+            "conditions": {
+              "bad": 1,
+              "terrible": 3,
+              "no_medkit": 4,
+              "unknown_cause": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 134,
+      "printed_page": 133,
+      "nominal_printed_position": 133,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "dermal_armor_damage",
+          "value": {
+            "trigger": "Serious or Deadly wound",
+            "die": "1D6",
+            "sheath_nonrepair": [
+              1
+            ],
+            "plating_nonrepair": [
+              1,
+              2
+            ],
+            "spray_bonder_nuyen": 500,
+            "applications": 10,
+            "window_hours": 24,
+            "missed_window_stress": 1,
+            "stress_test": true
+          }
+        },
+        {
+          "key": "expanded_doctoring",
+          "value": {
+            "optional": true,
+            "care_one_only": {
+              "intensive_hospital": -2,
+              "outside_hospital_clinic": 2,
+              "bad": 3,
+              "terrible": 4
+            },
+            "long_term_magic": -2,
+            "awakened": 2,
+            "natural_Body_and_Willpower_each": [
+              [
+                "1-3",
+                0
+              ],
+              [
+                "4-6",
+                -1
+              ],
+              [
+                "7-9",
+                -2
+              ],
+              [
+                "10+",
+                -3
+              ]
+            ],
+            "doctor_skill": [
+              [
+                "0",
+                4
+              ],
+              [
+                "1",
+                0
+              ],
+              [
+                "2",
+                -2
+              ],
+              [
+                "3-4",
+                -3
+              ],
+              [
+                "5-6",
+                -4
+              ],
+              [
+                "7+",
+                -5
+              ]
+            ],
+            "bioware": {
+              "undocumented": "Bio Index",
+              "documented": "ceil(Bio Index/2)"
+            },
+            "undocumented_cyberware": [
+              [
+                "5.01-6",
+                0
+              ],
+              [
+                "3.01-5",
+                1
+              ],
+              [
+                "1.01-3",
+                2
+              ],
+              [
+                "0.01-1",
+                3
+              ],
+              [
+                "cyberzombie",
+                "3+abs(Essence)"
+              ]
+            ],
+            "documented_cyberware": [
+              [
+                "3.01-6",
+                0
+              ],
+              [
+                "1.01-3",
+                1
+              ],
+              [
+                "0.01-1",
+                2
+              ],
+              [
+                "cyberzombie",
+                "2+abs(Essence)"
+              ]
+            ],
+            "communication_impeded": 2
+          }
+        },
+        {
+          "key": "nanosurgery_scar_exception",
+          "value": {
+            "scar": false
+          }
+        },
+        {
+          "key": "first_aid_unknown_cause",
+          "value": {
+            "GM_optional_Medicine_test": true
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 135,
+      "printed_page": 134,
+      "nominal_printed_position": 134,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "optional_healing_table",
+          "value": {
+            "below_lifestyle": "+2 per level",
+            "above_lifestyle": "-1 per level",
+            "bad": 1,
+            "terrible": 3,
+            "assistance": "-floor(Biotech Extended Care/2)",
+            "min_assistance_skill": 3,
+            "bioware": "ceil(Bio Index/2)",
+            "previous_rest_interrupted": 1
+          }
+        },
+        {
+          "key": "box_by_box",
+          "value": {
+            "test": "unaugmented Body",
+            "TN": "physical boxes+wound modifiers+optional modifiers",
+            "base_hours": "24*total wound modifiers",
+            "success_hours": "base/successes",
+            "zero_success_hours": "2*base",
+            "rest_only": true,
+            "interrupted_rest_allowed": true,
+            "new_damage_restarts": true,
+            "one_box_per_period": true
+          }
+        },
+        {
+          "key": "medical_healing",
+          "value": {
+            "base_period_factor": 2,
+            "expanded_doctoring": true,
+            "rest_interruptible": false,
+            "doctor_hours_daily": "physical boxes/(Biotech+gear rating)",
+            "new_damage_level_test": "Body versus SR3 Wound Table TN",
+            "discharge_successes": 2,
+            "automatic_light_discharge": true
+          }
+        },
+        {
+          "key": "wound_interactions",
+          "value": {
+            "called_shot_optional_effect_instead_of_damage_level": true,
+            "guaranteed_effects": 1,
+            "GM_effect_choice": true,
+            "overdamage_when_combined": "one additional wound effect per two remaining successes after Deadly"
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 136,
+      "printed_page": 135,
+      "nominal_printed_position": 135,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "surgical_skill",
+          "value": {
+            "base_active": "Biotech",
+            "normal_skill_and_defaulting_rules": true
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 137,
+      "printed_page": 136,
+      "nominal_printed_position": 136,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "specializations",
+          "value": {
+            "Biotech": [
+              "Cybermancy",
+              "Cybertechnology Implantation",
+              "Extended Care",
+              "First Aid",
+              "Magical Health",
+              "Organ Culture and Growth",
+              "Surgery",
+              "Transimplant Surgery"
+            ],
+            "Computer": "Cybernetics and B/R",
+            "Electronics": "Cybertechnology and B/R",
+            "Medicine": "Knowledge; diagnosis and planning"
+          }
+        },
+        {
+          "key": "gear",
+          "value": {
+            "player_max_rating": 6,
+            "below_rating_3_GM_penalty": true,
+            "grade_price_and_availability_modifiers": true,
+            "alpha_repair_clinic_cost_example": 2
+          }
+        },
+        {
+          "key": "medkit",
+          "value": {
+            "one_patient": true,
+            "legal": true,
+            "unskilled_provides_skill_equal_rating": true,
+            "skilled_complementary_dice_equal_rating": true,
+            "living_user_required": true
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 138,
+      "printed_page": null,
+      "nominal_printed_position": 137,
+      "disposition": "art_only",
+      "facts": []
+    },
+    {
+      "physical_pdf_page": 139,
+      "printed_page": 138,
+      "nominal_printed_position": 138,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "medical_tools_table",
+          "value": {
+            "medkit": {
+              "availability": "(R-1)/24 hours",
+              "cost": "(R+2)*40",
+              "weight": "R",
+              "street_index": 1.5
+            },
+            "clinic": {
+              "availability": "(R+2)/1 week",
+              "cost": "(R+4)^3*200",
+              "weight": "NA",
+              "street_index": 2,
+              "rental_daily": "R*100",
+              "rental_SI": 3
+            },
+            "hospital": {
+              "availability": "(R*2)/1 month",
+              "cost": "(R+6)^4*4000",
+              "weight": "NA",
+              "street_index": 3,
+              "rental_daily": "R*300",
+              "rental_SI": 3
+            },
+            "graded_tools_use_grade_modifiers": true
+          }
+        },
+        {
+          "key": "clinic",
+          "value": {
+            "doctors": "R",
+            "nurses_or_technicians_max": "3*R",
+            "patients_per_staff": "R",
+            "minimum_permitted_rating_UCAS_Seattle": 3,
+            "contracted_doctors_and_nurses_each": "R",
+            "permit_cost_fraction": 0.15,
+            "computer_Mp": "R^2*100",
+            "medkit_rating": "R",
+            "stabilization": true,
+            "remote_operations": true
+          }
+        },
+        {
+          "key": "hospital",
+          "value": {
+            "doctors": "5*R",
+            "nurses_or_tech_max": "10*R",
+            "patients_per_staff": "R",
+            "contract_doctors": "5*R",
+            "contract_nurses": "10*R",
+            "extra_heads_required": true,
+            "permit_cost_fraction": 0.25,
+            "host_security": "ceil(R/2)",
+            "typical_color": "Green",
+            "nonmedical_host_use_reduces_to_clinic": true
+          }
+        },
+        {
+          "key": "mobile_clinic",
+          "value": {
+            "staff_simultaneous": "floor(R/3)",
+            "patients_monitored": "R",
+            "vehicle_size_limits": true
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 140,
+      "printed_page": 139,
+      "nominal_printed_position": 139,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "mobile_clinic_continued",
+          "value": {
+            "typical_rating": "affiliated provider R-2",
+            "limited_remote_operations": true,
+            "remote_surgery": false,
+            "vehicle_markup_factor": 1,
+            "patient_space_excluded": true
+          }
+        },
+        {
+          "key": "vehicle_clinic_table",
+          "value": {
+            "design": {
+              "points": "(R+4)^3*3",
+              "max_rating": "NA",
+              "CF": "R*2",
+              "load_kg": "R*75"
+            },
+            "customization": {
+              "parts_nuyen": "(R+4)^3*800",
+              "availability": "(R+3)/(R*2) days",
+              "SI": 3,
+              "max_rating": "NA",
+              "days": "R",
+              "skills": [
+                "Vehicle B/R",
+                "Electronics B/R"
+              ],
+              "TN": "R",
+              "tools": [
+                "Vehicle Shop",
+                "Electronics Shop"
+              ],
+              "CF": "R*3",
+              "load_kg": "R*100"
+            },
+            "edition_reference": "Rigger 2; no automatic R3R replacement"
+          }
+        },
+        {
+          "key": "valkyrie_telepresence",
+          "value": {
+            "patients": 1,
+            "vehicle_mounted": true,
+            "pilot": 5,
+            "captains_chair_uses_pilot": true,
+            "jumped_in_requires_RCC_and_VCR": true,
+            "jumped_in_uses_own_Biotech": true,
+            "control_pool": "floor(pool/4)",
+            "learning_pool_min": 1,
+            "high_provider_optional_pool": [
+              2,
+              3
+            ],
+            "GM_may_require_comprehension": true
+          }
+        },
+        {
+          "key": "transplants",
+          "value": {
+            "stress_from_damage": false,
+            "GM_stress_timing": true,
+            "failure": "rejection requires replacement"
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 141,
+      "printed_page": 140,
+      "nominal_printed_position": 140,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "valkyrie_table",
+          "value": {
+            "design": {
+              "points": 3000,
+              "max_rating": "NA",
+              "CF": 10,
+              "load_kg": 400
+            },
+            "customization": {
+              "parts_nuyen": 1000000,
+              "availability": "10/2 weeks",
+              "SI": 3,
+              "max_rating": "NA",
+              "days": 5,
+              "TN": 5,
+              "CF": 15,
+              "load_kg": 500,
+              "skills": [
+                "Vehicle B/R",
+                "Electronics B/R"
+              ],
+              "tools": [
+                "Vehicle Shop",
+                "Electronics Shop"
+              ]
+            },
+            "includes": {
+              "pilot": 5,
+              "learning_pool": 1,
+              "patient_space": 1
+            }
+          }
+        },
+        {
+          "key": "parts_economy",
+          "value": {
+            "generic_cost_multiplier": 0.4,
+            "standard_cloned_cost_multiplier": 2,
+            "forced_growth_cost_multiplier": 4,
+            "forced_growth_adult_months": "less than 2",
+            "super_platinum_clone_available_months": 3,
+            "awakened_noncloned_magic_loss": true,
+            "awakened_forced_growth_rejection": true,
+            "clone_not_awakened": true
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 142,
+      "printed_page": 141,
+      "nominal_printed_position": 141,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "corporate_provider",
+          "value": {
+            "typical_corporate_credentials": true,
+            "usual_employee_access": "trauma and implants",
+            "negotiated_access_possible": true,
+            "alpha_or_better_more_likely": true,
+            "extraterritorial_qualifier": "many AA/AAA providers",
+            "DocWagon_records": "generally confidential",
+            "extradition_requests_generally_acknowledged": true
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 143,
+      "printed_page": 142,
+      "nominal_printed_position": 142,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "emergency_modifiers",
+          "value": {
+            "provider": {
+              "DocWagon": 2,
+              "other_corp": 1,
+              "private": 0,
+              "public_illegal": -1
+            },
+            "team": {
+              "high_threat": -1,
+              "standard_crisis": 0
+            },
+            "contract": {
+              "super_platinum": 3,
+              "platinum": 2,
+              "gold": 1,
+              "basic": 0,
+              "none": -1
+            },
+            "neighborhood": {
+              "AAA_AA": 1,
+              "A_B": 0,
+              "C_D": -1,
+              "E_Z": -2
+            },
+            "SINless": -1,
+            "prisoner": -2,
+            "DocWagon_specific_team_contract": true
+          }
+        },
+        {
+          "key": "emergency_rating_table",
+          "value": {
+            "dice": "2D6 separately for skill and gear",
+            "columns": [
+              "skill",
+              "gear"
+            ],
+            "rows": [
+              [
+                "0 or less",
+                null,
+                null
+              ],
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                2,
+                3,
+                1
+              ],
+              [
+                3,
+                3,
+                2
+              ],
+              [
+                4,
+                4,
+                2
+              ],
+              [
+                5,
+                4,
+                2
+              ],
+              [
+                6,
+                5,
+                3
+              ],
+              [
+                7,
+                5,
+                3
+              ],
+              [
+                8,
+                5,
+                3
+              ],
+              [
+                9,
+                6,
+                4
+              ],
+              [
+                10,
+                6,
+                4
+              ],
+              [
+                11,
+                7,
+                4
+              ],
+              [
+                12,
+                7,
+                5
+              ],
+              [
+                13,
+                8,
+                5
+              ],
+              [
+                14,
+                9,
+                6
+              ],
+              [
+                "15+",
+                10,
+                6
+              ]
+            ],
+            "null_meaning": "GM may treat as no skill/gear or refusal"
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 144,
+      "printed_page": 143,
+      "nominal_printed_position": 143,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "emergency_example",
+          "value": {
+            "hospital_roll": 9,
+            "doctor_roll": 11,
+            "modifiers": [
+              -1,
+              -1,
+              -1,
+              -2
+            ],
+            "total": -5,
+            "hospital_rating": 2,
+            "doctor_Biotech": 5
+          }
+        },
+        {
+          "key": "nonemergency_search",
+          "value": {
+            "test": "Etiquette",
+            "base_TN": 4,
+            "min_successes": 1,
+            "extra_successes": "divide time or +1 gear rating each, max 6",
+            "staff_skill": "2D6 plus rating table skill modifier, separate per skill",
+            "modifiers": {
+              "contact": [
+                -1,
+                -2
+              ],
+              "provider": {
+                "corporate": 2,
+                "private": 1,
+                "illegal": -1,
+                "public": -2,
+                "clinic": 0,
+                "hospital": 2
+              },
+              "surgery": {
+                "cosmetic": -1,
+                "implant": 1,
+                "therapeutic": 0,
+                "transimplant": 1,
+                "trauma": 0,
+                "nanosurgery": 2
+              },
+              "implant_grade": {
+                "basic": 0,
+                "alpha_basic_cosmetic_bioware": 2,
+                "beta_cultured": 4,
+                "delta": 8,
+                "nanoware": 4
+              },
+              "legality": {
+                "legal": -1,
+                "A": 0,
+                "B": 1,
+                "C": 2
+              },
+              "extra_skill": 1
+            },
+            "example_modifier": 3
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 145,
+      "printed_page": 144,
+      "nominal_printed_position": 144,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "medical_ratings",
+          "value": {
+            "columns": [
+              "base_rating",
+              "skill_modifier",
+              "search_time"
+            ],
+            "rows": [
+              [
+                "standard illegal",
+                2,
+                -2,
+                "1 day"
+              ],
+              [
+                "private/public",
+                3,
+                -1,
+                "2 days"
+              ],
+              [
+                "DocWagon/corp",
+                4,
+                0,
+                "1 week"
+              ],
+              [
+                "alpha/bioware",
+                5,
+                1,
+                "2 weeks"
+              ],
+              [
+                "beta/cultured",
+                6,
+                2,
+                "1 month"
+              ],
+              [
+                "nanoware",
+                6,
+                2,
+                "2 months"
+              ],
+              [
+                "delta",
+                8,
+                4,
+                "6 months"
+              ]
+            ],
+            "cap_conflict": "p143 extra-success increase max 6 vs delta base 8; do not reduce base"
+          }
+        },
+        {
+          "key": "access_game_test",
+          "value": {
+            "test": "Etiquette",
+            "TN": "provider rating",
+            "applicable_search_social_modifiers": true,
+            "fictional_extra_fee_fraction": 0.1,
+            "modifier": -2,
+            "refusal_on_failure": true
+          }
+        },
+        {
+          "key": "procedure_result",
+          "value": {
+            "negative_options": 2,
+            "rows": [
+              [
+                0,
+                "failure"
+              ],
+              [
+                1,
+                "both negatives"
+              ],
+              [
+                2,
+                "second negative"
+              ],
+              [
+                3,
+                "neutral"
+              ],
+              [
+                4,
+                "first positive"
+              ],
+              [
+                "5+",
+                "two positives + one per additional success to limit"
+              ]
+            ],
+            "threshold": "base TN",
+            "highest_roll_must_meet_cumulative_threshold": true,
+            "stop_at_first_unmet_option": true
+          }
+        },
+        {
+          "key": "medical_profile",
+          "value": {
+            "facility": "shop or facility",
+            "base_hours": 48,
+            "test": "Medicine",
+            "TN": 4,
+            "extra_successes_reduce_time": true,
+            "patient_presence_fraction": 0.25,
+            "platinum_and_super_platinum_required": true
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 146,
+      "printed_page": 145,
+      "nominal_printed_position": 145,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "implant_scan",
+          "value": {
+            "visual": "Perception vs Concealability",
+            "gear_rating": "facility rating",
+            "cyber_bio_separate": true,
+            "base_minutes": 60,
+            "extra_successes_shorten": true,
+            "zero": "basic Essence or Bio Index only",
+            "columns": [
+              "clinic",
+              "hospital"
+            ],
+            "TN": {
+              "basic_cyber": [
+                4,
+                3
+              ],
+              "alpha": [
+                6,
+                5
+              ],
+              "beta": [
+                8,
+                7
+              ],
+              "delta": [
+                10,
+                9
+              ],
+              "basic_bio": [
+                6,
+                5
+              ],
+              "cultured": [
+                10,
+                9
+              ],
+              "nanoware": [
+                8,
+                7
+              ]
+            },
+            "details": [
+              "type",
+              "manufacturer and ratings",
+              "grade",
+              "stress/degradation",
+              "options and nanite manufacturer"
+            ]
+          }
+        },
+        {
+          "key": "planning",
+          "value": {
+            "requires": [
+              "Medicine",
+              "Biotech and necessary skills",
+              "profile",
+              "computer memory"
+            ],
+            "trauma_exception": true,
+            "negative_options": 2,
+            "negative_repeat_unless_restricted": true,
+            "positive_limit": "min(Medicine,gear rating)",
+            "surgeon_final_choice": true,
+            "changed_plan_detection": "Biotech(6) or analyze plan",
+            "base_hours": {
+              "cosmetic": 24,
+              "implant_install_remove_upgrade": 72,
+              "implant_repair": 36,
+              "therapeutic": 48,
+              "transimplant": 60
+            },
+            "multipliers": {
+              "alpha": 2,
+              "beta": 4,
+              "delta": 8,
+              "cultured": 6,
+              "nanoware": 4,
+              "each_positive": "threshold modifier"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 147,
+      "printed_page": 146,
+      "nominal_printed_position": 146,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "planning_cont",
+          "value": {
+            "Medicine_TN": "4+positive options",
+            "Mp": "2*modified base time"
+          }
+        },
+        {
+          "key": "surgical_test",
+          "value": {
+            "test": "Biotech or specialization",
+            "complementary_dice": "medical gear rating",
+            "hours": "modified TN",
+            "extra_successes_not_used_for_options_reduce_time": true,
+            "grade_tools_required": true,
+            "ordinary_anesthesia": "Deadly Stun until finished"
+          }
+        },
+        {
+          "key": "surgery_table",
+          "value": {
+            "location": {
+              "hospital": -2,
+              "clinic": -1,
+              "mobile": 0,
+              "elsewhere": 3,
+              "elsewhere_no_medkit": 5
+            },
+            "conditions": {
+              "bad": 3,
+              "terrible": 4,
+              "better_grade": -2,
+              "no_profile": "1 or more",
+              "no_data": 1,
+              "telepresence": 1,
+              "extra_doctor_with_Biotech_and_Medicine_4plus": -1,
+              "magic_care": -1,
+              "prior_procedure": 1,
+              "prior_failure": 2
+            },
+            "patient": {
+              "Essence_2_or_less": 1,
+              "cyberzombie": "abs(Essence)",
+              "bioware": "ceil(Bio Index/2)",
+              "awakened": 1
+            },
+            "implant": {
+              "alpha": 1,
+              "beta": 3,
+              "delta": 6
+            },
+            "therapeutic": {
+              "cultured": 1,
+              "enhanced_attribute": 1
+            },
+            "transimplant": {
+              "cultured": 1,
+              "generic": 1,
+              "type_O": 0,
+              "cloned": -1
+            },
+            "trauma": {
+              "trauma_patch": 1
+            }
+          }
+        },
+        {
+          "key": "cosmetic",
+          "value": {
+            "detection_TN": 8,
+            "damage_by_type": [
+              "L",
+              "M",
+              "S"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 148,
+      "printed_page": 147,
+      "nominal_printed_position": 147,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "cosmetic_TN",
+          "value": {
+            "simple": 3,
+            "moderate": 5,
+            "serious": 6,
+            "negative": [
+              "Essence Loss",
+              "Marred Appearance",
+              "Scarring"
+            ],
+            "positive": [
+              "Human Looking",
+              "Improved Looks",
+              "Nanosurgery",
+              "Natural Looks"
+            ]
+          }
+        },
+        {
+          "key": "implant_surgery",
+          "value": {
+            "TN": {
+              "install": 4,
+              "remove": 3,
+              "repair_stress": 3,
+              "repair_failure": 4,
+              "upgrade": 4,
+              "cybermancy": "special p55"
+            },
+            "starting_characters_excluded": true,
+            "post_trauma_grade": "basic or alpha unless arranged",
+            "used_chance": 50,
+            "used_chance_scope": "illegal care or legal care lacking SIN/funds",
+            "install_failure": "rejection; no healing, +1 Physical/day until removed",
+            "remove_restores_Essence": false,
+            "remove_permanent_stress": "1D6/2",
+            "remove_failure": "remains, stress 1D6/2 and test",
+            "repair_min_successes": 3,
+            "repair_stress_success": -1,
+            "repair_failure_success_stress": 6,
+            "failed_repair_permanent_stress": 1,
+            "upgrade_cost_and_essence": "new minus old",
+            "upgrade_failure_stress": 1,
+            "no_posttrauma_repair_upgrade": true,
+            "fixed_nanoware_requires_nanosurgery": true
+          }
+        },
+        {
+          "key": "therapeutic",
+          "value": {
+            "separate_per_item_attribute": true,
+            "min_successes": 3,
+            "stress_success": -1,
+            "stress_failure_permanent": 1,
+            "higher_Biotech_for_remaining": true,
+            "failure_repair_success_stress": 6
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 149,
+      "printed_page": 148,
+      "nominal_printed_position": 148,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "transimplant",
+          "value": {
+            "TN": {
+              "install_bio": 5,
+              "remove_bio": 4,
+              "organ_limb": 5
+            },
+            "separate_tests": true,
+            "install_or_transplant_failure": "rejection, no healing, +1 Physical/day until removed",
+            "remove_no_Bio_Index_recovery": true,
+            "remove_permanent_stress": 1,
+            "remove_failure_stress": 1,
+            "remove_failure_test": true
+          }
+        },
+        {
+          "key": "therapeutic_TN",
+          "value": {
+            "bioware_stress": 4,
+            "bioware_failure": 5,
+            "attribute_stress": 5,
+            "attribute_failure": 6
+          }
+        },
+        {
+          "key": "trauma",
+          "value": {
+            "requires_physical_boxes": 10,
+            "or_combined_boxes": 16,
+            "magic_below_deadly_waives": true,
+            "TN": "Physical modifier+floor(Stun modifier/2)+floor(Overflow/2)",
+            "example": [
+              4,
+              2,
+              3,
+              6
+            ],
+            "stabilization_required": true,
+            "success_damage": "Serious, or Deadly if at least half overflow taken",
+            "retry_TN": 2,
+            "second_failure": "death for deadly wound treatment; no replacement for permanent damage treatment"
+          }
+        },
+        {
+          "key": "option_framework",
+          "value": {
+            "negative_required": 2,
+            "optional_starting_flaw_value": 1,
+            "positive_edge_cost": "threshold modifier"
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 150,
+      "printed_page": 149,
+      "nominal_printed_position": 149,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "negative_options",
+          "value": {
+            "Bio_Index_Gain": "1D6*0.1 permanent; awakened magic check",
+            "Essence_Cost": "5% additive adjustment",
+            "Essence_Loss": "1D6*0.05 permanent; awakened magic check",
+            "Fragility": {
+              "stress_TN": 1,
+              "additional_stress": 1
+            },
+            "Mangled_Part": "permanent damage only, cyberware still possible",
+            "Marred_Appearance": {
+              "face_to_face_charisma_TN": 1,
+              "conjuring_astral_excluded": true
+            },
+            "Obvious": {
+              "concealability": -1
+            },
+            "Scarring": "conspicuous",
+            "Scar_Tissue": {
+              "permanent_stress": 1
+            },
+            "Sensitive": {
+              "slot_multiplier": 2,
+              "max_once": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 151,
+      "printed_page": 150,
+      "nominal_printed_position": 150,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "remaining_negative_options",
+          "value": {
+            "Surgical_Stress": "1D6/2 Stress on other implant/attribute",
+            "Wound_Effect": "random implant or attribute Stress"
+          }
+        },
+        {
+          "key": "positive_options",
+          "value": {
+            "Bio_Index_Reduction": {
+              "threshold": 1,
+              "installed_percent": -5,
+              "removed_slot_percent": -10
+            },
+            "Bio_Index_Slot": {
+              "threshold": 2,
+              "subtract_old_slot": true
+            },
+            "Concealed": {
+              "threshold": 1,
+              "concealability": 1
+            },
+            "Essence_Reduction": {
+              "threshold": 2,
+              "percent": -5,
+              "stack_as_one_multiplier": true
+            },
+            "Essence_Slot": {
+              "threshold": 2,
+              "subtract_old_cost": true
+            },
+            "Human_Looking": {
+              "threshold": 2,
+              "serious_cosmetic_dwarf_elf_ork": true
+            },
+            "Improved_Healing": {
+              "threshold": 1,
+              "extra_die": 1,
+              "current_only": true
+            },
+            "Improved_Looks": {
+              "threshold": 2,
+              "Charisma": 1,
+              "max_once": true,
+              "conjuring_astral_excluded": true
+            },
+            "Nanosurgery": {
+              "threshold": 2,
+              "wound_level_reduction": 1,
+              "implant_transimplant_boxes_reduction": 2,
+              "healing_multiplier": 0.5,
+              "max_once_per_procedure": true
+            },
+            "Natural_Look": {
+              "threshold": 1,
+              "perception_TN": 2
+            },
+            "Remove_Stress_Point": {
+              "threshold": 1,
+              "extra_removed": 1
+            },
+            "Redundancy": {
+              "threshold": 2,
+              "stress_reduction": 1,
+              "implant_cost_percent": 50
+            },
+            "Rugged": {
+              "threshold": 1,
+              "extra_stress_die": 1,
+              "max_once_per_target": true
+            },
+            "Trauma_Control": {
+              "threshold": 2,
+              "extra_die": 1,
+              "immediate_followup_implant_transimplant": true
+            }
+          }
+        },
+        {
+          "key": "surgery_damage_table",
+          "value": {
+            "cosmetic": [
+              "L",
+              "M",
+              "S"
+            ],
+            "implant_remove_upgrade": "implant damage table",
+            "repair_cyberware": "L",
+            "therapeutic_stress": "M",
+            "therapeutic_failure": "S",
+            "install_remove_bioware": "implant damage table",
+            "transplant_limb_organ": "S"
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 152,
+      "printed_page": 151,
+      "nominal_printed_position": 151,
+      "disposition": "partial_original_mechanical_extraction",
+      "facts": [
+        {
+          "key": "implant_damage",
+          "value": {
+            "basis": "base Essence or Bio Index before grade/options",
+            "neural_multiplier": 2,
+            "rows": [
+              [
+                "<0.2",
+                1
+              ],
+              [
+                "0.2-0.29",
+                2
+              ],
+              [
+                "0.3-0.49",
+                3
+              ],
+              [
+                "0.5-0.79",
+                4
+              ],
+              [
+                "0.8-1.29",
+                5
+              ],
+              [
+                "1.3-2.09",
+                6
+              ],
+              [
+                "2.1-3.39",
+                7
+              ],
+              [
+                "3.4-5.49",
+                8
+              ],
+              [
+                "5.5-8.89",
+                9
+              ],
+              [
+                "8.9+",
+                10
+              ]
+            ],
+            "deadly_surgery_no_stabilization_or_permanent_damage_check": true,
+            "awakened_magic_check": true,
+            "trauma_extra_damage": 0
+          }
+        },
+        {
+          "key": "surgical_costs",
+          "value": {
+            "nuyen": true,
+            "first_aid": {
+              "D": 400,
+              "S": 200,
+              "M": 100,
+              "L": 50
+            },
+            "doctor": {
+              "profile": "20*Medicine",
+              "planning": "100/Mp",
+              "implant": "40*Biotech",
+              "therapeutic": "30*Biotech",
+              "transimplant": "40*Biotech",
+              "trauma": "50*Biotech"
+            },
+            "provider": {
+              "hospital_daily": 500,
+              "intensive_daily": 1000,
+              "intensive_deadly_only": true,
+              "stabilization": 100,
+              "pickup": 500,
+              "mobile_clinic": 500,
+              "valkyrie": 1000,
+              "magic_daily": 500
+            },
+            "multipliers": {
+              "alpha": 2,
+              "beta": 4,
+              "delta": 6,
+              "cultured": 5,
+              "nanosurgery": 4,
+              "nanosurgery_additional": true
+            },
+            "outpatient_daily": {
+              "D": 400,
+              "S": 200,
+              "M": 100,
+              "L": 50
+            },
+            "parts": [
+              [
+                "eye/small organ",
+                3,
+                7500
+              ],
+              [
+                "large organ",
+                5,
+                15000
+              ],
+              [
+                "hand/foot",
+                6,
+                15000
+              ],
+              [
+                "limb",
+                8,
+                25000
+              ]
+            ],
+            "parts_columns": [
+              "part",
+              "growth_weeks",
+              "cost"
+            ],
+            "stress": {
+              "cyber_per_point": 100,
+              "bioware_attribute_therapy_daily": 100
+            }
+          }
+        }
+      ]
+    },
+    {
+      "physical_pdf_page": 153,
+      "printed_page": 152,
+      "nominal_printed_position": 152,
+      "disposition": "original_visually_examined_existing_appendix_evidence_routed",
+      "facts": [],
+      "route": {
+        "section": "brainware, communications, matrixware, riggerware",
+        "prior": [
+          "PR45",
+          "M&M manifest equipment receipts"
+        ],
+        "hold": "Chipjack Expert Driver formula variant and identity conflicts preserved"
+      }
+    },
+    {
+      "physical_pdf_page": 154,
+      "printed_page": 153,
+      "nominal_printed_position": 153,
+      "disposition": "original_visually_examined_existing_appendix_evidence_routed",
+      "facts": [],
+      "route": {
+        "section": "riggerware continuation, senseware, bodyware",
+        "prior": [
+          "PR45",
+          "M&M manifest equipment receipts"
+        ],
+        "hold": "p153 chemical analyzer, GPS, Superflash and all registered conflicts unchanged"
+      }
+    },
+    {
+      "physical_pdf_page": 155,
+      "printed_page": 154,
+      "nominal_printed_position": 154,
+      "disposition": "original_visually_examined_existing_appendix_evidence_routed",
+      "facts": [],
+      "route": {
+        "section": "bodyware",
+        "prior": [
+          "PR45",
+          "PR47",
+          "M&M manifest equipment receipts"
+        ]
+      }
+    },
+    {
+      "physical_pdf_page": 156,
+      "printed_page": 155,
+      "nominal_printed_position": 155,
+      "disposition": "original_visually_examined_existing_appendix_evidence_routed",
+      "facts": [],
+      "route": {
+        "section": "cyberlimbs, enhancements and cyberweapon game stats",
+        "prior": [
+          "PR47",
+          "M&M manifest p155 equipment receipts"
+        ]
+      }
+    },
+    {
+      "physical_pdf_page": 157,
+      "printed_page": 156,
+      "nominal_printed_position": 156,
+      "disposition": "original_visually_examined_existing_appendix_evidence_routed",
+      "facts": [],
+      "route": {
+        "section": "cyberweapon continuation, bioware and applied compounds",
+        "prior": [
+          "PR49",
+          "PR53",
+          "M&M manifest p156 receipts"
+        ]
+      }
+    },
+    {
+      "physical_pdf_page": 158,
+      "printed_page": 157,
+      "nominal_printed_position": 157,
+      "disposition": "original_visually_examined_existing_appendix_evidence_routed",
+      "facts": [],
+      "route": {
+        "section": "chemistry, application gear, hazmat and game drug effect tables",
+        "prior": [
+          "PR53",
+          "M&M manifest equipment table coverage"
+        ],
+        "remaining": "Residual p157 effect or purchase fields only where existing evidence lacks a cell; do not repeat confirmed rows."
+      }
+    },
+    {
+      "physical_pdf_page": 159,
+      "printed_page": 158,
+      "nominal_printed_position": 158,
+      "disposition": "original_visually_examined_existing_appendix_evidence_routed",
+      "facts": [],
+      "route": {
+        "section": "game purchase tables, magic compounds, nanotechnology",
+        "prior": [
+          "PR51",
+          "PR53",
+          "M&M manifest equipment table coverage"
+        ],
+        "remaining": "Residual p158 fields and registered Retinal Tailors/Gemini variants remain for existing owner; no new exact cell acceptance."
+      }
+    },
+    {
+      "physical_pdf_page": 160,
+      "printed_page": 159,
+      "nominal_printed_position": 159,
+      "disposition": "index_only",
+      "facts": []
+    },
+    {
+      "physical_pdf_page": 161,
+      "printed_page": 160,
+      "nominal_printed_position": 160,
+      "disposition": "index_only",
+      "facts": []
+    }
+  ],
+  "receiver_comparisons": [
+    {
+      "path": "procedures/damage/bioware-stress-repair.yml",
+      "blob": "a175c522fba933b9c02694cf5c6abfc5eb7c572f",
+      "fields": [
+        "/data/minimum_stress_after_damage",
+        "/data/magic_healing",
+        "/data/self_healing"
+      ],
+      "finding": "matches selected p131"
+    },
+    {
+      "path": "rules/damage/attribute-damage.yml",
+      "blob": "a7eb15267847ce80031db23c93cc32cfa94e00d2",
+      "fields": [
+        "/data/attribute_stress_repair"
+      ],
+      "finding": "matches; zero floor differs from bioware"
+    },
+    {
+      "path": "rules/damage/stress-points.yml",
+      "blob": "8894ee4553c8a40e0080e47009d06ac56b2579f4",
+      "fields": [
+        "/data/upkeep",
+        "/data/voluntary_attribute_stress"
+      ],
+      "finding": "matches optional upkeep example and one-die limit"
+    },
+    {
+      "path": "rules/damage/consciousness.yml",
+      "blob": "448a538e797e807e31d654c908ab838dc1490d5f",
+      "fields": [
+        "/data/consciousness_test",
+        "/data/revival",
+        "/data/retaining_consciousness",
+        "/data/disablement"
+      ],
+      "finding": "matches selected triggers, durations and TNs"
+    },
+    {
+      "path": "rules/damage/scarring.yml",
+      "blob": "0e99d9251644744872fce83fe38f4784dc6c27d5",
+      "fields": [
+        "/data/modifiers",
+        "/data/successes_to_scar",
+        "/data/removal",
+        "/data/nanosurgery"
+      ],
+      "finding": "all eight modifier and four outcome bands match"
+    },
+    {
+      "path": "rules/damage/dermal-armor-damage.yml",
+      "blob": "2552684048fcbad5254a31f82609e8ae04824a49",
+      "fields": [
+        "/data/non_self_repairing_damage_results",
+        "/data/spray_bonder",
+        "/data/missed_time_limit"
+      ],
+      "finding": "matches"
+    },
+    {
+      "path": "options/healing/expanded-first-aid.yml",
+      "blob": "54eca4b0b8a871d97ff6f2a0608d3f7a80cb85af",
+      "fields": [
+        "/data/patient_modifiers",
+        "/data/body_attribute_modifiers",
+        "/data/condition_modifiers"
+      ],
+      "finding": "all 14 modifiers match"
+    },
+    {
+      "path": "options/healing/expanded-doctoring.yml",
+      "blob": "5b4bc48d0c1dd8ea3ba2c0a9d61dbbf6d4143480",
+      "fields": [
+        "/data/care_conditions",
+        "/data/natural_body_and_willpower",
+        "/data/doctor_biotech_extended_care",
+        "/data/bioware",
+        "/data/undocumented_cyberware",
+        "/data/documented_cyberware"
+      ],
+      "finding": "selected table bands match"
+    },
+    {
+      "path": "options/healing/box-by-box.yml",
+      "blob": "67855c98967d1c5b052c2fdbb1084727f7eeb75d",
+      "fields": [
+        "/data/optional_healing_table",
+        "/data/without_medical_care",
+        "/data/with_medical_care"
+      ],
+      "finding": "matches literal time formula and existing ambiguity note"
+    },
+    {
+      "path": "rules/damage/mm-wound-effect-interactions-p134.yml",
+      "blob": "b668bf4ab173bf7ca2b0778dbdbbae66c1b283b2",
+      "fields": [
+        "/data/called_shot",
+        "/data/deadlier_over_damage"
+      ],
+      "finding": "matches"
+    },
+    {
+      "path": "entities/medical/medkit.yml",
+      "blob": "46ec6627109a9152c3adc8c245140ba496d313e9",
+      "fields": [
+        "/intrinsic",
+        "/data/user_without_Biotech",
+        "/data/user_with_Biotech"
+      ],
+      "finding": "matches"
+    },
+    {
+      "path": "entities/medical/medical-shop.yml",
+      "blob": "aa7e296bd387174665542f2e34d04fe4c7f89443",
+      "fields": [
+        "/intrinsic",
+        "/data/capacity",
+        "/data/permits",
+        "/data/components",
+        "/data/access_and_grade"
+      ],
+      "finding": "matches selected anchors including exponent 3"
+    },
+    {
+      "path": "entities/medical/medical-facility.yml",
+      "blob": "e27444088b49bf71c684633f446dd3ae194281c6",
+      "fields": [
+        "/intrinsic",
+        "/data/capacity",
+        "/data/permits",
+        "/data/components",
+        "/data/access_and_grade"
+      ],
+      "finding": "matches selected anchors including exponent 4"
+    },
+    {
+      "path": "rules/medical/fasa7126-mobile-medical-shop.yml",
+      "blob": "532c9558539290bb9e841f92222940b2e5c3818b",
+      "fields": [
+        "/data/mobile_clinic",
+        "/data/vehicle_design"
+      ],
+      "finding": "matches; vehicle modification table separately routed"
+    },
+    {
+      "path": "entities/medical/valkyrie-module.yml",
+      "blob": "41f84a197592c2588d64ea20ee7b1887e08ce561",
+      "fields": [
+        "/data/telepresence",
+        "/data/design_specifications",
+        "/data/customization_specifications"
+      ],
+      "finding": "matches selected numeric fields"
+    },
+    {
+      "path": "rules/surgery/body-parts.yml",
+      "blob": "0245cd5fa0e6188aae33428ffd85187fd9cdbf5e",
+      "fields": [
+        "/data/transplanted_parts",
+        "/data/donated_parts/generic_cost_multiplier",
+        "/data/cloned_parts"
+      ],
+      "finding": "matches"
+    },
+    {
+      "path": "rules/surgery/provider-ratings.yml",
+      "blob": "356e5fda9a56ff309e22c74013327eb5397d5133",
+      "fields": [
+        "/data/emergency_care",
+        "/data/non_emergency_ratings"
+      ],
+      "finding": "all 16 emergency rating rows and seven provider rows match"
+    },
+    {
+      "path": "procedures/surgery/find-provider.yml",
+      "blob": "4b40bbb8341c9f708abf2f1c28670b91878deecf",
+      "fields": [
+        "/data/search",
+        "/data/access"
+      ],
+      "finding": "matches selected numeric modifiers, retains cap note"
+    },
+    {
+      "path": "procedures/surgery/operation.yml",
+      "blob": "e66fe22b10361eefc28ab30faa7de5df22918679",
+      "fields": [
+        "/data/procedural_list",
+        "/data/medical_profile"
+      ],
+      "finding": "matches, exact profile fields already here"
+    },
+    {
+      "path": "procedures/surgery/diagnosis-profile.yml",
+      "blob": "1a67bad242cc75b0ddff5a0dc995f76fda850e2d",
+      "fields": [
+        "/stages/1/test_or_action"
+      ],
+      "finding": "summary lacks 48h, TN4 and 1/4 presence; consume existing operation data rather than duplicate"
+    },
+    {
+      "path": "rules/surgery/implant-detection.yml",
+      "blob": "ed6dde874f85257b978198e99ad88993b25eba10",
+      "fields": [
+        "/data/target_numbers_clinic_hospital",
+        "/data/details_by_successes",
+        "/data/base_scan_minutes"
+      ],
+      "finding": "matches"
+    },
+    {
+      "path": "procedures/surgery/planning.yml",
+      "blob": "275e7869fd5081000ae62a6372325b08b63453dd",
+      "fields": [
+        "/data/option_selection",
+        "/data/planning_time_hours",
+        "/data/planning_time_multipliers",
+        "/data/medicine_test",
+        "/data/surgical_data_size_mp"
+      ],
+      "finding": "matches selected anchors"
+    },
+    {
+      "path": "rules/surgery/surgical-test.yml",
+      "blob": "7b2eb5f2864551e66e0f07544b62292d2c93619f",
+      "fields": [
+        "/data/modifiers",
+        "/resolution/steps",
+        "/data/anesthesia"
+      ],
+      "finding": "matches selected table fields"
+    },
+    {
+      "path": "procedures/surgery/implant.yml",
+      "blob": "0308bcde0457bce77fd5f81a8ce874b8c4ddb25b",
+      "fields": [
+        "/data/install",
+        "/data/remove",
+        "/data/repair_stress",
+        "/data/repair_failure",
+        "/data/upgrade"
+      ],
+      "finding": "matches selected fields"
+    },
+    {
+      "path": "procedures/surgery/therapeutic.yml",
+      "blob": "68f37373c1b3be48a77f08efe51c19af99ec53e3",
+      "fields": [
+        "/data/target_numbers",
+        "/data/minimum_successes",
+        "/data/correct_stress",
+        "/data/correct_failure"
+      ],
+      "finding": "matches"
+    },
+    {
+      "path": "procedures/surgery/transplant.yml",
+      "blob": "4544f5164bdf86e017086629a094f6131886a66a",
+      "fields": [
+        "/data/install_bioware",
+        "/data/remove_bioware",
+        "/data/transplant_organ_or_limb"
+      ],
+      "finding": "matches"
+    },
+    {
+      "path": "procedures/surgery/trauma.yml",
+      "blob": "dbb1ddbc447f5823932392b5fb2daa1602096127",
+      "fields": [
+        "/data/requirement",
+        "/data/target_number",
+        "/data/treat_deadly_wounds",
+        "/data/treat_permanent_damage"
+      ],
+      "finding": "matches selected thresholds and retry"
+    },
+    {
+      "path": "options/surgery/surgical-options.yml",
+      "blob": "47c8318e53252fab10ce281a51c26a194cda1bde",
+      "fields": [
+        "/data/negative_options",
+        "/data/positive_options/bio_index_reduction",
+        "/data/positive_options/essence_reduction",
+        "/data/positive_options/essence_slot",
+        "/data/positive_options/nanosurgery"
+      ],
+      "finding": "selected visible receiver fields match; other positive options extracted but not compared to truncated receiver"
+    },
+    {
+      "path": "rules/surgery/surgery-damage.yml",
+      "blob": "327117a7a8f445690f097e6a81dd45a0f7246116",
+      "fields": [
+        "/data/procedure_wounds",
+        "/data/implant_damage",
+        "/data/exceptions"
+      ],
+      "finding": "all 10 implant damage rows match"
+    },
+    {
+      "path": "rules/surgery/surgical-costs.yml",
+      "blob": "e378264b5fa5b18b1b0ccfc00db01682c6547731",
+      "fields": [
+        "/data/paramedic_first_aid",
+        "/data/doctor_services",
+        "/data/provider_charges",
+        "/data/doctor_provider_multipliers",
+        "/data/outpatient_per_day",
+        "/data/body_parts",
+        "/data/stress_repair"
+      ],
+      "finding": "matches selected whole cost table"
+    }
+  ],
+  "normalization_candidates": [
+    {
+      "issue": "profiling consumer binding",
+      "receiver": "procedures/surgery/diagnosis-profile.yml",
+      "existing_exact": "procedures/surgery/operation.yml",
+      "pointer": "/data/medical_profile",
+      "action": "Reuse 48 hours, Medicine TN4, quarter presence and qualifications in runtime or normalized composition; no new canonical duplicate."
+    },
+    {
+      "issue": "box-by-box time",
+      "pdf": 135,
+      "action": "Retain literal 24*wound modifiers, not entire TN; no invented minimum or default. Existing record notes ambiguity."
+    },
+    {
+      "issue": "provider base rating versus bonus cap",
+      "pdf": [
+        144,
+        145
+      ],
+      "action": "Retain printed +1 per extra success max6 and delta base8; no inferred reduction or general override."
+    },
+    {
+      "issue": "vehicle clinic design",
+      "pdf": 140,
+      "action": "Rigger 2-specific table directly captured; locate existing receiving entity and compare R3 Revised separately under relevant source ownership."
+    },
+    {
+      "issue": "appendix",
+      "pdf": [
+        153,
+        159
+      ],
+      "action": "Reuse earlier PR45/47/49/51/53 and live manifest exact receipts; residual unverified cells remain with Augmentation owner. Preserve all existing p46, p56, p78 and p153 restrictions/holds and all identity variants."
+    }
+  ],
+  "tests": {
+    "scope": "Executed JS arithmetic and structural assertions on source-derived fields; not runtime engine tests or original-gate receipts.",
+    "passed": 40,
+    "failed": 0,
+    "cases": [
+      {
+        "id": "page_range",
+        "actual": [
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161
+        ],
+        "expected": [
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161
+        ]
+      },
+      {
+        "id": "partial_pages",
+        "actual": 20,
+        "expected": 20
+      },
+      {
+        "id": "routed_appendix",
+        "actual": 7,
+        "expected": 7
+      },
+      {
+        "id": "art_index",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "id": "bioware_floor",
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "id": "attribute_floor",
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "id": "conscious_TN",
+        "actual": 12,
+        "expected": 12
+      },
+      {
+        "id": "disablement_threshold",
+        "actual": 2,
+        "expected": 2
+      },
+      {
+        "id": "scar_mod_rows",
+        "actual": 8,
+        "expected": 8
+      },
+      {
+        "id": "first_aid_rows",
+        "actual": 14,
+        "expected": 14
+      },
+      {
+        "id": "bonder_per_application",
+        "actual": 50,
+        "expected": 50
+      },
+      {
+        "id": "doctoring_body_and_willpower",
+        "actual": -3,
+        "expected": -3
+      },
+      {
+        "id": "healing_hours",
+        "actual": 36,
+        "expected": 36
+      },
+      {
+        "id": "healing_zero_success",
+        "actual": 144,
+        "expected": 144
+      },
+      {
+        "id": "medical_hours_per_day",
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "id": "overdamage_groups",
+        "actual": 2,
+        "expected": 2
+      },
+      {
+        "id": "medkit_3",
+        "actual": 200,
+        "expected": 200
+      },
+      {
+        "id": "clinic_3",
+        "actual": 68600,
+        "expected": 68600
+      },
+      {
+        "id": "hospital_3",
+        "actual": 26244000,
+        "expected": 26244000
+      },
+      {
+        "id": "clinic_memory",
+        "actual": 900,
+        "expected": 900
+      },
+      {
+        "id": "mobile_staff",
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "id": "vehicle_design_R3",
+        "actual": 1029,
+        "expected": 1029
+      },
+      {
+        "id": "vehicle_custom_R3",
+        "actual": 274400,
+        "expected": 274400
+      },
+      {
+        "id": "Valkyrie_control_pool",
+        "actual": 2,
+        "expected": 2
+      },
+      {
+        "id": "generic_part",
+        "actual": 3000,
+        "expected": 3000
+      },
+      {
+        "id": "emergency_total",
+        "actual": -5,
+        "expected": -5
+      },
+      {
+        "id": "hospital_roll",
+        "actual": 4,
+        "expected": 4
+      },
+      {
+        "id": "doctor_roll",
+        "actual": 6,
+        "expected": 6
+      },
+      {
+        "id": "emergency_rows",
+        "actual": 16,
+        "expected": 16
+      },
+      {
+        "id": "search_example",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "id": "provider_rows",
+        "actual": 7,
+        "expected": 7
+      },
+      {
+        "id": "profile_presence",
+        "actual": 12,
+        "expected": 12
+      },
+      {
+        "id": "positive_option_limit",
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "id": "alpha_install_base_hours",
+        "actual": 144,
+        "expected": 144
+      },
+      {
+        "id": "alpha_plan_memory",
+        "actual": 288,
+        "expected": 288
+      },
+      {
+        "id": "trauma_example",
+        "actual": 6,
+        "expected": 6
+      },
+      {
+        "id": "implant_damage_rows",
+        "actual": 10,
+        "expected": 10
+      },
+      {
+        "id": "nanosurgery_time",
+        "actual": 24,
+        "expected": 24
+      },
+      {
+        "id": "bioware_removal_stress",
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "id": "surgical_fee_example",
+        "actual": 1600,
+        "expected": 1600
+      }
+    ]
+  },
+  "next_cursor": {
+    "source": "FASA7126",
+    "physical_remaining": 0,
+    "unresolved": "Earlier held and partially extracted scopes, plus routed appendix cells not yet individually matched; normalize with existing owner. Next distinct eligible direct source per Track A is Cannon Companion PDF1, subject to live coordinator assignment and deduplication."
+  },
+  "limits": [
+    "No full-field or formal acceptance claim. Prior PDF1-131 packets remain selective and registered holds unchanged.",
+    "No canonical changes or main checkpoint, owner, schedule or source assignment changes. No restricted write replay, scans or full prose, or paid API calls."
+  ]
+}
