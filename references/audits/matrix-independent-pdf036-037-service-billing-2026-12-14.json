@@ -1,0 +1,275 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-14",
+  "packet": "MTX-sprint-PDF36-37-service-cost-billing-independent-bindings",
+  "coordinator_commit": "e007a3a340dde1330eae2f9dbd9054e17a1b596f",
+  "ledger_blob": "6b77eed7245d0532fdd57f40e3e2e3821dbbbd9b",
+  "manifest_blob": "592fbf0f3adf53707369d385b5d07805a6dc2c97",
+  "sprint_handoff": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210",
+  "source": {
+    "catalog": "FASA7909",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "verification": "Owner's private original retrieved; SHA256 recomputed locally; PDF page count 175; printed labels 35 and 36 confirmed visually."
+  },
+  "prior_evidence": {
+    "PR37": {
+      "blob": "881664049d6ff2530134ee0af28572efc1d04f2f",
+      "note": "Actual PDF36–37 observations inspected; reconnection rate and price rows previously covered and excluded."
+    },
+    "PR38": {
+      "head": "af5aea77ba83a4c34539d19804024f414207baef",
+      "note": "Changed folio reviews are PDF1–30 and 81–175; gameplay test file checked, no billing matches."
+    },
+    "PR40": {
+      "head": "730a3507e3daab9b87473e7214e275d6f3a0c17b",
+      "note": "PDF96–103, distinct scope."
+    },
+    "PR81": {
+      "note": "Consumed by coordinator, eleven existing pool leaves, no overlap."
+    },
+    "validator_input_fragments": {
+      "bytes": 687560,
+      "sha256": "987906000ccb706060d219fd69aff0ef31b02355564ad040793bb904251f2120",
+      "note": "Private December 11 validator fragment assembly inspected for exact receiver and four leaf names; none found; not an F09 receipt substitute."
+    }
+  },
+  "receiver": {
+    "path": "rules/matrix/matrix-service-pricing-p35-36.yml",
+    "blob": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+    "registered_semantic_commit": "d6474934abce21db2a013f2f4fc1bc77d8970ff8",
+    "registration": "/matrix_service_pricing_recovery_2026_11_23_2232/verified_semantic_records/0",
+    "gate": "verified",
+    "scope": "Original publisher extraction closed; independent field binding only."
+  },
+  "pages": [
+    {
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "heading": "Services and Costs",
+      "witness_sha256": {
+        "full_1_5x": "eed54a2fb09a2a8cf7f3c3b37eb9e500a87b5497241a92759c9c4c6441a22e3a",
+        "clip_3x_315_320_594_555": "0cbaba9cd6d03f85f807c3789681b3a0840de35e3272b00b0fd51468e1c86495"
+      }
+    },
+    {
+      "physical_pdf_page": 37,
+      "printed_page": 36,
+      "heading": "Satellite Channel Reception (lifestyle exception only)",
+      "witness_sha256": {
+        "full_1_5x": "d0b3deabe7b3600f6406fedfe088fb49e1d5e13051794cde0fc03ab7ec1d4a50",
+        "clip_3x_40_310_300_405": "09cd315a50a98fea5ac6ecb0f9cec3cb68c4ad293d62376015cbe043ed6afa1f"
+      }
+    }
+  ],
+  "passes": [
+    "Full-page visuals and text layer checked for page labels, heading and scoped billing rules.",
+    "Separate enlarged source clips checked for typical versus mandatory surcharge, one-week deadline, real/fake SIN and threshold semantics, GM discretion, and satellite exception."
+  ],
+  "bindings": [
+    {
+      "pointer": "/data/billing/typical_overdue_percent",
+      "physical_pdf_pages": [
+        36
+      ],
+      "printed_pages": [
+        35
+      ],
+      "expected_type": "number",
+      "canonical_value": 10,
+      "registered_value": 10,
+      "source_observation": "PDF36 / printed 35, Services and Costs — monthly charges carry a typical overdue surcharge of 10%; not a mandatory immutable rate.",
+      "disposition": "original_matches_existing_value"
+    },
+    {
+      "pointer": "/data/billing/termination_after_overdue_days",
+      "physical_pdf_pages": [
+        36
+      ],
+      "printed_pages": [
+        35
+      ],
+      "expected_type": "number",
+      "canonical_value": 7,
+      "registered_value": 7,
+      "source_observation": "PDF36 / printed 35 — unpaid beyond a one-week payment window from due date leads to loss of access. Seven days is the unit conversion; exact time-of-day convention unstated.",
+      "disposition": "original_matches_existing_value"
+    },
+    {
+      "pointer": "/data/billing/lifestyle_eligibility",
+      "physical_pdf_pages": [
+        36,
+        37
+      ],
+      "printed_pages": [
+        35,
+        36
+      ],
+      "expected_type": "string",
+      "canonical_value": "A real or false SIN allows the listed lifestyle threshold; without either, the service is included at the next higher lifestyle. Satellite has no listed lifestyle inclusion.",
+      "registered_value": "A real or false SIN allows the listed lifestyle threshold; without either, the service is included at the next higher lifestyle. Satellite has no listed lifestyle inclusion.",
+      "source_observation": "PDF36 / printed 35 — at or above listed lifestyle with genuine or fake SIN; without either, threshold rises one tier. Basic example Low versus Middle. PDF37 / printed 36 satellite row explicitly has no lifestyle inclusion.",
+      "disposition": "original_matches_existing_value"
+    },
+    {
+      "pointer": "/data/billing/gm_discretion",
+      "physical_pdf_pages": [
+        36
+      ],
+      "printed_pages": [
+        35
+      ],
+      "expected_type": "string",
+      "canonical_value": "The GM may adjust prices; Negotiation Tests may reduce the unregistered-service fee.",
+      "registered_value": "The GM may adjust prices; Negotiation Tests may reduce the unregistered-service fee.",
+      "source_observation": "PDF36 / printed 35 — GM price adjustments allowed; players may attempt Negotiation for cheaper unregistered service. No automatic discount magnitude or target number supplied here.",
+      "disposition": "original_matches_existing_value"
+    }
+  ],
+  "checks": [
+    {
+      "name": "live receiver blob",
+      "actual": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "expected": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "pass": true
+    },
+    {
+      "name": "registered receiver blob",
+      "actual": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "expected": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "pass": true
+    },
+    {
+      "name": "source hash",
+      "actual": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+      "expected": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+      "pass": true
+    },
+    {
+      "name": "typical_overdue_percent live",
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "name": "typical_overdue_percent historical",
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "name": "termination_after_overdue_days live",
+      "actual": 7,
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "name": "termination_after_overdue_days historical",
+      "actual": 7,
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "name": "lifestyle_eligibility live",
+      "actual": "A real or false SIN allows the listed lifestyle threshold; without either, the service is included at the next higher lifestyle. Satellite has no listed lifestyle inclusion.",
+      "expected": "A real or false SIN allows the listed lifestyle threshold; without either, the service is included at the next higher lifestyle. Satellite has no listed lifestyle inclusion.",
+      "pass": true
+    },
+    {
+      "name": "lifestyle_eligibility historical",
+      "actual": "A real or false SIN allows the listed lifestyle threshold; without either, the service is included at the next higher lifestyle. Satellite has no listed lifestyle inclusion.",
+      "expected": "A real or false SIN allows the listed lifestyle threshold; without either, the service is included at the next higher lifestyle. Satellite has no listed lifestyle inclusion.",
+      "pass": true
+    },
+    {
+      "name": "gm_discretion live",
+      "actual": "The GM may adjust prices; Negotiation Tests may reduce the unregistered-service fee.",
+      "expected": "The GM may adjust prices; Negotiation Tests may reduce the unregistered-service fee.",
+      "pass": true
+    },
+    {
+      "name": "gm_discretion historical",
+      "actual": "The GM may adjust prices; Negotiation Tests may reduce the unregistered-service fee.",
+      "expected": "The GM may adjust prices; Negotiation Tests may reduce the unregistered-service fee.",
+      "pass": true
+    }
+  ],
+  "regressions": {
+    "model": "Independent illustrative billing model; no production engine execution. Checks use exact current receiver data. Avoid exact day-seven time-of-day assumption, compounded late charges, invented negotiation TN or discount formula.",
+    "cases": [
+      {
+        "name": "100 nuyen illustrative monthly amount at typical rate",
+        "actual": 10,
+        "expected": 10,
+        "pass": true
+      },
+      {
+        "name": "Six days late, still inside window",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "Eight days late and unpaid, outside window",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "Basic, Low, genuine SIN",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "Basic, Low, fake SIN",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "Basic, Low, no SIN",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "Basic, Middle, no SIN",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "Basic, High, no SIN",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "Satellite, Luxury, genuine SIN",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "name": "Satellite, Luxury, no SIN",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      }
+    ],
+    "additional_unexecuted_behavior_requirements": [
+      "Negotiation is an attempt, not a guaranteed reduction; GM can change listed prices.",
+      "Do not invent rounding, compounding, repeated surcharges or timing inside day seven."
+    ]
+  },
+  "corrections": [],
+  "remaining": "Four assigned leaves exhausted; no fallback authorized. F09/F10 and whole-folio certification remain separate; no historical journal rehash claimed for this pricing record.",
+  "scope_exclusions": [
+    "Reconnection value, other price rows, wireless, account rules and closed/restricted fields excluded from new credit."
+  ],
+  "new_scoped_project_folios": 0,
+  "canonical_writes": 0,
+  "paid_api_calls": 0
+}
