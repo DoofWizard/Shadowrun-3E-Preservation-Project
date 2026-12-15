@@ -1,0 +1,318 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-14",
+  "packet": "MTX-sprint-PDF36-37-service-benefit-inclusions-independent-bindings",
+  "coordinator_commit": "373e218f919337a58d6012100db59e26077b6eb2",
+  "sprint_handoff": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210",
+  "manifest_blob": "592fbf0f3adf53707369d385b5d07805a6dc2c97",
+  "source": {
+    "catalog": "FASA7909",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "verification": "Fresh owner Drive PDF downloaded privately; local byte length, SHA256 and physical page count computed. Both full-page PNG witnesses exactly reproduced."
+  },
+  "pages": [
+    {
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "heading": "Services and Costs — Basic Matrix Service",
+      "full_1_5x_png_sha256": "eed54a2fb09a2a8cf7f3c3b37eb9e500a87b5497241a92759c9c4c6441a22e3a"
+    },
+    {
+      "physical_pdf_page": 37,
+      "printed_page": 36,
+      "heading": "Satellite Channel Reception",
+      "full_1_5x_png_sha256": "d0b3deabe7b3600f6406fedfe088fb49e1d5e13051794cde0fc03ab7ec1d4a50"
+    }
+  ],
+  "passes": [
+    "First pass: full-page images and original text layer, bounded to named service benefits.",
+    "Second pass: independent 3x crops of Basic and Satellite paragraphs; confirmed nonexhaustive Basic examples, ordinary local channel coverage, dish condition, and conjunctive subscription status."
+  ],
+  "prior_evidence": {
+    "PR37": "Actual PDF36/37 rows explicitly limited to prices and lifestyle; no exact member bindings.",
+    "PR38": "Actual patch searched; no exact pointer matches.",
+    "PR40": "Connector returned zero patch bytes; coordinator identifies PDF96–103 scope, not independently counted.",
+    "PR82_85": "Actual patches checked for exact pointer overlap; none.",
+    "claim": "Current main commit and open recent PRs checked; newest PR85; exclusive coordinator packet; no competing exact packet found.",
+    "historical_receipts": "Manifest registration and registered semantic receiver directly retrieved; historical archive bytes not rehashed."
+  },
+  "receiver": {
+    "path": "rules/matrix/matrix-service-pricing-p35-36.yml",
+    "blob": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+    "registered_semantic_commit": "d6474934abce21db2a013f2f4fc1bc77d8970ff8",
+    "registration": "/matrix_service_pricing_recovery_2026_11_23_2232/verified_semantic_records/0",
+    "gate": "verified"
+  },
+  "bindings": [
+    {
+      "pointer": "/data/monthly_prices/0/included_services/0",
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "expected_type": "string",
+      "source_observation": "Voice calls",
+      "canonical_value": "commcalls",
+      "registered_value": "commcalls",
+      "disposition": "matches_source_meaning"
+    },
+    {
+      "pointer": "/data/monthly_prices/0/included_services/1",
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "expected_type": "string",
+      "source_observation": "Electronic mail",
+      "canonical_value": "email",
+      "registered_value": "email",
+      "disposition": "matches_source_meaning"
+    },
+    {
+      "pointer": "/data/monthly_prices/0/included_services/2",
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "expected_type": "string",
+      "source_observation": "Fax service",
+      "canonical_value": "fax",
+      "registered_value": "fax",
+      "disposition": "matches_source_meaning"
+    },
+    {
+      "pointer": "/data/monthly_prices/0/included_services/3",
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "expected_type": "string",
+      "source_observation": "Ordinary local trideo channels",
+      "canonical_value": "common local trideo",
+      "registered_value": "common local trideo",
+      "disposition": "matches_source_meaning"
+    },
+    {
+      "pointer": "/data/monthly_prices/0/included_services/4",
+      "physical_pdf_page": 36,
+      "printed_page": 35,
+      "expected_type": "string",
+      "source_observation": "Matrix audio feeds",
+      "canonical_value": "Matrix audio",
+      "registered_value": "Matrix audio",
+      "disposition": "matches_source_meaning"
+    },
+    {
+      "pointer": "/data/monthly_prices/3/includes",
+      "physical_pdf_page": 37,
+      "printed_page": 36,
+      "expected_type": "string",
+      "source_observation": "Satellite trideo covers all ordinary local-network channels and worldwide broadcasts. A dish permits signal reception, while intelligible subscription broadcasts require both payment and registration.",
+      "canonical_value": "Local network and worldwide channels; reception is scrambled without registered paid subscription.",
+      "registered_value": "Local network and worldwide channels; reception is scrambled without registered paid subscription.",
+      "disposition": "existing coverage and subscription qualification match; dish condition not explicit in this receiver"
+    }
+  ],
+  "checks": [
+    {
+      "name": "current receiver blob",
+      "actual": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "expected": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "pass": true
+    },
+    {
+      "name": "registered receiver blob",
+      "actual": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "expected": "0a9bdb9000b915c897741cdf760dd19f897c3920",
+      "pass": true
+    },
+    {
+      "name": "identical receiver text",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "source pin",
+      "actual": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+      "expected": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/0 live",
+      "actual": "commcalls",
+      "expected": "commcalls",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/0 historical",
+      "actual": "commcalls",
+      "expected": "commcalls",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/1 live",
+      "actual": "email",
+      "expected": "email",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/1 historical",
+      "actual": "email",
+      "expected": "email",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/2 live",
+      "actual": "fax",
+      "expected": "fax",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/2 historical",
+      "actual": "fax",
+      "expected": "fax",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/3 live",
+      "actual": "common local trideo",
+      "expected": "common local trideo",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/3 historical",
+      "actual": "common local trideo",
+      "expected": "common local trideo",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/4 live",
+      "actual": "Matrix audio",
+      "expected": "Matrix audio",
+      "pass": true
+    },
+    {
+      "name": "/data/monthly_prices/0/included_services/4 historical",
+      "actual": "Matrix audio",
+      "expected": "Matrix audio",
+      "pass": true
+    },
+    {
+      "name": "live satellite local coverage",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "live satellite worldwide coverage",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "live satellite paid and registered qualification",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "historical satellite local coverage",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "historical satellite worldwide coverage",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "historical satellite paid and registered qualification",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "regressions": {
+    "model": "Executed independent JS list membership on live receiver and illustrative source-derived satellite eligibility model. Not production-engine tests, not a technical access procedure.",
+    "cases": [
+      {
+        "name": "listed Basic service: commcalls",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "listed Basic service: email",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "listed Basic service: fax",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "listed Basic service: common local trideo",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "listed Basic service: Matrix audio",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "name": "satellite dish=false, paid=true, registered=true",
+        "actual": "no_reception",
+        "expected": "no_reception",
+        "pass": true
+      },
+      {
+        "name": "satellite dish=true, paid=false, registered=false",
+        "actual": "scrambled",
+        "expected": "scrambled",
+        "pass": true
+      },
+      {
+        "name": "satellite dish=true, paid=true, registered=false",
+        "actual": "scrambled",
+        "expected": "scrambled",
+        "pass": true
+      },
+      {
+        "name": "satellite dish=true, paid=false, registered=true",
+        "actual": "scrambled",
+        "expected": "scrambled",
+        "pass": true
+      },
+      {
+        "name": "satellite dish=true, paid=true, registered=true",
+        "actual": "clear",
+        "expected": "clear",
+        "pass": true
+      }
+    ]
+  },
+  "corrections": [
+    {
+      "pointer": "/data/monthly_prices/0/included_services",
+      "kind": "qualification_candidate",
+      "observation": "Source lists examples, not an exhaustive closed list. Existing five members match; no change to quantities or automatic creation of new benefits.",
+      "proposed": "Mark enumeration nonexhaustive in source-faithful metadata if authorized; unknown service is not automatically granted or rejected merely by this list.",
+      "status": "publisher assessment and closed-scope owner permission required; no canonical write."
+    },
+    {
+      "pointer": "/data/monthly_prices/3/includes",
+      "kind": "qualification_candidate",
+      "observation": "Source specifies reception with a satellite dish; this condition is not explicit in the existing service string. The subscription requirement is already present.",
+      "proposed": "Preserve the dish prerequisite for this fictional service and distinguish receiving scrambled broadcast from clear subscription reception; assess existing cross-record coverage before adding any duplicate.",
+      "status": "publisher assessment and closed-scope owner permission required; no canonical write."
+    }
+  ],
+  "context_not_counted": [
+    "Basic service includes an MSP account and a single commcode. Account coverage is outside the five released list-member fields; not claimed as a new missing field. Prior PR83 already covers commcode and no premium/sim allowance.",
+    "Satellite no lifestyle inclusion is settled. No technical access methods or subscription bypass examined. No changes to PR84 held entitlement."
+  ],
+  "remaining": "Six assigned leaves/groups reviewed; five exact matches and one string with matched core meaning plus qualification candidate; two candidate qualifications total, not two new canonical corrections. No second authorized packet. No whole-folio, F09/F10 or global acceptance credit."
+}
