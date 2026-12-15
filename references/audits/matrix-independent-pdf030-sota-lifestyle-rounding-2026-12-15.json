@@ -1,0 +1,145 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-15",
+  "packet": "MTX-sprint-PDF30-SOTA-lifestyle-rounding-binding",
+  "coordinator_commit": "ed66852ab0b8b185780a38e4c3a6e1dcfbd1937a",
+  "manifest_blob": "ccfdf7ebde293c0ecbb6bf77ef2eb56ce781a50d",
+  "source": {
+    "catalog": "FASA7909",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "verification": "Original private PDF materialized and SHA256 and page count recomputed with local Python/PyMuPDF."
+  },
+  "page": {
+    "physical_pdf_page": 30,
+    "printed_page": 29,
+    "heading": "Lifestyle and SOTA",
+    "location": "Bottom of left column",
+    "witness_sha256": {
+      "pymupdf_full_1_5x": "ea486db2fb9b16bb36395272efec353a6d46cbf5b1de787bbd840739bded73f9",
+      "pymupdf_full_2_5x": "24ef224a75e16357b02aa1f3f9fb9a4fb4d3313e38d524fa05e3d8e76f8c8151"
+    },
+    "passes": [
+      "Visual read of 1.5x original confirms printed page and round-down parenthetical following Luxury reduction.",
+      "Second 2.5x visual read confirms explicit direction is downward rounding, in lifestyle percentage-reduction context, not the separate utility factor formula."
+    ],
+    "receiver": "rules/matrix/matrix-sota-advancement-maintenance-p29.yml",
+    "binding": {
+      "pointer": "/data/lifestyle_reduction_percent/rounding",
+      "type": "string",
+      "canonical_value": "Round down",
+      "source_observation": "The optional SOTA lifestyle discount paragraph specifies downward rounding, parenthetically following the Luxury percentage.",
+      "disposition": "original_matches_existing_value",
+      "qualification": "The source does not provide a worked lifestyle rounding example; this binding preserves direction only, without adjudicating whether the discount or resulting factor is the rounded intermediate, or extending the parenthetical beyond its printed context. No new percentage credit."
+    }
+  },
+  "prior_evidence": {
+    "PR38": {
+      "blob": "3a5f304111eaac7795d4b2430343fa83b6bca1a8",
+      "disposition": "Actual audit read; parent pointer corroborates rounding, no exact independently executed leaf binding."
+    },
+    "PR40": {
+      "blob": "47d3994058942929614530a4d5e45bf48204737e",
+      "disposition": "Actual audit read; exact pointer absent."
+    },
+    "PR73": {
+      "blob": "08b7feb293f09062d17bda397cb08ff06b97da9b",
+      "disposition": "Actual audit read; exact pointer absent."
+    },
+    "PR95": {
+      "blob": "004d9040c1552ae944b85016548afa7594257e53",
+      "disposition": "Actual audit read; exact pointer absent."
+    },
+    "PR96": {
+      "blob": "98515d8468b355eca76290ea1ed0a0ae07871d8f",
+      "disposition": "Actual audit read; five table outcomes distinct."
+    },
+    "dec11": {
+      "disposition": "Prior authenticated partial receipt and typed addendum evidence reused via current coordinator ledger; raw standalone receipts not reread or rehashed in this pass. Coordinator checked exact pointer absent from executed bindings.",
+      "partial_sha256": "6757b2c82038cde3db739019462355054e9d89cf4bc2aee5ac50c8066b05a25d",
+      "typed_sha256": "520f727cf067e43f20e54141a114aa3432c8392aaa2f2143253e9b69d8a67fb7"
+    }
+  },
+  "checks": [
+    {
+      "ref": "ed66852ab0b8b185780a38e4c3a6e1dcfbd1937a",
+      "blob": "4c7867cc968dabd690f854292e474c57f10d9136",
+      "actual": "Round down",
+      "passed": true
+    },
+    {
+      "ref": "a1fa98e61e7b8f0c5122b4af867e827b15f2e3ec",
+      "blob": "b750cf9ab451d6dd00e32084459c378cec0aa5ca",
+      "actual": "Round down",
+      "passed": true
+    },
+    {
+      "ref": "0d1a51873f2f881c411ebe5bc8ad9868f6a583dd",
+      "blob": "4c7867cc968dabd690f854292e474c57f10d9136",
+      "actual": "Round down",
+      "passed": true
+    }
+  ],
+  "reference_regression": {
+    "method": "Executed floor direction on nonnegative hypothetical fractional and integral inputs only. No claim about operand or production engine.",
+    "model_source": "input => Math.floor(input)",
+    "cases": [
+      {
+        "input": 0,
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "input": 0.99,
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "input": 1,
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "input": 3.3,
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "input": 8.25,
+        "expected": 8,
+        "actual": 8,
+        "passed": true
+      },
+      {
+        "input": 9.9,
+        "expected": 9,
+        "actual": 9,
+        "passed": true
+      },
+      {
+        "input": 10,
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      }
+    ],
+    "initial_fixture_error": "First run erroneously expected floor(1)=0; corrected the integer expected value and added fractional boundary 0.99. No source or receiver changes."
+  },
+  "counts": {
+    "new_distinct_existing_field_bindings": 1,
+    "new_canonical_corrections": 0,
+    "new_scoped_project_acceptance": 0,
+    "new_formal_independent_acceptance": 0,
+    "new_historical_receipts": 0
+  },
+  "limitations": [
+    "Existing canonical string is accurate; no semantic changes authorized.",
+    "F09 nine historical transaction sets for PDF23–30 remain parked; F10 separate.",
+    "No released fallback. Ready for next distinct coordinator-authorized scope."
+  ]
+}
