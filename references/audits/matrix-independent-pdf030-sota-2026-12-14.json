@@ -1,0 +1,189 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-14",
+  "packet": "MTX-sprint-PDF30-SOTA-maintenance-remaining-qualifications",
+  "coordinator_commit": "b39097f1ce158c6f27b6a0297b777d6764cef009",
+  "ledger_blob": "ee1a36e339b8d4eaff54c1021b46ffa2a3b40bd1",
+  "manifest_blob": "53f68c9dedc1d2510eac611ddea76f1cb1bcaaee",
+  "sprint_handoff": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210",
+  "source": {
+    "catalog": "FASA7909",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "verification": "Private original reacquired; local bytes, SHA256 and PyMuPDF page count checked."
+  },
+  "prior_evidence": {
+    "PR38": {
+      "blob": "3a5f304111eaac7795d4b2430343fa83b6bca1a8",
+      "note": "PDF30 selected maintenance group covered test/payment rate, not these individual condition leaves."
+    },
+    "PR40": "Nonoverlapping PDF96–103.",
+    "dec11_partial_receipt": {
+      "sha256": "6757b2c82038cde3db739019462355054e9d89cf4bc2aee5ac50c8066b05a25d",
+      "bytes": 32792,
+      "note": "Rehashed actual receipt; these conditions were candidates, not separately normalized."
+    },
+    "dec11_typed_addendum": {
+      "sha256": "520f727cf067e43f20e54141a114aa3432c8392aaa2f2143253e9b69d8a67fb7",
+      "bytes": 12231,
+      "note": "Actual addendum inspected; all 34 PDF30 checks excluded from this new packet."
+    }
+  },
+  "page": {
+    "physical_pdf_page": 30,
+    "printed_page": 29,
+    "chapter": "The Matrix User",
+    "heading": "Optional Rule: SOTA / SOTA Factor / Maintenance Costs",
+    "receiver": "rules/matrix/matrix-sota-advancement-maintenance-p29.yml",
+    "receiver_blob": "4c7867cc968dabd690f854292e474c57f10d9136",
+    "original_semantic_commit": "a1fa98e61e7b8f0c5122b4af867e827b15f2e3ec",
+    "original_blob": "b750cf9ab451d6dd00e32084459c378cec0aa5ca",
+    "successor_commit": "0d1a51873f2f881c411ebe5bc8ad9868f6a583dd",
+    "witness_sha256": {
+      "pymupdf_full_1_5x": "ea486db2fb9b16bb36395272efec353a6d46cbf5b1de787bbd840739bded73f9",
+      "pymupdf_3x_clip_50_218_306_309": "d0942803c540b4337a413933998f2cc1096b666738c81f2e91e6bda21cf35399",
+      "pymupdf_3x_clip_320_354_584_422": "2a68c33db3d7a103fc00152fa0eadb29b1afdae27d285283c0a03e4975bf9487",
+      "pymupdf_3x_clip_320_591_584_650": "501311131fad3fa35b4e53a7d894224f3e0c95b59123dcc197017617438565a2"
+    },
+    "passes": [
+      "Full original page visually inspected; printed p29 visible; full image digest equals archived witness.",
+      "Second visual pass on three separate 3x crops, covering all four conditions."
+    ],
+    "bindings": [
+      {
+        "pointer": "/data/maintenance/deadline",
+        "canonical_value": "Before the next game",
+        "source_observation": "Maintenance Costs, final prose paragraph before the example: regardless of payment method, settlement is due prior to the following game session; missing the deadline invokes the specified penalties.",
+        "qualification": "Not a monthly deadline or a fixed real-time interval.",
+        "type": "string",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/maintenance/partial_payment",
+        "canonical_value": "Player may select which components are excluded; excluded equipment suffers penalty",
+        "source_observation": "Same paragraph permits paying less than the full factor and choosing the components omitted from the calculation. Items not brought up to date incur the specified penalties.",
+        "qualification": "Choice of omitted components belongs to the player; partial payment does not protect the omitted equipment.",
+        "type": "string",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/unmaintained/program_size",
+        "canonical_value": "Unchanged",
+        "source_observation": "SOTA Factor, opening paragraph: loss of a program's rating does not reduce its storage size.",
+        "qualification": "Do not recompute program size from the reduced rating on this degradation event.",
+        "type": "string",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/gm_frequency",
+        "canonical_value": "May adjust frequency; approximately every three months suggested for constantly working deckers rather than near-weekly advances.",
+        "source_observation": "First paragraph after the example: the GM can vary advancement cadence to suit the campaign, with a roughly quarterly interval suggested if the character is continuously employed and weekly changes would be implausible.",
+        "qualification": "A suggestion, not a mandatory three-month cooldown or fixed calendar rule.",
+        "type": "string",
+        "disposition": "original_matches_existing_value"
+      }
+    ],
+    "status": "assigned_scope_exhausted_not_full_folio_acceptance"
+  },
+  "executed_checks": [
+    {
+      "name": "latest main pin",
+      "passed": true
+    },
+    {
+      "name": "live ledger pin",
+      "passed": true
+    },
+    {
+      "name": "exclusive packet still present",
+      "passed": true
+    },
+    {
+      "name": "manifest pin",
+      "passed": true
+    },
+    {
+      "name": "manifest source hash",
+      "passed": true
+    },
+    {
+      "name": "current receiver pin",
+      "passed": true
+    },
+    {
+      "name": "original receiver pin",
+      "passed": true
+    },
+    {
+      "name": "successor matches current",
+      "passed": true
+    },
+    {
+      "name": "manifest successor pin",
+      "passed": true
+    },
+    {
+      "name": "current exact typed value /data/maintenance/deadline",
+      "passed": true
+    },
+    {
+      "name": "unchanged original and successor /data/maintenance/deadline",
+      "passed": true
+    },
+    {
+      "name": "released pointer /data/maintenance/deadline",
+      "passed": true
+    },
+    {
+      "name": "current exact typed value /data/maintenance/partial_payment",
+      "passed": true
+    },
+    {
+      "name": "unchanged original and successor /data/maintenance/partial_payment",
+      "passed": true
+    },
+    {
+      "name": "released pointer /data/maintenance/partial_payment",
+      "passed": true
+    },
+    {
+      "name": "current exact typed value /data/unmaintained/program_size",
+      "passed": true
+    },
+    {
+      "name": "unchanged original and successor /data/unmaintained/program_size",
+      "passed": true
+    },
+    {
+      "name": "released pointer /data/unmaintained/program_size",
+      "passed": true
+    },
+    {
+      "name": "current exact typed value /data/gm_frequency",
+      "passed": true
+    },
+    {
+      "name": "unchanged original and successor /data/gm_frequency",
+      "passed": true
+    },
+    {
+      "name": "released pointer /data/gm_frequency",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "new_distinct_existing_field_bindings": 4,
+    "new_canonical_fields": 0,
+    "new_canonical_corrections": 0,
+    "new_scoped_project_acceptance": 0,
+    "new_formal_independent_acceptance": 0,
+    "new_historical_receipts": 0
+  },
+  "limitations": [
+    "Only four assigned conditions reviewed for credit; optional rule and printed example discrepancy untouched.",
+    "Checks establish reference equivalence, not engine behavior; no semantic writes or independent whole-folio certification.",
+    "F09 original November 23 transaction plus successor evidence and F10 formal acceptance remain separate; no waiver.",
+    "No fallback released; ready for coordinator-authorized distinct work."
+  ]
+}
