@@ -1,0 +1,197 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-15",
+  "packet": "MTX-sprint-PDF25-computer-skill-eligibility-bindings",
+  "coordinator_commit": "d08e80ea5e56c61866c282b0d164f81f6ee68684",
+  "sprint_handoff": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210",
+  "source": {
+    "catalog": "FASA7909",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "verification": "Private original bytes retrieved; SHA256, byte count and page count recomputed in local Python/PyMuPDF."
+  },
+  "prior_evidence": {
+    "PR38": {
+      "blob": "3a5f304111eaac7795d4b2430343fa83b6bca1a8",
+      "scope": "PDF25 selected reaction, speed, ceilings, familiarity, no assigned Computer skill eligibility leaves."
+    },
+    "PR40": {
+      "blob": "47d3994058942929614530a4d5e45bf48204737e",
+      "scope": "PDF96–103, no assigned leaves."
+    },
+    "PR88": {
+      "disposition": "Consumed and retired by current coordinator commit; separate PDF28 scope."
+    },
+    "partial_receipt": {
+      "name": "Matrix-20261211-PDF025-030-independent-partial.json",
+      "bytes": 32792,
+      "sha256": "6757b2c82038cde3db739019462355054e9d89cf4bc2aee5ac50c8066b05a25d",
+      "rehash": "matched",
+      "pointer": "pages[pdf=25].candidate_fields[2]",
+      "qualification": "Earlier candidate observations agree with both booleans, but grouped candidate status does not establish later independent exact typed validation."
+    },
+    "typed_addendum": {
+      "sha256": "520f727cf067e43f20e54141a114aa3432c8392aaa2f2143253e9b69d8a67fb7",
+      "rehash": "matched",
+      "scope": "No assigned pointer checks found."
+    },
+    "changed_field_reconciliation": {
+      "sha256": "fbef84c3f088594add1674596998da88bdd250cabc6d6ec08fbdc61f88456e8a",
+      "rehash": "computed",
+      "scope": "Prior PDF25 speed changes; no assigned pointers."
+    }
+  },
+  "page": {
+    "physical_pdf_page": 25,
+    "printed_page": 24,
+    "heading": "Skills / Active Skills / Computer Skill",
+    "receiver": "rules/matrix/matrix-user-skill-applications-p24-26.yml",
+    "current_blob": "32987632a4fd2c2e17693663a670f7cadccc676b",
+    "historical_blob": "8f0e45b84b4953e9e04ef7421ac2bb52ca8ad8a4",
+    "historical_commit": "074d6a64d7442665ce8cdb3a16fc99c534f94516",
+    "manifest_blob": "28418bc2bfbdae0ed0c317ed63f0f3d7ca008815",
+    "witness_sha256": {
+      "full_1_5x": "182fd4b660a94659813e4fed6dfa28d44fa509e29c0d33de737361241bbfc19d",
+      "targeted_2_5x_crop": "72e7f28ab1be7522d84e639ddc80c3bbcedb7d7a4d21c77fa8e5c06b34697077"
+    },
+    "passes": [
+      "Full original folio at 1.5x, visually inspected printed 24 and located the two eligibility clauses; full PNG digest reproduces historical witness.",
+      "Second original render clipped to left-column Skills and Computer Skill, at 2.5x; confirmed skill-free basic access and the prerequisite for character program/system manipulation. No rating threshold or extra modifier inferred."
+    ],
+    "bindings": [
+      {
+        "pointer": "/data/computer_skill/basic_access_requires_skill",
+        "type": "boolean",
+        "original_normalized": false,
+        "current": false,
+        "historical": false,
+        "source_observation": "Basic access and ordinary computer use do not require the character to possess Computer skill.",
+        "disposition": "original_matches_existing"
+      },
+      {
+        "pointer": "/data/computer_skill/program_or_system_manipulation_requires_skill",
+        "type": "boolean",
+        "original_normalized": true,
+        "current": true,
+        "historical": true,
+        "source_observation": "Computer skill is a prerequisite for fictional program or system manipulation by a character.",
+        "disposition": "original_matches_existing"
+      }
+    ],
+    "qualification": "Eligibility prerequisite is not automatic success or immunity to unrelated restrictions. No operational procedure or new test inferred.",
+    "excluded": "Other active skills, specializations, speed/reaction, programming ceilings and familiarity; not reviewed or credited in this packet."
+  },
+  "executed_connector_content_checks": [
+    {
+      "name": "main allocation pin unchanged",
+      "passed": true
+    },
+    {
+      "name": "current receiver pin",
+      "passed": true
+    },
+    {
+      "name": "historical receiver pin",
+      "passed": true
+    },
+    {
+      "name": "manifest pin",
+      "passed": true
+    },
+    {
+      "name": "manifest original SHA",
+      "passed": true
+    },
+    {
+      "name": "current registered verified record",
+      "passed": true
+    },
+    {
+      "name": "historical registered verified record",
+      "passed": true
+    },
+    {
+      "name": "unchanged computer skill group",
+      "passed": true
+    },
+    {
+      "name": "PR38 PDF25 selected bindings exclude assigned leaves",
+      "passed": true
+    },
+    {
+      "name": "PR40 separate scope and no assigned pointers",
+      "passed": true
+    },
+    {
+      "name": "current typed boolean basic_access_requires_skill",
+      "passed": true
+    },
+    {
+      "name": "historical typed boolean basic_access_requires_skill",
+      "passed": true
+    },
+    {
+      "name": "current typed boolean program_or_system_manipulation_requires_skill",
+      "passed": true
+    },
+    {
+      "name": "historical typed boolean program_or_system_manipulation_requires_skill",
+      "passed": true
+    }
+  ],
+  "executed_reference_cases": [
+    {
+      "scenario": "routine access without skill",
+      "manipulates": false,
+      "hasSkill": false,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "scenario": "routine access with skill",
+      "manipulates": false,
+      "hasSkill": true,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "scenario": "fictional manipulation without skill",
+      "manipulates": true,
+      "hasSkill": false,
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "scenario": "fictional manipulation with skill (prerequisite only)",
+      "manipulates": true,
+      "hasSkill": true,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "reference_model": "Pure Boolean prerequisite model, not production engine; true denotes satisfying this prerequisite alone.",
+  "historical_hold": {
+    "status": "F09",
+    "scope": "Nine November 23 Matrix-user records PDF23–30",
+    "missing": "Original baseline, preparation, confirmation and individual index artifacts; unchanged, no search repeated."
+  },
+  "counts": {
+    "new_distinct_existing_mechanical_bindings": 2,
+    "new_canonical_fields": 0,
+    "new_canonical_corrections": 0,
+    "new_scoped_project_folios": 0,
+    "new_formal_independent_folios": 0,
+    "new_historical_receipts": 0
+  },
+  "limitations": [
+    "Only two allocated leaves; no whole-folio certification or F09/F10 waiver.",
+    "No new numerical values or production engine testing.",
+    "Original images remain private; no semantic or shared index writes.",
+    "No distinct fallback released; ready for immediate reassignment."
+  ]
+}
