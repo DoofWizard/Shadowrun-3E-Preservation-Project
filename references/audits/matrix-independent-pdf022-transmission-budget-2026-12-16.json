@@ -1,0 +1,280 @@
+{
+  "type": "independent_source_local_field_binding",
+  "date": "2026-12-16",
+  "packet": "MTX-sprint-PDF22-transmission-game-budget-bindings",
+  "authority": {
+    "coordinator_commit": "9bd09455cce094c1a25a8bb5fdaa54f7aac534a6",
+    "sprint_handoff": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210",
+    "manifest_blob": "ccfdf7ebde293c0ecbb6bf77ef2eb56ce781a50d",
+    "scope": "Five exact leaves, read-only additive audit, no semantic write or formal certification."
+  },
+  "source": {
+    "id": "source.matrix",
+    "catalog": "FASA7909",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "pdf_page": 22,
+    "printed_page": 21,
+    "headings": [
+      "Transmission Speeds",
+      "Multiplexing"
+    ],
+    "page_witness": {
+      "renderer": "MuPDF 1.7 scale PNG",
+      "sha256": "c2981b11830253d669b6906be14a4ead8cc3e83b065c69c7fbb9b9a9e9cfa6fc",
+      "matches_registered": true
+    },
+    "visual_passes": [
+      "Full authenticated folio: locate rate, simultaneous job allocation and example.",
+      "Enlarged lower-right crop: recheck unit, arbitrary proportions, download versus upload direction and illustrative status. The 75 share inherits Mp unit. Separate link cap and extra action/test clauses are outside this assignment; no new credit or binding for them."
+    ]
+  },
+  "prior_evidence": {
+    "boundary_receipt": {
+      "name": "Matrix-20261211-PDF018-022-F10-boundaries.json",
+      "bytes": 45691,
+      "sha256": "060bf8450d6ea905fcf7bdbe66c4ce05647c29f97cc7eec7ba00ad1ce5fd67c1",
+      "fresh_rehash": true,
+      "group": "/data/transmission",
+      "status": "F10_leaf_candidates"
+    },
+    "PR38": {
+      "blob": "3a5f304111eaac7795d4b2430343fa83b6bca1a8",
+      "group_observation_reused": true,
+      "exact_leaf_pointers_present": false
+    },
+    "PR40": {
+      "blob": "47d3994058942929614530a4d5e45bf48204737e",
+      "exact_leaf_pointers_present": false
+    },
+    "PR103": "Consumed by coordinator; distinct Evasion group excluded."
+  },
+  "receiver": {
+    "path": "rules/matrix/matrix-persona-protection-transmission-qualifications-p20-21.yml",
+    "id": "rule.matrix.persona-protection-transmission-qualifications-p20-21",
+    "current_blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+    "current_semantic_commit": "03d81099f57eaf826cf8e82c213448682ce1f84e",
+    "registered_index_commit": "f37126e0a1aa090b244eead2160d5820fc75d6ae",
+    "prior_blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+    "prior_semantic_commit": "922cfb35068c7aadcf3f79a5d11ed66e8e970caa",
+    "registration_pin_basis": "Coordinator ledger; no independent index transaction replay."
+  },
+  "bindings": [
+    {
+      "pointer": "/data/transmission/unit",
+      "observed_normalized_value": "Mp per Combat Turn",
+      "type": "string",
+      "source_reason": "Transmission Speeds defines the in-game rate in Mp for each Combat Turn.",
+      "disposition": "existing field corroborated; no correction"
+    },
+    {
+      "pointer": "/data/transmission/allocation",
+      "observed_normalized_value": "User may divide available I/O Speed between concurrent jobs in any proportion.",
+      "type": "string",
+      "source_reason": "Multiplexing explicitly permits the player to apportion the shared speed between simultaneous jobs as desired; there is no prescribed ratio. Canonical text is the equivalent normalized formulation, not a quotation.",
+      "disposition": "existing field corroborated; no correction"
+    },
+    {
+      "pointer": "/data/transmission/source_example/IO_Speed",
+      "observed_normalized_value": 100,
+      "type": "integer",
+      "source_reason": "Printed illustration specifies a terminal with I/O Speed 100.",
+      "disposition": "existing field corroborated; no correction"
+    },
+    {
+      "pointer": "/data/transmission/source_example/download_Mp_per_Combat_Turn",
+      "observed_normalized_value": 25,
+      "type": "integer",
+      "source_reason": "Illustrative download share is 25 Mp per Combat Turn.",
+      "disposition": "existing field corroborated; no correction"
+    },
+    {
+      "pointer": "/data/transmission/source_example/upload_Mp_per_Combat_Turn",
+      "observed_normalized_value": 75,
+      "type": "integer",
+      "source_reason": "Illustrative upload share is 75 per Combat Turn, with Mp unit supplied by the immediately preceding sentence and heading.",
+      "disposition": "existing field corroborated; no correction"
+    }
+  ],
+  "comparisons": [
+    {
+      "pointer": "/data/transmission/unit",
+      "version": "current",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "expected": "Mp per Combat Turn",
+      "actual": "Mp per Combat Turn",
+      "expected_type": "string",
+      "pass": true
+    },
+    {
+      "pointer": "/data/transmission/unit",
+      "version": "historical",
+      "blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+      "expected": "Mp per Combat Turn",
+      "actual": "Mp per Combat Turn",
+      "expected_type": "string",
+      "pass": true
+    },
+    {
+      "pointer": "/data/transmission/allocation",
+      "version": "current",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "expected": "User may divide available I/O Speed between concurrent jobs in any proportion.",
+      "actual": "User may divide available I/O Speed between concurrent jobs in any proportion.",
+      "expected_type": "string",
+      "pass": true
+    },
+    {
+      "pointer": "/data/transmission/allocation",
+      "version": "historical",
+      "blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+      "expected": "User may divide available I/O Speed between concurrent jobs in any proportion.",
+      "actual": "User may divide available I/O Speed between concurrent jobs in any proportion.",
+      "expected_type": "string",
+      "pass": true
+    },
+    {
+      "pointer": "/data/transmission/source_example/IO_Speed",
+      "version": "current",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "expected": 100,
+      "actual": 100,
+      "expected_type": "integer",
+      "pass": true
+    },
+    {
+      "pointer": "/data/transmission/source_example/IO_Speed",
+      "version": "historical",
+      "blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+      "expected": 100,
+      "actual": 100,
+      "expected_type": "integer",
+      "pass": true
+    },
+    {
+      "pointer": "/data/transmission/source_example/download_Mp_per_Combat_Turn",
+      "version": "current",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "expected": 25,
+      "actual": 25,
+      "expected_type": "integer",
+      "pass": true
+    },
+    {
+      "pointer": "/data/transmission/source_example/download_Mp_per_Combat_Turn",
+      "version": "historical",
+      "blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+      "expected": 25,
+      "actual": 25,
+      "expected_type": "integer",
+      "pass": true
+    },
+    {
+      "pointer": "/data/transmission/source_example/upload_Mp_per_Combat_Turn",
+      "version": "current",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "expected": 75,
+      "actual": 75,
+      "expected_type": "integer",
+      "pass": true
+    },
+    {
+      "pointer": "/data/transmission/source_example/upload_Mp_per_Combat_Turn",
+      "version": "historical",
+      "blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+      "expected": 75,
+      "actual": 75,
+      "expected_type": "integer",
+      "pass": true
+    }
+  ],
+  "reference_regression": {
+    "implementation": "function budgetCheck(budget,shares){return shares.reduce((a,b)=>a+b,0)<=budget}",
+    "cases": [
+      {
+        "id": "printed-example",
+        "budget": 100,
+        "shares": [
+          25,
+          75
+        ],
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "reverse-proportions",
+        "budget": 100,
+        "shares": [
+          75,
+          25
+        ],
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "equal-split",
+        "budget": 100,
+        "shares": [
+          50,
+          50
+        ],
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "three-jobs",
+        "budget": 100,
+        "shares": [
+          20,
+          30,
+          50
+        ],
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "overspend-not-a-division",
+        "budget": 100,
+        "shares": [
+          60,
+          60
+        ],
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "other-budget",
+        "budget": 80,
+        "shares": [
+          15,
+          65
+        ],
+        "expected": true,
+        "actual": true,
+        "pass": true
+      }
+    ],
+    "scope": "Illustrative arithmetic on supplied fictional turn budgets only; no production engine, rounding, action-cost, link-cap or external network implementation."
+  },
+  "counts": {
+    "new_distinct_exact_bindings": 5,
+    "new_rule_corrections": 0,
+    "comparisons_passed": 10,
+    "reference_cases_passed": 6,
+    "scoped_project_accepted_pages_delta": 0,
+    "independent_formal_pages_delta": 0,
+    "paid_api_calls": 0
+  },
+  "remaining": {
+    "F09": "Existing legacy interface and nine PDF23–30 predecessor transaction sets parked; not granted acceptance.",
+    "F10": "Whole-source independent certification remains pending.",
+    "next": "Packet exhausted; no authorized fallback; coordinator must release next distinct eligible scope."
+  },
+  "privacy": "No source images, raw private receipt bytes, or source prose reproduced."
+}
