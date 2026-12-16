@@ -1,0 +1,186 @@
+{
+  "type": "independent_source_local_qualification_preparation",
+  "date": "2026-12-16",
+  "authority": {
+    "packet": "MTX-close-PDF21-persona-base-rating-scope-map",
+    "coordinator_commit": "51e2625c865ccd285e18c753fef00d46a2643cfc",
+    "ledger_blob": "df0929e8430886d56c1a07c968be216bebbc3f85",
+    "matrix_manifest_blob": "a940564814f637fe976bb3e1e24dfecf3a577783",
+    "sprint_handoff": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210",
+    "claim_pr43_comment": 7770822832,
+    "scope": "Read-only distinct qualifier mapping; no semantic write or formal acceptance"
+  },
+  "source": {
+    "id": "source.matrix",
+    "catalog": "FASA7909",
+    "edition": "SR3",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "physical_pdf_page": 21,
+    "printed_page": 20,
+    "heading": "The Computer Interface / The MPCP",
+    "witness": {
+      "renderer": "MuPDF RGB PNG scale 1.7",
+      "sha256": "40d15fdbde7c46d41959a73ce0bffc9d21996f7fdb4d6c9137d2d0221ad32a73",
+      "reproduced": true
+    },
+    "visual_passes": [
+      "Full original folio at 1.7: identified MPCP paragraph and source folio; distinguished individual program limit from combined persona limit.",
+      "Targeted MPCP crop at 3x: confirmed base-rating qualifier covers both individual persona and utility programs; cyberterminal is the source's equipment scope. Combined sentence does not separately specify base versus effective ratings."
+    ]
+  },
+  "receivers": [
+    {
+      "record": "rule.matrix.persona-protection-transmission-qualifications-p20-21",
+      "path": "rules/matrix/matrix-persona-protection-transmission-qualifications-p20-21.yml",
+      "blob": "0c558a97f88a540cdcdffa96303da96ff08d4bf2",
+      "parent": "/data/persona",
+      "existing_pointer": "/data/persona/reuse_rating_caps",
+      "existing_value": "rule.matrix.component-construction-p56-58",
+      "disposition": "Existing reference is present, but parent lacks explicit individual base-rating basis or explicit scope for all cyberterminal persona and utility programs."
+    },
+    {
+      "record": "rule.matrix.component-construction-p56-58",
+      "path": "rules/matrix/component-construction-p56-58.yml",
+      "blob": "f55d856bb968bcaf59a8ec238fe70b2d155e1cd3",
+      "pointers": [
+        "/data/conditions/MPCP/individual_persona_rating_cap",
+        "/data/conditions/MPCP/combined_persona_rating_cap",
+        "/data/requirements/cyberterminal",
+        "/data/requirements/cyberdeck"
+      ],
+      "disposition": "Existing persona caps and distinction between cyberterminal and cyberdeck support reuse; construction record does not explicitly encode base-rating qualifier or individual utility cap in MPCP conditions. No correction to this distinct source folio proposed."
+    },
+    {
+      "record": "rule.matrix.sr3-core-mpcp-persona-hardening-p206",
+      "path": "rules/matrix/sr3-core-mpcp-persona-hardening-p206.yml",
+      "blob": "77c36001d5a1a2cad360dd4fbd360590a9a7495a",
+      "pointers": [
+        "/data/persona_limits/per_persona_program_rating_max_formula",
+        "/data/persona_limits/max_utility_program_rating_formula",
+        "/data/persona_limits/combined_persona_rating_max_formula"
+      ],
+      "disposition": "Core provides existing numeric formulas in deck scope. Neither explicit Matrix base-rating qualification nor general cyberterminal scope can be accepted solely by numeric equivalence. Core remains read-only."
+    }
+  ],
+  "qualifications": [
+    {
+      "id": "individual_rating_basis",
+      "applies_to": [
+        "persona_program",
+        "utility_program"
+      ],
+      "basis": "base_rating",
+      "status": "explicit_source_qualification_missing_from_pinned_receiver",
+      "source_local_candidate_pointer": "/data/persona/rating_cap_scope/individual_rating_basis",
+      "note": "Does not itself authorize a particular effective-rating increase or override other limits."
+    },
+    {
+      "id": "equipment_scope",
+      "value": "cyberterminal",
+      "status": "explicit_source_scope_missing_from_pinned_receiver",
+      "source_local_candidate_pointer": "/data/persona/rating_cap_scope/equipment_scope",
+      "note": "Covers programs run on a cyberterminal; do not limit this source clause to cyberdecks or extend to unrelated computer equipment."
+    }
+  ],
+  "proposed_representation": {
+    "status": "proposal_only_requires_coordinator_disposition_and_publisher_gates",
+    "parent": "/data/persona/rating_cap_scope",
+    "value": {
+      "equipment_scope": "cyberterminal",
+      "individual_rating_basis": "base_rating",
+      "individual_program_types": [
+        "persona",
+        "utility"
+      ]
+    },
+    "combined_persona_note": "The combined ceiling concerns the cyberterminal persona total, but source sentence does not independently qualify that total as base or effective. Do not infer a new basis, change any numeric ceiling, or restate accepted core."
+  },
+  "prior_evidence": {
+    "PR106": {
+      "blob": "9f2e75dcdde65ae1b90978643764b8bcbc8803e1",
+      "head": "6f8bfda6c133de59663f328155c9bd0e0234b6b9",
+      "disposition": "Reused three common-scope values, not rerun or credited."
+    },
+    "boundary": {
+      "name": "Matrix-20261211-PDF018-022-F10-boundaries.json",
+      "bytes": 45691,
+      "sha256": "060bf8450d6ea905fcf7bdbe66c4ce05647c29f97cc7eec7ba00ad1ce5fd67c1",
+      "pointer": "/groups/20",
+      "fresh_rehash": true
+    },
+    "PR38": "Actual PR description/diff inspected; prior first-pass PDF1–30 screen and candidate choices not recounted.",
+    "PR40": "Actual PR description/diff inspected; distinct PDF96–103 scope not reopened.",
+    "PR107": "Retired descriptive icon map excluded."
+  },
+  "regression": {
+    "kind": "Executed JS reference qualification classifier only; not production engine or equivalence adapter. Unknown means clause does not decide, not legal/permitted.",
+    "cases": [
+      {
+        "equipment": "cyberterminal",
+        "kind": "persona",
+        "basis": "base_rating",
+        "expected": "applicable",
+        "actual": "applicable",
+        "pass": true
+      },
+      {
+        "equipment": "cyberterminal",
+        "kind": "utility",
+        "basis": "base_rating",
+        "expected": "applicable",
+        "actual": "applicable",
+        "pass": true
+      },
+      {
+        "equipment": "cyberdeck",
+        "kind": "utility",
+        "basis": "base_rating",
+        "expected": "applicable",
+        "actual": "applicable",
+        "pass": true
+      },
+      {
+        "equipment": "cyberterminal",
+        "kind": "persona",
+        "basis": "effective_rating",
+        "expected": "not_determined_by_this_clause",
+        "actual": "not_determined_by_this_clause",
+        "pass": true
+      },
+      {
+        "equipment": "cyberterminal",
+        "kind": "utility",
+        "basis": "effective_rating",
+        "expected": "not_determined_by_this_clause",
+        "actual": "not_determined_by_this_clause",
+        "pass": true
+      },
+      {
+        "equipment": "unspecified_other_device",
+        "kind": "utility",
+        "basis": "base_rating",
+        "expected": "not_determined_by_this_clause",
+        "actual": "not_determined_by_this_clause",
+        "pass": true
+      }
+    ],
+    "passed": 6
+  },
+  "counts": {
+    "distinct_source_qualifications": 2,
+    "new_numeric_values": 0,
+    "proposed_source_local_group": 1,
+    "canonical_corrections": 0,
+    "scoped_pages_delta": 0,
+    "formal_pages_delta": 0,
+    "paid_api_calls": 0
+  },
+  "remaining": {
+    "F09": "Previously parked legacy interface and nine PDF23–30 predecessor transaction sets unchanged.",
+    "F10": "Formal scope equivalence/custody or authorized source-local publication and independent gate remain outstanding.",
+    "next": "Assigned scope exhausted. No released fallback. Ready for coordinator-authorized distinct packet."
+  },
+  "privacy": "No original source images, private locators or verbatim source passages."
+}
