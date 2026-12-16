@@ -1,0 +1,224 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-15",
+  "packet": "MTX-sprint-PDF22-Evasion-qualification-bindings",
+  "coordinator_commit": "b75ba48a9f41c8f15a2df23f9bc876013997da43",
+  "manifest_blob": "ccfdf7ebde293c0ecbb6bf77ef2eb56ce781a50d",
+  "source": {
+    "catalog": "FASA7909",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "verification": "Private owner-authorized Drive original; local SHA256 and PyMuPDF page count recomputed."
+  },
+  "page": {
+    "physical_pdf_page": 22,
+    "printed_page": 21,
+    "heading": "The Computer Interface / Evasion continuation",
+    "witness_sha256": {
+      "pymupdf_full_1_7x": "c2981b11830253d669b6906be14a4ead8cc3e83b065c69c7fbb9b9a9e9cfa6fc",
+      "pymupdf_full_2_5x": "f82aafc68900f2ec0d1f74204d51252dfc3380270f25e7b5a30bc9fb5e5908e8"
+    },
+    "passes": [
+      "Full 1.7x original visual inspection: upper left continuation paragraph contains all three exact qualifications on printed page 21, before Masking.",
+      "Full 2.5x original visual inspection: confirmed classification, restricted legal user class, and absence from standard equipment. The accompanying observation about deckers commonly using it is descriptive, not a mandatory build rule. All three leaves are supported on PDF22 without needing PDF21."
+    ],
+    "receiver": "rules/matrix/matrix-persona-protection-transmission-qualifications-p20-21.yml",
+    "bindings": [
+      {
+        "pointer": "/data/persona/Evasion/legality",
+        "type": "string",
+        "canonical_value": "3P-S",
+        "source_observation": "Evasion has fictional equipment legality code 3P-S.",
+        "location": "PDF22 top left continuation paragraph, first sentence",
+        "qualification": "Preserve exact code; do not infer penalties or expand the code.",
+        "classification": "fictional setting classification",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/persona/Evasion/permitted_use",
+        "type": "string",
+        "canonical_value": "Matrix security specialists",
+        "source_observation": "Legal use is limited to specialist Matrix security personnel.",
+        "location": "PDF22 top left continuation paragraph, first sentence",
+        "qualification": "Legal restriction, not a technical requirement or exclusive capability.",
+        "classification": "fictional setting classification",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/persona/Evasion/standard_cyberterminal_installed",
+        "type": "boolean",
+        "canonical_value": false,
+        "source_observation": "Ordinary stock cyberterminals do not include Evasion.",
+        "location": "PDF22 top left continuation paragraph, second sentence",
+        "qualification": "Does not prohibit customized installations; the typical decker preference is not a universal requirement.",
+        "classification": "fictional equipment availability",
+        "disposition": "original_matches_existing_value"
+      }
+    ]
+  },
+  "prior_evidence": {
+    "PR38": {
+      "blob": "3a5f304111eaac7795d4b2430343fa83b6bca1a8",
+      "disposition": "Actual blob inspected; grouped Evasion legality observation reused, not counted as new."
+    },
+    "PR40": {
+      "blob": "47d3994058942929614530a4d5e45bf48204737e",
+      "disposition": "Actual blob inspected; no matching exact Evasion leaf pointers."
+    },
+    "PR102": {
+      "head": "7960d373545a90abec1f2169c093bd6389939396",
+      "disposition": "Consumed by live coordinator; ICCM fields excluded."
+    },
+    "dec11_boundary": {
+      "filename": "Matrix-20261211-PDF018-022-F10-boundaries.json",
+      "sha256": "060bf8450d6ea905fcf7bdbe66c4ce05647c29f97cc7eec7ba00ad1ce5fd67c1",
+      "disposition": "Reused prior PR102 authenticated receipt hash as authorized by coordinator; not independently rehashed this run."
+    },
+    "manifest_registration": {
+      "semantic_commit": "03d81099f57eaf826cf8e82c213448682ce1f84e",
+      "receiver_blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "prior_commit": "922cfb35068c7aadcf3f79a5d11ed66e8e970caa",
+      "prior_blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+      "index_commit": "f37126e0a1aa090b244eead2160d5820fc75d6ae",
+      "disposition": "Both manifest registrations gate verified; exact current and historical reads."
+    }
+  },
+  "checks": [
+    {
+      "ref": "b75ba48a9f41c8f15a2df23f9bc876013997da43",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "pointer": "/data/persona/Evasion/legality",
+      "actual": "3P-S",
+      "expected": "3P-S",
+      "passed": true
+    },
+    {
+      "ref": "b75ba48a9f41c8f15a2df23f9bc876013997da43",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "pointer": "/data/persona/Evasion/permitted_use",
+      "actual": "Matrix security specialists",
+      "expected": "Matrix security specialists",
+      "passed": true
+    },
+    {
+      "ref": "b75ba48a9f41c8f15a2df23f9bc876013997da43",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "pointer": "/data/persona/Evasion/standard_cyberterminal_installed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "ref": "03d81099f57eaf826cf8e82c213448682ce1f84e",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "pointer": "/data/persona/Evasion/legality",
+      "actual": "3P-S",
+      "expected": "3P-S",
+      "passed": true
+    },
+    {
+      "ref": "03d81099f57eaf826cf8e82c213448682ce1f84e",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "pointer": "/data/persona/Evasion/permitted_use",
+      "actual": "Matrix security specialists",
+      "expected": "Matrix security specialists",
+      "passed": true
+    },
+    {
+      "ref": "03d81099f57eaf826cf8e82c213448682ce1f84e",
+      "blob": "50a935e4909cacaa1a8a450a5dd66b7c06fc2b99",
+      "pointer": "/data/persona/Evasion/standard_cyberterminal_installed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "ref": "922cfb35068c7aadcf3f79a5d11ed66e8e970caa",
+      "blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+      "pointer": "/data/persona/Evasion/legality",
+      "actual": "3P-S",
+      "expected": "3P-S",
+      "passed": true
+    },
+    {
+      "ref": "922cfb35068c7aadcf3f79a5d11ed66e8e970caa",
+      "blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+      "pointer": "/data/persona/Evasion/permitted_use",
+      "actual": "Matrix security specialists",
+      "expected": "Matrix security specialists",
+      "passed": true
+    },
+    {
+      "ref": "922cfb35068c7aadcf3f79a5d11ed66e8e970caa",
+      "blob": "77435bdd50c67b83e92604a5f0dc355057c3e2cf",
+      "pointer": "/data/persona/Evasion/standard_cyberterminal_installed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "reference_regression": {
+    "method": "Executed independent typed classification/stock-equipment reference model. Tests fixture classifications, not jurisdiction exceptions, equipment installation procedures, or production engine.",
+    "model_source": "(record,role)=>({legality:record.legality,permittedByThisClassification:role===record.permitted_use,standardInstalled:record.standard_cyberterminal_installed})",
+    "cases": [
+      {
+        "role": "Matrix security specialists",
+        "expected": {
+          "legality": "3P-S",
+          "permittedByThisClassification": true,
+          "standardInstalled": false
+        },
+        "actual": {
+          "legality": "3P-S",
+          "permittedByThisClassification": true,
+          "standardInstalled": false
+        },
+        "passed": true
+      },
+      {
+        "role": "ordinary Matrix user",
+        "expected": {
+          "legality": "3P-S",
+          "permittedByThisClassification": false,
+          "standardInstalled": false
+        },
+        "actual": {
+          "legality": "3P-S",
+          "permittedByThisClassification": false,
+          "standardInstalled": false
+        },
+        "passed": true
+      },
+      {
+        "role": "decker without security specialization",
+        "expected": {
+          "legality": "3P-S",
+          "permittedByThisClassification": false,
+          "standardInstalled": false
+        },
+        "actual": {
+          "legality": "3P-S",
+          "permittedByThisClassification": false,
+          "standardInstalled": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  "counts": {
+    "distinct_original_field_bindings": 3,
+    "receiver_comparisons_passed": 9,
+    "reference_cases_passed": 3,
+    "canonical_corrections": 0,
+    "formal_folios": 0,
+    "scoped_project_folios_delta": 0
+  },
+  "remaining": {
+    "F09": "Existing legacy interface and nine PDF23-30 predecessor sets remain parked; no new evidence.",
+    "F10": "Formal independent acceptance and transaction requirements not satisfied by this scoped field evidence.",
+    "next": "Assigned packet exhausted; no second fallback released; ready for coordinator-authorized distinct work."
+  },
+  "mutations": "Isolated additive audit only. No protected paths or merge requested.",
+  "paid_calls": 0
+}
