@@ -3,8 +3,8 @@
   "record_type": "rule",
   "status": "source_reviewed",
   "source": "source.matrix",
-  "printed_pages": "92-93-94",
-  "pdf_pages": "93-94-95",
+  "printed_pages": "92-94",
+  "pdf_pages": "93-95",
   "edition_scope": "FASA Corporation, Matrix, FASA7909, Shadowrun Third Edition; original historical tabletop mechanics; no inferred later supersession.",
   "content_class": [
     "rule_procedure"
@@ -46,6 +46,7 @@
     ],
     "scope": "Imaginary software-infection and cybercombat mechanics for the Shadowrun Matrix subsystem, not operational computer-security guidance.",
     "common": {
+      "effect_timing": "The game effect begins immediately upon infection of the cyberterminal.",
       "affected_device": "Game cyberterminal (MPCP); no direct effects on other computers or programs except source-defined infection of files/programs and icon interactions.",
       "permitted_options_only": [
         "optimization (Matrix p84)",
@@ -101,6 +102,7 @@
           "when": "Each connection to a grid",
           "trigger_die": "1D6 result 1 causes reporting attempt",
           "detection": {
+            "on_failure": "The report gets away unnoticed on a failed Sensor Test.",
             "test": "Sensor Test",
             "target_number_formula": "4 + Worm rating",
             "on_success": "User notices attempted report and may conduct game cybercombat."
