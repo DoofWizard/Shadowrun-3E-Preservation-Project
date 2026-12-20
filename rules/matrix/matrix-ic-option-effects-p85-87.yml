@@ -34,6 +34,7 @@ data:
     status: optional_when_selected
     program_category: intrusion countermeasure (IC)
     some_options_incompatible: true
+    eligibility: An option is available to any IC program unless its description says otherwise. Incompatibilities still apply.
   ic_options:
     armor:
       design_rating_modifier: '+2'
@@ -41,6 +42,7 @@ data:
       area_attack_interaction: IC Armor rating increases by 2 against an incoming
         Area-equipped utility.
     cascading:
+      green_example_p86: {starting_security_value: 6, attack_dice_after_two_misses: 8, starting_killer_rating: 5, maximum_killer_rating: 7}
       design_rating_modifier: '+3'
       scope: Proactive IC programs
       on_missed_attack: Security Value for later Attack Tests increases by +1 per
@@ -115,6 +117,7 @@ data:
       penetration_utility: Penetration-equipped utility uses +4 target-number modifier
         rather than normal +2.
     trap:
+      chain: A linked IC can have its own Trap and trigger further IC if it is destroyed.
       design_rating_modifier: +1 per linked IC program
       trigger: Linked IC (usually gray or black) is triggered when the trap-equipped
         IC is destroyed in cybercombat.
@@ -124,6 +127,7 @@ data:
         IC itself need not have Trap.
   programming_suite_only_option:
     self_coder:
+      only_available_suite_option: true
       design_rating_modifier: +self-coder rating
       scope: Programming suites only, not ordinary utility or IC options
       built_in_programming_skill: Suite Computer Skill equal to self-coder rating
