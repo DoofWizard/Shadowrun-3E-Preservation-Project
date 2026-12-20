@@ -12,12 +12,14 @@ summary: Exact starting constraints, channel allocations, resources, path modifi
 data:
   legacy_comparison: 'subsystems/matrix/otaku.yml blob 5ca1f878a1ff9428f66259d8093d927b757d9d15 preserves the general framework but lacks the exact numeric creation limits and persona formulas.'
   character_creation:
+    allocation_choice: Assign the remaining priorities freely. Under the point system other points are discretionary subject to the stated restrictions.
     race: Any
     priority_system: {otaku: A, magic: unavailable, remaining_categories: [Race, Attributes, Skills, Resources]}
     point_system: {otaku_building_points: 30, magic: unavailable, resources: tribal_resources}
     attributes:
       standard_racial_modified_limit_modifiers: {mental: 1, physical: -1}
       optional_minimum_physical_allocation:
+        replaces_standard_modifiers: true
         points_each: 1
         troll_quickness_points: 2
         racial_modified_limit_modifiers: {physical: -2, mental: 2}
@@ -25,10 +27,11 @@ data:
         extra_points_mental_only: true
       attribute_maximum: 'Racial Modified Limit x 1.5, standard rules'
     skills:
-      computer: {minimum: 6, maximum: 8, specialization: unrestricted}
-      etiquette: {maximum: 4, creation_specializations: [Matrix, Street]}
+      computer: {required_for_player_characters_at_creation: true, minimum: 6, maximum: 8, specialization: unrestricted}
+      etiquette: {purchase_optional: true, maximum: 4, creation_specializations: [Matrix, Street]}
       other_skills: GM may restrict implausible starting skills; creation restrictions do not apply to later advancement.
     channels:
+      allocation: The player distributes starting channel points freely among the five channels within the starting caps.
       names: [Access, Control, Index, Files, Slave]
       bonus_points: 'ceil((Intelligence + Willpower + Charisma) / 3)'
       bonus_points_channel_only: true
@@ -50,6 +53,7 @@ data:
       required_interface: [datajack, ASIST converter]
       creation_interface_cost: Tribe supplies standard interface without cost; player pays extra cost for alphaware.
     complex_forms:
+      free_Mp_at_creation_only: true
       functions: [offensive utilities, defensive utilities, special utilities]
       free_Mp: 'Computer (Programming) skill x 50 + 50 per tribal lifestyle level above Squatter'
     living_persona:
