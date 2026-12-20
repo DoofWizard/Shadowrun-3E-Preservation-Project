@@ -1,0 +1,378 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-15",
+  "packet": "MTX-sprint-PDF30-SOTA-factor-exact-bindings",
+  "coordinator_commit": "8db21ca53041ee7fdd431d4a182b903148a7f4d3",
+  "ledger_blob": "df0e875d113a0c873dcea7051e8a6cfd42f6c125",
+  "manifest_blob": "28418bc2bfbdae0ed0c317ed63f0f3d7ca008815",
+  "sprint_handoff": "6ec4fe3c4b15015afa3783095e02c0e4b5ff7210",
+  "source": {
+    "catalog": "FASA7909",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "verification": "Original owner's Drive PDF reacquired privately; SHA256 and page count recomputed from actual bytes."
+  },
+  "prior_evidence": {
+    "PR38": {
+      "blob": "3a5f304111eaac7795d4b2430343fa83b6bca1a8",
+      "note": "Parent factor group, not five separate independent typed child obligations."
+    },
+    "PR40": {
+      "blob": "47d3994058942929614530a4d5e45bf48204737e",
+      "note": "Actual audit inspected; system operations PDF96–103, nonoverlapping."
+    },
+    "PR73": {
+      "blob": "08b7feb293f09062d17bda397cb08ff06b97da9b",
+      "note": "Actual four independent maintenance-condition bindings excluded."
+    },
+    "dec11_partial": {
+      "sha256": "6757b2c82038cde3db739019462355054e9d89cf4bc2aee5ac50c8066b05a25d",
+      "bytes": 32792,
+      "note": "Actual receipt rehashed and PDF30 candidate_fields[1] read; five obligations were semantic candidates."
+    },
+    "dec11_addendum": {
+      "sha256": "520f727cf067e43f20e54141a114aa3432c8392aaa2f2143253e9b69d8a67fb7",
+      "bytes": 12231,
+      "note": "Actual receipt rehashed; all 34 PDF30 checked leaves excluded."
+    }
+  },
+  "page": {
+    "physical_pdf_page": 30,
+    "printed_page": 29,
+    "heading": "Optional Rule: SOTA / SOTA Factor",
+    "receiver": "rules/matrix/matrix-sota-advancement-maintenance-p29.yml",
+    "receiver_blob": "4c7867cc968dabd690f854292e474c57f10d9136",
+    "original_semantic_commit": "a1fa98e61e7b8f0c5122b4af867e827b15f2e3ec",
+    "original_blob": "b750cf9ab451d6dd00e32084459c378cec0aa5ca",
+    "successor_commit": "0d1a51873f2f881c411ebe5bc8ad9868f6a583dd",
+    "witness_sha256": {
+      "pymupdf_full_1_5x": "ea486db2fb9b16bb36395272efec353a6d46cbf5b1de787bbd840739bded73f9",
+      "pymupdf_full_2_5x": "24ef224a75e16357b02aa1f3f9fb9a4fb4d3313e38d524fa05e3d8e76f8c8151"
+    },
+    "passes": [
+      "First full-page visual comparison, printed 29 confirmed; 1.5x image hash exactly reproduces archived witness.",
+      "Second higher-resolution visual comparison of the SOTA Factor section: aggregate rounding, in-progress exclusions, utility identity and frame core inclusion all confirmed."
+    ],
+    "bindings": [
+      {
+        "pointer": "/data/sota_factor/MPCP",
+        "type": "string",
+        "canonical_value": "2 * MPCP rating",
+        "source_observation": "For advancement of the MPCP, double its rating.",
+        "location": "printed p29, SOTA Factor, left column",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/sota_factor/persona",
+        "type": "string",
+        "canonical_value": "Affected persona program rating",
+        "source_observation": "Only the rating of the affected persona program determines its factor.",
+        "location": "printed p29, SOTA Factor, left column",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/sota_factor/utility_type",
+        "type": "string",
+        "canonical_value": "floor(sum of affected utility ratings with source program / 2) + sum of remaining affected utility ratings",
+        "source_observation": "For the affected utility type, sum the ratings with source available, halve that aggregate and round down; add the full ratings of the other affected utilities. Do not round separately per item.",
+        "location": "printed p29, SOTA Factor, left column",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/sota_factor/exclude",
+        "type": "string",
+        "canonical_value": "Programs and components still under construction",
+        "source_observation": "Exclude projects in progress because their technology is presumed updated during construction.",
+        "location": "printed p29, SOTA Factor, left column",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/sota_factor/duplicates",
+        "type": "string",
+        "canonical_value": "Count each utility or frame core only once even if installed in multiple places; frame cores count as utilities",
+        "source_observation": "A single program used in both deck and frame is counted once; the same core in several frames is counted once; frame cores are treated as utilities. This is identity-based, not deduplication merely by equal rating.",
+        "location": "printed p29, SOTA Factor, left column",
+        "disposition": "original_matches_existing_value"
+      }
+    ],
+    "status": "assigned_scope_exhausted_not_full_folio_acceptance"
+  },
+  "executed_checks": [
+    {
+      "name": "live head unchanged",
+      "passed": true
+    },
+    {
+      "name": "ledger pin",
+      "passed": true
+    },
+    {
+      "name": "exclusive release",
+      "passed": true
+    },
+    {
+      "name": "manifest pin",
+      "passed": true
+    },
+    {
+      "name": "source identity registered",
+      "passed": true
+    },
+    {
+      "name": "current blob",
+      "passed": true
+    },
+    {
+      "name": "historical blob",
+      "passed": true
+    },
+    {
+      "name": "successor bytes match live",
+      "passed": true
+    },
+    {
+      "name": "both registrations present",
+      "passed": true
+    },
+    {
+      "name": "optional guard retained",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/MPCP live string match",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/MPCP historical and successor match",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/persona live string match",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/persona historical and successor match",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/utility_type live string match",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/utility_type historical and successor match",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/exclude live string match",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/exclude historical and successor match",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/duplicates live string match",
+      "passed": true
+    },
+    {
+      "name": "/data/sota_factor/duplicates historical and successor match",
+      "passed": true
+    }
+  ],
+  "reference_regression": {
+    "method": "Executed synthetic reference calculations in JavaScript, not production engine; item identity and affected type supplied by test fixture, no inference about conflicting copies or game data model.",
+    "model_source": "(type,items)=>{const unique=new Map(); for(const item of items){if(item.inProgress||item.type!==type)continue;if(!unique.has(item.id))unique.set(item.id,item);}let source=0,other=0;for(const item of unique.values()){if(item.source)source+=item.rating;else other+=item.rating;}return Math.floor(source/2)+other;}",
+    "cases": [
+      {
+        "name": "MPCP doubled",
+        "input": 8,
+        "expected": 16,
+        "actual": 16,
+        "passed": true
+      },
+      {
+        "name": "persona uses affected rating",
+        "input": 6,
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "aggregate rounding, not per-item",
+        "items": [
+          {
+            "id": "a",
+            "rating": 3,
+            "source": true,
+            "type": "attack",
+            "inProgress": false
+          },
+          {
+            "id": "b",
+            "rating": 3,
+            "source": true,
+            "type": "attack",
+            "inProgress": false
+          }
+        ],
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "odd source aggregate plus object-only",
+        "items": [
+          {
+            "id": "a",
+            "rating": 5,
+            "source": true,
+            "type": "attack",
+            "inProgress": false
+          },
+          {
+            "id": "b",
+            "rating": 4,
+            "source": false,
+            "type": "attack",
+            "inProgress": false
+          }
+        ],
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "exclude ongoing projects",
+        "items": [
+          {
+            "id": "a",
+            "rating": 4,
+            "source": false,
+            "type": "attack",
+            "inProgress": false
+          },
+          {
+            "id": "b",
+            "rating": 9,
+            "source": true,
+            "type": "attack",
+            "inProgress": true
+          }
+        ],
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "exclude other utility types",
+        "items": [
+          {
+            "id": "a",
+            "rating": 4,
+            "source": false,
+            "type": "attack",
+            "inProgress": false
+          },
+          {
+            "id": "b",
+            "rating": 10,
+            "source": false,
+            "type": "sensor",
+            "inProgress": false
+          }
+        ],
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "same utility in deck and frame counts once",
+        "items": [
+          {
+            "id": "same",
+            "rating": 5,
+            "source": false,
+            "type": "attack",
+            "inProgress": false
+          },
+          {
+            "id": "same",
+            "rating": 5,
+            "source": false,
+            "type": "attack",
+            "inProgress": false
+          }
+        ],
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "name": "different utilities of equal rating are distinct",
+        "items": [
+          {
+            "id": "a",
+            "rating": 5,
+            "source": false,
+            "type": "attack",
+            "inProgress": false
+          },
+          {
+            "id": "b",
+            "rating": 5,
+            "source": false,
+            "type": "attack",
+            "inProgress": false
+          }
+        ],
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "same frame core in multiple frames counts once",
+        "type": "core",
+        "items": [
+          {
+            "id": "core1",
+            "rating": 7,
+            "source": true,
+            "type": "core",
+            "inProgress": false
+          },
+          {
+            "id": "core1",
+            "rating": 7,
+            "source": true,
+            "type": "core",
+            "inProgress": false
+          }
+        ],
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "no affected completed utilities",
+        "items": [],
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      }
+    ]
+  },
+  "counts": {
+    "new_distinct_existing_field_bindings": 5,
+    "new_canonical_fields": 0,
+    "new_canonical_corrections": 0,
+    "new_scoped_project_acceptance": 0,
+    "new_formal_independent_acceptance": 0,
+    "new_historical_receipts": 0
+  },
+  "limitations": [
+    "Only five allocated SOTA factor bindings; optional guard and published example discrepancy preserved, no new credit for their prior review.",
+    "F09 November 23 original transaction evidence and F10 independent certification remain separate. No waiver.",
+    "No production-engine execution or canon change. No second distinct fallback released; ready for coordinator-authorized distinct source work."
+  ]
+}
