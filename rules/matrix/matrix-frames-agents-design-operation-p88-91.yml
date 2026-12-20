@@ -61,7 +61,7 @@ data:
     agent: 6 × core rating
     unallocated_points: Lost after design.
   pilot:
-    dumb_frame: No Pilot rating; obeys direct instructions.
+    dumb_frame: No Pilot. A dumb frame cannot perform an action requiring Computer skill on its own.
     smart_frame_and_agent:
       min_rating: 1
       max_rating: Minimum of core rating and programmer Computer (Programming) skill rating.
@@ -92,16 +92,15 @@ data:
     - IC options except cascading, party cluster and trap
   utility_loading:
     requirement: A complete object-code utility must be loaded; a partially copied utility is invalid.
-    reprogram_after_load: Modifying the frame or agent utility selection requires a Computer (Programming) Test;
-      test target number is average rating of utilities loaded, rounded up.
+    reprogram_after_load: Initial stocking and later utility changes require a Computer (Programming) Test against the mean rating of the utilities being loaded, rounded up.
+    design_example_p90: {core_mp: 640, bod: 4, evasion: 4, masking: 5, sensor: 3, pilot: 8, pilot_cost: 16, payload: 20, utilities_at_rating_5: [Deception, Sleaze, Browse, Attack-D]}
     reprogram_time: (average utility rating)^2 × 2 days; source example uses average 5 -> 50 days.
     size: Actual frame/agent size is actual frame core size plus actual sizes of loaded utilities and options.
   execution:
     upload: The controlling persona logs on to host or grid and uploads frame/agent; it starts running after upload.
     memory: Running frame or agent does not consume controller active memory. Compressed or squeezed designs must
       be decompressed before running.
-    instructions: The controlled frame or agent normally accepts orders only from its controlling persona, except
-      where another persona spoofs an authorized command.
+    instructions: Orders come from the controller or other personas the controller specifies. Spoofed orders are a separate exception.
     security: Frame or agent generates its own Security Tally, separate from controller; triggered IC targets frame/agent,
       and tracing a frame/agent follows loader original datatrail.
     override: Controller may perform operations with own Computer skill and Hacking Pool through the program instead;
@@ -116,8 +115,7 @@ data:
     max_one_action_per_initiative_pass: true
     immediate_then_later: Two controller Simple Actions activating two Complex-Action utilities in the same pass
       result in the first frame action in that pass and the second in the next pass, using controller initiative.
-    logoff: Dumb frame left on host when controller logs off crashes immediately unless controller performs Logon
-      operation to another system on its behalf.
+    logoff: Logging off or being dumped crashes dumb frames left behind. To bring one along the user must perform Logon for it.
   dumb_frame_special_uses:
     decoy_frame:
       source_cross_reference: Matrix printed p98, Decoy System Operation
@@ -127,7 +125,7 @@ data:
     dinab_event_triggers:
       prerequisite: A dumb frame carries utilities equipped with the DINAB option (Matrix printed p83).
       trigger: A character may designate an event condition to cause a DINAB-equipped utility to execute another game utility action when that event occurs.
-      source_example: On a host's active alert, a frame may activate DINAB Analyze Security and then DINAB Crash Host utility behavior; the named game operations remain subject to their normal rules.
+      source_example: The DINAB Analyze utility performs Analyze Security regularly. An active alert triggers the DINAB Crash utility for Crash Host in this game example.
     weapon_carrier:
       scope: A dumb frame can carry memory-intensive Attack utilities as auxiliary in-game cybercombat weapons; no automatic bonus or extra independent action is implied.
   smart_frame_agent_actions:
