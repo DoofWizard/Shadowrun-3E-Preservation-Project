@@ -73,7 +73,7 @@ data:
       end: The utility automatically stops upon finishing its assigned task.
       degrade_on_failure: Reduce DINAB rating by 1 each time a test fails, including failure in a System Test, missed
         cybercombat attack, or all inflicted damage being resisted.
-      crash_trigger: If a test results in all 1s, the utility crashes.
+      crash_trigger: On a failed test showing all ones the utility crashes and requires a fresh copy before reuse.
       repair: Swap Memory restores degraded DINAB options and crashed DINAB-equipped programs.
     limit:
       design_rating_modifier: '-1'
@@ -84,6 +84,7 @@ data:
       effect: For a System Test using a noise-equipped operational utility, the character Detection Factor is reduced
         by the noise rating.
     one_shot:
+      multiple_active_copies_allowed: true
       design_rating_modifier: special
       actual_size_change_percent: -75
       design_size_change_percent: 50
@@ -116,6 +117,7 @@ data:
       design_rating_modifier: +2 per point of Sneak rating
       detection_factor_bonus: +1 per point of Sneak rating when making a System Test with the Sneak-equipped utility
     squeeze:
+      size_basis: The +1 rating adjustment affects design size only. There is no extra percentage adjustment to design size. The 50 percent reduction applies to upload size, with active memory required for the full utility.
       design_rating_modifier: '+1'
       actual_size_change_percent: -50
       design_size_change_percent_from_this_option: 0
