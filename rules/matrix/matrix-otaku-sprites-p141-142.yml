@@ -13,18 +13,20 @@ data:
   legacy_comparison: 'subsystems/matrix/otaku.yml blob 5ca1f878a1ff9428f66259d8093d927b757d9d15 provides generic sprite capability only.'
   equivalence: Smart frames only; no dumb frame equivalent; channels and complex forms replace utilities.
   core:
-    construction: Complex form construction rules
+    construction: Create the frame core first under the complex form rules on printed p139, subject to the sprite exceptions below.
+    payment_timing: Pay the core rating in Good Karma when the sprite is finished.
     multiplier: 5
     cap: Computer (Programming)
     ordinary_core_karma_cost: 0
     completion_good_karma: core rating
     options: prohibited
+  point_allocation: The creator chooses how to divide Persona Points within the caps. Frame Points buy Pilot, extra Initiative dice and complex form payload.
   persona_points: 'core rating * 3, shared among four persona attributes and five channels'
   persona_cap: core rating
   channel_cap: creator corresponding channel rating
   frame_points: 'core rating * 4'
-  pilot: {minimum: 1, maximum: 'min(core rating, controller Computer (Programming))', frame_points_per_rating: 2, acts_as: Computer skill}
-  initiative: {reaction: core rating, base_dice: 1, extra_die_frame_points: 3, maximum_dice: 4}
+  pilot: {minimum: 1, maximum: 'min(core rating, controller Computer (Programming))', frame_points_per_rating: 2, acts_as: Computer skill for any test the sprite must make}
+  initiative: {reaction: core rating, base_dice: 1, die_type: D6, maximum_includes_base: true, extra_die_frame_points: 3, maximum_dice: 4}
   payload: {capacity_per_frame_point: 1, constraint: total form ratings cannot exceed capacity}
   loading: {eligible: forms known by creator, test: Computer (Programming), target: 'ceil(mean loaded form rating)', base_days: '2 * rounded mean rating squared'}
   launch: {requires: logged on, action: Complex Action, begins_running: immediately}
