@@ -27,6 +27,7 @@ data:
   physical_pdf_pages:
   - 82
   - 83
+  object_code_chips: Putting object code on optical memory chips requires a Cooking Test (printed p55).
   copying_source_code: Making, upgrading or modifying program copies requires possession of the program
     source code; finished object code is separate from editable source code (source discussion continues
     from prior page).
@@ -50,6 +51,7 @@ data:
     scope: Only when gamemaster selects optional bugs rules; computer code is fictional tabletop activity.
     bug_occurrence_open_test:
       skill: Computer (Programming)
+      roller: gamemaster
       test_type: Open Test
       programming_team_skill: average of team members Computer (Programming) skills
       result_name: Occurrence factor
@@ -105,8 +107,7 @@ data:
     - sum: 5-6
       effect: general protection fault; program crashes; may be used again only after reload
     - sum: 7-8
-      effect: run-time error; program crashes unrecoverably, cannot reload; cyberterminal must reboot; as
-        if crashed by pit IC
+      effect: Run-time error. The program crashes as if hit by Tar Pit IC and cannot be reloaded until the computer reboots.
     - sum: 9-10
       effect: resource allocation error; program crashes, cannot reload, and still consumes same active-memory
         amount until computer reboot
@@ -114,6 +115,7 @@ data:
       effect: system crash; cyberterminals apply floor(glitch_total/2) boxes to persona Condition Monitor;
         other computers crash immediately
     post_program_debugging:
+      wording: The introduction says reduce the factor. The explicit success rule increases it, spacing glitches farther apart.
       requires_source_code: true
       base_time_hours: program Mp size, measured in hours
       test: Computer (Programming) Test, target number equal to program rating
