@@ -1,0 +1,264 @@
+{
+  "kind": "independent_scoped_original_field_comparison",
+  "date": "2026-12-15",
+  "packet": "MTX-sprint-PDF21-reality-filter-qualification-bindings",
+  "coordinator_commit": "bc465e0064936ff1c58e0e6e7a5208b4fc75c5fc",
+  "manifest_blob": "ccfdf7ebde293c0ecbb6bf77ef2eb56ce781a50d",
+  "source": {
+    "catalog": "FASA7909",
+    "sha256": "b5be5f7d6b51823ea51545b7816f3813ddc9f3bf4b674e4aa261030edbdb02fe",
+    "bytes": 90863077,
+    "physical_pages": 175,
+    "verification": "Owner-authorized private Drive PDF materialized; local Python SHA256 and PyMuPDF count independently recomputed."
+  },
+  "page": {
+    "physical_pdf_page": 21,
+    "printed_page": 20,
+    "heading": "The Computer Interface / Reality Filter Advantage (continued)",
+    "witness_sha256": {
+      "pymupdf_full_1_7x": "40d15fdbde7c46d41959a73ce0bffc9d21996f7fdb4d6c9137d2d0221ad32a73",
+      "pymupdf_full_2_5x": "f15f609658c8459f2b0a618b76325b90ebf49210e14c9309493c057d7f8aa78e"
+    },
+    "passes": [
+      "First visual pass at 1.7x: printed page 20; identified the bidirectional action, next-turn Initiative Score timing and conditional rating adjustment.",
+      "Second visual pass at 2.5x: confirmed the timing applies to Initiative Score specifically and the program-rating reduction is conditional on staying within effective MPCP limits; no new modifier or generalized delay inferred."
+    ],
+    "receiver": "rules/matrix/matrix-computer-interface-qualifications-p18-20.yml",
+    "bindings": [
+      {
+        "pointer": "/data/reality_filter/toggle_action",
+        "canonical_value": "Complex Action",
+        "source_observation": "Turning the filter on or off consumes one Complex Action.",
+        "location": "Left column, Reality Filter Advantage continuation, second paragraph.",
+        "qualification": "Same action class in both directions.",
+        "type": "string",
+        "classification": "fictional tabletop game qualification",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/reality_filter/initiative_score_change",
+        "canonical_value": "Beginning of next Combat Turn",
+        "source_observation": "Changing filter state does not change the current Initiative Score; the change is deferred to the next Combat Turn.",
+        "location": "Left column, same paragraph, final clause.",
+        "qualification": "Initiative Score specifically; no inference that every other filter effect is delayed.",
+        "type": "string",
+        "classification": "fictional tabletop game qualification",
+        "disposition": "original_matches_existing_value"
+      },
+      {
+        "pointer": "/data/reality_filter/effective_MPCP_consequence",
+        "canonical_value": "The user may need to reduce persona and utility program ratings to remain within the effective MPCP limits.",
+        "source_observation": "While a filter is active, effective MPCP drops by one. Program ratings may consequently require reduction to stay within the applicable limits.",
+        "location": "Left column, fourth paragraph; The MPCP cross-reference in right column.",
+        "qualification": "Conditional adjustment rather than mandatory reduction of every program. The already mapped minus-one rating change is context only, not new credit.",
+        "type": "string",
+        "classification": "fictional tabletop game qualification",
+        "disposition": "original_matches_existing_value"
+      }
+    ]
+  },
+  "prior_evidence": {
+    "PR38": {
+      "blob": "3a5f304111eaac7795d4b2430343fa83b6bca1a8",
+      "disposition": "Actual blob fetched: group-level reality-filter observations, no exact three leaf pointers. Reuse prior observations; no new first-pass credit."
+    },
+    "PR40": {
+      "blob": "47d3994058942929614530a4d5e45bf48204737e",
+      "disposition": "Actual blob fetched: no target pointers or reality_filter occurrence."
+    },
+    "PR99": {
+      "head": "64222e81b86eaa9bb9f7a6fece12fc0874096235",
+      "disposition": "Prior conditional ASIST test binding consumed by coordinator; distinct."
+    },
+    "dec11_boundary": {
+      "filename": "Matrix-20261211-PDF018-022-F10-boundaries.json",
+      "bytes": 45691,
+      "sha256": "060bf8450d6ea905fcf7bdbe66c4ce05647c29f97cc7eec7ba00ad1ce5fd67c1",
+      "disposition": "Actual private receipt materialized and SHA256 independently recomputed. PDF21 lists three assigned pointers; only toggle action previously had a normalized leaf value."
+    },
+    "manifest_registration": {
+      "original_index_commit": "cdbc82305e9fe52cdccb17afb585b7333a95c852",
+      "original_manifest_blob": "9a8267edd909289dff69ac8e87778ed65f3ce0e0",
+      "semantic_commit": "b1c850d084d6e58ba4009138e7d178bd09ee97e7",
+      "receiver_blob": "dcd248e61535a60ed38da66a2d237d72e44cc00a",
+      "disposition": "Current and historical manifests read; matching registered receiver path, page span, commit and blob."
+    }
+  },
+  "checks": [
+    {
+      "ref": "bc465e0064936ff1c58e0e6e7a5208b4fc75c5fc",
+      "blob": "dcd248e61535a60ed38da66a2d237d72e44cc00a",
+      "pointer": "/data/reality_filter/toggle_action",
+      "actual": "Complex Action",
+      "expected": "Complex Action",
+      "passed": true
+    },
+    {
+      "ref": "bc465e0064936ff1c58e0e6e7a5208b4fc75c5fc",
+      "blob": "dcd248e61535a60ed38da66a2d237d72e44cc00a",
+      "pointer": "/data/reality_filter/initiative_score_change",
+      "actual": "Beginning of next Combat Turn",
+      "expected": "Beginning of next Combat Turn",
+      "passed": true
+    },
+    {
+      "ref": "bc465e0064936ff1c58e0e6e7a5208b4fc75c5fc",
+      "blob": "dcd248e61535a60ed38da66a2d237d72e44cc00a",
+      "pointer": "/data/reality_filter/effective_MPCP_consequence",
+      "actual": "The user may need to reduce persona and utility program ratings to remain within the effective MPCP limits.",
+      "expected": "The user may need to reduce persona and utility program ratings to remain within the effective MPCP limits.",
+      "passed": true
+    },
+    {
+      "ref": "b1c850d084d6e58ba4009138e7d178bd09ee97e7",
+      "blob": "dcd248e61535a60ed38da66a2d237d72e44cc00a",
+      "pointer": "/data/reality_filter/toggle_action",
+      "actual": "Complex Action",
+      "expected": "Complex Action",
+      "passed": true
+    },
+    {
+      "ref": "b1c850d084d6e58ba4009138e7d178bd09ee97e7",
+      "blob": "dcd248e61535a60ed38da66a2d237d72e44cc00a",
+      "pointer": "/data/reality_filter/initiative_score_change",
+      "actual": "Beginning of next Combat Turn",
+      "expected": "Beginning of next Combat Turn",
+      "passed": true
+    },
+    {
+      "ref": "b1c850d084d6e58ba4009138e7d178bd09ee97e7",
+      "blob": "dcd248e61535a60ed38da66a2d237d72e44cc00a",
+      "pointer": "/data/reality_filter/effective_MPCP_consequence",
+      "actual": "The user may need to reduce persona and utility program ratings to remain within the effective MPCP limits.",
+      "expected": "The user may need to reduce persona and utility program ratings to remain within the effective MPCP limits.",
+      "passed": true
+    }
+  ],
+  "reference_regression": {
+    "method": "Executed independent JavaScript qualification model; initiativeScoreChange indicates the score-change boundary after a toggle, not a numeric bonus. Program-limit input is a supplied condition; null asserts no reduction from this active-filter qualification when switched off. Not engine integration.",
+    "model_source": "({direction,phase,exceedsEffectiveLimits})=>({action:\"Complex Action\",initiativeScoreChange:phase===\"next_combat_turn\",programReductionQualification:direction===\"on\"?(exceedsEffectiveLimits?\"adjust_to_limits\":\"no_adjustment_needed_for_limit\"):null})",
+    "cases": [
+      {
+        "input": {
+          "direction": "on",
+          "phase": "current_combat_turn",
+          "exceedsEffectiveLimits": true
+        },
+        "expected": {
+          "action": "Complex Action",
+          "initiativeScoreChange": false,
+          "programReductionQualification": "adjust_to_limits"
+        },
+        "actual": {
+          "action": "Complex Action",
+          "initiativeScoreChange": false,
+          "programReductionQualification": "adjust_to_limits"
+        },
+        "passed": true
+      },
+      {
+        "input": {
+          "direction": "on",
+          "phase": "current_combat_turn",
+          "exceedsEffectiveLimits": false
+        },
+        "expected": {
+          "action": "Complex Action",
+          "initiativeScoreChange": false,
+          "programReductionQualification": "no_adjustment_needed_for_limit"
+        },
+        "actual": {
+          "action": "Complex Action",
+          "initiativeScoreChange": false,
+          "programReductionQualification": "no_adjustment_needed_for_limit"
+        },
+        "passed": true
+      },
+      {
+        "input": {
+          "direction": "off",
+          "phase": "current_combat_turn",
+          "exceedsEffectiveLimits": false
+        },
+        "expected": {
+          "action": "Complex Action",
+          "initiativeScoreChange": false,
+          "programReductionQualification": null
+        },
+        "actual": {
+          "action": "Complex Action",
+          "initiativeScoreChange": false,
+          "programReductionQualification": null
+        },
+        "passed": true
+      },
+      {
+        "input": {
+          "direction": "on",
+          "phase": "next_combat_turn",
+          "exceedsEffectiveLimits": true
+        },
+        "expected": {
+          "action": "Complex Action",
+          "initiativeScoreChange": true,
+          "programReductionQualification": "adjust_to_limits"
+        },
+        "actual": {
+          "action": "Complex Action",
+          "initiativeScoreChange": true,
+          "programReductionQualification": "adjust_to_limits"
+        },
+        "passed": true
+      },
+      {
+        "input": {
+          "direction": "off",
+          "phase": "next_combat_turn",
+          "exceedsEffectiveLimits": false
+        },
+        "expected": {
+          "action": "Complex Action",
+          "initiativeScoreChange": true,
+          "programReductionQualification": null
+        },
+        "actual": {
+          "action": "Complex Action",
+          "initiativeScoreChange": true,
+          "programReductionQualification": null
+        },
+        "passed": true
+      },
+      {
+        "input": {
+          "direction": "on",
+          "phase": "next_combat_turn",
+          "exceedsEffectiveLimits": false
+        },
+        "expected": {
+          "action": "Complex Action",
+          "initiativeScoreChange": true,
+          "programReductionQualification": "no_adjustment_needed_for_limit"
+        },
+        "actual": {
+          "action": "Complex Action",
+          "initiativeScoreChange": true,
+          "programReductionQualification": "no_adjustment_needed_for_limit"
+        },
+        "passed": true
+      }
+    ]
+  },
+  "counts": {
+    "new_distinct_existing_field_bindings": 3,
+    "new_gameplay_qualification_bindings": 3,
+    "new_canonical_corrections": 0,
+    "new_scoped_project_acceptance": 0,
+    "new_formal_independent_acceptance": 0,
+    "new_historical_transaction_receipts": 0
+  },
+  "limitations": [
+    "Only three coordinator-released leaves. No other PDF21 field credit, legacy resolution/speed bonus review, semantic writes or adjacent pages.",
+    "Regression cases use supplied effective-limit condition and test only action/timing/conditional routing; no production-engine execution or timing claim for other effects.",
+    "F09 historical transaction dependencies and F10 formal certification remain separate. No second fallback released."
+  ]
+}
